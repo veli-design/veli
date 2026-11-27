@@ -78,3 +78,12 @@ convention. During publishing, the same version section is temporarily prepended
 the package README in the package artifact to include release-specific notes
 without hiding setup and usage guidance. The source package
 README is restored after publishing.
+
+## Curate the public What’s new page
+
+The docs sidebar links to `/docs/whats-new/`. For a release that changes how a service
+team builds or upgrades, edit `apps/web/src/lib/whats-new.ts`. Group highlights by
+calendar month, newest first. Explain the practical change in plain language and link
+to the published package release, or to a version-pinned block changelog. Do not announce
+unreleased work or infer system-wide version numbers from an individual package version.
+The page, search entry and Markdown export use the same editorial source.

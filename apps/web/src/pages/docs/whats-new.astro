@@ -1,0 +1,335 @@
+---
+import { CaretDownIcon, GithubLogoIcon } from '@phosphor-icons/react';
+import DocsLayout from '../../layouts/docs-layout.astro';
+import DocsFigure from '../../components/docs/DocsFigure.astro';
+import { layers, news, releases } from '../../lib/whats-new';
+import '../../styles/docs-editorial.css';
+const headings = [
+  { depth: 2, slug: 'overview', text: 'Overview' },
+  { depth: 2, slug: 'earlier-releases', text: 'Earlier releases' },
+];
+---
+
+<DocsLayout
+  title={news.title + ' | Veli Design System'}
+  description={news.description}
+  activePath={news.href}
+  markdownPath={news.href + 'index.md'}
+  contentLayout="article"
+  {headings}
+  showPageActions={false}
+>
+  <header class="docs-page-header news-header">
+    <h1>{news.title}</h1>
+    <p>{news.description}</p>
+  </header>
+  <article class="news-content">
+    <section id="overview" aria-labelledby="overview-title" class="news-overview">
+      <svg class="trail" viewBox="0 0 400 300" fill="none" aria-hidden="true" focusable="false">
+        {Array.from({ length: 15 }, (_, i) => (
+          <ellipse
+            cx="405"
+            cy="-27"
+            rx={36 + i * 26}
+            ry={22 + i * 23}
+            transform="rotate(13 405 -27)"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-dasharray="0.1 6"
+          />
+        ))}
+      </svg>
+      <div class="news-brand">
+        Veli <span>Design</span>
+      </div>
+      <h2 id="overview-title">{news.overview}</h2>
+      <p>{news.introduction}</p>
+      <dl class="stats">
+        <div>
+          <dt>System layers</dt>
+          <dd>4</dd>
+        </div>
+        <div>
+          <dt>Languages: Dhivehi and English</dt>
+          <dd>2</dd>
+        </div>
+      </dl>
+      <ul class="layers">
+        {layers.map((layer) => (
+          <li>
+            <a href={layer.href}>
+              <img
+                src={
+                  layer.slug === 'language'
+                    ? '/images/foundation-icons/language-direction.svg'
+                    : '/images/get-started/' + layer.slug + '.svg'
+                }
+                alt=""
+                width="32"
+                height="32"
+                loading="lazy"
+              />
+              <span>
+                <strong>{layer.title}</strong>
+                <span>{layer.text}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="release-link" href="https://github.com/veli-design/veli/releases">
+        <GithubLogoIcon size={16} aria-hidden="true" />
+        Code release notes
+      </a>
+    </section>
+    <section id="earlier-releases" class="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Earlier releases</h2>
+      {releases.map((release, i) => (
+        <details open={i === 0}>
+          <summary>
+            <time datetime={release.date}>{release.month}</time>
+            <strong>{release.title}</strong>
+            <CaretDownIcon size={18} aria-hidden="true" />
+          </summary>
+          <div class="entry">
+            {release.illustration && (
+              <DocsFigure
+                src={'/images/docs/' + release.illustration + '.webp'}
+                darkSrc={'/images/docs/' + release.illustration + '-dark.webp'}
+                alt=""
+                width={release.width!}
+                height={release.height!}
+                caption={release.caption}
+              />
+            )}
+            <p>{release.intro}</p>
+            <h3>What’s in this release</h3>
+            {release.changes.map((change) => (
+              <div class="change">
+                <h4>{change.name}</h4>
+                <p>{change.text}</p>
+              </div>
+            ))}
+            <div class="links">
+              {release.links.map((link) => (
+                <a class="release-link" href={link.href}>
+                  <GithubLogoIcon size={16} aria-hidden="true" />
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </section>
+  </article>
+</DocsLayout>
+<style>
+  .news-header p {
+    max-width: 46rem;
+  }
+  .news-content {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: clamp(2.5rem, 5vw, 5rem);
+    color: var(--veli-color-text-base-emphasis);
+  }
+  .news-overview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--veli-color-bg-surface-base);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--veli-radius-3xl);
+  }
+  .trail {
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 0;
+    width: 60%;
+    color: var(--veli-color-bg-primary-default);
+    opacity: 0.52;
+  }
+  .news-brand {
+    font-size: var(--veli-typography-en-heading-1-semibold-font-size);
+    line-height: 1.3;
+    font-weight: var(--veli-font-weight-bold);
+    letter-spacing: -0.035em;
+    margin-bottom: clamp(2rem, 3vw, 3rem);
+  }
+  .news-brand span {
+    color: var(--veli-color-text-primary-strong);
+  }
+  h2 {
+    font-size: var(--veli-typography-en-heading-2-semibold-font-size);
+    font-weight: var(--veli-font-weight-semibold);
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+  p {
+    color: var(--veli-color-text-base-default);
+    line-height: 1.55;
+    margin: 0.75em 0 0;
+  }
+  .news-overview > p {
+    max-width: 65ch;
+    font-size: var(--veli-typography-en-body-lg-regular-font-size);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 3vw, 3rem);
+    margin: clamp(2rem, 5vw, 4rem) 0 var(--veli-spacing-6);
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-self: stretch;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--veli-color-border-base-subtle);
+    padding-bottom: 1rem;
+  }
+  .stats dt,
+  .layers span span,
+  .entry time {
+    color: var(--veli-color-text-base-default);
+  }
+  .stats dd {
+    margin: 0;
+    font-weight: var(--veli-font-weight-semibold);
+    font-size: var(--veli-typography-en-display-md-semibold-font-size);
+    line-height: 1.25;
+  }
+  .layers {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+  .layers a {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 1.5rem 0;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid var(--veli-color-border-base-subtle);
+  }
+  .layers a:hover strong,
+  .release-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .layers span span {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  .layers strong,
+  .archive strong,
+  h3,
+  h4 {
+    font-weight: var(--veli-font-weight-semibold);
+  }
+  .release-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    border: 1px solid var(--veli-color-border-base-subtle);
+    border-radius: var(--veli-radius-full);
+    color: inherit;
+    padding: 0.4em 0.85em;
+    text-decoration: none;
+    font-size: var(--veli-typography-en-body-sm-medium-font-size);
+  }
+  .release-link :global(svg) {
+    flex: none;
+  }
+  .archive {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .archive h2 {
+    margin-bottom: 2rem;
+  }
+  details {
+    border-block-start: 1px solid var(--veli-color-border-base-subtle);
+  }
+  details:last-child {
+    border-block-end: 1px solid var(--veli-color-border-base-subtle);
+  }
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(5rem, 17%) 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 1.5rem 0.25rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary time {
+    font-size: var(--veli-typography-en-body-sm-regular-font-size);
+    color: var(--veli-color-text-base-default);
+  }
+  summary strong,
+  h3 {
+    font-size: var(--veli-typography-en-title-2-semibold-font-size);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .entry {
+    margin-inline-start: calc(17% + 1rem);
+    padding: 0 0 2rem;
+  }
+  .entry :global(figure) {
+    margin: 0 0 1.5rem;
+  }
+  .entry :global(figure img) {
+    border-radius: var(--veli-radius-lg);
+  }
+  .entry h3 {
+    margin: 2rem 0 0.75rem;
+  }
+  .change {
+    padding: 1rem 0;
+    border-top: 1px solid var(--veli-color-border-base-subtle);
+  }
+  .change p {
+    margin: 0.3rem 0 0;
+  }
+  .links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+  :is(summary, a):focus-visible {
+    outline: 2px solid var(--veli-color-border-focus);
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    summary {
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 0.75rem;
+    }
+    summary time {
+      grid-column: 1/-1;
+    }
+    .entry {
+      margin-inline-start: 0;
+    }
+    .stats dt {
+      font-size: var(--veli-typography-en-body-sm-regular-font-size);
+    }
+    .trail {
+      width: 75%;
+      opacity: 0.3;
+    }
+  }
+</style>

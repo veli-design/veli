@@ -1,3 +1,4 @@
+import { news, newsMarkdown } from './whats-new';
 import { blockPages } from './blocks';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import { docArea, docAreas, pageHref, pageId, pageMarkdownPath } from './doc-areas.mjs';
@@ -42,7 +43,7 @@ export type DocsCatalogPage = {
   description: string;
   htmlPath: string;
   markdownPath: string;
-  source: EntrySource | OverviewSource | { kind: 'block'; markdown: string };
+  source: EntrySource | OverviewSource | { kind: 'block' | 'curated'; markdown: string };
 };
 
 export type RenderedDocsPage = Omit<DocsCatalogPage, 'source'> & {
@@ -185,6 +186,16 @@ export async function getDocsCatalog(): Promise<DocsCatalogPage[]> {
       markdownPath: '/docs/index.md',
       source: { kind: 'entry', entry: getStarted },
     },
+    {
+      id: 'whats-new',
+      section: 'overview',
+      label: news.title,
+      title: news.title,
+      description: news.description,
+      htmlPath: news.href,
+      markdownPath: news.href + 'index.md',
+      source: { kind: 'curated', markdown: newsMarkdown() },
+    },
   ];
 
   for (const area of docAreas) {
@@ -293,7 +304,7 @@ function buildOverviewMarkdown(page: DocsCatalogPage) {
 async function renderDocsPage(page: DocsCatalogPage): Promise<RenderedDocsPage> {
   let markdown: string;
 
-  if (page.source.kind === 'block') {
+  if ('markdown' in page.source) {
     markdown = page.source.markdown;
   } else if (page.source.kind === 'overview') {
     markdown = buildOverviewMarkdown(page);
@@ -345,7 +356,7 @@ export function buildLlmsTxt(pages: readonly DocsCatalogPage[], origin?: URL) {
     '## Start here',
     '',
     ...pages
-      .filter((page) => ['documentation', 'patterns'].includes(page.id))
+      .filter((page) => ['documentation', 'whats-new', 'patterns'].includes(page.id))
       .map((page) =>
         markdownListItem(page.label, artifactUrl(page.markdownPath, origin), page.description),
       ),

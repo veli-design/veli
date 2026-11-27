@@ -301,62 +301,6 @@
   line-height: 28px;
   color: var(--marketing-muted);
 }
-.marketing-feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 72px;
-}
-.marketing-feature {
-  padding: 8px;
-  border: 1px solid var(--marketing-border);
-  border-radius: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  overflow: hidden;
-  background: var(--marketing-paper);
-}
-.marketing-feature-art {
-  border-radius: 40px;
-  overflow: hidden;
-  height: 278px;
-  background: #fbfcfb;
-}
-.marketing-feature-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.marketing-feature-copy {
-  padding: 16px 24px 24px;
-}
-.marketing-feature h3 {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.marketing-feature p {
-  font-size: 18px;
-  line-height: 28px;
-}
-.marketing-feature-wide {
-  grid-column: 1/-1;
-  flex-direction: row-reverse;
-}
-.marketing-feature-wide .marketing-feature-copy {
-  width: 426px;
-  flex-shrink: 0;
-}
-.marketing-feature-wide .marketing-feature-art {
-  flex: 1;
-  height: 430px;
-}
-.marketing-feature-wide .marketing-feature-art img {
-  object-position: left center;
-}
 .marketing-foundations {
   margin-top: 180px;
 }
@@ -558,9 +502,6 @@
   .marketing-footer-top {
     grid-template-columns: 1fr;
   }
-  .marketing-feature-wide .marketing-feature-copy {
-    width: 34%;
-  }
   .marketing-motion-art {
     gap: 16px;
   }
@@ -655,39 +596,6 @@
   .marketing-statement p {
     font-size: 18px;
     line-height: 28px;
-  }
-  .marketing-feature-grid {
-    grid-template-columns: 1fr;
-    margin-top: 72px;
-  }
-  .marketing-feature {
-    border-radius: 32px;
-  }
-  .marketing-feature-art {
-    height: 164px;
-    border-radius: 24px;
-  }
-  .marketing-feature-copy {
-    padding: 16px;
-  }
-  .marketing-feature h3 {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  .marketing-feature-wide {
-    flex-direction: column;
-  }
-  .marketing-feature-wide .marketing-feature-copy {
-    width: 100%;
-  }
-  .marketing-feature-wide .marketing-feature-art {
-    height: 338px;
-    flex: auto;
-  }
-  .marketing-feature-wide .marketing-feature-art img {
-    width: 100%;
-    object-fit: cover;
-    object-position: 60% center;
   }
   .marketing-foundations {
     margin-top: 96px;

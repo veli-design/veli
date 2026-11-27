@@ -7,6 +7,7 @@ import { DocsSearch } from '../components/DocsSearch';
 import VeliLogo from '../components/VeliLogo.astro';
 import { docsSections } from '../lib/site';
 import Layout from './layout.astro';
+import { news } from '../lib/whats-new';
 
 type Heading = {
   depth: number;
@@ -64,14 +65,16 @@ function isSectionActive(section: (typeof docsSections)[number]) {
           <DocsSearch client:load />
 
           <nav class="docs-nav" aria-label="Veli documentation">
-            <a
-              class:list={['docs-nav-link', activePath === '/docs/' && 'is-active']}
-              href="/docs/"
-              aria-current={activePath === '/docs/' ? 'page' : undefined}
-              data-doc-link
-            >
-              Get Started
-            </a>
+            {[{ title: 'Get Started', href: '/docs/' }, news].map((link) => (
+              <a
+                class:list={['docs-nav-link', activePath === link.href && 'is-active']}
+                href={link.href}
+                aria-current={activePath === link.href ? 'page' : undefined}
+                data-doc-link
+              >
+                {link.title}
+              </a>
+            ))}
             {docsSections.map((section) => {
               const sectionActive = isSectionActive(section);
               return (
@@ -124,14 +127,16 @@ function isSectionActive(section: (typeof docsSections)[number]) {
           <DocsSearch client:load enableShortcut={false} />
 
           <nav class="docs-mobile-nav" aria-label="Mobile documentation navigation">
-            <a
-              class:list={['docs-nav-link', activePath === '/docs/' && 'is-active']}
-              href="/docs/"
-              aria-current={activePath === '/docs/' ? 'page' : undefined}
-              data-doc-link
-            >
-              Get Started
-            </a>
+            {[{ title: 'Get Started', href: '/docs/' }, news].map((link) => (
+              <a
+                class:list={['docs-nav-link', activePath === link.href && 'is-active']}
+                href={link.href}
+                aria-current={activePath === link.href ? 'page' : undefined}
+                data-doc-link
+              >
+                {link.title}
+              </a>
+            ))}
             {docsSections.map((section) => {
               const sectionActive = isSectionActive(section);
               return (

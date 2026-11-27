@@ -25,7 +25,6 @@
     "@veli-design/react": "workspace:*",
     "@veli-design/tokens": "workspace:*",
     "astro": "^7.4.7",
-    "lottie-web": "5.12.2",
     "react": "^19.0.0",
     "react-aria-components": "^1.22.0",
     "react-dom": "^19.0.0"

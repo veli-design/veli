@@ -1,0 +1,139 @@
+---
+/* Front faces of the 24 stacks in Reesha’s reference; SVG units keep the fold
+   anchored as the canvas scales. No canvas, runtime geometry or layout reads. */
+const rows = ['i....a', 'bi..gt', 'igiaig', 'agaibg', 'lg..ab', 't....b'];
+const x = [80, 144, 208, 278, 342, 406];
+const y = [36, 90, 144, 203, 257, 311];
+const tiles = rows.flatMap((row, r) =>
+  [...row].flatMap((kind, c) => {
+    if (kind === '.') return [];
+    const fill =
+      kind === 'i'
+        ? 'url(#why-ink)'
+        : kind === 't'
+          ? 'url(#why-teal)'
+          : kind === 'g' && (r === 1 || r === 4)
+            ? 'var(--tile-lime)'
+            : 'var(--marketing-paper)';
+    const stroke =
+      (
+        {
+          a: 'var(--tile-aqua)',
+          b: 'var(--tile-blue)',
+          g: 'var(--tile-lime)',
+          t: 'var(--tile-aqua)',
+        } as Record<string, string>
+      )[kind] ?? 'var(--marketing-ink)';
+    return [{ x: x[c], y: y[r], fill, stroke }];
+  }),
+);
+---
+
+<svg class="home-why-art" viewBox="0 0 520 382" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="why-ink" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="var(--marketing-ink)" />
+      <stop offset="1" stop-color="#718b8e" />
+    </linearGradient>
+    <linearGradient id="why-teal" x2="0" y2="1">
+      <stop stop-color="#206759" />
+      <stop offset="1" stop-color="#42cbb4" />
+    </linearGradient>
+  </defs>
+  {tiles.map((tile) => (
+    <g transform={`translate(${tile.x} ${tile.y})`}>
+      <g class="face" style={`--dx:${242 - tile.x}px;--dy:${174 - tile.y}px`}>
+        {[0.8, 0.6, 0.4, 0.2].map((depth) => (
+          <rect
+            width="35"
+            height="35"
+            rx="3.5"
+            x={(242 - tile.x) * 0.18 * depth}
+            y={(174 - tile.y) * 0.18 * depth}
+            fill="none"
+            stroke={tile.stroke}
+            opacity={0.76 - depth * 0.6}
+          />
+        ))}
+        <rect width="35" height="35" rx="3.5" fill={tile.fill} stroke={tile.stroke} />
+      </g>
+    </g>
+  ))}
+  <image
+    class="merged"
+    href="/images/marketing/explore/foundations.svg"
+    x="212"
+    y="143"
+    width="96"
+    height="96"
+  />
+</svg>
+<style>
+  .home-why-art {
+    width: 100%;
+    max-width: 600px;
+    --tile-lime: #9af266;
+    --tile-aqua: #75edf5;
+    --tile-blue: #008bff;
+  }
+  .merged {
+    opacity: 0;
+  }
+  .active .face {
+    animation: gather 5s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .active .merged {
+    animation: emblem 5s ease both;
+  }
+  @keyframes gather {
+    0%,
+    22% {
+      transform: none;
+      opacity: 1;
+    }
+    62%,
+    72% {
+      transform: translate(var(--dx), var(--dy));
+      opacity: 0;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes emblem {
+    0%,
+    48%,
+    95%,
+    100% {
+      opacity: 0;
+    }
+    62%,
+    73% {
+      opacity: 1;
+    }
+  }
+  :global(html[data-reduced-motion='true']) :is(.face, .merged) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:not([data-reduced-motion='false'])) :is(.face, .merged) {
+      animation: none;
+    }
+  }
+</style>
+<script>
+  const art = document.querySelector('.home-why-art');
+  if (art && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          art.classList.add('active');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(art);
+  }
+</script>

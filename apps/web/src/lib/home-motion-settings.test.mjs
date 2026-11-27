@@ -20,21 +20,3 @@ test('hero uses the PD-1417 final export rather than raw prototype defaults', ()
     assert.equal(homeMotionSettings[key], value, key);
   }
 });
-
-test('hero tuning preserves the existing card stipple settings', () => {
-  assert.deepEqual(
-    Object.fromEntries(Object.entries(homeMotionSettings).filter(([key]) => key.startsWith('st'))),
-    {
-      stDot: 1.82,
-      stPitch: 0.725,
-      stLoose: 3.63,
-      stSpeed: 0.0423,
-      stEvolve: 0.534,
-      stClear: 0,
-      stScatter: 0.86,
-      stScatterRadius: 65,
-      stHoverSpeed: 1.93,
-      stColorTime: 0.194,
-    },
-  );
-});

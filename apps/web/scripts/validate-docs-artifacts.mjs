@@ -177,6 +177,8 @@ for (const path of [
   '/design/',
   '/docs/',
   '/docs/index.md',
+  '/docs/whats-new/',
+  '/docs/whats-new/index.md',
   '/docs/foundations/',
   '/docs/components/',
   '/docs/patterns/',
@@ -209,6 +211,17 @@ for (const [from, to] of Object.entries(legacyRedirects)) {
 if (legacyRedirects['/docs/'] || legacyRedirects['/blocks/govmv-logo.svg'])
   fail('redirects shadow a current page or static asset');
 const search = JSON.parse(readFileSync(resolve(distRoot, 'search-index.json'), 'utf8'));
+const newsPath = '/docs/whats-new/';
+const newsMarkdown = readFileSync(resolve(distRoot, 'docs/whats-new/index.md'), 'utf8');
+if (
+  !catalogPaths.includes(newsPath + 'index.md') ||
+  !search.some((item) => item.href === newsPath)
+) {
+  fail('What’s new must be discoverable in both the docs catalog and search');
+}
+if (!newsMarkdown.includes('## Earlier releases') || !newsMarkdown.includes('/releases/tag/')) {
+  fail('What’s new Markdown must include the release archive and its source links');
+}
 for (const item of search) {
   if (!item.href.startsWith('/docs/')) fail(`search has a legacy URL ${item.href}`);
   requireBuiltPath(item.href);
