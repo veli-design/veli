@@ -13,6 +13,7 @@ import {
   type Ref,
   type TransitionEvent,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { Button as AriaButton } from 'react-aria-components';
 import { CaretDownIcon, ListIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@veli-design/react/button';
@@ -46,6 +47,7 @@ import {
   mobileMenuCloseTransition,
   mobileMenuOpenTransition,
   OFFICIAL_BANNER_MS,
+  SHEET_MENU_YIELD_MS,
   surfaceChromeTransitionFor,
   surfaceGeometryTransitionFor,
 } from './motion';
@@ -197,6 +199,76 @@ function DesktopNav({
         );
       })}
     </motion.nav>
+  );
+}
+
+/**
+ * Starts a bottom sheet at the viewport's bottom edge so it rises immediately
+ * alongside the closing menu instead of crossing offscreen space first.
+ */
+function startBottomSheetAtEdge(overlay: Element) {
+  if (overlay.getAttribute('data-position') !== 'bottom') return false;
+  if (!overlay.hasAttribute('data-entering')) return false;
+  const scroller = overlay.querySelector<HTMLElement>('[data-sheet-scroll]');
+  const sheet = overlay.querySelector<HTMLElement>('[data-sheet-content], .veli-sheet');
+  if (!scroller || !sheet || scroller.scrollTop > 0) return false;
+  const target = scroller.scrollHeight - scroller.clientHeight;
+  const deadZone = Math.floor(target - sheet.getBoundingClientRect().height - 2);
+  if (deadZone <= 0) return false;
+
+  const previousSnap = scroller.style.scrollSnapType;
+  let restored = false;
+  const restoreSnap = () => {
+    if (restored) return;
+    restored = true;
+    scroller.style.scrollSnapType = previousSnap;
+    window.clearTimeout(fallback);
+  };
+  const fallback = window.setTimeout(restoreSnap, 700);
+  scroller.style.scrollSnapType = 'none';
+  scroller.scrollTop = deadZone;
+  scroller.scrollTo({ top: target, behavior: 'smooth' });
+  scroller.addEventListener('scrollend', restoreSnap, { once: true });
+  return true;
+}
+
+function SheetActionAnchor({
+  slot,
+  parked,
+  children,
+}: {
+  slot: HTMLElement | null;
+  parked: boolean;
+  children: ReactNode;
+}) {
+  const homeRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    setAnchor(anchorRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    const anchorNode = anchorRef.current;
+    const home = homeRef.current;
+    if (!anchorNode || !home) return;
+    const parent = !parked && slot ? slot : home;
+    if (anchorNode.parentElement !== parent) parent.appendChild(anchorNode);
+  }, [parked, slot]);
+
+  return (
+    <>
+      <div
+        ref={homeRef}
+        data-sheet-action-park=""
+        className="pointer-events-none fixed start-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
+        aria-hidden
+      >
+        <div ref={anchorRef} className="contents" />
+      </div>
+      {anchor ? createPortal(children, anchor) : null}
+    </>
   );
 }
 
@@ -376,7 +448,9 @@ function HeaderActions({
         inert={inertChrome || undefined}
       >
         {actionsInBar && actions ? <div className="flex items-center gap-2">{actions}</div> : null}
-        {barActions}
+        {actionsInBar && barActions ? (
+          <div className="flex items-center gap-2">{barActions}</div>
+        ) : null}
         <span className="min-[1121px]:hidden">
           <Button
             intent="secondary"
@@ -479,10 +553,20 @@ export type SiteHeaderProps = {
    */
   mobileActions?: SiteHeaderMobileActions;
   /**
-   * Compact controls that stay in the header bar at every width, after `actions`
-   * and before the mobile menu button.
+   * Compact controls such as notification and account triggers. Mounted in the
+   * bar from `sm` (640px) up, after `actions` and before the mobile menu button.
+   * Below `sm`, not mounted in the bar; mounted in the mobile menu instead.
+   * Each control mounts once. Opening an account or notification sheet from the
+   * menu closes the menu with that sheet. Other popup triggers keep the menu open.
    */
   barActions?: ReactNode;
+  /**
+   * Extra content in the mobile menu's bottom card, after `barActions`, below `sm`.
+   * Not mounted in the bar. From `sm` up it is not rendered, so a control
+   * that also lives in `barActions` is mounted once. Opening a sheet from this
+   * content closes the menu with the sheet.
+   */
+  mobileMenuLeading?: ReactNode;
   /** Optional custom renderer for nav links (for example Next.js Link). */
   renderNavLink?: (
     item: SiteHeaderNavItem,
@@ -519,6 +603,7 @@ export function SiteHeader({
   actions,
   mobileActions,
   barActions,
+  mobileMenuLeading,
   renderNavLink,
   className = '',
   defaultSelectedAppId,
@@ -548,6 +633,9 @@ export function SiteHeader({
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
+  const [sheetActionsHeld, setSheetActionsHeld] = useState(false);
+  const [sheetActionsParked, setSheetActionsParked] = useState(false);
+  const [sheetActionSlot, setSheetActionSlot] = useState<HTMLDivElement | null>(null);
   const [uncontrolledSearchOpen, setUncontrolledSearchOpen] = useState(false);
   const isSearchControlled = search?.open !== undefined;
   const controlledSearchOpen = Boolean(search?.open);
@@ -638,7 +726,8 @@ export function SiteHeader({
     !isExpanded && !floatingLayout ? (isMobileMenuOpen ? 0 : officialBannerHeight + 4) : undefined;
   const layoutSpacerHeight = officialBannerHeight + 4 + barHeight;
   const selectedTheme = themeOptionFromScheme(colorScheme);
-  // Matches Tailwind's `sm` breakpoint. The bar and the mobile menu never both render actions.
+  // Matches Tailwind's `sm` breakpoint. The bar and the mobile menu never both render
+  // `actions` or `barActions`.
   const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
 
   const geometryTransition =
@@ -899,7 +988,7 @@ export function SiteHeader({
   useEffect(() => {
     const wasOpen = wasMobileMenuOpenRef.current;
     wasMobileMenuOpenRef.current = isMobileMenuOpen;
-    if (!wasOpen || isMobileMenuOpen) return;
+    if (!wasOpen || isMobileMenuOpen || sheetActionsHeld) return;
     const active = document.activeElement;
     const focusLost = !active || active === document.body;
     const focusInMenu = Boolean(
@@ -909,7 +998,68 @@ export function SiteHeader({
     surfaceRef.current
       ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
       ?.focus({ preventScroll: true });
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, sheetActionsHeld]);
+
+  // Below `sm`, the menu holds the account and notification controls. Once the bar owns
+  // them again, the menu copy and any sheet handoff are dropped without an extra commit.
+  const sheetHeld = sheetActionsHeld && !actionsInBar;
+
+  useEffect(() => {
+    if (!isMobileMenuVisible) return;
+    const trimmed = new WeakSet<Element>();
+    const holdForSheet = () => {
+      const overlay = document.querySelector('.veli-sheet-overlay');
+      if (!overlay) return;
+      if (!prefersReducedMotion && !trimmed.has(overlay) && startBottomSheetAtEdge(overlay)) {
+        trimmed.add(overlay);
+      }
+      setSheetActionsHeld(true);
+    };
+    holdForSheet();
+    const observer = new MutationObserver(holdForSheet);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-entering'],
+    });
+    return () => observer.disconnect();
+  }, [isMobileMenuVisible, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!sheetActionsHeld) return;
+    const release = () => {
+      if (document.querySelector('.veli-sheet-overlay')) return;
+      setSheetActionsHeld(false);
+      setSheetActionsParked(false);
+      requestAnimationFrame(() => {
+        surfaceRef.current
+          ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
+          ?.focus({ preventScroll: true });
+      });
+    };
+    const observer = new MutationObserver(release);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [sheetActionsHeld]);
+
+  useEffect(() => {
+    if (!sheetHeld || !isMobileMenuOpen || sheetActionsParked) return;
+    let unmount: number | undefined;
+    const park = window.setTimeout(
+      () => {
+        // The parked commit moves the controls to their hidden home. Unmount the menu after
+        // it, so the sheet's trigger never leaves the document.
+        setSheetActionsParked(true);
+        unmount = window.setTimeout(() => setIsMobileMenuOpen(false), 0);
+      },
+      prefersReducedMotion ? 0 : SHEET_MENU_YIELD_MS,
+    );
+    return () => {
+      window.clearTimeout(park);
+      if (unmount) window.clearTimeout(unmount);
+    };
+  }, [isMobileMenuOpen, prefersReducedMotion, sheetActionsParked, sheetHeld]);
 
   const closeOverlays = useCallback(() => {
     closeMenu();
@@ -962,7 +1112,8 @@ export function SiteHeader({
     [clearUnrenderTimeout, focusLogo, isExpanded],
   );
 
-  const isScrollLocked = isOpen || isMobileMenuVisible || isSearchOpen || isSearchRendered;
+  const isScrollLocked =
+    isOpen || isMobileMenuVisible || sheetActionsHeld || isSearchOpen || isSearchRendered;
 
   useEffect(() => {
     if (!isScrollLocked) return;
@@ -994,7 +1145,8 @@ export function SiteHeader({
       if (event.key !== 'Escape') return;
       if (isSearchOpen || isSearchRendered) closeSearch({ instant: true });
       else if (isOpen) closeMenu();
-      else if (isMobileMenuOpen) closeMobileMenu();
+      else if (isMobileMenuOpen && !document.querySelector('.veli-sheet-overlay'))
+        closeMobileMenu();
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -1237,7 +1389,7 @@ export function SiteHeader({
             isSearchOpen={isSearchOpen}
             isSearchRendered={isSearchRendered}
             isHeaderHidden={isHeaderHidden}
-            isMobileMenuOpen={isMobileMenuOpen}
+            isMobileMenuOpen={isMobileMenuOpen && !sheetActionsHeld}
             prefersReducedMotion={prefersReducedMotion}
             onToggleMobileMenu={toggleMobileMenu}
             searchControl={
@@ -1321,6 +1473,14 @@ export function SiteHeader({
       />
 
       <ActionsInBarProvider value={actionsInBar}>
+        {!actionsInBar &&
+        (isMobileMenuVisible || sheetActionsHeld) &&
+        (barActions || mobileMenuLeading) ? (
+          <SheetActionAnchor slot={sheetActionSlot} parked={sheetActionsParked}>
+            {barActions}
+            {mobileMenuLeading}
+          </SheetActionAnchor>
+        ) : null}
         <MobileNavPanel
           navItems={mobileNavItems}
           open={isMobileMenuOpen}
@@ -1337,18 +1497,22 @@ export function SiteHeader({
           renderLink={renderNavLink}
           actions={actions}
           mobileActions={mobileActions}
+          hasSheetActions={!actionsInBar && Boolean(barActions || mobileMenuLeading)}
+          sheetActionSlotRef={setSheetActionSlot}
+          yieldToSheet={sheetActionsHeld && isMobileMenuOpen}
           searchAction={
             search && !actionsInBar ? (
               <Button
                 intent="secondary"
                 appearance="transparent"
                 size="md"
-                className="w-full"
+                aria-label={search.label ?? 'Search'}
                 aria-haspopup="dialog"
                 onPress={handleSearchOpen}
+                className="h-auto w-full justify-center p-4 data-[pressed]:scale-100 [&>span]:px-0 [&>span:has(>svg)]:gap-2 [&>span>svg]:mx-0"
               >
-                <MagnifyingGlassIcon aria-hidden size={16} weight="regular" />
-                {search.label ?? 'Search'}
+                <MagnifyingGlassIcon aria-hidden size={16} weight="bold" />
+                {search.placeholder ?? search.label ?? 'Search'}
               </Button>
             ) : null
           }
@@ -1360,3 +1524,4 @@ export function SiteHeader({
 
 // Re-export language menu for apps that want it outside the header actions slot.
 export { HeaderLanguageMenu };
+export { ACTIONS_IN_BAR_QUERY, useMinWidthMatch } from './use-min-width-match';

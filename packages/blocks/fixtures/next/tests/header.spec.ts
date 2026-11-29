@@ -39,6 +39,11 @@ test('mobile menu moves search and sign in out of the header bar', async ({ page
   const header = page.locator('[data-header-surface]');
   await expect(header.getByRole('button', { name: 'Search' })).toHaveCount(0);
   await expect(header.getByRole('button', { name: 'Sign In' })).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Notifications' })).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Account' })).toHaveCount(0);
+  await expect(header.getByRole('button')).toHaveCount(2);
+  await expect(header.getByRole('button', { name: 'Open app switcher' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Open menu' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Site menu' });
@@ -47,6 +52,11 @@ test('mobile menu moves search and sign in out of the header bar', async ({ page
   const signIn = menu.getByRole('button', { name: 'Sign In' });
   await expect(search).toBeVisible();
   await expect(signIn).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Notifications' })).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Account' })).toBeVisible();
+
+  await menu.getByRole('button', { name: 'Notifications' }).click();
+  await expect(menu).toBeVisible();
 
   await search.click();
   await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
@@ -86,14 +96,20 @@ test('tablet header keeps search and sign in in the bar without a menu duplicate
   const header = page.locator('[data-header-surface]');
   await expect(header.getByRole('button', { name: 'Search' })).toBeVisible();
   await expect(header.getByRole('button', { name: 'Sign In' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Notifications' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Account' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Site menu' });
   await expect(menu).toBeVisible();
   await expect(menu.getByRole('button', { name: 'Search' })).toHaveCount(0);
   await expect(menu.getByRole('button', { name: 'Sign In' })).toHaveCount(0);
+  await expect(menu.getByRole('button', { name: 'Notifications' })).toHaveCount(0);
+  await expect(menu.getByRole('button', { name: 'Account' })).toHaveCount(0);
   await expect(header.getByRole('button', { name: 'Search' })).toBeVisible();
   await expect(header.getByRole('button', { name: 'Sign In' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Notifications' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Account' })).toBeVisible();
 });
 
 test('mobile menu opens and closes', async ({ page }) => {
@@ -191,14 +207,21 @@ test('each mobile header action mounts once across breakpoints', async ({ page }
   await page.getByRole('button', { name: 'Fallback actions' }).click();
 
   const signIn = page.getByRole('button', { name: 'Sign In', includeHidden: true });
+  const notifications = page.getByRole('button', { name: 'Notifications', includeHidden: true });
   await expect(signIn).toHaveCount(0);
+  await expect(notifications).toHaveCount(0);
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(signIn).toHaveCount(1);
+  await expect(notifications).toHaveCount(1);
 
   await page.setViewportSize({ width: 768, height: 800 });
   await expect(signIn).toHaveCount(1);
+  await expect(notifications).toHaveCount(1);
   await expect(
     page.locator('[data-header-surface]').getByRole('button', { name: 'Sign In' }),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('[data-header-surface]').getByRole('button', { name: 'Notifications' }),
   ).toHaveCount(1);
 });
 

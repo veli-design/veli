@@ -23,6 +23,7 @@ import {
   mobileMenuCloseTransition,
   mobileMenuOpenTransition,
   navItemEntranceTransition,
+  sheetMenuYieldTransition,
 } from './motion';
 export type SiteHeaderNavItem = {
   href: string;
@@ -84,7 +85,9 @@ function shouldCloseMenuOnAction(target: EventTarget | null) {
   if (control.matches(':disabled, [aria-disabled="true"], [data-disabled], [data-pending]')) {
     return false;
   }
-  if (control.hasAttribute('aria-haspopup')) return false;
+  // Popup triggers keep the menu mounted. React Aria dialogs expose `aria-expanded`
+  // and do not always set `aria-haspopup`.
+  if (control.hasAttribute('aria-haspopup') || control.hasAttribute('aria-expanded')) return false;
   return true;
 }
 
@@ -102,16 +105,58 @@ const ActionsInBarContext = createContext(false);
  */
 export const ActionsInBarProvider = ActionsInBarContext.Provider;
 
-/** Renders the menu's actions below `sm`, and nothing from `sm` up. */
+/** Closes the menu when a button or link inside is activated, except popup triggers. */
+function ClosingMenuActions({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const actionsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = actionsRef.current;
+    if (!root) return;
+    const onClick = (event: MouseEvent) => {
+      if (shouldCloseMenuOnAction(event.target)) onClose();
+    };
+    root.addEventListener('click', onClick);
+    return () => root.removeEventListener('click', onClick);
+  }, [onClose]);
+
+  return (
+    <div ref={actionsRef} className="flex w-full flex-col gap-2.5">
+      <ButtonContext.Provider
+        value={{
+          onPress: (event) => {
+            if (shouldCloseMenuOnAction(event.target)) onClose();
+          },
+        }}
+      >
+        <LinkContext.Provider
+          value={{
+            onPress: (event) => {
+              if (shouldCloseMenuOnAction(event.target)) onClose();
+            },
+          }}
+        >
+          {children}
+        </LinkContext.Provider>
+      </ButtonContext.Provider>
+    </div>
+  );
+}
+
+/** Renders menu actions in the bottom card below `sm`, and nothing from `sm` up. */
 function MobileMenuActions({
   actions,
   mobileActions,
+  hasSheetActions,
+  sheetActionSlotRef,
   navCount,
   onClose,
   prefersReducedMotion,
 }: {
   actions?: ReactNode;
   mobileActions?: SiteHeaderMobileActions;
+  /** Account and notification controls are portaled into `sheetActionSlotRef`. */
+  hasSheetActions: boolean;
+  sheetActionSlotRef?: (node: HTMLDivElement | null) => void;
   navCount: number;
   onClose: () => void;
   prefersReducedMotion: boolean | null;
@@ -124,27 +169,15 @@ function MobileMenuActions({
         ? mobileActions({ closeMenu: onClose })
         : mobileActions
       : actions;
+  const sheetActions = actionsInBar ? false : hasSheetActions;
   const autoCloseActions = typeof mobileActions !== 'function';
-  const hasActions = Boolean(resolvedActions);
-  const actionsRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const root = actionsRef.current;
-    if (!autoCloseActions || !hasActions || !root) return;
-    const onClick = (event: MouseEvent) => {
-      if (shouldCloseMenuOnAction(event.target)) onClose();
-    };
-    root.addEventListener('click', onClick);
-    return () => root.removeEventListener('click', onClick);
-  }, [autoCloseActions, hasActions, onClose]);
-
-  if (!resolvedActions) return null;
+  if (!resolvedActions && !sheetActions) return null;
 
   return (
     <motion.div
-      ref={actionsRef}
       data-mobile-menu-actions=""
-      className="flex shrink-0 flex-wrap items-center gap-2 px-5 pb-2"
+      className="shrink-0 px-4"
       initial={prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }}
       animate={{ opacity: 1, transform: 'translateY(0px)' }}
       transition={
@@ -156,27 +189,16 @@ function MobileMenuActions({
             }
       }
     >
-      {autoCloseActions ? (
-        <ButtonContext.Provider
-          value={{
-            onPress: (event) => {
-              if (shouldCloseMenuOnAction(event.target)) onClose();
-            },
-          }}
-        >
-          <LinkContext.Provider
-            value={{
-              onPress: (event) => {
-                if (shouldCloseMenuOnAction(event.target)) onClose();
-              },
-            }}
-          >
-            {resolvedActions}
-          </LinkContext.Provider>
-        </ButtonContext.Provider>
-      ) : (
-        resolvedActions
-      )}
+      <div className="flex flex-col gap-2.5 rounded-[40px] bg-neutral-alpha-200 p-4">
+        {resolvedActions ? (
+          autoCloseActions ? (
+            <ClosingMenuActions onClose={onClose}>{resolvedActions}</ClosingMenuActions>
+          ) : (
+            <div className="flex flex-col gap-2.5">{resolvedActions}</div>
+          )
+        ) : null}
+        {sheetActions ? <div ref={sheetActionSlotRef} className="flex flex-col gap-2.5" /> : null}
+      </div>
     </motion.div>
   );
 }
@@ -197,6 +219,9 @@ export function MobileNavPanel({
   renderLink,
   actions,
   mobileActions,
+  hasSheetActions,
+  sheetActionSlotRef,
+  yieldToSheet,
   searchAction,
 }: {
   navItems: SiteHeaderNavItem[];
@@ -215,6 +240,11 @@ export function MobileNavPanel({
   actions?: ReactNode;
   /** Menu actions below `sm`. Overrides `actions` when set, including `null`. */
   mobileActions?: SiteHeaderMobileActions;
+  /** Account and notification controls are portaled into the bottom card. */
+  hasSheetActions: boolean;
+  sheetActionSlotRef?: (node: HTMLDivElement | null) => void;
+  /** Play the sheet-matched close while the menu is still mounted. */
+  yieldToSheet?: boolean;
   searchAction?: ReactNode;
   renderLink?: (
     item: SiteHeaderNavItem,
@@ -223,46 +253,58 @@ export function MobileNavPanel({
     options?: { onClick?: () => void },
   ) => ReactNode;
 }) {
+  const closedPose = prefersReducedMotion
+    ? { opacity: 0 }
+    : { opacity: 0, transform: 'translateY(-20px) scale(0.98)' };
+  const openPose = prefersReducedMotion
+    ? { opacity: 1 }
+    : { opacity: 1, transform: 'translateY(0px) scale(1)' };
+
   return (
     <AnimatePresence onExitComplete={onExitComplete}>
       {open ? (
         <motion.div
           key="mobile-nav"
           id="mobile-nav-menu"
-          role="dialog"
-          aria-modal="true"
+          role={yieldToSheet ? undefined : 'dialog'}
+          aria-modal={yieldToSheet ? undefined : true}
+          aria-hidden={yieldToSheet || undefined}
           aria-label={labels.siteMenu}
-          className="bg-surface-raised fixed inset-0 z-50 flex h-dvh w-full origin-top flex-col gap-2.5 rounded-b-[32px] pb-5 outline-none min-[1121px]:hidden"
+          className={`bg-surface-raised fixed inset-0 z-50 flex h-dvh w-full origin-top flex-col gap-4 rounded-b-[32px] pb-5 outline-none min-[1121px]:hidden ${yieldToSheet ? 'pointer-events-none' : ''}`}
           initial={
             prefersReducedMotion
               ? { opacity: 0 }
               : { opacity: 0, transform: 'translateY(-12px) scale(0.98)' }
           }
-          animate={
-            prefersReducedMotion
-              ? { opacity: 1 }
-              : { opacity: 1, transform: 'translateY(0px) scale(1)' }
-          }
+          animate={yieldToSheet ? closedPose : openPose}
           exit={
             prefersReducedMotion
               ? { opacity: 0, transition: { duration: 0 } }
               : {
                   opacity: 0,
-                  transform: 'translateY(-12px) scale(0.98)',
-                  transition: mobileMenuCloseTransition,
+                  transform: 'translateY(-20px) scale(0.98)',
+                  transition: yieldToSheet ? { duration: 0 } : mobileMenuCloseTransition,
                 }
           }
-          transition={prefersReducedMotion ? { duration: 0 } : mobileMenuOpenTransition}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : yieldToSheet
+                ? sheetMenuYieldTransition
+                : mobileMenuOpenTransition
+          }
         >
           <div className="shrink-0" style={{ height: headerHeight }} aria-hidden />
 
-          <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-2.5">
-            <nav className="-mx-5 flex flex-col" aria-label={labels.primaryNav}>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6">
+            {searchAction ? <div className="pt-3 pb-4">{searchAction}</div> : null}
+            {searchAction ? <Divider appearance="muted" className="shrink-0" /> : null}
+            <nav className="flex flex-col py-4" aria-label={labels.primaryNav}>
               {navItems.map((item, index) => {
                 const { href, label, external, current } = item;
                 const className = current
-                  ? 'type-body-md-medium border-accent-500 text-text-base-emphasis bg-surface-base flex w-full items-center border-s-4 px-5 py-4'
-                  : 'type-body-md-medium text-text-base-strong flex w-full items-center border-s-4 border-transparent px-5 py-4';
+                  ? 'type-body-lg-medium text-text-base-emphasis bg-primary-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2'
+                  : 'type-body-lg-medium text-text-base hover:bg-neutral-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2';
                 return (
                   <motion.div
                     key={href}
@@ -296,20 +338,18 @@ export function MobileNavPanel({
             </nav>
           </div>
 
-          {searchAction ? <div className="shrink-0 px-5">{searchAction}</div> : null}
-
           <MobileMenuActions
             actions={actions}
             mobileActions={mobileActions}
+            hasSheetActions={hasSheetActions}
+            sheetActionSlotRef={sheetActionSlotRef}
             navCount={navItems.length}
             onClose={onClose}
             prefersReducedMotion={prefersReducedMotion}
           />
 
-          <Divider appearance="muted" className="w-full shrink-0" />
-
           <motion.div
-            className="flex shrink-0 items-center justify-between px-5 pt-3.5"
+            className="flex shrink-0 items-center justify-between px-6"
             initial={prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             transition={

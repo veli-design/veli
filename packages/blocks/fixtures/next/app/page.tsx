@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import { BellSimpleIcon, MagnifyingGlassIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { Button } from '@veli-design/react/button';
 import { VeliProvider } from '@veli-design/react/provider';
 import { ApplicationFooter } from '../footer-adapter';
@@ -85,6 +85,30 @@ export default function Page() {
                     </Button>
                   </>
                 )
+          }
+          barActions={
+            <>
+              <Button
+                intent="secondary"
+                appearance="transparent"
+                size="md"
+                iconOnly
+                aria-label="Notifications"
+                aria-haspopup="dialog"
+              >
+                <BellSimpleIcon aria-hidden size={16} weight="regular" />
+              </Button>
+              <Button
+                intent="secondary"
+                appearance="transparent"
+                size="md"
+                iconOnly
+                aria-label="Account"
+                aria-haspopup="dialog"
+              >
+                <UserCircleIcon aria-hidden size={16} weight="regular" />
+              </Button>
+            </>
           }
         />
         <main id="main-content" tabIndex={-1} className="p-4 focus:outline-none">
