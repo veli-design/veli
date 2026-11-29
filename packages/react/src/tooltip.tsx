@@ -139,8 +139,8 @@ export type TooltipProps = TooltipBaseProps &
 
 export interface TooltipTriggerProps extends React.ComponentProps<typeof AriaTooltipTrigger> {}
 
-export function TooltipTrigger(props: TooltipTriggerProps) {
-  return <AriaTooltipTrigger {...props} />;
+export function TooltipTrigger({ closeDelay = 0, ...props }: TooltipTriggerProps) {
+  return <AriaTooltipTrigger {...props} closeDelay={closeDelay} />;
 }
 
 export function Tooltip({
