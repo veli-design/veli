@@ -68,7 +68,7 @@ export function checkPackageLicensingArtifacts(candidate, { release = false } = 
       assert.ok(!files.includes('package/licensing/THIRD_PARTY_NOTICES.md'));
     }
     // Only shipped documents may use relative links. Root policy links are absolute
-    // and disclose private-repository access instead of pointing outside the tarball.
+    // so they do not point outside the tarball via relative paths.
     for (const path of [
       'README.md',
       'licensing/LICENSING.md',
