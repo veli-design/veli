@@ -94,6 +94,21 @@ function findMenuActionControl(target: EventTarget | null) {
   return control;
 }
 
+function getActivationKeyKind(event: KeyboardEvent, control: Element): 'enter' | 'space' | null {
+  if (event.key === 'Enter') return 'enter';
+  const isLink =
+    control.getAttribute('role') === 'link' ||
+    (!control.hasAttribute('role') && control.tagName === 'A' && control.hasAttribute('href'));
+  if (isLink) return null;
+  if (event.key === ' ' || event.key === 'Spacebar' || event.code === 'Space') return 'space';
+  return null;
+}
+
+function matchesActivationKey(event: KeyboardEvent, kind: 'enter' | 'space') {
+  if (kind === 'enter') return event.key === 'Enter';
+  return event.key === ' ' || event.key === 'Spacebar' || event.code === 'Space';
+}
+
 /**
  * True from `sm` up, where the bar renders the header actions. `SiteHeader`
  * provides it, so the bar and the menu read one breakpoint value.
@@ -125,6 +140,7 @@ export function ClosingMenuActions({
   const onCloseRef = useRef(onClose);
   const mountedRef = useRef(false);
   const closeScheduledRef = useRef(false);
+  const pendingKeyPressRef = useRef<{ control: Element; kind: 'enter' | 'space' } | null>(null);
 
   useLayoutEffect(() => {
     mountedRef.current = true;
@@ -154,6 +170,25 @@ export function ClosingMenuActions({
   useEffect(() => {
     const root = actionsRef.current;
     if (!root) return;
+
+    const clearPendingKeyPress = () => {
+      pendingKeyPressRef.current = null;
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!enabledRef.current) return;
+      if (event.target instanceof Node && !root.contains(event.target)) return;
+      const control = findMenuActionControl(event.target);
+      const kind = control ? getActivationKeyKind(event, control) : null;
+      if (control && kind && control.hasAttribute('data-react-aria-pressable')) {
+        if (!event.repeat) {
+          pendingKeyPressRef.current = { control, kind };
+        }
+        return;
+      }
+      pendingKeyPressRef.current = null;
+    };
+
     const onClick = (event: MouseEvent) => {
       if (!enabledRef.current) return;
       if (event.target instanceof Node && !root.contains(event.target)) return;
@@ -161,13 +196,38 @@ export function ClosingMenuActions({
       if (!control) return;
       // React Aria pressables activate on `keyup` (e.g. Enter on macOS, submit
       // buttons, and links dispatch a native click on keydown before onPress).
-      // Closing here would steal focus before keyup and cancel the consumer's
-      // onPress; ButtonContext / LinkContext handles their activation instead.
-      if (control.hasAttribute('data-react-aria-pressable')) return;
+      // Closing on that premature click would steal focus before keyup and
+      // cancel the consumer's onPress; defer to keyup / onPress instead while
+      // still allowing pointer, virtual, and slot={null} clicks to close.
+      if (pendingKeyPressRef.current?.control === control) return;
       scheduleClose();
     };
+
+    // React Aria registers its `keyup` activation handler on `document` in the
+    // capture phase. Listening in the bubble phase runs after `onPress` even
+    // for controls that opt out of `ButtonContext` / `LinkContext` (`slot={null}`).
+    const onKeyUp = (event: KeyboardEvent) => {
+      const pending = pendingKeyPressRef.current;
+      if (!pending || !matchesActivationKey(event, pending.kind)) return;
+      pendingKeyPressRef.current = null;
+      if (!enabledRef.current) return;
+      if (!(event.target instanceof Node) || !pending.control.contains(event.target)) return;
+      if (!root.contains(pending.control) || !findMenuActionControl(pending.control)) return;
+      scheduleClose();
+    };
+
+    root.addEventListener('keydown', onKeyDown, true);
     root.addEventListener('click', onClick);
-    return () => root.removeEventListener('click', onClick);
+    document.addEventListener('keyup', onKeyUp);
+    document.addEventListener('pointerdown', clearPendingKeyPress, true);
+    window.addEventListener('blur', clearPendingKeyPress);
+    return () => {
+      root.removeEventListener('keydown', onKeyDown, true);
+      root.removeEventListener('click', onClick);
+      document.removeEventListener('keyup', onKeyUp);
+      document.removeEventListener('pointerdown', clearPendingKeyPress, true);
+      window.removeEventListener('blur', clearPendingKeyPress);
+    };
   }, [scheduleClose]);
 
   const pressContext = useMemo(

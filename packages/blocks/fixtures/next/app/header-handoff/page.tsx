@@ -159,6 +159,7 @@ function StatefulNotificationControl() {
 export default function HeaderHandoffPage() {
   const [quickActionCount, setQuickActionCount] = useState(0);
   const [leadingActionCount, setLeadingActionCount] = useState(0);
+  const [detachedActionCount, setDetachedActionCount] = useState(0);
   const [popoverActionCount, setPopoverActionCount] = useState(0);
   const [externalSheetOpen, setExternalSheetOpen] = useState(false);
 
@@ -227,6 +228,16 @@ export default function HeaderHandoffPage() {
               >
                 Leading action
               </Button>
+              <Button
+                slot={null}
+                intent="secondary"
+                appearance="transparent"
+                size="sm"
+                className="w-full"
+                onPress={() => setDetachedActionCount((count) => count + 1)}
+              >
+                Context-free action
+              </Button>
               <a
                 href="#leading-target"
                 className="type-body-sm-medium inline-flex w-full items-center justify-center rounded-full px-3 py-2"
@@ -250,6 +261,7 @@ export default function HeaderHandoffPage() {
           <h1>Header handoff fixture</h1>
           <p data-testid="quick-action-count">{quickActionCount}</p>
           <p data-testid="leading-action-count">{leadingActionCount}</p>
+          <p data-testid="detached-action-count">{detachedActionCount}</p>
           <p data-testid="popover-action-count">{popoverActionCount}</p>
           <div id="leading-target" tabIndex={-1}>
             Leading target

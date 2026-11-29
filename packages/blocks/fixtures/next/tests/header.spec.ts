@@ -1057,6 +1057,34 @@ test('keyboard Enter and Space run consumer action callbacks before closing the 
   await expect(menu).toHaveCount(0);
   await expect(page.getByTestId('leading-action-count')).toHaveText('1');
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // React Aria controls with slot={null} opt out of ButtonContext but must still
+  // run their callback and close the menu on click, Enter, and Space.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  const detachedAction = menu.getByRole('button', { name: 'Context-free action' });
+  await detachedAction.click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('detached-action-count')).toHaveText('1');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await detachedAction.focus();
+  await expect(detachedAction).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('detached-action-count')).toHaveText('2');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await detachedAction.focus();
+  await expect(detachedAction).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('detached-action-count')).toHaveText('3');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 });
 
 test('an unrelated sheet outside SiteHeader does not dismiss the mobile menu or hijack focus', async ({
