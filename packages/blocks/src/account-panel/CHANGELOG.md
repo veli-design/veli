@@ -1,3 +1,13 @@
+## 0.14.0
+
+### Added
+
+- Add an optional `trigger` that replaces the avatar button, for a named account row in the mobile menu. The replacement must be a button the popover can attach to. The default avatar button is unchanged.
+
+### Fixed
+
+- Raise the mobile account sheet above an open site-header menu so the sheet stays visible when the account row is pressed from that menu.
+
 ## 0.13.0
 
 ### Changed
