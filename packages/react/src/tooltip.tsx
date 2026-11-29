@@ -98,7 +98,8 @@ function tooltipArrowProps(size: 'sm' | 'lg' | null | undefined, placement: stri
 }
 
 const tooltipVariants = cva(
-  'group box-border max-w-[calc(100vw-24px)] wrap-anywhere font-sans type-body-sm-regular transition-[opacity,scale,translate] duration-normal ease-out origin-[var(--trigger-anchor-point)] motion-reduce:transition-none forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-[CanvasText] motion-safe:data-[entering]:scale-95 data-[entering]:opacity-0 motion-safe:data-[exiting]:scale-95 data-[exiting]:opacity-0 data-[exiting]:duration-fast data-[exiting]:ease-in motion-safe:data-[placement=top]:data-[entering]:translate-y-1 motion-safe:data-[placement=top]:data-[exiting]:translate-y-1 motion-safe:data-[placement=bottom]:data-[entering]:-translate-y-1 motion-safe:data-[placement=bottom]:data-[exiting]:-translate-y-1 motion-safe:data-[placement=left]:data-[entering]:translate-x-1 motion-safe:data-[placement=left]:data-[exiting]:translate-x-1 motion-safe:data-[placement=right]:data-[entering]:-translate-x-1 motion-safe:data-[placement=right]:data-[exiting]:-translate-x-1',
+  'group box-border max-w-[calc(100vw-24px)] wrap-anywhere font-sans type-body-sm-regular transition-[opacity,scale,translate] duration-normal ease-out origin-[var(--trigger-anchor-point)] motion-reduce:transition-none forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] forced-colors:outline forced-colors:outline-[CanvasText] motion-safe:data-[entering]:scale-95 data-[entering]:opacity-0 motion-safe:data-[exiting]:scale-95 data-[exiting]:opacity-0 data-[exiting]:duration-fast data-[exiting]:ease-in motion-safe:data-[placement=top]:data-[entering]:translate-y-1 motion-safe:data-[placement=top]:data-[exiting]:translate-y-1 motion-safe:data-[placement=bottom]:data-[entering]:-translate-y-1 motion-safe:data-[placement=bottom]:data-[exiting]:-translate-y-1 motion-safe:data-[placement=left]:data-[entering]:translate-x-1 motion-safe:data-[placement=left]:data-[exiting]:translate-x-1 motion-safe:data-[placement=right]:data-[entering]:-translate-x-1 motion-safe:data-[placement=right]:data-[exiting]:-translate-x-1' +
+    " before:absolute before:content-[''] data-[placement=top]:before:inset-x-0 data-[placement=top]:before:top-full data-[placement=top]:before:h-[var(--veli-tooltip-bridge,0px)] data-[placement=bottom]:before:inset-x-0 data-[placement=bottom]:before:bottom-full data-[placement=bottom]:before:h-[var(--veli-tooltip-bridge,0px)] data-[placement=left]:before:inset-y-0 data-[placement=left]:before:left-full data-[placement=left]:before:w-[var(--veli-tooltip-bridge,0px)] data-[placement=right]:before:inset-y-0 data-[placement=right]:before:right-full data-[placement=right]:before:w-[var(--veli-tooltip-bridge,0px)]",
   {
     variants: {
       size: {
@@ -139,13 +140,14 @@ export type TooltipProps = TooltipBaseProps &
 
 export interface TooltipTriggerProps extends React.ComponentProps<typeof AriaTooltipTrigger> {}
 
-export function TooltipTrigger(props: TooltipTriggerProps) {
-  return <AriaTooltipTrigger {...props} />;
+export function TooltipTrigger({ closeDelay = 0, ...props }: TooltipTriggerProps) {
+  return <AriaTooltipTrigger {...props} closeDelay={closeDelay} />;
 }
 
 export function Tooltip({
   children,
   className,
+  style,
   size,
   tone,
   arrowBoundaryOffset,
@@ -158,13 +160,15 @@ export function Tooltip({
   const showArrow = resolvedSize === 'lg';
   const resolvedTone = showArrow ? (tone ?? 'primary') : undefined;
   const languageConfig = useVeliLanguage();
+  const resolvedOffset = offset ?? (showArrow ? 12 : 8);
+  const hoverBridgeSize = resolvedOffset > 0 ? `${resolvedOffset + 1}px` : '0px';
 
   return (
     <AriaTooltip
       {...props}
       lang={lang ?? languageConfig.lang}
       dir={dir ?? languageConfig.direction}
-      offset={offset ?? (showArrow ? 12 : 8)}
+      offset={resolvedOffset}
       arrowBoundaryOffset={
         showArrow ? (arrowBoundaryOffset ?? TOOLTIP_ARROW_BOUNDARY_OFFSET) : undefined
       }
@@ -176,6 +180,14 @@ export function Tooltip({
           }),
           userClassName,
         ),
+      )}
+      style={composeRenderProps(
+        style,
+        (userStyle) =>
+          ({
+            '--veli-tooltip-bridge': hoverBridgeSize,
+            ...userStyle,
+          }) as React.CSSProperties,
       )}
     >
       {showArrow && (
