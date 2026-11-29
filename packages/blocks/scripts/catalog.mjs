@@ -396,10 +396,15 @@ export function blocksCatalog(provenance = getProvenance()) {
 
 /** @type {Record<string, string>} */
 const sourceLanguages = { css: 'css', json: 'json', svg: 'xml', ts: 'ts', tsx: 'tsx' };
+// Highlighting generated data such as error-page artwork inflates its page past the 25 MiB asset limit.
+const maxHighlightedSourceBytes = 100_000;
 
 /** @param {BundledFile} file @returns {string} */
 export function blockSourceMarkdown({ path, bytes }) {
-  const language = sourceLanguages[posix.extname(path).slice(1)] ?? 'text';
+  const language =
+    bytes.length > maxHighlightedSourceBytes
+      ? 'text'
+      : (sourceLanguages[posix.extname(path).slice(1)] ?? 'text');
   const body =
     isUtf8(bytes) && !bytes.includes(0)
       ? `\`\`\`${language}\n${bytes.toString('utf8').trimEnd()}\n\`\`\``

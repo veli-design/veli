@@ -6,7 +6,7 @@ import {
 import { assertHeadersCover, renderHeaders } from '../src/lib/doc-areas.mjs';
 import console from 'node:console';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { legacyRedirects } from './site-routes.mjs';
@@ -226,6 +226,11 @@ for (const block of registry.blocks) {
     if (createHash('sha256').update(bytes).digest('hex') !== version.archiveSha256)
       fail('versioned archive checksum differs from registry');
   }
+}
+const maxAssetBytes = 25 * 1024 * 1024;
+for (const file of collectFiles(distRoot, '')) {
+  if (statSync(file).size > maxAssetBytes)
+    fail(`${relative(distRoot, file)} is over the 25 MiB Cloudflare asset limit`);
 }
 for (const path of ['/docs/', '/docs/components/button/', '/docs/foundations/color/']) {
   const html = readFileSync(resolve(distRoot, `.${path}`, 'index.html'), 'utf8');
