@@ -1,6 +1,16 @@
 'use client';
 
-import { useCallback, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useId,
+  useRef,
+  useSyncExternalStore,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import { CircleNotchIcon } from '@phosphor-icons/react';
 import { Button as AriaButton, Radio, RadioGroup } from 'react-aria-components';
 import { Avatar } from '@veli-design/react/avatar';
@@ -75,6 +85,12 @@ type AccountPanelBaseProps = {
   };
   className?: string;
   panelClassName?: string;
+  /**
+   * Replaces the avatar button. Must be a button the popover can attach to.
+   * Apply `labels.trigger` as its accessible name, and `isDisabled` when the
+   * panel should not open. The default trigger is unchanged when this is omitted.
+   */
+  trigger?: ReactElement;
 };
 
 /** Default preserves account-list hosts. Profile-only hosts supply their primary person. */
@@ -427,7 +443,7 @@ function MobileSheet({ props }: { props: AccountPanelProps }) {
       isOpen={props.isOpen}
       onOpenChange={props.onOpenChange}
       size="full"
-      overlayClassName="veli-account-sheet-overlay"
+      overlayClassName="veli-account-sheet-overlay z-[70]"
       className={`veli-account-sheet relative max-h-[85svh] max-w-none bg-surface-raised [&>.veli-sheet-content]:pb-[env(safe-area-inset-bottom)] ${props.panelClassName ?? ''}`}
     >
       <Sheet.Title className="sr-only">{props.labels.dialog}</Sheet.Title>
@@ -455,6 +471,10 @@ function MobileSheet({ props }: { props: AccountPanelProps }) {
 export function AccountPanel(props: AccountPanelProps) {
   const { isOpen, onOpenChange } = props;
   const trigger = useRef<HTMLButtonElement>(null);
+  // A callback ref, not the ref object: `cloneElement` must not be handed a ref value.
+  const setTrigger = useCallback((node: HTMLButtonElement | null) => {
+    trigger.current = node;
+  }, []);
   const subscribe = useCallback(
     (notify: () => void) => {
       const query = window.matchMedia(mobileQuery);
@@ -476,22 +496,30 @@ export function AccountPanel(props: AccountPanelProps) {
   return (
     <div className={`flex ${props.className ?? ''}`}>
       <PopoverTrigger isOpen={props.isOpen} onOpenChange={props.onOpenChange}>
-        <Button
-          ref={trigger}
-          intent="secondary"
-          appearance="ghost"
-          size="md"
-          iconOnly
-          aria-label={props.labels.trigger}
-          isDisabled={props.isDisabled}
-          className={
-            props.isOpen
-              ? 'ring-2 ring-border-focus ring-offset-2 ring-offset-bg-surface-raised'
-              : undefined
-          }
-        >
-          <AccountAvatar account={props.selectedAccount} size="44" />
-        </Button>
+        {props.trigger && isValidElement(props.trigger) ? (
+          // eslint-disable-next-line react-hooks/refs -- The cloned trigger forwards the ref without reading it.
+          cloneElement(props.trigger, {
+            ref: setTrigger,
+            ...(props.isDisabled ? { isDisabled: true } : {}),
+          } as { ref: Ref<HTMLButtonElement>; isDisabled?: boolean })
+        ) : (
+          <Button
+            ref={setTrigger}
+            intent="secondary"
+            appearance="ghost"
+            size="md"
+            iconOnly
+            aria-label={props.labels.trigger}
+            isDisabled={props.isDisabled}
+            className={
+              props.isOpen
+                ? 'ring-2 ring-border-focus ring-offset-2 ring-offset-bg-surface-raised'
+                : undefined
+            }
+          >
+            <AccountAvatar account={props.selectedAccount} size="44" />
+          </Button>
+        )}
         {mobile ? (
           <MobileSheet props={props} />
         ) : (

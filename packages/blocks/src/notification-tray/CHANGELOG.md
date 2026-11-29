@@ -1,3 +1,13 @@
+## 0.12.1
+
+### Changed
+
+- Use a bold bell on the default notification trigger.
+
+### Fixed
+
+- Raise the mobile notification sheet above the site header so opening it from the mobile menu is not covered by the menu.
+
 ## 0.12.0
 
 ### Changed

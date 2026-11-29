@@ -1,10 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { BellSimpleIcon, MonitorIcon, MoonIcon, SunIcon } from '@phosphor-icons/react';
 import { addons } from 'storybook/internal/preview-api';
+import { Avatar } from '@veli-design/react/avatar';
+import { Badge } from '@veli-design/react/badge';
 import { Button } from '@veli-design/react/button';
 import { useVeliColorScheme, useVeliLanguage } from '@veli-design/react/provider';
+import { AccountPanel } from '@tradenetcorp/veli-blocks/account-panel';
 import {
+  NotificationTray,
+  type NotificationItem,
+} from '@tradenetcorp/veli-blocks/notification-tray';
+import {
+  ACTIONS_IN_BAR_QUERY,
   SiteHeader,
+  useMinWidthMatch,
   type SiteHeaderColorScheme,
   type SiteHeaderLabels,
   type SiteHeaderSwitcherItem,
@@ -881,6 +891,226 @@ function CurrentLocationPage({
   );
 }
 
+const signedInNotifications: NotificationItem[] = [
+  {
+    id: 'progress',
+    content: (
+      <>
+        Your application <strong>maju redirect</strong> is now in <strong>progress</strong>.
+      </>
+    ),
+    timestamp: '5 minutes ago',
+    time: '09:30',
+    unread: true,
+    intent: 'success',
+    href: '#progress',
+  },
+  {
+    id: 'review',
+    content: (
+      <>
+        Action required for <strong>MND.01.CA.cx.26.MY5638</strong>. Review and submit the missing
+        information.
+      </>
+    ),
+    timestamp: '30 minutes ago',
+    time: '09:05',
+    unread: true,
+    intent: 'warning',
+    href: '#review',
+  },
+  {
+    id: 'submitted',
+    content: (
+      <>
+        Your application was <strong>submitted</strong>. You can track its progress.
+      </>
+    ),
+    timestamp: '1 hour ago',
+    time: '08:35',
+    intent: 'success',
+    href: '#submitted',
+  },
+];
+
+const signedInNotificationLabelsDv = {
+  title: 'ނޯޓިފިކޭޝަންތައް',
+  options: 'އިޚްތިޔާރުތައް',
+  close: 'ބަންދުކުރައްވާ',
+  markAllRead: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލައްވާ',
+  markingAllRead: 'ކިޔާލެވިފައި ކަމަށް ބަދަލުކުރަނީ…',
+  showAll: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް',
+  showUnread: 'ނުކިޔާ ނޯޓިފިކޭޝަންތައް',
+  unread: 'ނުކިޔާ',
+  loading: 'ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
+  pending: 'ނޯޓިފިކޭޝަން ބަދަލުކުރަނީ…',
+  emptyTitle: 'އަދި ނޯޓިފިކޭޝަނެއް ނެތް.',
+  emptyDescription: 'ޚިދުމަތްތަކުގެ އައު މަޢުލޫމާތު މިތާ ފެންނާނެ.',
+  emptyUnreadTitle: 'ނުކިޔާ ނޯޓިފިކޭޝަނެއް ނެތް.',
+  emptyUnreadDescription: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
+  replayEmptyAnimation: 'އެނިމޭޝަން އަލުން ދައްކާ',
+  retry: 'އަލުން ބައްލަވާ',
+  loadMore: 'އިތުރަށް ބައްލަވާ',
+  loadingMore: 'އިތުރު ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
+};
+
+function NotificationMenuRow({
+  label,
+  unreadCount,
+  unreadLabel,
+}: {
+  label: string;
+  unreadCount: number;
+  unreadLabel: string;
+}) {
+  return (
+    <Button
+      intent="secondary"
+      appearance="ghost"
+      size="md"
+      aria-label={unreadCount > 0 ? `${label}, ${unreadCount} ${unreadLabel}` : label}
+      className="h-auto w-full justify-start rounded-full bg-neutral-alpha-200 px-4 py-3.5 text-text-base-emphasis data-[hovered]:bg-neutral-alpha-300 data-[pressed]:scale-100 data-[pressed]:bg-neutral-alpha-300 [&>span]:w-full [&>span]:px-0 [&>span]:gap-2 [&>span>svg]:mx-0"
+    >
+      <span className="flex w-full items-center gap-2">
+        <BellSimpleIcon className="size-5 shrink-0" weight="bold" aria-hidden />
+        <span className="type-body-lg-medium min-w-0 flex-1 text-start">{label}</span>
+        {unreadCount > 0 ? (
+          <span aria-hidden className="shrink-0">
+            <Badge size="sm" intent="danger" appearance="emphasis" count={unreadCount} dir="ltr" />
+          </span>
+        ) : null}
+      </span>
+    </Button>
+  );
+}
+
+function SignedInNotifications({
+  menuRow = false,
+  open,
+  onOpenChange,
+  filter,
+  onFilterChange,
+}: {
+  menuRow?: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  filter: 'all' | 'unread';
+  onFilterChange: (filter: 'all' | 'unread') => void;
+}) {
+  const { language } = useVeliLanguage();
+  const isDv = language === 'dv';
+  const labels = isDv ? signedInNotificationLabelsDv : undefined;
+  const title = isDv ? signedInNotificationLabelsDv.title : 'Notifications';
+  const unreadLabel = isDv ? signedInNotificationLabelsDv.unread : 'unread';
+  const unreadCount = signedInNotifications.filter((item) => item.unread).length;
+
+  return (
+    <NotificationTray
+      isOpen={open}
+      onOpenChange={onOpenChange}
+      items={
+        filter === 'unread'
+          ? signedInNotifications.filter((item) => item.unread)
+          : signedInNotifications
+      }
+      unreadCount={unreadCount}
+      filter={filter}
+      onFilterChange={onFilterChange}
+      onItemAction={() => onOpenChange(false)}
+      labels={labels}
+      trigger={
+        menuRow ? (
+          <NotificationMenuRow label={title} unreadCount={unreadCount} unreadLabel={unreadLabel} />
+        ) : undefined
+      }
+    />
+  );
+}
+
+function AccountMenuRow({ name, label }: { name: string; label: string }) {
+  return (
+    <Button
+      intent="secondary"
+      appearance="ghost"
+      size="md"
+      aria-label={`${label}, ${name}`}
+      className="h-auto w-full justify-start rounded-full bg-neutral-alpha-200 p-1.5 text-text-base-emphasis data-[hovered]:bg-neutral-alpha-300 data-[pressed]:scale-100 data-[pressed]:bg-neutral-alpha-300 [&>span]:w-full [&>span]:justify-start [&>span]:px-0 [&>span]:gap-2"
+    >
+      <span aria-hidden className="flex shrink-0">
+        <Avatar size="44" appearance="neutral" initials="AN" type="initials" alt="" />
+      </span>
+      <span className="type-body-lg-medium min-w-0 flex-1 text-start">{name}</span>
+    </Button>
+  );
+}
+
+function SignedInAccount({ menuRow = false }: { menuRow?: boolean }) {
+  const { language } = useVeliLanguage();
+  const { colorScheme } = useVeliColorScheme();
+  const isDv = language === 'dv';
+  const [accountOpen, setAccountOpen] = useState(false);
+  const text = (en: string, dv: string) => (isDv ? dv : en);
+  const name = text('Aishath Nuha', 'ޢާއިޝަތު ނުހާ');
+  const triggerLabel = text('Open account panel', 'އެކައުންޓު');
+
+  return (
+    <AccountPanel
+      profileOnly
+      className={menuRow ? 'w-full' : undefined}
+      trigger={menuRow ? <AccountMenuRow name={name} label={triggerLabel} /> : undefined}
+      isOpen={accountOpen}
+      onOpenChange={setAccountOpen}
+      selectedAccount={{
+        id: 'personal',
+        displayName: name,
+        secondaryText: 'aishath@example.test',
+        secondaryTextLang: 'en',
+        secondaryTextDir: 'ltr',
+        avatar: { initials: 'AN' },
+        badge: text('Primary User', 'މައި ޔޫޒަރު'),
+      }}
+      labels={{
+        trigger: text('Open account panel', 'އެކައުންޓު'),
+        dialog: text('Your account', 'ތިޔަ އެކައުންޓު'),
+        close: text('Close', 'ބަންދުކުރައްވާ'),
+        otherAccounts: text('Other accounts', 'އެހެން އެކައުންޓުތައް'),
+        loading: text('Loading accounts…', 'އެކައުންޓުތައް ލޯޑުވަނީ…'),
+        pending: text('Working…', 'ބަދަލުކުރަނީ…'),
+      }}
+      signOut={{
+        label: text('Sign out', 'ސައިން އައުޓް'),
+        onPress: () => setAccountOpen(false),
+      }}
+      appearance={{
+        label: text('Switch Theme', 'ތީމް ބަދަލުކުރައްވާ'),
+        value: colorScheme,
+        options: [
+          {
+            id: 'light',
+            label: text('Light', 'އަލި'),
+            icon: <SunIcon size={16} weight="bold" />,
+          },
+          {
+            id: 'dark',
+            label: text('Dark', 'އަނދިރި'),
+            icon: <MoonIcon size={16} weight="bold" />,
+          },
+          {
+            id: 'system',
+            label: text('Auto', 'އޮޓޯ'),
+            icon: <MonitorIcon size={16} weight="bold" />,
+          },
+        ],
+        onChange: (value) => {
+          addons.getChannel().emit(providerSwitcherUpdatedEvent, {
+            theme: value === 'dark' || value === 'light' ? value : 'system',
+          });
+        },
+      }}
+    />
+  );
+}
+
 const LONG_MINISTRY_TITLE = 'Ministry of Education, Higher Education and Skills Development';
 const LONG_MINISTRY_TITLE_DV =
   'މިނިސްޓްރީ އޮފް އެޑިޔުކޭޝަން، ހަޔަރ އެޑިޔުކޭޝަން އެންޑް ސްކިލްސް ޑިވެލޮޕްމަންޓް';
@@ -894,6 +1124,8 @@ function HeaderStory({
   trackCurrent = false,
   controlledSearch = false,
   declineSearchClose = false,
+  signedIn = false,
+  initialPathname = '/',
 }: {
   title?: string;
   language?: string;
@@ -903,6 +1135,10 @@ function HeaderStory({
   controlledSearch?: boolean;
   /** Controlled host that ignores `onOpenChange(false)`, so `open` stays true. */
   declineSearchClose?: boolean;
+  /** Notification tray and account panel instead of Sign In. */
+  signedIn?: boolean;
+  /** Starting location when `trackCurrent` is set. `/tourism` selects that ministry site. */
+  initialPathname?: string;
 }) {
   const { colorScheme } = useVeliColorScheme();
   const { language: providerLanguage } = useVeliLanguage();
@@ -913,8 +1149,11 @@ function HeaderStory({
     addons.getChannel().emit(providerSwitcherUpdatedEvent, { language });
   }, [language]);
 
-  const [pathname, setPathname] = useState('/');
+  const [pathname, setPathname] = useState(initialPathname);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notificationFilter, setNotificationFilter] = useState<'all' | 'unread'>('all');
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
 
   const lang = providerLanguage;
   const isDv = lang === 'dv';
@@ -952,9 +1191,13 @@ function HeaderStory({
       label: item.name,
     })),
   ];
-  const scrollHint = isDv
-    ? 'ފްލޯޓިންގ ހެޑަރ ބޭނުންކުރުމަށް ސްކްރޯލް ކުރައްވާ.'
-    : 'Scroll to exercise the floating header.';
+  const scrollHint = signedIn
+    ? isDv
+      ? '640 ޕިކްސަލްަށް ވުރެ ކުޑަ ވާއިރު މެނޫ ހުޅުވާ. ހޯއްދަވާ، ނޯޓިފިކޭޝަން، އެކައުންޓް މެނޫގައި އޮންނާނެ. 640 ޕިކްސަލްަށް ވުރެ ބޮޑު ވާއިރު ހެޑަރުގައި އޮންނާނެ.'
+      : 'Below 640px, open the menu. Search, notifications, and account are in the menu. From 640px up they stay in the bar.'
+    : isDv
+      ? 'ފްލޯޓިންގ ހެޑަރ ބޭނުންކުރުމަށް ސްކްރޯލް ކުރައްވާ.'
+      : 'Scroll to exercise the floating header.';
   const staticTitle = title
     ? isDv
       ? title === LONG_MINISTRY_TITLE
@@ -1045,26 +1288,49 @@ function HeaderStory({
               .slice(0, 7);
           },
         }}
-        actions={
-          <>
-            <Button intent="accent" appearance="fill" size="md">
-              {signIn}
-            </Button>
-          </>
-        }
-        mobileActions={({ closeMenu }) => (
-          <>
-            <Button
-              intent="accent"
-              appearance="fill"
-              size="md"
-              className="w-full"
-              onPress={closeMenu}
-            >
-              {signIn}
-            </Button>
-          </>
-        )}
+        {...(signedIn
+          ? {
+              barActions: (
+                <>
+                  {actionsInBar ? (
+                    <SignedInNotifications
+                      open={notificationsOpen}
+                      onOpenChange={setNotificationsOpen}
+                      filter={notificationFilter}
+                      onFilterChange={setNotificationFilter}
+                    />
+                  ) : null}
+                  <SignedInAccount menuRow={!actionsInBar} />
+                </>
+              ),
+              mobileMenuLeading: actionsInBar ? null : (
+                <SignedInNotifications
+                  menuRow
+                  open={notificationsOpen}
+                  onOpenChange={setNotificationsOpen}
+                  filter={notificationFilter}
+                  onFilterChange={setNotificationFilter}
+                />
+              ),
+            }
+          : {
+              actions: (
+                <Button intent="accent" appearance="fill" size="md">
+                  {signIn}
+                </Button>
+              ),
+              mobileActions: ({ closeMenu }: { closeMenu: () => void }) => (
+                <Button
+                  intent="accent"
+                  appearance="fill"
+                  size="lg"
+                  className="w-full rounded-4xl data-[pressed]:scale-100"
+                  onPress={closeMenu}
+                >
+                  {signIn}
+                </Button>
+              ),
+            })}
       />
       {trackCurrent ? (
         <CurrentLocationPage
@@ -1115,6 +1381,16 @@ export const WithPageContent: Story = {
  */
 export const SwitchingSites: Story = {
   args: { trackCurrent: true },
+};
+
+/**
+ * Signed in on a ministry site. The logo shows that site's emblem and name, and the switcher
+ * marks it as the current tile. From 640px up, notifications and account stay in the bar.
+ * Below 640px, they are rows in the menu's bottom card. Pressing either closes the menu with
+ * the sheet it opens.
+ */
+export const SignedIn: Story = {
+  args: { signedIn: true, trackCurrent: true, initialPathname: '/tourism' },
 };
 
 /** The host owns `search.open` and answers `onOpenChange`, so the header never opens search on its own. */

@@ -1,3 +1,22 @@
+## 0.20.1
+
+### Fixed
+
+- Preserve action callbacks before dismissing the mobile menu, including keyboard activation and controls opting out of the React Aria context. Keep sheet handoff scoped to the owning controls and preserve bar action state across the responsive breakpoint.
+
+## 0.20.0
+
+### Changed
+
+- Move `barActions`, such as notification and account triggers, into the mobile menu below 640px. The header bar keeps the logo and the menu button. From 640px up they stay in the bar, and an open menu does not repeat them. Each control keeps a single mounted instance across the 640px breakpoint so local state and open sheets or popovers survive resizing. Opening an account or notification sheet owned by the menu closes the menu on the same ease as the sheet, and the sheet enters from the viewport edge so neither waits for the other; unrelated sheets elsewhere in the page are unaffected. Dismissing that sheet (including mid-transition) keeps the menu closed and returns focus to the menu button. Other popup triggers keep the menu open, while ordinary buttons and links close it.
+- Restyle the mobile menu: a search pill at the top, pill links with the current page on a teal tint, and a rounded card at the bottom for sign-in or for account and notifications. Theme and language stay under that card.
+- Use a bold magnifying glass on the mobile search pill, the header search trigger, and search suggestions.
+- Add `mobileMenuLeading` for extra content in that bottom card, after `barActions`, below 640px. It is not shown in the bar or from 640px up. Sheets opened from it use the same menu handoff, popup triggers keep the menu open, and ordinary buttons and links close it.
+
+### Fixed
+
+- Keep the mobile menu open when a pressed control exposes `aria-expanded`, such as the notification and account rows. Those triggers do not always set `aria-haspopup`.
+
 ## 0.19.0
 
 ### Changed
