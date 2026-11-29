@@ -34,52 +34,54 @@ const slug = Astro.params.slug;
     <DocsPageActions {markdownPath} placement="inline" />
   </header>
   <figure class="block-preview">
-    <img
-      class="block-preview__image block-preview__image--light"
-      src={`/images/blocks/${slug}-light.png`}
-      alt={`${page.title} block, light theme`}
-      loading="lazy"
-      decoding="async"
-    />
-    <img
-      class="block-preview__image block-preview__image--dark"
-      src={`/images/blocks/${slug}-dark.png`}
-      alt={`${page.title} block, dark theme`}
-      loading="lazy"
-      decoding="async"
-    />
+    {(['light', 'dark'] as const).map((theme) => (
+      <picture class={`block-preview__image block-preview__image--${theme}`}>
+        <source
+          media="(max-width: 640px)"
+          srcset={`/images/blocks/${slug}-${theme}-mobile.webp`}
+          width="390"
+          height="844"
+        />
+        <img
+          src={`/images/blocks/${slug}-${theme}.webp`}
+          alt={`${page.title} block preview`}
+          width="1280"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    ))}
   </figure>
   <article class="docs-prose block-preview-prose" set:html={rendered.code} />
 </DocsLayout>
 
 <style>
-  /* The article layout places .docs-prose in grid row 2. Pin the preview to that row and move
-     the article below it so the screenshots render at the top of the page. */
+  /* Span both columns and start the article and page rail on the row below. */
   .block-preview {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 2;
-    margin: 42px 0 0;
+    margin: 56px 0 0;
+    /* hidden would let the fixed-height docs grid collapse this row. */
+    overflow: clip;
+    border: 1px solid var(--veli-color-border-base-muted);
+    border-radius: 24px;
+    background: var(--veli-color-bg-surface-base);
   }
 
-  .block-preview-prose {
-    grid-row: 3;
-  }
-
-  /* Keep the table of contents beside the article, not stretched down the preview row. */
+  .block-preview-prose,
   :global(.docs-main--article:has(.block-preview) .docs-utilities) {
     grid-row: 3;
   }
 
-  .block-preview__image {
+  .block-preview__image,
+  .block-preview__image img {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .block-preview__image--dark {
-    display: none;
-  }
-
+  .block-preview__image--dark,
   :global(:root[data-theme='dark']) .block-preview__image--light {
     display: none;
   }
