@@ -276,8 +276,8 @@ The tooltip opens above the trigger by default (placement top). The arrow sits o
 ## Behaviour
 
 - **Opening**: hover opens the tooltip after delay (1500ms by default). Keyboard focus opens it at once. A mouse click that focuses the trigger doesn't open it.
-- **Closing**: moving away closes it after closeDelay (500ms by default). Escape and pressing the trigger close it straight away. It never closes on a timer while people hover or focus it.
-- **Next tooltip**: while one tooltip is open, moving to another trigger opens the next one at once.
+- **Closing**: moving away closes it immediately (`closeDelay` is 0 by default). Escape and pressing the trigger close it straight away. It never closes on a timer while people hover or focus it.
+- **Next tooltip**: shortly after a tooltip closes, moving to another trigger opens the next one at once. After that pause, the next tooltip waits for its open delay.
 - **Position**: code keeps the tooltip on screen and flips it when there is no room.
 - **Disabled**: set isDisabled on TooltipTrigger to stop the tooltip; the trigger still works.
 - **Controlled**: wrap one focusable trigger and the tooltip in TooltipTrigger. Use isOpen with onOpenChange, or defaultOpen, and delay and closeDelay for timing. Set trigger to focus to open it for keyboard focus only.
@@ -345,12 +345,12 @@ The large tooltip wraps its text inside 221. Code also caps the width at the scr
 
 ## Motion
 
-| Phase       | What changes                                                                                                 | Timing                       | Easing   |
-| :---------- | :----------------------------------------------------------------------------------------------------------- | :--------------------------- | :------- |
-| Hover delay | Waits before opening on hover. Keyboard focus skips it                                                       | delay, 1500ms by default     | None     |
-| Open        | Opacity 0 to 100%, scale 95% to 100% and a 4 slide away from the trigger, from the point nearest the trigger | Normal, 200ms                | Ease out |
-| Close delay | Waits before closing once the pointer leaves                                                                 | closeDelay, 500ms by default | None     |
-| Close       | Opacity 100% to 0, scale 100% to 95% and a 4 slide back toward the trigger                                   | Fast, 80ms                   | Ease in  |
+| Phase       | What changes                                                                                                 | Timing                     | Easing   |
+| :---------- | :----------------------------------------------------------------------------------------------------------- | :------------------------- | :------- |
+| Hover delay | Waits before opening on hover. Keyboard focus skips it                                                       | delay, 1500ms by default   | None     |
+| Open        | Opacity 0 to 100%, scale 95% to 100% and a 4 slide away from the trigger, from the point nearest the trigger | Normal, 200ms              | Ease out |
+| Close delay | Waits before closing once the pointer leaves                                                                 | closeDelay, 0ms by default | None     |
+| Close       | Opacity 100% to 0, scale 100% to 95% and a 4 slide back toward the trigger                                   | Fast, 80ms                 | Ease in  |
 
 The slide follows the placement: a tooltip above the trigger rises 4 as it opens, one below drops 4, and one to the side moves 4 sideways. The same timing applies to both sizes and both tones.
 
@@ -496,12 +496,12 @@ Not forwarded from React Aria `Tooltip`:
 
 ### TooltipTrigger
 
-React Aria’s headless [`TooltipTrigger`](https://react-spectrum.adobe.com/react-aria/Tooltip.html#tooltiptrigger). Veli forwards its props unchanged. Open-state props belong here when composing a trigger and tooltip.
+React Aria’s headless [`TooltipTrigger`](https://react-spectrum.adobe.com/react-aria/Tooltip.html#tooltiptrigger). Veli defaults `closeDelay` to `0` and forwards the other trigger props. Open-state props belong here when composing a trigger and tooltip.
 
 | Prop                 | Type                        | Default   | Description                                          |
 | :------------------- | :-------------------------- | :-------- | :--------------------------------------------------- |
 | `delay`              | `number`                    | `1500`    | Hover opening delay in milliseconds.                 |
-| `closeDelay`         | `number`                    | `500`     | Hover closing delay in milliseconds.                 |
+| `closeDelay`         | `number`                    | `0`       | Hover closing delay in milliseconds.                 |
 | `trigger`            | `'hover' \| 'focus'`        | `'hover'` | Hover and keyboard focus, or keyboard focus only.    |
 | `isDisabled`         | `boolean`                   | `false`   | Suppress the tooltip independently from its trigger. |
 | `shouldCloseOnPress` | `boolean`                   | `true`    | Dismiss when the trigger is pressed.                 |
