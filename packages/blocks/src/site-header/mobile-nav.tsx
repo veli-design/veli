@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -80,17 +81,17 @@ export type SiteHeaderMobileActions =
   | ReactNode
   | ((controls: { closeMenu: () => void }) => ReactNode);
 
-function shouldCloseMenuOnAction(target: EventTarget | null) {
-  if (!(target instanceof Element)) return false;
+function findMenuActionControl(target: EventTarget | null) {
+  if (!(target instanceof Element)) return null;
   const control = target.closest('button, a[href], [role="button"], [role="link"]');
-  if (!control) return false;
+  if (!control) return null;
   if (control.matches(':disabled, [aria-disabled="true"], [data-disabled], [data-pending]')) {
-    return false;
+    return null;
   }
   // Popup triggers keep the menu mounted. React Aria dialogs expose `aria-expanded`
   // and do not always set `aria-haspopup`.
-  if (control.hasAttribute('aria-haspopup') || control.hasAttribute('aria-expanded')) return false;
-  return true;
+  if (control.hasAttribute('aria-haspopup') || control.hasAttribute('aria-expanded')) return null;
+  return control;
 }
 
 /**
@@ -122,11 +123,33 @@ export function ClosingMenuActions({
   const actionsRef = useRef<HTMLDivElement>(null);
   const enabledRef = useRef(enabled);
   const onCloseRef = useRef(onClose);
+  const mountedRef = useRef(false);
+  const closeScheduledRef = useRef(false);
+
+  useLayoutEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   useLayoutEffect(() => {
     enabledRef.current = enabled;
     onCloseRef.current = onClose;
   }, [enabled, onClose]);
+
+  const scheduleClose = useCallback(() => {
+    if (closeScheduledRef.current) return;
+    closeScheduledRef.current = true;
+    // Defer closing to a microtask so the control's own onPress / onClick runs
+    // first (ButtonContext merges before element props, and a native DOM click
+    // listener fires before React's root-delegated click handler).
+    queueMicrotask(() => {
+      closeScheduledRef.current = false;
+      if (!mountedRef.current || !enabledRef.current) return;
+      onCloseRef.current();
+    });
+  }, []);
 
   useEffect(() => {
     const root = actionsRef.current;
@@ -134,11 +157,18 @@ export function ClosingMenuActions({
     const onClick = (event: MouseEvent) => {
       if (!enabledRef.current) return;
       if (event.target instanceof Node && !root.contains(event.target)) return;
-      if (shouldCloseMenuOnAction(event.target)) onCloseRef.current();
+      const control = findMenuActionControl(event.target);
+      if (!control) return;
+      // React Aria pressables activate on `keyup` (e.g. Enter on macOS, submit
+      // buttons, and links dispatch a native click on keydown before onPress).
+      // Closing here would steal focus before keyup and cancel the consumer's
+      // onPress; ButtonContext / LinkContext handles their activation instead.
+      if (control.hasAttribute('data-react-aria-pressable')) return;
+      scheduleClose();
     };
     root.addEventListener('click', onClick);
     return () => root.removeEventListener('click', onClick);
-  }, []);
+  }, [scheduleClose]);
 
   const pressContext = useMemo(
     () => ({
@@ -146,10 +176,10 @@ export function ClosingMenuActions({
         if (!enabledRef.current) return;
         const root = actionsRef.current;
         if (!root || !root.contains(event.target)) return;
-        if (shouldCloseMenuOnAction(event.target)) onCloseRef.current();
+        if (findMenuActionControl(event.target)) scheduleClose();
       },
     }),
-    [],
+    [scheduleClose],
   );
 
   return (

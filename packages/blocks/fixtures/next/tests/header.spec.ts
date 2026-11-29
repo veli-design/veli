@@ -1012,6 +1012,53 @@ test('ordinary actions in barActions and mobileMenuLeading auto-close while popu
   await expect(menu).toBeVisible();
 });
 
+test('keyboard Enter and Space run consumer action callbacks before closing the menu on macOS', async ({
+  page,
+}) => {
+  // React Aria skips preventDefault on Enter keydown on macOS, so the browser dispatches
+  // a native click before keyup. Emulate macOS so Linux/Windows runs exercise this path too.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel', configurable: true });
+    Object.defineProperty(navigator, 'userAgentData', {
+      get: () => ({ platform: 'macOS' }),
+      configurable: true,
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  const quickAction = menu.getByRole('button', { name: 'Quick action' });
+  await quickAction.focus();
+  await expect(quickAction).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('quick-action-count')).toHaveText('1');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await quickAction.focus();
+  await expect(quickAction).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('quick-action-count')).toHaveText('2');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  const leadingAction = menu.getByRole('button', { name: 'Leading action' });
+  await leadingAction.focus();
+  await expect(leadingAction).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('leading-action-count')).toHaveText('1');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+});
+
 test('an unrelated sheet outside SiteHeader does not dismiss the mobile menu or hijack focus', async ({
   page,
 }) => {

@@ -1034,7 +1034,9 @@ export function SiteHeader({
     const active = document.activeElement;
     const focusLost = !active || active === document.body;
     const focusInMenu = Boolean(
-      active && document.getElementById('mobile-nav-menu')?.contains(active),
+      active &&
+      (document.getElementById('mobile-nav-menu')?.contains(active) ||
+        active.closest('[data-sheet-action-park]')),
     );
     if (!focusLost && !focusInMenu) return;
     surfaceRef.current
