@@ -29,6 +29,7 @@ import { parseDate } from '@internationalized/date';
 import { useState } from 'react';
 import { useVeliLanguage } from '@veli-design/react/provider';
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import {
   FilterBar,
   FilterCheckboxSection,
@@ -639,4 +640,16 @@ export const StandaloneSelection: Story = {
       },
     },
   },
+};
+
+export const DocsPreview: Story = {
+  args: { value: { ...empty, categoryId: 'reports' }, summary: 'Showing 9 of 55' },
+  parameters: { ...docsPreviewParameters, controls: { disable: true } },
+  render: (args) => (
+    <DocsPreviewFrame>
+      <GhostAppBar />
+      <div className="sm:px-4">{meta.render(args)}</div>
+      <GhostPage heading={false} className="px-5 sm:px-10" />
+    </DocsPreviewFrame>
+  ),
 };

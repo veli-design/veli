@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useEffect, useState, type ReactNode } from 'react';
 import { addons } from 'storybook/internal/preview-api';
 import { Button } from '@veli-design/react/button';
@@ -894,7 +895,9 @@ function HeaderStory({
   trackCurrent = false,
   controlledSearch = false,
   declineSearchClose = false,
+  docsPreview = false,
 }: {
+  docsPreview?: boolean;
   title?: string;
   language?: string;
   emptySites?: boolean;
@@ -1066,7 +1069,11 @@ function HeaderStory({
           </>
         )}
       />
-      {trackCurrent ? (
+      {docsPreview ? (
+        <div className="bg-surface-base mx-2 rounded-3xl p-5 sm:p-10">
+          <GhostPage />
+        </div>
+      ) : trackCurrent ? (
         <CurrentLocationPage
           isDv={isDv}
           pathname={pathname}
@@ -1088,6 +1095,7 @@ function HeaderStory({
 const meta = {
   title: 'Blocks/Site header',
   component: HeaderStory,
+  argTypes: { docsPreview: { table: { disable: true } } },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof HeaderStory>;
 
@@ -1242,3 +1250,13 @@ function getSearchTrigger(canvasElement: HTMLElement): HTMLElement {
   if (!trigger) throw new Error('Expected the header search trigger');
   return trigger;
 }
+
+export const DocsPreview: Story = {
+  args: { docsPreview: true },
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <HeaderStory {...args} />
+    </DocsPreviewFrame>
+  ),
+};

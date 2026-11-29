@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, docsPreviewParameters } from './docs-preview';
 import { expect, userEvent, within } from '@storybook/test';
 import {
   ServiceDetail,
@@ -228,4 +229,13 @@ export const Table: Story = {
       </div>
     );
   },
+};
+
+export const DocsPreview: Story = {
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <ServicePreview {...args} />
+    </DocsPreviewFrame>
+  ),
 };

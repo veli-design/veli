@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostPage, docsPreviewParameters } from './docs-preview';
 import { PageNavigationFooter } from '@tradenetcorp/veli-blocks/page-navigation-footer';
 import { pageNavigationFooterContent } from '@tradenetcorp/veli-blocks/examples/page-navigation-footer-content';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -80,4 +81,14 @@ export const LongLabels: Story = {
       />
     );
   },
+};
+
+export const DocsPreview: Story = {
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <GhostPage className="min-h-0 flex-1 px-5 pt-12 sm:px-10" cards={0} />
+      {meta.render(args)}
+    </DocsPreviewFrame>
+  ),
 };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SunIcon, MoonIcon, MonitorIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { AccountPanel, type AccountPanelProps } from '@tradenetcorp/veli-blocks/account-panel';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -367,4 +368,24 @@ export const WithoutProfileSwitching: Story = {
       </div>
     );
   },
+};
+
+export const DocsPreview: Story = {
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <GhostAppBar
+        end={
+          <AccountPanel
+            {...args}
+            profileOnly={false}
+            onAccountSelect={() => {}}
+            isOpen
+            onOpenChange={() => {}}
+          />
+        }
+      />
+      <GhostPage className="px-5 pt-6 sm:px-10" />
+    </DocsPreviewFrame>
+  ),
 };

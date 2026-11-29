@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import { fn } from '@storybook/test';
 import { useArgs } from 'storybook/internal/preview-api';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -385,4 +386,14 @@ export const LoadingStates: Story = {
       </div>
     );
   },
+};
+
+export const DocsPreview: Story = {
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <GhostAppBar end={<NotificationTray {...args} isOpen onOpenChange={() => {}} />} />
+      <GhostPage className="px-5 pt-6 sm:px-10" />
+    </DocsPreviewFrame>
+  ),
 };

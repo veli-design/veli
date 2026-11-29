@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, docsPreviewParameters } from './docs-preview';
 import { ErrorPage } from '@tradenetcorp/veli-blocks/error-page';
 import { PageNavigationFooter } from '@tradenetcorp/veli-blocks/page-navigation-footer';
 import { ErrorPagePreview } from '@tradenetcorp/veli-blocks/examples/error-page-preview';
@@ -76,4 +77,13 @@ export const Composed: Story = {
       </main>
     );
   },
+};
+
+export const DocsPreview: StoryObj = {
+  parameters: docsPreviewParameters,
+  render: () => (
+    <DocsPreviewFrame>
+      <ErrorPagePreview animation="static" />
+    </DocsPreviewFrame>
+  ),
 };

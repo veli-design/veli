@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useState, type ReactNode } from 'react';
 import {
   BuildingsIcon,
@@ -82,9 +83,11 @@ type NavItem = {
 function SideNavStory({
   defaultCollapsed = false,
   startNested = false,
+  docsPreview = false,
 }: {
   defaultCollapsed?: boolean;
   startNested?: boolean;
+  docsPreview?: boolean;
 }) {
   const { language } = useVeliLanguage();
   const isDv = language === 'dv';
@@ -213,24 +216,35 @@ function SideNavStory({
     }
   }
 
+  const nav = (
+    <SideNav aria-label={ariaLabel} defaultCollapsed={defaultCollapsed}>
+      <StoryLevels
+        level={level}
+        levelDirection={levelDirection}
+        labels={labels}
+        organization={organization}
+        items={items}
+        selectedItemId={selectedItemId}
+        accessTitle={accessTitle}
+        secondaryText={secondaryText}
+        onItemPress={handleItemPress}
+        onOrganizationSelection={handleOrganizationSelection}
+        onBack={() => goToOrganization('access')}
+      />
+    </SideNav>
+  );
+
+  if (docsPreview) {
+    return (
+      <DocsPreviewFrame className="flex-row items-start justify-center gap-10 p-6 sm:justify-start">
+        {nav}
+        <GhostPage className="min-w-0 flex-1 pe-4 pt-10 max-sm:hidden" />
+      </DocsPreviewFrame>
+    );
+  }
+
   return (
-    <div className="bg-surface-base flex min-h-[480px] items-start justify-center p-8">
-      <SideNav aria-label={ariaLabel} defaultCollapsed={defaultCollapsed}>
-        <StoryLevels
-          level={level}
-          levelDirection={levelDirection}
-          labels={labels}
-          organization={organization}
-          items={items}
-          selectedItemId={selectedItemId}
-          accessTitle={accessTitle}
-          secondaryText={secondaryText}
-          onItemPress={handleItemPress}
-          onOrganizationSelection={handleOrganizationSelection}
-          onBack={() => goToOrganization('access')}
-        />
-      </SideNav>
-    </div>
+    <div className="bg-surface-base flex min-h-[480px] items-start justify-center p-8">{nav}</div>
   );
 }
 
@@ -415,6 +429,7 @@ function StoryLevels({
 const meta = {
   title: 'Blocks/Side nav',
   component: SideNavStory,
+  argTypes: { docsPreview: { table: { disable: true } } },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof SideNavStory>;
 
@@ -429,4 +444,9 @@ export const Nested: Story = {
 
 export const Collapsed: Story = {
   args: { defaultCollapsed: true },
+};
+
+export const DocsPreview: Story = {
+  args: { docsPreview: true },
+  parameters: docsPreviewParameters,
 };
