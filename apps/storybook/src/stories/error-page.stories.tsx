@@ -80,6 +80,7 @@ export const Composed: Story = {
 };
 
 export const DocsPreview: StoryObj = {
+  tags: ['!dev', '!autodocs'],
   parameters: docsPreviewParameters,
   render: () => (
     <DocsPreviewFrame>

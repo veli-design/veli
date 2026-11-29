@@ -72,6 +72,7 @@ export const Published: Story = {
 };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   parameters: docsPreviewParameters,
   render: () => (
     <DocsPreviewFrame>

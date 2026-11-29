@@ -643,6 +643,7 @@ export const StandaloneSelection: Story = {
 };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { value: { ...empty, categoryId: 'reports' }, summary: 'Showing 9 of 55' },
   parameters: { ...docsPreviewParameters, controls: { disable: true } },
   render: (args) => (

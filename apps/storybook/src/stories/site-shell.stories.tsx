@@ -354,6 +354,7 @@ export const WithPreviewBanner: Story = {
 };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { docsPreview: true },
   parameters: docsPreviewParameters,
   render: (args) => (

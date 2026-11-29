@@ -84,6 +84,7 @@ export const LongLabels: Story = {
 };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   parameters: docsPreviewParameters,
   render: (args) => (
     <DocsPreviewFrame>

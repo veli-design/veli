@@ -62,6 +62,7 @@ export const WithEndSlot: Story = {
 export const WithThemeToggle: Story = { args: { endSlot: <ThemeToggleSlot /> } };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   parameters: docsPreviewParameters,
   render: (args) => (
     <DocsPreviewFrame>

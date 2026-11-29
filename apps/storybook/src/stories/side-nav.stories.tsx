@@ -447,6 +447,7 @@ export const Collapsed: Story = {
 };
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { docsPreview: true },
   parameters: docsPreviewParameters,
 };

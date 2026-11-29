@@ -1252,6 +1252,7 @@ function getSearchTrigger(canvasElement: HTMLElement): HTMLElement {
 }
 
 export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
   args: { docsPreview: true },
   parameters: docsPreviewParameters,
   render: (args) => (

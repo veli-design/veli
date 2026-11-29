@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
-// DocsPreview stories are screenshotted at 1280x800 for the docs block pages
-// (apps/web/scripts/capture-block-screenshots.mjs). Keep them static.
+// DocsPreview stories are screenshotted for the docs block pages
+// (apps/web/scripts/capture-block-screenshots.mjs). Keep them static;
+// their `!dev` tag hides them from the sidebar.
 export const docsPreviewParameters = {
   layout: 'fullscreen',
   veliProvider: { language: 'en' },
