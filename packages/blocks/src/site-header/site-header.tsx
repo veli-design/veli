@@ -6,15 +6,17 @@ import {
   useId,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
   type Ref,
+  type RefObject,
   type TransitionEvent,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { Button as AriaButton } from 'react-aria-components';
+import { Button as AriaButton, ModalContext } from 'react-aria-components';
 import { CaretDownIcon, ListIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@veli-design/react/button';
 import { motion, useReducedMotion } from 'motion/react';
@@ -53,6 +55,7 @@ import {
 } from './motion';
 import {
   ActionsInBarProvider,
+  ClosingMenuActions,
   MobileNavPanel,
   ShellNavLink,
   type SiteHeaderMobileActions,
@@ -203,12 +206,12 @@ function DesktopNav({
 }
 
 /**
- * Starts a bottom sheet at the viewport's bottom edge so it rises immediately
- * alongside the closing menu instead of crossing offscreen space first.
+ * Positions a bottom sheet at the viewport's bottom edge before React Aria's
+ * enter scroll begins so it rises immediately alongside the closing menu
+ * instead of crossing offscreen space first.
  */
 function startBottomSheetAtEdge(overlay: Element) {
   if (overlay.getAttribute('data-position') !== 'bottom') return false;
-  if (!overlay.hasAttribute('data-entering')) return false;
   const scroller = overlay.querySelector<HTMLElement>('[data-sheet-scroll]');
   const sheet = overlay.querySelector<HTMLElement>('[data-sheet-content], .veli-sheet');
   if (!scroller || !sheet || scroller.scrollTop > 0) return false;
@@ -222,40 +225,63 @@ function startBottomSheetAtEdge(overlay: Element) {
     if (restored) return;
     restored = true;
     scroller.style.scrollSnapType = previousSnap;
+    scroller.removeEventListener('scrollend', onScrollEnd, true);
     window.clearTimeout(fallback);
   };
+  const onScrollEnd = (event: Event) => {
+    // Jumping to `deadZone` queues a scrollend before React Aria's smooth enter finishes.
+    // Swallow that stale event so `onEnter` and `data-entering` wait for the resting detent.
+    if (Math.abs(scroller.scrollTop - target) > 2) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    restoreSnap();
+  };
   const fallback = window.setTimeout(restoreSnap, 700);
+  scroller.addEventListener('scrollend', onScrollEnd, true);
   scroller.style.scrollSnapType = 'none';
   scroller.scrollTop = deadZone;
-  scroller.scrollTo({ top: target, behavior: 'smooth' });
-  scroller.addEventListener('scrollend', restoreSnap, { once: true });
   return true;
 }
 
-function SheetActionAnchor({
+function PersistentActionAnchor({
   slot,
   parked,
+  rescueRef,
   children,
 }: {
   slot: HTMLElement | null;
   parked: boolean;
+  rescueRef?: RefObject<(() => void) | null>;
   children: ReactNode;
 }) {
   const homeRef = useRef<HTMLDivElement>(null);
-  const anchorRef = useRef<HTMLDivElement>(null);
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
-    setAnchor(anchorRef.current);
-  }, []);
+    const home = homeRef.current;
+    if (!rescueRef) return;
+    rescueRef.current = () => {
+      if (anchor && home && anchor.parentElement !== home) {
+        home.appendChild(anchor);
+      }
+    };
+    return () => {
+      rescueRef.current = null;
+    };
+  }, [anchor, rescueRef]);
 
   useLayoutEffect(() => {
-    const anchorNode = anchorRef.current;
     const home = homeRef.current;
-    if (!anchorNode || !home) return;
+    if (!anchor || !home) return;
     const parent = !parked && slot ? slot : home;
-    if (anchorNode.parentElement !== parent) parent.appendChild(anchorNode);
-  }, [parked, slot]);
+    if (anchor.parentElement !== parent) parent.appendChild(anchor);
+    return () => {
+      if (anchor.parentElement === parent && parent !== home) {
+        home.appendChild(anchor);
+      }
+    };
+  }, [anchor, parked, slot]);
 
   return (
     <>
@@ -264,8 +290,9 @@ function SheetActionAnchor({
         data-sheet-action-park=""
         className="pointer-events-none fixed start-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
         aria-hidden
+        inert
       >
-        <div ref={anchorRef} className="contents" />
+        <div ref={setAnchor} className="contents" />
       </div>
       {anchor ? createPortal(children, anchor) : null}
     </>
@@ -390,7 +417,8 @@ function HeaderActions({
   searchControl,
   actions,
   actionsInBar,
-  barActions,
+  hasBarActions,
+  barActionSlotRef,
   labels,
 }: {
   isOpen: boolean;
@@ -403,7 +431,8 @@ function HeaderActions({
   searchControl?: ReactNode;
   actions?: ReactNode;
   actionsInBar: boolean;
-  barActions?: ReactNode;
+  hasBarActions: boolean;
+  barActionSlotRef: (node: HTMLDivElement | null) => void;
   labels: Pick<SiteHeaderLabels, 'menuOpen' | 'menuClose'>;
 }) {
   const iconTransition = prefersReducedMotion
@@ -448,8 +477,11 @@ function HeaderActions({
         inert={inertChrome || undefined}
       >
         {actionsInBar && actions ? <div className="flex items-center gap-2">{actions}</div> : null}
-        {actionsInBar && barActions ? (
-          <div className="flex items-center gap-2">{barActions}</div>
+        {hasBarActions ? (
+          <div
+            ref={barActionSlotRef}
+            className={actionsInBar ? 'flex items-center gap-2' : 'hidden'}
+          />
         ) : null}
         <span className="min-[1121px]:hidden">
           <Button
@@ -621,21 +653,24 @@ export function SiteHeader({
   const expandTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resetBannerTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { mode: scrollMode, floatingMotion } = useHeaderScrollMode(
-    pathname,
-    surfaceRef,
-    bannerExitRef,
-    barHeight,
-  );
   const [openedFromFloating, setOpenedFromFloating] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isRendered, setIsRendered] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
-  const [sheetActionsHeld, setSheetActionsHeld] = useState(false);
+  const [hasOwnedSheet, setHasOwnedSheet] = useState(false);
+  const [sheetHandoffActive, setSheetHandoffActive] = useState(false);
   const [sheetActionsParked, setSheetActionsParked] = useState(false);
-  const [sheetActionSlot, setSheetActionSlot] = useState<HTMLDivElement | null>(null);
+  const [barActionSlot, setBarActionSlot] = useState<HTMLDivElement | null>(null);
+  const [mobileBarActionSlot, setMobileBarActionSlot] = useState<HTMLDivElement | null>(null);
+  const [mobileLeadingActionSlot, setMobileLeadingActionSlot] = useState<HTMLDivElement | null>(
+    null,
+  );
+  const ownedSheetsRef = useRef(new Set<HTMLDivElement>());
+  const sheetHandoffActiveRef = useRef(false);
+  const barAnchorRescueRef = useRef<(() => void) | null>(null);
+  const leadingAnchorRescueRef = useRef<(() => void) | null>(null);
   const [uncontrolledSearchOpen, setUncontrolledSearchOpen] = useState(false);
   const isSearchControlled = search?.open !== undefined;
   const controlledSearchOpen = Boolean(search?.open);
@@ -648,6 +683,13 @@ export function SiteHeader({
     searchOpenRef.current = isSearchOpen;
   }, [isSearchOpen]);
   const [isSearchRendered, setIsSearchRendered] = useState(isSearchOpen);
+  const { mode: scrollMode, floatingMotion } = useHeaderScrollMode(
+    pathname,
+    surfaceRef,
+    bannerExitRef,
+    barHeight,
+    isOpen || isMobileMenuVisible || hasOwnedSheet || isSearchOpen || isSearchRendered,
+  );
   // Keyboard-shortcut (instant) mode for the current open, and separately for the current close, so a
   // close the host declines never flips the still-open dialog into instant mode.
   const [isSearchInstant, setIsSearchInstant] = useState(false);
@@ -988,7 +1030,7 @@ export function SiteHeader({
   useEffect(() => {
     const wasOpen = wasMobileMenuOpenRef.current;
     wasMobileMenuOpenRef.current = isMobileMenuOpen;
-    if (!wasOpen || isMobileMenuOpen || sheetActionsHeld) return;
+    if (!wasOpen || isMobileMenuOpen || sheetHandoffActive) return;
     const active = document.activeElement;
     const focusLost = !active || active === document.body;
     const focusInMenu = Boolean(
@@ -998,68 +1040,108 @@ export function SiteHeader({
     surfaceRef.current
       ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
       ?.focus({ preventScroll: true });
-  }, [isMobileMenuOpen, sheetActionsHeld]);
+  }, [isMobileMenuOpen, sheetHandoffActive]);
 
-  // Below `sm`, the menu holds the account and notification controls. Once the bar owns
-  // them again, the menu copy and any sheet handoff are dropped without an extra commit.
-  const sheetHeld = sheetActionsHeld && !actionsInBar;
+  const actionsInBarRef = useRef(actionsInBar);
+  const isMobileMenuVisibleRef = useRef(isMobileMenuVisible);
+  const prefersReducedMotionRef = useRef(prefersReducedMotion);
+  useLayoutEffect(() => {
+    actionsInBarRef.current = actionsInBar;
+    isMobileMenuVisibleRef.current = isMobileMenuVisible;
+    prefersReducedMotionRef.current = prefersReducedMotion;
+  }, [actionsInBar, isMobileMenuVisible, prefersReducedMotion]);
 
-  useEffect(() => {
-    if (!isMobileMenuVisible) return;
-    const trimmed = new WeakSet<Element>();
-    const holdForSheet = () => {
-      const overlay = document.querySelector('.veli-sheet-overlay');
-      if (!overlay) return;
-      if (!prefersReducedMotion && !trimmed.has(overlay) && startBottomSheetAtEdge(overlay)) {
-        trimmed.add(overlay);
+  // Scope sheet handoff exclusively to Veli Sheet overlays opened from controls rendered
+  // inside SiteHeader's barActions / mobileMenuLeading via React Aria's ModalContext.
+  const handleOwnedSheetRef = useCallback((overlay: HTMLDivElement | null) => {
+    if (!overlay || !overlay.classList.contains('veli-sheet-overlay')) return;
+
+    ownedSheetsRef.current.add(overlay);
+    setHasOwnedSheet(true);
+
+    const startedFromMenu = !actionsInBarRef.current && isMobileMenuVisibleRef.current;
+    if (startedFromMenu) {
+      sheetHandoffActiveRef.current = true;
+      setSheetHandoffActive(true);
+
+      if (!prefersReducedMotionRef.current) {
+        startBottomSheetAtEdge(overlay);
       }
-      setSheetActionsHeld(true);
-    };
-    holdForSheet();
-    const observer = new MutationObserver(holdForSheet);
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['data-entering'],
-    });
-    return () => observer.disconnect();
-  }, [isMobileMenuVisible, prefersReducedMotion]);
+    }
 
-  useEffect(() => {
-    if (!sheetActionsHeld) return;
-    const release = () => {
-      if (document.querySelector('.veli-sheet-overlay')) return;
-      setSheetActionsHeld(false);
+    return () => {
+      ownedSheetsRef.current.delete(overlay);
+      if (ownedSheetsRef.current.size > 0) return;
+
+      const hadHandoff = sheetHandoffActiveRef.current;
+      sheetHandoffActiveRef.current = false;
+      setHasOwnedSheet(false);
+      setSheetHandoffActive(false);
       setSheetActionsParked(false);
-      requestAnimationFrame(() => {
-        surfaceRef.current
-          ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
-          ?.focus({ preventScroll: true });
-      });
+
+      if (hadHandoff) {
+        // If dismissed before SHEET_MENU_YIELD_MS completes, keep the menu closed instead of
+        // letting it animate back open.
+        setIsMobileMenuOpen(false);
+        setIsMobileMenuVisible(false);
+      }
+
+      if (hadHandoff || !actionsInBarRef.current) {
+        requestAnimationFrame(() => {
+          if (actionsInBarRef.current) return;
+          const active = document.activeElement;
+          const focusLost =
+            !active ||
+            active === document.body ||
+            Boolean(active.closest('#mobile-nav-menu, [data-sheet-action-park]'));
+          if (!focusLost) return;
+          surfaceRef.current
+            ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
+            ?.focus({ preventScroll: true });
+        });
+      }
     };
-    const observer = new MutationObserver(release);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, [sheetActionsHeld]);
+  }, []);
+
+  const ownedSheetModalContext = useMemo(
+    () => ({ ref: handleOwnedSheetRef }),
+    [handleOwnedSheetRef],
+  );
+
+  const handleMobileBarActionSlotRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) barAnchorRescueRef.current?.();
+    setMobileBarActionSlot(node);
+  }, []);
+
+  const handleMobileLeadingActionSlotRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) leadingAnchorRescueRef.current?.();
+    setMobileLeadingActionSlot(node);
+  }, []);
+
+  // Below `sm`, the menu holds the account and notification controls during the handoff.
+  const sheetHeld = sheetHandoffActive && !actionsInBar;
 
   useEffect(() => {
-    if (!sheetHeld || !isMobileMenuOpen || sheetActionsParked) return;
+    if (!sheetHandoffActive || !isMobileMenuOpen || sheetActionsParked) return;
     let unmount: number | undefined;
-    const park = window.setTimeout(
-      () => {
-        // The parked commit moves the controls to their hidden home. Unmount the menu after
-        // it, so the sheet's trigger never leaves the document.
-        setSheetActionsParked(true);
-        unmount = window.setTimeout(() => setIsMobileMenuOpen(false), 0);
-      },
-      prefersReducedMotion ? 0 : SHEET_MENU_YIELD_MS,
-    );
+    const delay = prefersReducedMotion || actionsInBar ? 0 : SHEET_MENU_YIELD_MS;
+    const park = window.setTimeout(() => {
+      // The parked commit moves the controls to their hidden home. Unmount the menu after
+      // it, so the sheet's trigger never leaves the document.
+      setSheetActionsParked(true);
+      unmount = window.setTimeout(() => setIsMobileMenuOpen(false), 0);
+    }, delay);
     return () => {
       window.clearTimeout(park);
       if (unmount) window.clearTimeout(unmount);
     };
-  }, [isMobileMenuOpen, prefersReducedMotion, sheetActionsParked, sheetHeld]);
+  }, [
+    actionsInBar,
+    isMobileMenuOpen,
+    prefersReducedMotion,
+    sheetActionsParked,
+    sheetHandoffActive,
+  ]);
 
   const closeOverlays = useCallback(() => {
     closeMenu();
@@ -1113,7 +1195,7 @@ export function SiteHeader({
   );
 
   const isScrollLocked =
-    isOpen || isMobileMenuVisible || sheetActionsHeld || isSearchOpen || isSearchRendered;
+    isOpen || isMobileMenuVisible || sheetHeld || isSearchOpen || isSearchRendered;
 
   useEffect(() => {
     if (!isScrollLocked) return;
@@ -1145,8 +1227,7 @@ export function SiteHeader({
       if (event.key !== 'Escape') return;
       if (isSearchOpen || isSearchRendered) closeSearch({ instant: true });
       else if (isOpen) closeMenu();
-      else if (isMobileMenuOpen && !document.querySelector('.veli-sheet-overlay'))
-        closeMobileMenu();
+      else if (isMobileMenuOpen && !hasOwnedSheet) closeMobileMenu();
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -1155,6 +1236,7 @@ export function SiteHeader({
     isScrollLocked,
     isOpen,
     isMobileMenuOpen,
+    hasOwnedSheet,
     isSearchOpen,
     isSearchRendered,
     closeMenu,
@@ -1389,7 +1471,7 @@ export function SiteHeader({
             isSearchOpen={isSearchOpen}
             isSearchRendered={isSearchRendered}
             isHeaderHidden={isHeaderHidden}
-            isMobileMenuOpen={isMobileMenuOpen && !sheetActionsHeld}
+            isMobileMenuOpen={isMobileMenuOpen && !sheetHandoffActive}
             prefersReducedMotion={prefersReducedMotion}
             onToggleMobileMenu={toggleMobileMenu}
             searchControl={
@@ -1413,7 +1495,8 @@ export function SiteHeader({
             }
             actions={actions}
             actionsInBar={actionsInBar}
-            barActions={barActions}
+            hasBarActions={Boolean(barActions)}
+            barActionSlotRef={setBarActionSlot}
             labels={labels}
           />
         </div>
@@ -1473,13 +1556,39 @@ export function SiteHeader({
       />
 
       <ActionsInBarProvider value={actionsInBar}>
-        {!actionsInBar &&
-        (isMobileMenuVisible || sheetActionsHeld) &&
-        (barActions || mobileMenuLeading) ? (
-          <SheetActionAnchor slot={sheetActionSlot} parked={sheetActionsParked}>
-            {barActions}
-            {mobileMenuLeading}
-          </SheetActionAnchor>
+        {barActions ? (
+          <PersistentActionAnchor
+            slot={actionsInBar ? barActionSlot : mobileBarActionSlot}
+            parked={!actionsInBar && (!isMobileMenuVisible || sheetActionsParked)}
+            rescueRef={barAnchorRescueRef}
+          >
+            <ModalContext.Provider value={ownedSheetModalContext}>
+              <ClosingMenuActions
+                onClose={closeMobileMenu}
+                enabled={!actionsInBar && isMobileMenuOpen && !sheetHandoffActive}
+                className="contents"
+              >
+                {barActions}
+              </ClosingMenuActions>
+            </ModalContext.Provider>
+          </PersistentActionAnchor>
+        ) : null}
+        {!actionsInBar && (isMobileMenuVisible || sheetHandoffActive) && mobileMenuLeading ? (
+          <PersistentActionAnchor
+            slot={mobileLeadingActionSlot}
+            parked={sheetActionsParked}
+            rescueRef={leadingAnchorRescueRef}
+          >
+            <ModalContext.Provider value={ownedSheetModalContext}>
+              <ClosingMenuActions
+                onClose={closeMobileMenu}
+                enabled={isMobileMenuOpen && !sheetHandoffActive}
+                className="contents"
+              >
+                {mobileMenuLeading}
+              </ClosingMenuActions>
+            </ModalContext.Provider>
+          </PersistentActionAnchor>
         ) : null}
         <MobileNavPanel
           navItems={mobileNavItems}
@@ -1497,9 +1606,11 @@ export function SiteHeader({
           renderLink={renderNavLink}
           actions={actions}
           mobileActions={mobileActions}
-          hasSheetActions={!actionsInBar && Boolean(barActions || mobileMenuLeading)}
-          sheetActionSlotRef={setSheetActionSlot}
-          yieldToSheet={sheetActionsHeld && isMobileMenuOpen}
+          hasBarActions={!actionsInBar && Boolean(barActions)}
+          barActionSlotRef={handleMobileBarActionSlotRef}
+          hasLeadingActions={!actionsInBar && Boolean(mobileMenuLeading)}
+          leadingActionSlotRef={handleMobileLeadingActionSlotRef}
+          yieldToSheet={sheetHandoffActive && isMobileMenuOpen}
           searchAction={
             search && !actionsInBar ? (
               <Button

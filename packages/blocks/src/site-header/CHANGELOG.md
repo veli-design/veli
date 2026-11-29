@@ -2,10 +2,10 @@
 
 ### Changed
 
-- Move `barActions`, such as notification and account triggers, into the mobile menu below 640px. The header bar keeps the logo and the menu button. From 640px up they stay in the bar, and an open menu does not repeat them. Each control mounts once. Opening an account or notification sheet from the menu closes the menu on the same ease as the sheet, and the sheet enters from the viewport edge so neither waits for the other. Dismissing the sheet returns to the page with focus on the menu button. Other popup triggers keep the menu open.
+- Move `barActions`, such as notification and account triggers, into the mobile menu below 640px. The header bar keeps the logo and the menu button. From 640px up they stay in the bar, and an open menu does not repeat them. Each control keeps a single mounted instance across the 640px breakpoint so local state and open sheets or popovers survive resizing. Opening an account or notification sheet owned by the menu closes the menu on the same ease as the sheet, and the sheet enters from the viewport edge so neither waits for the other; unrelated sheets elsewhere in the page are unaffected. Dismissing that sheet (including mid-transition) keeps the menu closed and returns focus to the menu button. Other popup triggers keep the menu open, while ordinary buttons and links close it.
 - Restyle the mobile menu: a search pill at the top, pill links with the current page on a teal tint, and a rounded card at the bottom for sign-in or for account and notifications. Theme and language stay under that card.
 - Use a bold magnifying glass on the mobile search pill, the header search trigger, and search suggestions.
-- Add `mobileMenuLeading` for extra content in that bottom card, after `barActions`, below 640px. It is not shown in the bar or from 640px up.
+- Add `mobileMenuLeading` for extra content in that bottom card, after `barActions`, below 640px. It is not shown in the bar or from 640px up. Sheets opened from it use the same menu handoff, popup triggers keep the menu open, and ordinary buttons and links close it.
 
 ### Fixed
 

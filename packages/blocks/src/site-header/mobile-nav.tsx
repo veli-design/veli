@@ -4,12 +4,14 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useMemo,
   useRef,
   type ComponentProps,
   type ReactNode,
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ButtonContext, LinkContext } from 'react-aria-components';
+import { ButtonContext, LinkContext, type PressEvent } from 'react-aria-components';
 import { Divider } from '@veli-design/react/divider';
 
 import {
@@ -106,37 +108,54 @@ const ActionsInBarContext = createContext(false);
 export const ActionsInBarProvider = ActionsInBarContext.Provider;
 
 /** Closes the menu when a button or link inside is activated, except popup triggers. */
-function ClosingMenuActions({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+export function ClosingMenuActions({
+  onClose,
+  enabled = true,
+  className = 'flex w-full flex-col gap-2.5',
+  children,
+}: {
+  onClose: () => void;
+  enabled?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
   const actionsRef = useRef<HTMLDivElement>(null);
+  const enabledRef = useRef(enabled);
+  const onCloseRef = useRef(onClose);
+
+  useLayoutEffect(() => {
+    enabledRef.current = enabled;
+    onCloseRef.current = onClose;
+  }, [enabled, onClose]);
 
   useEffect(() => {
     const root = actionsRef.current;
     if (!root) return;
     const onClick = (event: MouseEvent) => {
-      if (shouldCloseMenuOnAction(event.target)) onClose();
+      if (!enabledRef.current) return;
+      if (event.target instanceof Node && !root.contains(event.target)) return;
+      if (shouldCloseMenuOnAction(event.target)) onCloseRef.current();
     };
     root.addEventListener('click', onClick);
     return () => root.removeEventListener('click', onClick);
-  }, [onClose]);
+  }, []);
+
+  const pressContext = useMemo(
+    () => ({
+      onPress: (event: PressEvent) => {
+        if (!enabledRef.current) return;
+        const root = actionsRef.current;
+        if (!root || !root.contains(event.target)) return;
+        if (shouldCloseMenuOnAction(event.target)) onCloseRef.current();
+      },
+    }),
+    [],
+  );
 
   return (
-    <div ref={actionsRef} className="flex w-full flex-col gap-2.5">
-      <ButtonContext.Provider
-        value={{
-          onPress: (event) => {
-            if (shouldCloseMenuOnAction(event.target)) onClose();
-          },
-        }}
-      >
-        <LinkContext.Provider
-          value={{
-            onPress: (event) => {
-              if (shouldCloseMenuOnAction(event.target)) onClose();
-            },
-          }}
-        >
-          {children}
-        </LinkContext.Provider>
+    <div ref={actionsRef} className={className}>
+      <ButtonContext.Provider value={pressContext}>
+        <LinkContext.Provider value={pressContext}>{children}</LinkContext.Provider>
       </ButtonContext.Provider>
     </div>
   );
@@ -146,17 +165,22 @@ function ClosingMenuActions({ onClose, children }: { onClose: () => void; childr
 function MobileMenuActions({
   actions,
   mobileActions,
-  hasSheetActions,
-  sheetActionSlotRef,
+  hasBarActions,
+  barActionSlotRef,
+  hasLeadingActions,
+  leadingActionSlotRef,
   navCount,
   onClose,
   prefersReducedMotion,
 }: {
   actions?: ReactNode;
   mobileActions?: SiteHeaderMobileActions;
-  /** Account and notification controls are portaled into `sheetActionSlotRef`. */
-  hasSheetActions: boolean;
-  sheetActionSlotRef?: (node: HTMLDivElement | null) => void;
+  /** Persistent bar controls portaled into the bottom card below `sm`. */
+  hasBarActions: boolean;
+  barActionSlotRef?: (node: HTMLDivElement | null) => void;
+  /** Extra mobile-menu controls portaled into the bottom card below `sm`. */
+  hasLeadingActions: boolean;
+  leadingActionSlotRef?: (node: HTMLDivElement | null) => void;
   navCount: number;
   onClose: () => void;
   prefersReducedMotion: boolean | null;
@@ -169,10 +193,11 @@ function MobileMenuActions({
         ? mobileActions({ closeMenu: onClose })
         : mobileActions
       : actions;
-  const sheetActions = actionsInBar ? false : hasSheetActions;
+  const showBarSlot = !actionsInBar && hasBarActions;
+  const showLeadingSlot = !actionsInBar && hasLeadingActions;
   const autoCloseActions = typeof mobileActions !== 'function';
 
-  if (!resolvedActions && !sheetActions) return null;
+  if (!resolvedActions && !showBarSlot && !showLeadingSlot) return null;
 
   return (
     <motion.div
@@ -197,7 +222,8 @@ function MobileMenuActions({
             <div className="flex flex-col gap-2.5">{resolvedActions}</div>
           )
         ) : null}
-        {sheetActions ? <div ref={sheetActionSlotRef} className="flex flex-col gap-2.5" /> : null}
+        {showBarSlot ? <div ref={barActionSlotRef} className="contents" /> : null}
+        {showLeadingSlot ? <div ref={leadingActionSlotRef} className="contents" /> : null}
       </div>
     </motion.div>
   );
@@ -219,8 +245,10 @@ export function MobileNavPanel({
   renderLink,
   actions,
   mobileActions,
-  hasSheetActions,
-  sheetActionSlotRef,
+  hasBarActions,
+  barActionSlotRef,
+  hasLeadingActions,
+  leadingActionSlotRef,
   yieldToSheet,
   searchAction,
 }: {
@@ -240,9 +268,12 @@ export function MobileNavPanel({
   actions?: ReactNode;
   /** Menu actions below `sm`. Overrides `actions` when set, including `null`. */
   mobileActions?: SiteHeaderMobileActions;
-  /** Account and notification controls are portaled into the bottom card. */
-  hasSheetActions: boolean;
-  sheetActionSlotRef?: (node: HTMLDivElement | null) => void;
+  /** Persistent bar controls portaled into the bottom card below `sm`. */
+  hasBarActions: boolean;
+  barActionSlotRef?: (node: HTMLDivElement | null) => void;
+  /** Extra mobile-menu controls portaled into the bottom card below `sm`. */
+  hasLeadingActions: boolean;
+  leadingActionSlotRef?: (node: HTMLDivElement | null) => void;
   /** Play the sheet-matched close while the menu is still mounted. */
   yieldToSheet?: boolean;
   searchAction?: ReactNode;
@@ -341,8 +372,10 @@ export function MobileNavPanel({
           <MobileMenuActions
             actions={actions}
             mobileActions={mobileActions}
-            hasSheetActions={hasSheetActions}
-            sheetActionSlotRef={sheetActionSlotRef}
+            hasBarActions={hasBarActions}
+            barActionSlotRef={barActionSlotRef}
+            hasLeadingActions={hasLeadingActions}
+            leadingActionSlotRef={leadingActionSlotRef}
             navCount={navItems.length}
             onClose={onClose}
             prefersReducedMotion={prefersReducedMotion}

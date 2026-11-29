@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 export type HeaderScrollMode = 'top' | 'floating' | 'hidden' | 'hidden-top';
 
@@ -19,6 +19,7 @@ export function useHeaderScrollMode(
   headerRef: RefObject<HTMLElement | null>,
   bannerExitRef: RefObject<HTMLElement | null>,
   headerHeight: number,
+  paused = false,
 ): { mode: HeaderScrollMode; floatingMotion: boolean } {
   const [mode, setMode] = useState<HeaderScrollMode>('top');
   // Transitions stay off until the floating pill has been shown once, so the
@@ -29,7 +30,16 @@ export function useHeaderScrollMode(
   const floatingEnabledRef = useRef(false);
   const modeRef = useRef<HeaderScrollMode>('top');
   const clearExitRafRef = useRef<number | null>(null);
+  const pausedRef = useRef(paused);
   const topStackPx = OFFICIAL_BANNER_COLLAPSED_HEIGHT + 4 + headerHeight;
+
+  useLayoutEffect(() => {
+    const wasPaused = pausedRef.current;
+    pausedRef.current = paused;
+    if (wasPaused && !paused) {
+      lastYRef.current = window.scrollY;
+    }
+  }, [paused]);
 
   const applyTopExitOffset = useCallback(
     (offset: number) => {
@@ -116,6 +126,7 @@ export function useHeaderScrollMode(
 
     const update = () => {
       tickingRef.current = false;
+      if (pausedRef.current) return;
       const y = window.scrollY;
       const delta = y - lastYRef.current;
 
@@ -161,7 +172,7 @@ export function useHeaderScrollMode(
     };
 
     const onScroll = () => {
-      if (tickingRef.current) return;
+      if (pausedRef.current || tickingRef.current) return;
       tickingRef.current = true;
       requestAnimationFrame(update);
     };

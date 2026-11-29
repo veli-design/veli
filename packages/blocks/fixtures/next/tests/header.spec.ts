@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { warnAccessibilityViolations } from './accessibility.mjs';
+import { waitForMotion } from './wait-for-motion';
 
 test('app switcher opens, filters, closes with Escape, and returns focus', async ({ page }) => {
   const errors: string[] = [];
@@ -209,10 +210,13 @@ test('each mobile header action mounts once across breakpoints', async ({ page }
   const signIn = page.getByRole('button', { name: 'Sign In', includeHidden: true });
   const notifications = page.getByRole('button', { name: 'Notifications', includeHidden: true });
   await expect(signIn).toHaveCount(0);
-  await expect(notifications).toHaveCount(0);
+  // barActions keeps a single mounted instance parked inertly off-tree so state survives 639/640px.
+  await expect(notifications).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Notifications' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(signIn).toHaveCount(1);
   await expect(notifications).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Notifications' })).toHaveCount(1);
 
   await page.setViewportSize({ width: 768, height: 800 });
   await expect(signIn).toHaveCount(1);
@@ -762,4 +766,287 @@ test('skip link is the first tab stop and focuses the standalone main landmark',
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main#main-content')).toBeFocused();
+});
+
+test('real account and notification sheets hand off from the mobile menu and return focus', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+  const overflowAtRest = await page.evaluate(() => document.body.style.overflow);
+
+  // AccountPanel sheet handoff
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Account' }).click();
+
+  await expect(page.getByRole('dialog', { name: 'Your account' })).toBeVisible();
+  await waitForMotion(page);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Your account' })).toHaveCount(0);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // NotificationTray sheet handoff
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Notifications' }).click();
+
+  await expect(page.getByRole('dialog', { name: 'Notifications' })).toBeVisible();
+  await waitForMotion(page);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Close notifications' }).click();
+  await expect(page.getByRole('dialog', { name: 'Notifications' })).toHaveCount(0);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  expect(errors).toEqual([]);
+});
+
+test('immediate sheet dismissal during menu handoff keeps the menu closed and returns focus', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+  const overflowAtRest = await page.evaluate(() => document.body.style.overflow);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+
+  await menu.getByRole('button', { name: 'Account' }).click();
+  // Dismiss immediately via the backdrop while the menu yield transition (320ms) is still in flight.
+  await page.locator('.veli-sheet-overlay').waitFor({ state: 'attached' });
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(1);
+  await page.mouse.click(20, 120);
+
+  await expect(page.locator('.veli-sheet-overlay')).toHaveCount(0);
+  // Wait past SHEET_MENU_YIELD_MS to verify the menu does not pop back open.
+  await page.waitForTimeout(420);
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+});
+
+test('reduced motion sheet handoff closes the menu cleanly and returns focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+  const overflowAtRest = await page.evaluate(() => document.body.style.overflow);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Notifications' }).click();
+
+  await expect(page.getByRole('dialog', { name: 'Notifications' })).toBeVisible();
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Notifications' })).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+});
+
+test('real NotificationTray and AccountPanel preserve state across 639/640px including while open', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 639, height: 844 });
+  await page.goto('/header-handoff');
+  const header = page.locator('[data-header-surface]');
+
+  // 1. Open NotificationTray from the mobile menu at 639px and change its local filter state.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page
+    .getByRole('dialog', { name: 'Site menu' })
+    .getByRole('button', { name: 'Notifications' })
+    .click();
+  const tray = page.getByRole('dialog', { name: 'Notifications' });
+  await expect(tray).toBeVisible();
+  await waitForMotion(page);
+  await expect(tray.getByText('Your application is complete.')).toBeVisible();
+
+  await tray.getByRole('button', { name: 'Notification options' }).click();
+  await page.getByRole('menuitem', { name: 'Show unread' }).click();
+  await expect(tray.getByText('Your application is complete.')).toHaveCount(0);
+  await expect(tray.getByText('Your application is now in progress.')).toBeVisible();
+
+  // Resize 639 -> 640 while NotificationTray sheet is open: sheet stays open and keeps filter state.
+  await page.setViewportSize({ width: 640, height: 844 });
+  await expect(tray).toBeVisible();
+  await expect(tray.getByText('Your application is complete.')).toHaveCount(0);
+  await expect(tray.getByText('Your application is now in progress.')).toBeVisible();
+
+  // Resize back 640 -> 639 while still open: sheet stays open and keeps filter state.
+  await page.setViewportSize({ width: 639, height: 844 });
+  await expect(tray).toBeVisible();
+  await expect(tray.getByText('Your application is complete.')).toHaveCount(0);
+
+  await tray.getByRole('button', { name: 'Close notifications' }).click();
+  await expect(tray).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // 2. Open NotificationTray from the desktop bar at 640px and shrink to 639px while open.
+  await page.setViewportSize({ width: 640, height: 844 });
+  await header.getByRole('button', { name: /Notifications/ }).click();
+  await expect(tray).toBeVisible();
+  await waitForMotion(page);
+  await expect(tray.getByText('Your application is complete.')).toHaveCount(0);
+
+  await page.setViewportSize({ width: 639, height: 844 });
+  await expect(tray).toBeVisible();
+  await tray.getByRole('button', { name: 'Close notifications' }).click();
+  await expect(tray).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // 3. Switch account inside AccountPanel at 640px and verify state survives 640 <-> 639 transitions.
+  await page.setViewportSize({ width: 640, height: 844 });
+  await header.getByRole('button', { name: 'Account' }).click();
+  const accountDialog = page.getByRole('dialog', { name: 'Your account' });
+  await expect(accountDialog).toBeVisible();
+  await waitForMotion(page);
+  await accountDialog.getByRole('button', { name: /Ali Hassan/ }).click();
+  await expect(accountDialog).toHaveCount(0);
+
+  // Reopen AccountPanel popover at 640px and shrink to 639px while open.
+  await header.getByRole('button', { name: 'Account' }).click();
+  await expect(accountDialog).toBeVisible();
+  await waitForMotion(page);
+  await page.setViewportSize({ width: 639, height: 844 });
+  await expect(accountDialog).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Account' })).toHaveCount(0);
+
+  // Open mobile menu at 639px: switched account state ("Ali Hassan") is preserved.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const accountMobileButton = page
+    .getByRole('dialog', { name: 'Site menu' })
+    .getByRole('button', { name: 'Account' });
+  await expect(accountMobileButton).toContainText('Ali Hassan');
+
+  // Open AccountPanel sheet at 639px and widen to 640px while open.
+  await accountMobileButton.click();
+  await expect(accountDialog).toBeVisible();
+  await waitForMotion(page);
+  await page.setViewportSize({ width: 640, height: 844 });
+  await expect(accountDialog).toHaveCount(0);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Account' })).toHaveCount(1);
+
+  // Reopen at 640px: switched account ("Ali Hassan") is still active.
+  await header.getByRole('button', { name: 'Account' }).click();
+  await expect(accountDialog).toBeVisible();
+  await expect(accountDialog.getByText('Ali Hassan')).toBeVisible();
+});
+
+test('ordinary actions in barActions and mobileMenuLeading auto-close while popup triggers keep the menu open', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+
+  // Ordinary button in barActions closes menu via click and restores focus.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Quick action' }).click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('quick-action-count')).toHaveText('1');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // Ordinary button in barActions closes menu via keyboard Enter.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await menu.getByRole('button', { name: 'Quick action' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('quick-action-count')).toHaveText('2');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // Ordinary button in mobileMenuLeading closes menu and restores focus.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await menu.getByRole('button', { name: 'Leading action' }).click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId('leading-action-count')).toHaveText('1');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  // Ordinary link in mobileMenuLeading closes menu.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await menu.getByRole('link', { name: 'Leading link' }).click();
+  await expect(menu).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  // Non-sheet popup triggers keep the menu open, including buttons inside their portaled popover.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await menu.getByRole('button', { name: 'Leading popup' }).click();
+  await expect(menu).toBeVisible();
+
+  await menu.getByRole('button', { name: 'Help popover' }).click();
+  const helpDialog = page.getByRole('dialog', { name: 'Help dialog' });
+  await expect(helpDialog).toBeVisible();
+  await expect(menu).toBeVisible();
+  await helpDialog.getByRole('button', { name: 'Popover inner button' }).click();
+  await expect(page.getByTestId('popover-action-count')).toHaveText('1');
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(helpDialog).toHaveCount(0);
+  await expect(menu).toBeVisible();
+
+  // At 768px, barActions are in the header bar and clicking them does not close the mobile menu.
+  await page.setViewportSize({ width: 768, height: 844 });
+  await expect(menu).toBeVisible();
+  await page.locator('[data-header-surface]').getByRole('button', { name: 'Quick action' }).click();
+  await expect(page.getByTestId('quick-action-count')).toHaveText('3');
+  await expect(menu).toBeVisible();
+});
+
+test('an unrelated sheet outside SiteHeader does not dismiss the mobile menu or hijack focus', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/header-handoff');
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  const homeLink = menu.getByRole('link', { name: 'Home' });
+  await homeLink.focus();
+  await expect(homeLink).toBeFocused();
+
+  // Open an unrelated Sheet rendered in <main>, outside SiteHeader.
+  await page.evaluate(() => {
+    window.dispatchEvent(new CustomEvent('fixture:external-sheet', { detail: true }));
+  });
+
+  const externalSheet = page.getByRole('dialog', { name: 'External sheet' });
+  await expect(externalSheet).toBeVisible();
+  await waitForMotion(page);
+  // Wait past SHEET_MENU_YIELD_MS to verify SiteHeader never yields or unmounts its menu.
+  await page.waitForTimeout(420);
+  await expect(page.locator('#mobile-nav-menu')).toHaveCount(1);
+  await expect(page.locator('#mobile-nav-menu')).toHaveAttribute('role', 'dialog');
+  await expect(page.locator('#mobile-nav-menu')).not.toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('[aria-controls="mobile-nav-menu"]')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+
+  // Closing the unrelated sheet keeps the mobile menu open and does not redirect focus to Open menu.
+  await externalSheet.getByRole('button', { name: 'Close external sheet' }).click();
+  await expect(externalSheet).toHaveCount(0);
+  await expect(menu).toBeVisible();
+  await expect(homeLink).toBeFocused();
+  await expect(page.locator('[aria-controls="mobile-nav-menu"]')).not.toBeFocused();
 });
