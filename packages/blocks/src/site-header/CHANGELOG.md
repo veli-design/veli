@@ -1,3 +1,66 @@
+## 0.19.0
+
+### Changed
+
+- Require Veli React ^0.21.0 and record the exact 0.21.0 candidate baseline. The copied-source rendering API and token baseline are unchanged; previous block archives retain their existing requirements.
+
+## 0.18.0
+
+### Added
+
+- Add an optional `search` prop (`SiteHeaderSearchConfig`) that renders a header search trigger button and morphs it along a GPU-composited quadratic-Bézier arc into the gov.mv Figma search dialog (`696×76` pill with `border-primary-emphasis` stroke, `20px` search icon, `type-body-lg-regular` input, and trailing primary-subtle submit arrow button over a dimmed `2px`-blurred backdrop) with a separate `24px`-radius suggestions card (`suggestions` with matched-text emphasis and arrow-key navigation, or custom `renderResults`), optional controlled `open`/`query` state, instant `Cmd/Ctrl+K` & Escape keyboard handling, focus trap & restoration, RTL support, and reduced-motion fades.
+- Report `searchOpen` and `searchRendered` in `onOverlayChange` and close the search dialog from `SiteHeaderHandle.closeOverlays()` and when opening the app switcher or mobile menu.
+
+- Place the built-in search action in the mobile menu below 640px. Opening it closes the menu and uses the fallback fade; closing restores focus to the menu button.
+
+## 0.17.1
+
+### Fixed
+
+- Show a focus ring on app switcher tiles when focus arrives by Tab, for example from the Filter button. Arrow-key navigation and hover keep the ring-less highlight.
+
+## 0.17.0
+
+### Added
+
+- Add `mobileActions` for actions inside the mobile menu below 640px. A function receives `{ closeMenu }`. Pass `null` to show no actions in the menu.
+- Add `barActions` for compact controls that stay in the header bar at every width, such as signed-in notification and account triggers.
+
+### Changed
+
+- Show `actions` in the header bar from the `sm` breakpoint (640px) up.
+- Below 640px, do not render `actions` in the header bar. Render them in the mobile menu while it is open, unless `mobileActions` is set.
+- Do not render mobile-menu actions from 640px up, so an open menu does not repeat the bar actions between 640px and 1120px. Each action mounts once.
+
+### Fixed
+
+- Close the mobile menu when a static `actions` or `mobileActions` button or link is activated. The menu stays open for disabled controls, pending controls, and popup triggers. A `mobileActions` function closes the menu only when it calls `closeMenu`.
+- Return focus to the menu button when a mobile-menu action closes the menu, so keyboard users keep their place. Focus stays where an action moves it, such as a dialog.
+- Keep `layoutSpacerHeight` at the full header height when the mobile menu opens at the top of the page. Page content stays in place.
+- Unmount the mobile menu's copy of `actions` as the menu closes when the viewport reaches 640px. Resizing during the close animation no longer shows two copies of an action, so consumer effects and IDs keep a single instance.
+
+## 0.16.0
+
+### Added
+
+- Match app switcher search to the active UI language through host-supplied `searchNames` on each tile. Dhivehi mode searches only the Dhivehi entry and does not fall back to the English `name` when that entry is missing. Intentionally Latin labels shown in Dhivehi (for example `Gov.mv`) remain searchable when listed under the `dv` entry.
+- Force Thaana phonetic input while the switcher is in Dhivehi mode, including type-to-search from the dialog surface. Paste still accepts Latin text so intentionally Latin labels can be entered without remapping. Thaana input goes through the browser's editing pipeline, so the caret and native undo history keep working, including when a replacement leaves the value unchanged.
+
+### Changed
+
+- Forward `language` from `SiteHeader` into the app switcher so changing language while the panel is open immediately updates matching rules and keyboard translation.
+- Dhivehi result counts put digits before the noun (`13 ނަތީޖާ`, `1 އެޕް އަދި 14 ސައިޓް`). Host `searchSummary` labels must follow this order.
+
+### Migration
+
+- Hosts that show tiles in Dhivehi must add `searchNames.dv` to every app and site that should be discoverable in Dhivehi. A tile without a `dv` entry no longer matches its English name in Dhivehi mode.
+
+## 0.15.0
+
+### Added
+
+- Add a "Skip to main content" link as the first tab stop, before the official-website banner. It is visible only while focused, sits at the inline start edge in LTR and RTL, and is removed from the tab order while the app switcher or mobile menu is open. Pass `labels.skipToMain` and, for a custom target, `skipToMainHref` (default `#main-content`). A standalone host gives its `main` `id="main-content"` and `tabIndex={-1}`.
+
 ## 0.14.1
 
 ### Fixed

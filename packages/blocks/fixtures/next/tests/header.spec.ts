@@ -32,6 +32,70 @@ test('app switcher opens, filters, closes with Escape, and returns focus', async
   expect(errors).toEqual([]);
 });
 
+test('mobile menu moves search and sign in out of the header bar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+
+  const header = page.locator('[data-header-surface]');
+  await expect(header.getByRole('button', { name: 'Search' })).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Sign In' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  const search = menu.getByRole('button', { name: 'Search' });
+  const signIn = menu.getByRole('button', { name: 'Sign In' });
+  await expect(search).toBeVisible();
+  await expect(signIn).toBeVisible();
+
+  await search.click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: 'Sign In' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+});
+
+test('long ministry title stays within three lines on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Long ministry' }).click();
+
+  const title = page.getByText('Ministry of Education, Higher Education and Skills Development', {
+    exact: true,
+  });
+  await expect(title).toBeVisible();
+  const withinThreeLines = await title.evaluate((el) => {
+    const lineHeight = Number.parseFloat(getComputedStyle(el).lineHeight);
+    const height = el.getBoundingClientRect().height;
+    return Number.isFinite(lineHeight) && height <= lineHeight * 3 + 1;
+  });
+  expect(withinThreeLines).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+
+test('tablet header keeps search and sign in in the bar without a menu duplicate', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 800 });
+  await page.goto('/');
+
+  const header = page.locator('[data-header-surface]');
+  await expect(header.getByRole('button', { name: 'Search' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Sign In' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Search' })).toHaveCount(0);
+  await expect(menu.getByRole('button', { name: 'Sign In' })).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Search' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Sign In' })).toBeVisible();
+});
+
 test('mobile menu opens and closes', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');
@@ -39,6 +103,119 @@ test('mobile menu opens and closes', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Site menu' })).toBeVisible();
   await page.getByRole('button', { name: 'Close menu' }).click();
   await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+});
+
+test('fallback actions close the mobile menu and restore page scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Fallback actions' }).click();
+
+  const overflowAtRest = await page.evaluate(() => document.body.style.overflow);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Search' })).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Sign In' })).toBeVisible();
+
+  await menu.getByRole('button', { name: 'Sign In' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  expect(overflowAtRest).not.toBe('hidden');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const reopened = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(reopened).toBeVisible();
+  await reopened.getByRole('button', { name: 'Search' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe(overflowAtRest);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+});
+
+test('keyboard activation of a mobile action returns focus to the menu button', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await menu.getByRole('button', { name: 'Sign In' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Open menu' })).not.toBeFocused();
+});
+
+test('resizing to the bar breakpoint during menu exit never mounts a second action', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toBeVisible();
+
+  // Track the highest number of "Sign In" buttons in the DOM from here on.
+  await page.evaluate(() => {
+    const countSignIn = () =>
+      Array.from(document.querySelectorAll('button')).filter(
+        (button) => button.textContent?.trim() === 'Sign In',
+      ).length;
+    const state = { max: countSignIn() };
+    (window as unknown as { __signInMax: typeof state }).__signInMax = state;
+    new MutationObserver(() => {
+      state.max = Math.max(state.max, countSignIn());
+    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+  });
+
+  // Close, then widen before the 220ms exit animation finishes.
+  await page.getByRole('button', { name: 'Close menu' }).click();
+  await page.setViewportSize({ width: 640, height: 800 });
+
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  await expect(
+    page.locator('[data-header-surface]').getByRole('button', { name: 'Sign In' }),
+  ).toHaveCount(1);
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { __signInMax: { max: number } }).__signInMax.max),
+    )
+    .toBe(1);
+});
+
+test('each mobile header action mounts once across breakpoints', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Fallback actions' }).click();
+
+  const signIn = page.getByRole('button', { name: 'Sign In', includeHidden: true });
+  await expect(signIn).toHaveCount(0);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(signIn).toHaveCount(1);
+
+  await page.setViewportSize({ width: 768, height: 800 });
+  await expect(signIn).toHaveCount(1);
+  await expect(
+    page.locator('[data-header-surface]').getByRole('button', { name: 'Sign In' }),
+  ).toHaveCount(1);
+});
+
+test('opening the mobile menu at the top of the page does not move main', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const main = page.locator('main');
+  const topAtRest = await main.evaluate((element) => element.getBoundingClientRect().top);
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toBeVisible();
+  expect(await main.evaluate((element) => element.getBoundingClientRect().top)).toBe(topAtRest);
+
+  await page.getByRole('button', { name: 'Close menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Site menu' })).toHaveCount(0);
+  expect(await main.evaluate((element) => element.getBoundingClientRect().top)).toBe(topAtRest);
 });
 
 test('floating header hides on scroll down and returns on scroll up', async ({ page }) => {
@@ -62,15 +239,16 @@ test('banner language switch toggles to the target language', async ({ page }) =
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
 
-  const languageSwitch = page.getByRole('button', { name: 'Change language' });
-  await expect(languageSwitch).toHaveText('ދިވެހި');
-  await languageSwitch.click();
+  const enSwitch = page.getByRole('button', { name: 'Change language' });
+  await expect(enSwitch).toHaveText('ދިވެހި');
+  await enSwitch.click();
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
-  await expect(languageSwitch).toHaveText('English');
 
-  await languageSwitch.click();
+  const dvSwitch = page.getByRole('button', { name: 'ބަސް ބަދަލުކުރައްވާ' });
+  await expect(dvSwitch).toHaveText('English');
+  await dvSwitch.click();
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'ltr');
-  await expect(languageSwitch).toHaveText('ދިވެހި');
+  await expect(page.getByRole('button', { name: 'Change language' })).toHaveText('ދިވެހި');
 });
 
 test('RTL layout does not overflow and passes axe', async ({ page }) => {
@@ -229,6 +407,37 @@ test('app switcher Filter arrow opens the menu and type-to-search reaches Search
   await page.keyboard.type('m');
   await expect(search).toBeFocused();
   await expect(search).toHaveValue('m');
+});
+
+test('app switcher tiles show a focus ring after Tab but not for arrows or hover', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open app switcher' }).click();
+
+  const filter = page.getByRole('button', { name: 'Filter' });
+  const focusedTile = page.locator('[role="option"]:focus');
+
+  await filter.focus();
+  await page.keyboard.press('Tab');
+  await expect(focusedTile).toBeVisible();
+  await expect(focusedTile).not.toHaveCSS('box-shadow', 'none');
+
+  await page.keyboard.press('ArrowRight');
+  await expect(focusedTile).toBeVisible();
+  await expect(focusedTile).toHaveCSS('box-shadow', 'none');
+
+  await filter.focus();
+  await page.keyboard.press('Tab');
+  await expect(focusedTile).not.toHaveCSS('box-shadow', 'none');
+
+  // Moving the cursor over non-tile space must not hide the ring from keyboard focus.
+  await page.getByRole('heading', { name: 'Browse government apps and sites' }).hover();
+  await expect(focusedTile).not.toHaveCSS('box-shadow', 'none');
+
+  await focusedTile.hover();
+  await expect(focusedTile).toHaveCSS('box-shadow', 'none');
 });
 
 test('app switcher keeps You are here on the current grid tile', async ({ page }) => {
@@ -390,4 +599,144 @@ test('reduced motion still opens the app switcher', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Browse government apps and sites' }),
   ).toBeVisible();
+});
+
+async function pasteSearchQuery(
+  page: import('@playwright/test').Page,
+  search: import('@playwright/test').Locator,
+  text: string,
+) {
+  await search.focus();
+  await search.evaluate((el: HTMLInputElement) => {
+    el.select();
+  });
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(async (value) => {
+    await navigator.clipboard.writeText(value);
+  }, text);
+  await page.keyboard.press('ControlOrMeta+v');
+}
+
+test('Dhivehi mode forces Thaana search and never falls back to English names', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Fixture language' }).click();
+  await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
+
+  await page.getByRole('button', { name: 'އެޕް މެނޫ ހުޅުއްވާ' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ' }),
+  ).toBeVisible();
+
+  const search = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+
+  await page.keyboard.type('lokar');
+  await expect(search).toHaveValue('ލޮކަރ');
+  await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toBeVisible();
+  await expect(page.getByRole('option', { name: 'ހުށަހެޅުންތައް' })).toHaveCount(0);
+
+  // Replacing a selected character with the identical mapped character keeps the value,
+  // moves the caret after it, and leaves the next keystroke in native undo history. Select
+  // the trailing standalone ރ: Thaana vowel marks join the preceding letter into one
+  // grapheme, so selecting the first letter would natively replace "ލޮ" as a unit.
+  await search.evaluate((el: HTMLInputElement) => el.setSelectionRange(4, 5));
+  await page.keyboard.type('r');
+  await expect(search).toHaveValue('ލޮކަރ');
+  await page.keyboard.type('r');
+  await expect(search).toHaveValue('ލޮކަރރ');
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(search).toHaveValue('ލޮކަރ');
+  // Dhivehi counts put digits before the noun: "1 ނަތީޖާ", not "ނަތީޖާ 1".
+  await expect(page.getByText(/^1 ނަތީޖާ/).first()).toBeVisible();
+  await expect(page.getByText(/1 އެޕް/).first()).toBeVisible();
+
+  await search.fill('ލޮ');
+  await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toBeVisible();
+
+  await pasteSearchQuery(page, search, 'Locker');
+  await expect(search).toHaveValue('Locker');
+  await expect(page.getByRole('option')).toHaveCount(0);
+  await expect(
+    page.getByText('“Locker” އާ ގުޅޭ އެޕެއް ނުވަތަ ސައިޓެއް ނުފެނުނު', { exact: true }),
+  ).toBeVisible();
+
+  await pasteSearchQuery(page, search, 'Wallet');
+  await expect(search).toHaveValue('Wallet');
+  await expect(page.getByRole('option')).toHaveCount(0);
+
+  await pasteSearchQuery(page, search, 'Gov.mv');
+  await expect(search).toHaveValue('Gov.mv');
+  await expect(page.getByRole('option', { name: /Gov\.mv/ })).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('language switch while open changes matching and Thaana translation immediately', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open app switcher' }).click();
+
+  const searchEn = page.getByRole('searchbox', { name: 'Search apps and sites' }).first();
+  await searchEn.fill('Locker');
+  await expect(page.getByRole('option', { name: 'Locker' })).toBeVisible();
+
+  // Native click is intercepted by the modal overlay, so dispatch it from the page.
+  await page.getByRole('button', { name: 'Fixture language' }).evaluate((el: HTMLButtonElement) => {
+    el.click();
+  });
+  await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
+  await expect(
+    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ' }),
+  ).toBeVisible();
+
+  await expect(page.getByRole('option', { name: 'Locker' })).toHaveCount(0);
+  await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toHaveCount(0);
+
+  const searchDv = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+  await searchDv.fill('');
+  await searchDv.focus();
+  await page.keyboard.type('lok');
+  await expect(searchDv).toHaveValue('ލޮކ');
+  await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Fixture language' }).evaluate((el: HTMLButtonElement) => {
+    el.click();
+  });
+  await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'ltr');
+  const searchBack = page.getByRole('searchbox', { name: 'Search apps and sites' }).first();
+  await searchBack.fill('');
+  await searchBack.focus();
+  await page.keyboard.type('Lock');
+  await expect(searchBack).toHaveValue('Lock');
+  await expect(page.getByRole('option', { name: 'Locker' })).toBeVisible();
+});
+
+test('Dhivehi type-to-search from the dialog surface remaps to Thaana', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Fixture language' }).click();
+  await page.getByRole('button', { name: 'އެޕް މެނޫ ހުޅުއްވާ' }).click();
+
+  const search = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+  await page.keyboard.type('lokar');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('ލޮކަރ');
+  await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toBeVisible();
+});
+
+test('skip link is the first tab stop and focuses the standalone main landmark', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#main-content')).toBeFocused();
 });

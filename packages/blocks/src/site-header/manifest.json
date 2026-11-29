@@ -1,22 +1,26 @@
 {
   "id": "site-header",
   "title": "Site header",
-  "version": "0.14.1",
+  "version": "0.19.0",
   "status": "experimental",
-  "description": "Scroll-aware site header with official banner, language and theme controls, mobile menu, and an embedded app switcher.",
+  "description": "Scroll-aware site header with official banner, language and theme controls, mobile menu, morphing search dialog, and an embedded app switcher.",
   "files": [
     "site-header.tsx",
     "app-switcher.tsx",
     "app-switcher-tiles.tsx",
+    "app-switcher-search.ts",
     "official-banner.tsx",
     "header-controls.tsx",
     "mobile-nav.tsx",
+    "search-dialog.tsx",
+    "search-tray.ts",
     "use-header-scroll.ts",
+    "use-min-width-match.ts",
     "use-switcher-scroll.ts",
     "motion.ts"
   ],
   "dependencies": {
-    "@veli-design/react": "^0.20.0",
+    "@veli-design/react": "^0.21.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-aria-components": "^1.22.0",
@@ -28,7 +32,7 @@
     "tailwindcss": "^4.3.2"
   },
   "testedDependencies": {
-    "@veli-design/react": "0.20.2",
+    "@veli-design/react": "0.21.0",
     "@veli-design/tokens": "0.11.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",

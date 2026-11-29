@@ -63,6 +63,18 @@ export type SiteHeaderSwitcherItem = {
    * of the title, description, and sections layout.
    */
   infoParagraphs?: SiteHeaderSwitcherInfoParagraph[];
+  /**
+   * Host-supplied search text keyed by language id (`en`, `dv`, or a BCP-47 tag
+   * such as `dv-MV`). When present, search uses only the active language's entry
+   * and never falls back to another language or to `name`. Omit the active
+   * language (or pass an empty string / empty list) when that language has no
+   * searchable label — in Dhivehi mode the item then matches nothing instead of
+   * silently matching its English name. Intentionally Latin labels shown in
+   * Dhivehi (for example `Gov.mv`) belong under the `dv` entry. When the map is
+   * omitted entirely, English mode still matches `name`; Dhivehi mode matches
+   * nothing.
+   */
+  searchNames?: Partial<Record<string, string | readonly string[]>>;
 };
 
 function SignInBadge() {
@@ -280,8 +292,13 @@ export function SwitcherItemContent({
   );
 }
 
+// Ring only when focus arrived by Tab (AppSwitcher sets data-focus-source on the panel).
+// Arrow keys and hover keep the ring-less highlight.
+const tabFocusRingClassName =
+  'group-data-[focus-source=tab]/switcher:data-[focus-visible]:ring-2 group-data-[focus-source=tab]/switcher:data-[focus-visible]:ring-border-focus group-data-[focus-source=tab]/switcher:data-[focus-visible]:ring-inset';
+
 export function switcherItemClassName(highlighted: boolean) {
-  return `flex w-full xl:w-[165px] cursor-pointer flex-col items-center gap-1.5 rounded-[28px] p-3 text-center outline-none no-underline transition-colors duration-150 ease-[var(--veli-header-ease-drawer,cubic-bezier(0.32,0.72,0,1))] ${
+  return `flex w-full xl:w-[165px] cursor-pointer flex-col items-center gap-1.5 rounded-[28px] p-3 text-center outline-none no-underline transition-colors duration-150 ease-[var(--veli-header-ease-drawer,cubic-bezier(0.32,0.72,0,1))] ${tabFocusRingClassName} ${
     highlighted ? 'bg-neutral-alpha-200' : 'bg-transparent'
   }`;
 }

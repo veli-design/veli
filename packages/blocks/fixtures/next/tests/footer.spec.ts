@@ -18,6 +18,10 @@ test('copied footer renders, hydrates, preserves keyboard focus and Next navigat
   const about = footer.getByRole('link', { name: 'About', exact: true });
   await page.getByRole('button', { name: 'Long entity' }).focus();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Long ministry' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Fallback actions' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('textbox', { name: 'Host notes' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(about).toBeFocused();

@@ -9,6 +9,7 @@ import {
   type SiteHeaderLabels,
   type SiteHeaderSwitcherItem,
 } from '@tradenetcorp/veli-blocks/site-header';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { providerSwitcherUpdatedEvent } from '../../.storybook/custom-addons/provider/shared';
 
 const labelsEn: SiteHeaderLabels = {
@@ -61,6 +62,7 @@ const labelsEn: SiteHeaderLabels = {
   menuClose: 'Close menu',
   siteMenu: 'Site menu',
   primaryNav: 'Primary',
+  skipToMain: 'Skip to main content',
 };
 
 /** Dhivehi shell copy aligned with gov.mv `shell/dv.ts`. */
@@ -87,10 +89,10 @@ const labelsDv: SiteHeaderLabels = {
   showingSites: (count) => ({ lead: 'ހުރިހާ ސައިޓެއް: ', countLabel: `${count} ނަތީޖާ` }),
   searchSummary: (query, appCount, siteCount) => {
     const parts: string[] = [];
-    if (appCount > 0) parts.push(`އެޕް ${appCount}`);
-    if (siteCount > 0) parts.push(`ސައިޓް ${siteCount}`);
+    if (appCount > 0) parts.push(`${appCount} އެޕް`);
+    if (siteCount > 0) parts.push(`${siteCount} ސައިޓް`);
     return {
-      countLabel: `ނަތީޖާ ${appCount + siteCount}`,
+      countLabel: `${appCount + siteCount} ނަތީޖާ`,
       rest: ` “${query}” އަށް: ${parts.join(' އަދި ')}`,
     };
   },
@@ -115,6 +117,7 @@ const labelsDv: SiteHeaderLabels = {
   menuClose: 'މެނޫ ބަންދުކުރައްވާ',
   siteMenu: 'ސައިޓް މެނޫ',
   primaryNav: 'މައި',
+  skipToMain: 'މައި ކޮންޓެންޓަށް ދިއުމަށް',
 };
 
 const EMBLEM_SRC = '/blocks/example-organization-emblem.svg';
@@ -128,6 +131,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     current: true,
     iconSrc: '/blocks/example-app-govmv.svg',
     description: 'The official entry point for public services.',
+    searchNames: { en: 'Gov.mv', dv: 'Gov.mv' },
     infoParagraphs: [
       {
         leadIn: 'Gov.mv',
@@ -146,6 +150,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/services',
     iconSrc: '/blocks/example-app-services.svg',
     description: 'Browse and start government services.',
+    searchNames: { en: 'Services', dv: 'ޚިދުމަތްތައް' },
   },
   {
     id: 'applications',
@@ -154,6 +159,10 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/applications',
     iconSrc: '/blocks/example-app-my-applications.svg',
     description: 'Track and continue government service applications.',
+    searchNames: {
+      en: ['My Applications', 'Applications'],
+      dv: 'ހުށަހެޅުންތައް',
+    },
   },
   {
     id: 'locker',
@@ -162,14 +171,17 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/locker',
     iconSrc: '/blocks/example-app-locker.svg',
     description: 'Secure storage for government documents.',
+    searchNames: { en: 'Locker', dv: 'ލޮކަރ' },
   },
   {
+    // English searchNames without dv: Dhivehi search does not fall back to the tile name.
     id: 'wallet',
     name: 'Wallet',
     kind: 'app',
     href: '/wallet',
     iconSrc: '/blocks/example-app-wallet.svg',
     description: 'Payments and government wallet balances.',
+    searchNames: { en: 'Wallet' },
   },
   {
     id: 'inbox',
@@ -178,6 +190,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/inbox',
     iconSrc: '/blocks/example-app-inbox.svg',
     description: 'Messages from government services.',
+    searchNames: { en: 'Inbox', dv: 'އިންބޮކްސް' },
   },
   {
     id: 'gov-account',
@@ -186,6 +199,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/account',
     iconSrc: '/blocks/example-app-gov-account.svg',
     description: 'Manage your government account.',
+    searchNames: { en: 'gov Account', dv: 'gov Account' },
   },
   {
     id: 'corpid',
@@ -194,6 +208,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/corpid',
     iconSrc: '/blocks/example-app-corpid.svg',
     description: 'Corporate identity and authorisations.',
+    searchNames: { en: 'CorpID', dv: 'CorpID' },
   },
   {
     id: 'gov-support',
@@ -202,6 +217,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/support',
     iconSrc: '/blocks/example-app-gov-support.svg',
     description: 'Get help with government services.',
+    searchNames: { en: 'gov Support', dv: 'gov Support' },
   },
   {
     id: 'government-entities',
@@ -210,6 +226,7 @@ const appsEn: SiteHeaderSwitcherItem[] = [
     href: '/entities',
     iconSrc: '/blocks/example-app-government-entities.svg',
     description: 'Find ministries and other entities.',
+    searchNames: { en: 'Government Entities', dv: 'Government Entities' },
   },
 ];
 
@@ -223,6 +240,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     iconSrc: '/blocks/example-app-govmv.svg',
     description:
       'މިއީ އާންމު ޚިދުމަތްތަކަށް ވާސިލުވުމަށާއި ސަރުކާރުގެ ޝާއިއުކުރުންތައް ހޯދުމަށް ބޭނުންކުރާ މައިގަނޑު ދޮރާށެވެ.',
+    searchNames: { en: 'Gov.mv', dv: 'Gov.mv' },
     infoParagraphs: [
       {
         leadIn: 'Gov.mv',
@@ -241,6 +259,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/services',
     iconSrc: '/blocks/example-app-services.svg',
     description: 'ސަރުކާރުގެ ޚިދުމަތްތައް ބަލާލުމާއި ފަށާލުމަށް.',
+    searchNames: { en: 'Services', dv: 'ޚިދުމަތްތައް' },
   },
   {
     id: 'applications',
@@ -250,6 +269,10 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     iconSrc: '/blocks/example-app-my-applications.svg',
     description:
       'ސަރުކާރުގެ ޚިދުމަތްތަކަށް ކުރެވިފައިވާ ހުށަހެޅުންތައް ބަލާލުމާއި ކުރިއަށް ގެންދިއުމަށް.',
+    searchNames: {
+      en: ['My Applications', 'Applications'],
+      dv: 'ހުށަހެޅުންތައް',
+    },
   },
   {
     id: 'locker',
@@ -259,6 +282,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     iconSrc: '/blocks/example-app-locker.svg',
     description:
       'ސަރުކާރުގެ ލިޔެކިޔުންތަކާއި ކްރެޑެންޝިއަލްތައް ރައްކާތެރިކަމާއެކު ރައްކާކުރުމަށް.',
+    searchNames: { en: 'Locker', dv: 'ލޮކަރ' },
   },
   {
     id: 'wallet',
@@ -267,6 +291,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/wallet',
     iconSrc: '/blocks/example-app-wallet.svg',
     description: 'ފައިސާ ދައްކާލުމާއި ވޮލެޓް.',
+    searchNames: { en: 'Wallet' },
   },
   {
     id: 'inbox',
@@ -275,6 +300,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/inbox',
     iconSrc: '/blocks/example-app-inbox.svg',
     description: 'ސަރުކާރުގެ ޚިދުމަތްތަކުން ލިބޭ މެސެޖުތައް.',
+    searchNames: { en: 'Inbox', dv: 'އިންބޮކްސް' },
   },
   {
     id: 'gov-account',
@@ -283,6 +309,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/account',
     iconSrc: '/blocks/example-app-gov-account.svg',
     description: 'އަކައުންޓް ބެލޕްބަލުން.',
+    searchNames: { en: 'gov Account', dv: 'gov Account' },
   },
   {
     id: 'corpid',
@@ -291,6 +318,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/corpid',
     iconSrc: '/blocks/example-app-corpid.svg',
     description: 'ކޯޕަރޭޓް އައިޑީ.',
+    searchNames: { en: 'CorpID', dv: 'CorpID' },
   },
   {
     id: 'gov-support',
@@ -299,6 +327,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/support',
     iconSrc: '/blocks/example-app-gov-support.svg',
     description: 'އެހީތެރިކަން.',
+    searchNames: { en: 'gov Support', dv: 'gov Support' },
   },
   {
     id: 'government-entities',
@@ -307,6 +336,7 @@ const appsDv: SiteHeaderSwitcherItem[] = [
     href: '/entities',
     iconSrc: '/blocks/example-app-government-entities.svg',
     description: 'ވުޒާރާތަކާއި އެހެނިހެން އެންޓިޓީތައް.',
+    searchNames: { en: 'Government Entities', dv: 'Government Entities' },
   },
 ];
 
@@ -396,6 +426,7 @@ const sitesEn: SiteHeaderSwitcherItem[] = ministrySites.map((site) => ({
   href: `/${site.id}`,
   emblemSrc: EMBLEM_SRC,
   description: `Official site for the ${site.en}.`,
+  searchNames: { en: site.en, dv: site.dv },
 }));
 
 const sitesDv: SiteHeaderSwitcherItem[] = ministrySites.map((site) => ({
@@ -405,6 +436,7 @@ const sitesDv: SiteHeaderSwitcherItem[] = ministrySites.map((site) => ({
   href: `/${site.id}`,
   emblemSrc: EMBLEM_SRC,
   description: 'ރަސްމީ ވެބްސައިޓް.',
+  searchNames: { en: site.en, dv: site.dv },
 }));
 
 function GovmvLogo() {
@@ -649,7 +681,11 @@ function DemoFooter({ isDv }: { isDv: boolean }) {
 function DemoPage({ children, isDv }: { children: ReactNode; isDv: boolean }) {
   return (
     <>
-      <main className="bg-surface-base mx-1 mb-2 rounded-3xl lg:mx-2">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="bg-surface-base mx-1 mb-2 scroll-mt-28 rounded-3xl focus:outline-none lg:mx-2"
+      >
         <div className="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 py-8 md:px-8 md:py-12">
           {children}
         </div>
@@ -845,18 +881,28 @@ function CurrentLocationPage({
   );
 }
 
+const LONG_MINISTRY_TITLE = 'Ministry of Education, Higher Education and Skills Development';
+const LONG_MINISTRY_TITLE_DV =
+  'މިނިސްޓްރީ އޮފް އެޑިޔުކޭޝަން، ހަޔަރ އެޑިޔުކޭޝަން އެންޑް ސްކިލްސް ޑިވެލޮޕްމަންޓް';
+const TOURISM_TITLE_DV = 'މިނިސްޓަރ އޮފް ޓޫރިޒަމް އެންޑް ސިވިލް އޭވިއޭޝަން';
+
 function HeaderStory({
   title,
   language = 'en',
   emptySites = false,
   withPageContent = false,
   trackCurrent = false,
+  controlledSearch = false,
+  declineSearchClose = false,
 }: {
   title?: string;
   language?: string;
   emptySites?: boolean;
   withPageContent?: boolean;
   trackCurrent?: boolean;
+  controlledSearch?: boolean;
+  /** Controlled host that ignores `onOpenChange(false)`, so `open` stays true. */
+  declineSearchClose?: boolean;
 }) {
   const { colorScheme } = useVeliColorScheme();
   const { language: providerLanguage } = useVeliLanguage();
@@ -868,6 +914,7 @@ function HeaderStory({
   }, [language]);
 
   const [pathname, setPathname] = useState('/');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const lang = providerLanguage;
   const isDv = lang === 'dv';
@@ -886,12 +933,33 @@ function HeaderStory({
   const navAbout = isDv ? 'އަޅުގަނޑުމެންނާ ބެހޭ' : 'About';
   const navContact = isDv ? 'ގުޅުއްވުމަށް' : 'Contact';
   const signIn = isDv ? 'ސައިންއިން' : 'Sign In';
+  const searchLabel = isDv ? 'ހޯއްދަވާ' : 'Search';
+  const searchPlaceholder = isDv ? 'ގަވް.އެމްވީ ހޯއްދަވާ' : 'Search gov.mv';
+  const searchSuggestionsLabel = isDv ? 'ލަފާދޭ ޚިދުމަތްތައް' : 'Suggestions';
+  const serviceSuggestionsEn = [
+    'Foundation System Approval',
+    'Important Material Quality Approval',
+    'Mortgage Approval',
+    'Produced Material Quality Approval',
+    'Sublease Approval',
+    'Coastal Modification Approval',
+    'Electric Cable Approval',
+  ].map((label, index) => ({ id: `service-${index}`, label }));
+  const searchableSuggestions = [
+    ...(isDv ? [] : serviceSuggestionsEn),
+    ...[...apps, ...(emptySites ? [] : sites)].map((item) => ({
+      id: item.id,
+      label: item.name,
+    })),
+  ];
   const scrollHint = isDv
     ? 'ފްލޯޓިންގ ހެޑަރ ބޭނުންކުރުމަށް ސްކްރޯލް ކުރައްވާ.'
     : 'Scroll to exercise the floating header.';
   const staticTitle = title
     ? isDv
-      ? 'މިނިސްޓަރ އޮފް ޓޫރިޒަމް އެންޑް ސިވިލް އޭވިއޭޝަން'
+      ? title === LONG_MINISTRY_TITLE
+        ? LONG_MINISTRY_TITLE_DV
+        : TOURISM_TITLE_DV
       : title
     : undefined;
   // Navigation stories follow the selected tile. Static stories (Ministry) keep their title.
@@ -956,11 +1024,47 @@ function HeaderStory({
             : undefined
         }
         flagSrc="/blocks/maldives-flag.svg"
+        search={{
+          label: searchLabel,
+          placeholder: searchPlaceholder,
+          suggestionsLabel: searchSuggestionsLabel,
+          ...(controlledSearch
+            ? {
+                open: searchOpen,
+                onOpenChange: (next: boolean) => {
+                  if (!next && declineSearchClose) return;
+                  setSearchOpen(next);
+                },
+              }
+            : {}),
+          suggestions: (query) => {
+            const trimmed = query.trim().toLowerCase();
+            if (!trimmed) return [];
+            return searchableSuggestions
+              .filter((item) => item.label.toLowerCase().includes(trimmed))
+              .slice(0, 7);
+          },
+        }}
         actions={
-          <Button intent="accent" appearance="fill" size="md">
-            {signIn}
-          </Button>
+          <>
+            <Button intent="accent" appearance="fill" size="md">
+              {signIn}
+            </Button>
+          </>
         }
+        mobileActions={({ closeMenu }) => (
+          <>
+            <Button
+              intent="accent"
+              appearance="fill"
+              size="md"
+              className="w-full"
+              onPress={closeMenu}
+            >
+              {signIn}
+            </Button>
+          </>
+        )}
       />
       {trackCurrent ? (
         <CurrentLocationPage
@@ -972,7 +1076,7 @@ function HeaderStory({
       ) : withPageContent ? (
         <ServicesHomePage isDv={isDv} />
       ) : (
-        <main className="px-4 py-8">
+        <main id="main-content" tabIndex={-1} className="px-4 py-8 focus:outline-none">
           <p className="type-body-md-regular text-text-base">{scrollHint}</p>
           <div className="h-[80vh]" />
         </main>
@@ -994,6 +1098,9 @@ export const Default: Story = {};
 export const Ministry: Story = {
   args: { title: 'Minister of Tourism and Civil Aviation' },
 };
+export const LongMinistry: Story = {
+  args: { title: LONG_MINISTRY_TITLE },
+};
 export const EmptySites: Story = { args: { emptySites: true } };
 
 /** Banner, header, and a services page. Open the logo to judge the switcher over page chrome. */
@@ -1009,3 +1116,129 @@ export const WithPageContent: Story = {
 export const SwitchingSites: Story = {
   args: { trackCurrent: true },
 };
+
+/** The host owns `search.open` and answers `onOpenChange`, so the header never opens search on its own. */
+export const ControlledSearch: Story = {
+  args: { controlledSearch: true },
+  play: async ({ canvasElement }) => {
+    const trigger = getSearchTrigger(canvasElement);
+    const skipLink = within(canvasElement).getByText('Skip to main content');
+    await expect(skipLink).not.toHaveAttribute('inert');
+    await userEvent.click(trigger);
+    const input = await within(document.body).findByRole('searchbox');
+    await waitFor(() => expect(input).toHaveFocus());
+    // The skip link is out of the tab order while search is open.
+    await expect(skipLink).toHaveAttribute('inert');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(within(document.body).queryByRole('searchbox')).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await expect(skipLink).not.toHaveAttribute('inert');
+  },
+};
+
+/**
+ * Regression: `open` stays authoritative for closing. A host that ignores `onOpenChange(false)` keeps
+ * the dialog open when the user presses Escape, with focus still in the search field.
+ */
+export const ControlledSearchDeclinesClose: Story = {
+  args: { controlledSearch: true, declineSearchClose: true },
+  play: async ({ canvasElement }) => {
+    const trigger = getSearchTrigger(canvasElement);
+    await userEvent.click(trigger);
+    const input = await within(document.body).findByRole('searchbox');
+    await waitFor(() => expect(input).toHaveFocus());
+    await userEvent.keyboard('{Escape}');
+    // Longer than the close morph and its fallback timer, so a local close would have finished.
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await expect(within(document.body).getByRole('searchbox')).toBeVisible();
+    await expect(input).toHaveFocus();
+    await expect(within(canvasElement).getByText('Skip to main content')).toHaveAttribute('inert');
+
+    // Clicking the backdrop is another close request the host declines: focus stays in the field.
+    const backdrop = document.querySelector<HTMLElement>('[data-header-search-backdrop]');
+    if (!backdrop) throw new Error('Expected the search backdrop');
+    await userEvent.click(backdrop);
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await expect(within(document.body).getByRole('searchbox')).toBeVisible();
+    await expect(input).toHaveFocus();
+  },
+};
+
+/**
+ * Regression: Tab moves from the search field through the submit button to the results, and arrow
+ * keys move between results. Escape from a result returns focus to the trigger.
+ */
+export const SearchTabReachesResults: Story = {
+  play: async ({ canvasElement }) => {
+    const body = within(document.body);
+    const trigger = getSearchTrigger(canvasElement);
+    await userEvent.click(trigger);
+    const input = await body.findByRole('searchbox');
+    await userEvent.type(input, 'approval');
+    const options = await body.findAllByRole('option');
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(options[0]).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(options[1]).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+    await expect(input).toHaveFocus();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(options[0]).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+/**
+ * Regression: on a short viewport the keyboard-highlighted suggestion stays visible in the tray, the
+ * tray stays inside the viewport, and Escape returns focus to the trigger.
+ */
+export const SearchKeyboardShortViewport: Story = {
+  parameters: {
+    viewport: {
+      options: {
+        shortLandscape: {
+          name: 'Short landscape 667x320',
+          styles: { width: '667px', height: '320px' },
+          type: 'mobile',
+        },
+      },
+      defaultViewport: 'shortLandscape',
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(document.body);
+    const trigger = getSearchTrigger(canvasElement);
+    await userEvent.click(trigger);
+    const input = await body.findByRole('searchbox');
+    await userEvent.type(input, 'approval');
+    for (let step = 0; step < 7; step += 1) {
+      await userEvent.keyboard('{ArrowDown}');
+    }
+
+    const option = await body.findByRole('option', { selected: true });
+    await expect(input).toHaveAttribute('aria-activedescendant', option.id);
+
+    const scroller = option.closest<HTMLElement>('.overflow-y-auto');
+    if (!scroller) throw new Error('Expected the suggestions to scroll inside the tray');
+    const optionRect = option.getBoundingClientRect();
+    const scrollerRect = scroller.getBoundingClientRect();
+    expect(optionRect.top).toBeGreaterThanOrEqual(scrollerRect.top - 1);
+    expect(optionRect.bottom).toBeLessThanOrEqual(scrollerRect.bottom + 1);
+
+    const tray = document.querySelector<HTMLElement>('[data-header-search-tray]');
+    if (!tray) throw new Error('Expected the suggestions tray to be open');
+    expect(tray.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
+
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+function getSearchTrigger(canvasElement: HTMLElement): HTMLElement {
+  const trigger = canvasElement.querySelector<HTMLElement>('[data-header-search-trigger-button]');
+  if (!trigger) throw new Error('Expected the header search trigger');
+  return trigger;
+}
