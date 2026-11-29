@@ -394,11 +394,15 @@ export function blocksCatalog(provenance = getProvenance()) {
   };
 }
 
+/** @type {Record<string, string>} */
+const sourceLanguages = { css: 'css', json: 'json', svg: 'xml', ts: 'ts', tsx: 'tsx' };
+
 /** @param {BundledFile} file @returns {string} */
 export function blockSourceMarkdown({ path, bytes }) {
+  const language = sourceLanguages[posix.extname(path).slice(1)] ?? 'text';
   const body =
     isUtf8(bytes) && !bytes.includes(0)
-      ? `\`\`\`text\n${bytes.toString('utf8').trimEnd()}\n\`\`\``
+      ? `\`\`\`${language}\n${bytes.toString('utf8').trimEnd()}\n\`\`\``
       : 'Binary file included in the source download.';
   return `### ${path}\n\n${body}`;
 }
