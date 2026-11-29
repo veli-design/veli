@@ -26,7 +26,7 @@
   ],
   "supportedInteractions": [
     "Open from trigger hover or keyboard focus.",
-    "Close after trigger interaction ends.",
+    "Close as soon as the pointer leaves. closeDelay defaults to 0; pass closeDelay to keep a wait.",
     "Control open state and timing.",
     "Flip or position around the trigger."
   ],

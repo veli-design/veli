@@ -38,6 +38,10 @@ export function TooltipTypeExpectations() {
       <Tooltip size="lg" tone="primary">
         Primary help
       </Tooltip>
+      <Tooltip style={{ color: 'red' }}>Styled help</Tooltip>
+      <Tooltip style={({ placement }) => (placement === 'top' ? { marginTop: 2 } : undefined)}>
+        Styled help
+      </Tooltip>
       {/* @ts-expect-error Small tooltips have no tone variants */}
       <Tooltip size="sm" tone="primary">
         Help
