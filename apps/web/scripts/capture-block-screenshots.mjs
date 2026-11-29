@@ -1,50 +1,51 @@
-/* global console, document, localStorage, process, URL */
-// Regenerates the light and dark block screenshots shown on /docs/blocks/<id>/.
-//
-// Builds the capture routes (src/pages/capture/blocks) into a temporary directory, serves that
-// build, and screenshots each demo at 2x. Output: public/images/blocks/<id>-<theme>.png.
+/* global console, document, fetch, URL */
+// Screenshots each block's DocsPreview story (apps/storybook) in light and dark.
+// Usage: capture:blocks [block ids] [--storybook-url http://localhost:6006]
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
-import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { tmpdir } from 'node:os';
+import { parseArgs } from 'node:util';
+import sharp from 'sharp';
+import {
+  blockIds,
+  repoRoot,
+  screenshotHashesPath,
+  screenshotInputHash,
+} from '../src/lib/block-screenshots.mjs';
 
 const appRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const outputRoot = join(appRoot, 'public', 'images', 'blocks');
 const require = createRequire(import.meta.url);
 const { chromium } = require('@playwright/test');
 
-const blocks = [
-  'account-panel',
-  'error-page',
-  'filter-bar',
-  'notification-tray',
-  'page-navigation-footer',
-  'preview-banner',
-  'service-detail',
-  'side-nav',
-  'site-footer',
-  'site-header',
-  'site-shell',
+const sizes = [
+  { suffix: '', viewport: { width: 1280, height: 800 } },
+  { suffix: '-mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ];
 const themes = ['light', 'dark'];
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.json': 'application/json; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8',
 };
 
-function run(command, args, options) {
+const { values: options, positionals: requested } = parseArgs({
+  allowPositionals: true,
+  options: { 'storybook-url': { type: 'string' } },
+});
+
+function run(command, args, runOptions) {
   return new Promise((resolvePromise, reject) => {
-    const child = spawn(command, args, { stdio: 'inherit', ...options });
+    const child = spawn(command, args, { stdio: 'inherit', ...runOptions });
     child.on('error', reject);
     child.on('exit', (code) =>
       code === 0 ? resolvePromise() : reject(new Error(`${command} exited with ${code}`)),
@@ -52,23 +53,15 @@ function run(command, args, options) {
   });
 }
 
-async function build(outDir) {
-  const astroBin = join(dirname(require.resolve('astro/package.json')), 'bin', 'astro.mjs');
-  await run(process.execPath, [astroBin, 'build', '--outDir', outDir], {
-    cwd: appRoot,
-    env: { ...process.env, VELI_BLOCK_CAPTURE: '1' },
-  });
-}
-
 async function serve(root) {
   const server = createServer(async (request, response) => {
-    const url = new URL(request.url ?? '/', 'http://localhost');
-    let path = normalize(join(root, decodeURIComponent(url.pathname)));
-    if (!path.startsWith(root)) {
-      response.writeHead(403).end();
-      return;
-    }
     try {
+      const url = new URL(request.url ?? '/', 'http://localhost');
+      let path = normalize(join(root, decodeURIComponent(url.pathname)));
+      if (!path.startsWith(root + sep)) {
+        response.writeHead(403).end();
+        return;
+      }
       if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
       const body = await readFile(path);
       response.writeHead(200, {
@@ -83,52 +76,77 @@ async function serve(root) {
   return { server, origin: `http://127.0.0.1:${server.address().port}` };
 }
 
-const workDir = await mkdtemp(join(tmpdir(), 'veli-block-capture-'));
-const buildDir = join(workDir, 'dist');
+const allBlocks = blockIds();
+const unknown = requested.filter((id) => !allBlocks.includes(id));
+if (unknown.length > 0) throw new Error(`Unknown block ids: ${unknown.join(', ')}`);
+const blocks = requested.length > 0 ? requested : allBlocks;
+
 let server;
-let origin;
 let browser;
 try {
-  await build(buildDir);
-  ({ server, origin } = await serve(buildDir));
+  let origin = options['storybook-url']?.replace(/\/$/, '');
+  if (!origin) {
+    await run(
+      'corepack',
+      ['pnpm', 'exec', 'turbo', 'run', 'build', '--filter=@tradenetcorp/veli-storybook'],
+      { cwd: repoRoot },
+    );
+    ({ server, origin } = await serve(join(repoRoot, 'apps/storybook/storybook-static')));
+  }
+
+  const index = await fetch(`${origin}/index.json`).then((response) => response.json());
+  const storyIds = new Set(Object.keys(index.entries));
+  const missing = blocks.filter((id) => !storyIds.has(`blocks-${id}--docs-preview`));
+  if (missing.length > 0) {
+    throw new Error(
+      `Add a DocsPreview story to apps/storybook/src/stories/<id>.stories.tsx for: ${missing.join(', ')}`,
+    );
+  }
+
   await mkdir(outputRoot, { recursive: true });
   browser = await chromium.launch();
-
-  for (const theme of themes) {
+  for (const [theme, { suffix, ...size }] of themes.flatMap((theme) =>
+    sizes.map((size) => [theme, size]),
+  )) {
     const context = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
+      ...size,
       deviceScaleFactor: 2,
+      colorScheme: theme,
+      reducedMotion: 'reduce',
     });
-    await context.addInitScript((scheme) => {
-      localStorage.setItem('veli-color-scheme', scheme);
-    }, theme);
     const page = await context.newPage();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-
-    for (const block of blocks) {
-      await page.goto(`${origin}/capture/blocks/${block}/`, { waitUntil: 'load' });
-      const target = page.locator(`[data-block-demo="${block}"]`);
-      await target.locator('astro-island > div').first().waitFor({ state: 'attached' });
-      await page.waitForFunction(
-        (id) => {
-          const island = document.querySelector(`[data-block-demo="${id}"] astro-island`);
-          return island && !island.hasAttribute('ssr');
-        },
-        block,
-        { timeout: 30000 },
-      );
+    for (const id of blocks) {
+      const url = `${origin}/iframe.html?id=blocks-${id}--docs-preview&viewMode=story&veli-theme=${theme}`;
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
+      await page.locator('#storybook-root > *').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(400);
-      await target.screenshot({
-        path: join(outputRoot, `${block}-${theme}.png`),
-        animations: 'disabled',
-      });
-      console.log(`captured ${block} (${theme})`);
+      await page.waitForTimeout(600);
+      const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+      await writeFile(
+        join(outputRoot, `${id}-${theme}${suffix}.webp`),
+        await sharp(png).webp({ quality: 90, effort: 6 }).toBuffer(),
+      );
+      console.log(`captured ${id}-${theme}${suffix}`);
     }
     await context.close();
+  }
+
+  const hashes = JSON.parse(await readFile(screenshotHashesPath, 'utf8').catch(() => '{}'));
+  for (const id of blocks) hashes[id] = screenshotInputHash(id);
+  const sorted = Object.fromEntries(
+    Object.keys(hashes)
+      .filter((id) => allBlocks.includes(id))
+      .sort()
+      .map((id) => [id, hashes[id]]),
+  );
+  await writeFile(screenshotHashesPath, `${JSON.stringify(sorted, null, 2)}\n`);
+
+  for (const file of await readdir(outputRoot)) {
+    const id = file.replace(/-(light|dark)(-mobile)?\.webp$/, '');
+    if (id === file || !allBlocks.includes(id)) await rm(join(outputRoot, file));
   }
 } finally {
   await browser?.close();
   await new Promise((resolvePromise) => (server ? server.close(resolvePromise) : resolvePromise()));
-  await rm(workDir, { recursive: true, force: true });
 }
