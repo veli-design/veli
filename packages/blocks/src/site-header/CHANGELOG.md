@@ -1,3 +1,9 @@
+## 0.20.1
+
+### Fixed
+
+- Preserve action callbacks before dismissing the mobile menu, including keyboard activation and controls opting out of the React Aria context. Keep sheet handoff scoped to the owning controls and preserve bar action state across the responsive breakpoint.
+
 ## 0.20.0
 
 ### Changed
