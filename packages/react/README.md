@@ -143,7 +143,7 @@ The Veli Design React component library ships explicit `.js` relative imports. A
 
 Pages Router production SSR on Next **15.5.18** and **16.2.6**, and Vitest **4.1.11** with jsdom, are tested against a packed package without those workarounds. Existing Next 16 App Router browser tests also consume packed packages. Older Veli Design releases still contain invalid native ESM; an App Router build can hide that defect by bundling the package.
 
-These checks cover package compatibility; validate your application's own build and tests after updating its dependency and configuration. No private repository guide is needed for this setup.
+These checks cover package compatibility; validate your application's own build and tests after updating its dependency and configuration. This setup is self-contained.
 
 ## Troubleshooting
 
@@ -170,7 +170,7 @@ uses CC BY 4.0. Installed packages include the root `LICENSE` and
 `licensing/LICENSING.md` with scope and attribution information, the complete
 CC BY text, and applicable third-party notices. See the
 [repository licensing map](https://github.com/veli-design/veli/blob/main/LICENSING.md)
-for source policy and asset details (repository access required).
+for source policy and asset details.
 Original project work is copyright © 2026 Government of the Republic of Maldives.
 Developed by MINDCo.
 Fonts, government/brand imagery and copied Block SVGs are not included or
