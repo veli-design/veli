@@ -238,7 +238,7 @@ function SearchSuggestionsList({
           >
             <MagnifyingGlassIcon
               size={OPEN_ICON_SIZE}
-              weight="regular"
+              weight="bold"
               className="text-text-base shrink-0"
               aria-hidden
             />
@@ -1021,7 +1021,7 @@ export function HeaderSearchControl({
                 : { transform: `scale(${TRIGGER_ICON_SIZE / OPEN_ICON_SIZE})` }
             }
           >
-            <MagnifyingGlassIcon size={OPEN_ICON_SIZE} weight="regular" />
+            <MagnifyingGlassIcon size={OPEN_ICON_SIZE} weight="bold" />
           </motion.span>
 
           {isMorphActive ? (

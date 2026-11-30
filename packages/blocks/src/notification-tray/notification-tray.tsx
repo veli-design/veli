@@ -67,7 +67,7 @@ export function NotificationTray({
           className="relative overflow-visible"
         >
           <span className="relative inline-flex size-4 shrink-0">
-            <BellSimpleIcon className="size-4" aria-hidden />
+            <BellSimpleIcon className="size-4" weight="bold" aria-hidden />
             {contentProps.unreadCount > 0 ? (
               <span
                 aria-hidden
@@ -90,6 +90,7 @@ export function NotificationTray({
           isOpen={open}
           onOpenChange={changeOpen}
           size="full"
+          overlayClassName="z-[70]"
           className="veli-notification-sheet h-[85svh] max-h-[85svh] max-w-none rounded-t-3xl bg-surface-raised [&>.veli-sheet-content]:h-full [&>.veli-sheet-content]:pb-0"
         >
           {/* Visual grabber only; shared Sheet handles native scrolling and dismissal. */}
