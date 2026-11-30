@@ -347,6 +347,7 @@ export function ApplicationHeader({
   actions,
   mobileActions,
   barActions,
+  mobileMenuLeading,
   /** Banner flag image URL owned by the application. */
   flagSrc,
   title,
@@ -358,6 +359,7 @@ export function ApplicationHeader({
   actions?: ReactNode;
   mobileActions?: SiteHeaderMobileActions;
   barActions?: ReactNode;
+  mobileMenuLeading?: ReactNode;
   flagSrc: string;
   title?: string;
 }) {
@@ -407,6 +409,7 @@ export function ApplicationHeader({
       actions={actions}
       mobileActions={mobileActions}
       barActions={barActions}
+      mobileMenuLeading={mobileMenuLeading}
       renderNavLink={(item, className, children, options) =>
         item.external ? (
           <a

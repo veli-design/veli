@@ -65,6 +65,12 @@ export const fadeTransition = { duration: DURATION.fade, ease: EASE_DRAWER };
 export const chromeFadeOutTransition = { duration: DURATION.chromeFadeOut, ease: EASE_OUT };
 export const mobileMenuOpenTransition = { duration: DURATION.menuOpen, ease: EASE_SPEC };
 export const mobileMenuCloseTransition = { duration: DURATION.menuClose, ease: EASE_SPEC };
+/** Menu fade that runs with the account and notification sheets. */
+export const sheetMenuYieldTransition = {
+  duration: 0.32,
+  ease: [0.4, 0, 0.2, 1] as const,
+};
+export const SHEET_MENU_YIELD_MS = sheetMenuYieldTransition.duration * 1000;
 export const logoSwapTransition = { duration: DURATION.logoSwap, ease: EASE_DRAWER };
 export const expandTilesTransition = { duration: DURATION.tiles, ease: EASE_DRAWER };
 export const caretTransition = { duration: DURATION.caret, ease: EASE_DRAWER };
