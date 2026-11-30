@@ -1,3 +1,9 @@
+## 0.7.0
+
+### Changed
+
+- Require Veli React ^0.22.0 and record the exact React 0.22.0 and tokens 0.11.2 candidate baseline. The copied-source rendering API and supported token range are unchanged; previous block archives retain their existing requirements.
+
 ## 0.6.0
 
 ### Changed

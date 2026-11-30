@@ -1,3 +1,9 @@
+## 0.6.1
+
+### Fixed
+
+- Refresh the exact tested token baseline to 0.11.2 for the package documentation and licensing release. Copied source and supported dependency ranges are unchanged; previous archives retain their existing requirements.
+
 ## 0.6.0
 
 ### Added

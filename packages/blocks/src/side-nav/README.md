@@ -1,4 +1,4 @@
-Version 0.6.0 targets Veli React 0.21.x, tokens 0.11.x and React Aria Components 1.22.x.
+Version 0.7.0 targets Veli React 0.22.x, tokens 0.11.x (tested with 0.11.2) and React Aria Components 1.22.x.
 
 ## Ownership and prerequisites
 
@@ -8,7 +8,7 @@ Follow the [Veli setup guide](/docs/) for package access, Tailwind, fonts and pr
 
 ## Installation
 
-Configure access to Veli's restricted npm packages through your existing setup; keep credentials outside committed files. Initialize Blocks once, using your team's Veli Web URL, then install:
+Public npm installation needs no credentials. Configure the compatible Blocks registry URL. Initialize Blocks once, using the compatible Veli Web URL, then install:
 
 ```sh
 corepack pnpm dlx @veli-design/cli init
@@ -20,7 +20,7 @@ The CLI checks dependencies and copies `side-nav.tsx` into your configured Block
 Install the block's peer stack when it is not already present:
 
 ```sh
-corepack pnpm add @phosphor-icons/react@2.1.10 @veli-design/react@0.21.0 @veli-design/tokens@0.11.1 motion@12.42.2 react@19.2.6 react-dom@19.2.6 react-aria-components@1.22.0
+corepack pnpm add @phosphor-icons/react@2.1.10 @veli-design/react@0.22.0 @veli-design/tokens@0.11.2 motion@12.42.2 react@19.2.6 react-dom@19.2.6 react-aria-components@1.22.0
 ```
 
 Your stylesheet must import Tailwind and the Veli token and UI themes:
