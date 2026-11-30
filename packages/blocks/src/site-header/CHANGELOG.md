@@ -1,3 +1,9 @@
+## 0.20.2
+
+### Fixed
+
+- Show site logos on app switcher tiles in light and dark mode. Logos fit inside the tile without cropping, and sites without a logo keep their existing background and emblem.
+
 ## 0.20.1
 
 ### Fixed
