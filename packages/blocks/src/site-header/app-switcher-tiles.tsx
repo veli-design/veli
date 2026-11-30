@@ -150,16 +150,27 @@ function AppIconShell({
   );
 }
 
-function DualToneFill({ light, dark }: { light: string; dark?: string }) {
+function DualToneFill({
+  light,
+  dark,
+  fit = 'cover',
+}: {
+  light: string;
+  dark?: string;
+  fit?: 'cover' | 'contain';
+}) {
+  const sizing =
+    fit === 'contain' ? 'inset-x-2.5 inset-y-[7px] bg-contain bg-no-repeat' : 'inset-0 bg-cover';
+
   return (
     <>
       <span
-        className="absolute inset-0 bg-cover bg-center dark:hidden"
+        className={`absolute bg-center ${sizing} dark:hidden`}
         style={{ backgroundImage: `url('${light}')` }}
         aria-hidden
       />
       <span
-        className="absolute inset-0 hidden bg-cover bg-center dark:block"
+        className={`absolute hidden bg-center ${sizing} dark:block`}
         style={{ backgroundImage: `url('${dark ?? light}')` }}
         aria-hidden
       />
@@ -190,7 +201,9 @@ export function SwitcherTileIcon({
         }
         selected={selected}
       >
-        {item.emblemSrc ? (
+        {item.kind === 'site' && item.iconSrc ? (
+          <DualToneFill light={item.iconSrc} dark={item.iconDarkSrc} fit="contain" />
+        ) : item.emblemSrc ? (
           <span
             className="absolute start-2.5 top-[7px] block h-[42px] w-9 bg-contain bg-center bg-no-repeat"
             style={{ backgroundImage: `url('${item.emblemSrc}')` }}
