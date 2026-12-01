@@ -25,3 +25,32 @@ All interactive behavior must be operable without a pointer. Keep focus order al
 Automated checks catch only part of the accessibility surface. Test complete tasks with a keyboard, screen reader, zoom, high contrast, and reduced-motion settings.
 
 Include both English and Dhivehi content in accessibility review so language, direction, pronunciation, and reading order are exercised together.
+
+## Accessibility conformance statement
+
+Veli aims to make its documentation usable by everyone, including people with disabilities. Our target is the [Web Content Accessibility Guidelines (WCAG) 2.2, Level AA](https://www.w3.org/TR/WCAG22/).
+
+### Scope and status
+
+This statement covers the Veli documentation website at [veli.design](https://veli.design/), including its embedded examples. It does not certify the standalone Storybook, third-party resources or services built using Veli. Teams integrating Veli must assess the accessibility of their own complete services.
+
+Full WCAG 2.2 AA conformance has not yet been established. We have not completed a comprehensive conformance evaluation of the documentation site and do not claim certification or full compliance.
+
+### Assessment and limitations
+
+Our engineering checks include automated accessibility scans using axe on selected installed block examples, as well as functional tests of keyboard interaction and focus behavior. These checks are not a complete assessment of the documentation website; some automated findings are reported as advisory warnings.
+
+A limited automated review of the released documentation identified the following barriers:
+
+- The language-change control in the Site Header and Site Shell demonstrations falls below the minimum target size on narrow screens.
+- Some syntax-highlighted command text on the Site Header and Site Shell documentation pages has insufficient text contrast in light mode. The pages' Markdown versions provide the same instructions without syntax highlighting.
+
+Manual evaluation across assistive technologies, browser and device combinations, English and Dhivehi examples, text enlargement, and all interactive demonstrations is still needed. Automated checks alone cannot establish conformance. If an interactive example or animation is difficult to use, consult its accompanying written documentation and, where available, the page's Markdown version.
+
+### Feedback
+
+If you encounter an accessibility barrier or need documentation in an alternative format, please [report an accessibility issue](https://github.com/veli-design/veli/issues/new?template=accessibility-issue.yml). Include the affected page, the problem you encountered, and your browser or assistive technology if relevant. Do not include personal or sensitive information in a public issue.
+
+We will use accessibility feedback to identify barriers, improve the documentation, and update this statement as assessment progresses.
+
+Statement prepared: 1 December 2026.
