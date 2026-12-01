@@ -1,0 +1,130 @@
+---
+import MarketingLayout from '../layouts/marketing-layout.astro';
+---
+
+<MarketingLayout
+  title="Accessibility statement | Veli Design System"
+  description="Veli's accessibility target, assessment status, known limitations and feedback."
+>
+  <article class="accessibility-statement">
+    <h1>Accessibility conformance statement</h1>
+    <p>
+      Veli aims to help teams build public services that are usable by everyone, including people
+      with disabilities. Accessibility is a baseline requirement for the design system and its
+      documentation. Our target is the{' '}
+      <a href="https://www.w3.org/TR/WCAG22/">
+        Web Content Accessibility Guidelines (WCAG) 2.2, Level AA
+      </a>
+      .
+    </p>
+    <h2>Scope and status</h2>
+    <p>
+      This statement covers the Veli Design System, including its foundations, React component
+      library, UI Blocks and documentation website at <a href="https://veli.design/">veli.design</a>
+      . It describes the accessibility of the system and the evidence available from its development
+      and testing. Conformance of any complete website or service built with Veli depends on how the
+      system is implemented, the content provided and the full user journey. Teams integrating Veli
+      must assess their own services. Third-party resources are outside this statement’s scope.
+    </p>
+    <p>
+      Full WCAG 2.2 AA conformance has not yet been established. We have not completed a
+      comprehensive conformance evaluation of all Veli components, Blocks and documentation pages.
+      We do not claim certification or full compliance for the design system or any service using
+      it.
+    </p>
+    <h2>Assessment and limitations</h2>
+    <p>
+      Our engineering checks include automated accessibility scans using axe on selected installed
+      block examples, as well as functional tests of keyboard interaction and focus behavior. These
+      checks are not a complete assessment of the documentation website; some automated findings are
+      reported as advisory warnings.
+    </p>
+    <p>
+      A limited automated review of the released documentation identified the following barriers:
+    </p>
+    <ul>
+      <li>
+        The language-change control in the Site Header and Site Shell demonstrations falls below the
+        minimum target size on narrow screens.
+      </li>
+      <li>
+        Some syntax-highlighted command text on the Site Header and Site Shell documentation pages
+        has insufficient text contrast in light mode. The pages' Markdown versions provide the same
+        instructions without syntax highlighting.
+      </li>
+    </ul>
+    <p>
+      Manual evaluation across assistive technologies, browser and device combinations, English and
+      Dhivehi examples, text enlargement, and all interactive demonstrations is still needed.
+      Automated checks alone cannot establish conformance. If an interactive example or animation is
+      difficult to use, consult its accompanying written documentation and, where available, the
+      page's Markdown version.
+    </p>
+    <h2>Feedback</h2>
+    <p>
+      If you encounter an accessibility barrier or need documentation in an alternative format,
+      please{' '}
+      <a href="https://github.com/veli-design/veli/issues/new?template=accessibility-issue.yml">
+        report an accessibility issue
+      </a>
+      . Include the affected page, the problem you encountered, and your browser or assistive
+      technology if relevant. Do not include personal or sensitive information in a public issue.
+    </p>
+    <p>
+      We will use accessibility feedback to identify barriers, improve the design system and
+      documentation, and update this statement as assessment progresses.
+    </p>
+    <p>Statement prepared: 1 December 2026.</p>
+  </article>
+</MarketingLayout>
+
+<style>
+  .accessibility-statement {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 156px 24px 80px;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  .accessibility-statement h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .accessibility-statement :global(h2) {
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 600;
+    margin: 36px 0 12px;
+  }
+
+  .accessibility-statement :global(p),
+  .accessibility-statement :global(ul) {
+    margin-block: 16px;
+  }
+
+  .accessibility-statement :global(ul) {
+    list-style: disc;
+    padding-inline-start: 24px;
+  }
+
+  .accessibility-statement :global(li + li) {
+    margin-top: 8px;
+  }
+
+  .accessibility-statement :global(a) {
+    color: var(--veli-color-text-links-default);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .accessibility-statement {
+      padding-top: 112px;
+    }
+  }
+</style>
