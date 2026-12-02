@@ -1,3 +1,9 @@
+## 0.14.0
+
+### Added
+
+- Set `triggerVariant="row"` to show a full-width notification trigger with a bell, localized title and unread count.
+
 ## 0.13.0
 
 ### Changed

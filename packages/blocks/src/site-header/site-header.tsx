@@ -18,7 +18,7 @@ import {
 import { createPortal } from 'react-dom';
 import { Button as AriaButton, ModalContext } from 'react-aria-components';
 import { CaretDownIcon, ListIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
-import { Button } from '@veli-design/react/button';
+import { Button, type ButtonProps } from '@veli-design/react/button';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { AppSwitcher, type SiteHeaderAppSwitcherLabels } from './app-switcher';
@@ -1638,3 +1638,23 @@ export function SiteHeader({
 // Re-export language menu for apps that want it outside the header actions slot.
 export { HeaderLanguageMenu };
 export { ACTIONS_IN_BAR_QUERY, useMinWidthMatch } from './use-min-width-match';
+
+/** Sign-in action for the header's `actions` slot. */
+export function SiteHeaderSignInButton({
+  label,
+  ...buttonProps
+}: { label: string } & Pick<ButtonProps, 'onPress' | 'isDisabled' | 'isPending'>) {
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+
+  return (
+    <Button
+      {...buttonProps}
+      intent="accent"
+      appearance="fill"
+      size={actionsInBar ? 'md' : 'lg'}
+      className={actionsInBar ? undefined : 'w-full rounded-4xl data-[pressed]:scale-100'}
+    >
+      {label}
+    </Button>
+  );
+}

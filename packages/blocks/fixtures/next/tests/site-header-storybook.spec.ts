@@ -27,7 +27,13 @@ test('Storybook site header signed-in: mobile menu hands off to account and noti
   const menu = page.getByRole('dialog', { name: 'Site menu' });
   await expect(menu).toBeVisible();
 
-  await menu.getByRole('button', { name: 'Open account panel' }).click();
+  const account = menu.getByRole('button', { name: 'Open account panel, Aishath Nuha' });
+  const notifications = menu.getByRole('button', { name: 'Notifications, 2 Unread' });
+  await expect(account).toHaveText(/Aishath Nuha/);
+  await expect(notifications).toHaveText(/Notifications/);
+  await expect(account).toHaveClass(/\bw-full\b/);
+  await expect(notifications).toHaveClass(/\bw-full\b/);
+  await account.click();
   await expect(page.getByRole('dialog', { name: 'Your account' })).toBeVisible();
   await waitForMotion(page);
   await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
@@ -37,7 +43,7 @@ test('Storybook site header signed-in: mobile menu hands off to account and noti
 
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(menu).toBeVisible();
-  await menu.getByRole('button', { name: /Notifications/ }).click();
+  await notifications.click();
   await expect(page.getByRole('dialog', { name: 'Notifications' })).toBeVisible();
   await waitForMotion(page);
   await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);

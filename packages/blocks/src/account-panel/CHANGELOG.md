@@ -1,3 +1,9 @@
+## 0.16.0
+
+### Added
+
+- Set `triggerVariant="row"` to show a full-width account trigger with the selected account's avatar and display name.
+
 ## 0.15.0
 
 ### Changed

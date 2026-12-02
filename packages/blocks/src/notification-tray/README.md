@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.13.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.14.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -40,7 +40,8 @@ Each `NotificationItem` requires a stable `id`, `content`, `timestamp` and `time
 | `labels`                                | Translate visible and assistive copy. English defaults are exported as `notificationTrayLabels`.        |
 | `renderLink`                            | Integrate a router link by forwarding all supplied props and the ref. Ordinary anchors work without it. |
 | `isOpen`, `defaultOpen`, `onOpenChange` | Control the overlay or let it manage its own open state.                                                |
-| `trigger`, `className`                  | Replace the bell with an accessible Veli/React Aria button or customize the content root.               |
+| `triggerVariant`                        | Defaults to `icon`. Use `row` for a full-width trigger with the bell, localized title and unread badge. |
+| `trigger`, `className`                  | Override the trigger variant with an accessible Veli/React Aria button or customize the content root.   |
 
 Use `NotificationTrayContent` inside an application-owned overlay. It accepts the content props and optional `onClose`. Give its container an accessible name, height constraint, focus management and dismissal behavior.
 

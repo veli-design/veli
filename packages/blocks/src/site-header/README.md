@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.21.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.22.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -92,6 +92,12 @@ Wrap the application in `VeliProvider` with `language="en"` or `language="dv"`, 
 - Optional ref handle: `closeOverlays()` and `focusLogo()`. `focusLogo` skips moving focus when another control already owns it (for example a search palette).
 
 Keep labels, routing, authentication, API calls, account panels, and persistence in the application. Put router render callbacks in a client adapter.
+
+## Authentication actions
+
+Import `SiteHeaderSignInButton` from your copy of `site-header.tsx` and pass it as `actions={<SiteHeaderSignInButton label={signInLabel} onPress={signIn} />}`. It is compact in the bar and full-width below 640px. Leave `mobileActions` unset to reuse the action in the menu and close the menu on activation. Pass `isDisabled` or `isPending` when the action is unavailable or in progress.
+
+For signed-in controls, add [account-panel](/blocks/account-panel/) 0.16.0 and [notification-tray](/blocks/notification-tray/) 0.14.0. Use their `triggerVariant="row"` below 640px and their default triggers in the bar. Use `useMinWidthMatch(ACTIONS_IN_BAR_QUERY)` from the header to select the presentation while passing the same labels, data, and callbacks. Put the controls in `barActions` to keep them mounted across the breakpoint, or use `mobileMenuLeading` for an additional mobile-only row.
 
 ## Accessibility and responsive behavior
 

@@ -1,3 +1,9 @@
+## 0.22.0
+
+### Added
+
+- Use `SiteHeaderSignInButton` in the `actions` slot for a compact Sign In button in the header bar and a full-width button in the mobile menu.
+
 ## 0.21.1
 
 ### Changed

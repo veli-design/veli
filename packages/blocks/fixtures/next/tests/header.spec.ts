@@ -53,6 +53,7 @@ test('mobile menu moves search and sign in out of the header bar', async ({ page
   const signIn = menu.getByRole('button', { name: 'Sign In' });
   await expect(search).toBeVisible();
   await expect(signIn).toBeVisible();
+  await expect(signIn).toHaveClass(/\bw-full\b/);
   await expect(menu.getByRole('button', { name: 'Notifications' })).toBeVisible();
   await expect(menu.getByRole('button', { name: 'Account' })).toBeVisible();
 
