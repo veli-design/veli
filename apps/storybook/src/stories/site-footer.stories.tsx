@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useState } from 'react';
 import {
   SiteFooter,
@@ -59,3 +60,15 @@ export const WithEndSlot: Story = {
   args: { endSlot: <span className="type-caption-regular">Version 2.4.0</span> },
 };
 export const WithThemeToggle: Story = { args: { endSlot: <ThemeToggleSlot /> } };
+
+export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <GhostAppBar />
+      <GhostPage className="min-h-0 flex-1 overflow-hidden px-5 pt-6 sm:px-10" />
+      <SiteFooter {...args} />
+    </DocsPreviewFrame>
+  ),
+};
