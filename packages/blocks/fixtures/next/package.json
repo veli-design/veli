@@ -11,8 +11,8 @@
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.80.0",
     "@phosphor-icons/react": "2.1.10",
-    "@veli-design/tokens": "0.11.1",
-    "@veli-design/react": "0.21.0",
+    "@veli-design/tokens": "0.11.2",
+    "@veli-design/react": "0.22.0",
     "motion": "12.42.2",
     "next": "16.4.5",
     "react": "19.2.6",

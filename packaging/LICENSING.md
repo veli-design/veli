@@ -16,7 +16,7 @@ contents; they are not a choice of either licence for every file.
 
 {{PRODUCT_NAME}} documentation.
 © 2026 Government of the Republic of Maldives. Developed by MINDCo.
-Source: {{SOURCE_URL}} (repository access currently required).
+Source: {{SOURCE_URL}}.
 Licence: CC BY 4.0, linked above; warranty disclaimer: section 5 of that licence.
 Retain supplied attribution, copyright, licence and disclaimer information and
 source links where reasonably practicable, and indicate modifications. No extra
@@ -36,6 +36,6 @@ licences. Third-party material retains its own terms.
 
 The full repository [brand policy](https://github.com/veli-design/veli/blob/main/BRAND_POLICY.md)
 and [asset policy](https://github.com/veli-design/veli/blob/main/ASSET_LICENSES.md)
-require repository access. They provide additional source-asset information;
+provide additional source-asset information;
 the exclusions above are self-contained and do not depend on access to those
 links. Exclusion alone grants no permission to redistribute an unverified asset.

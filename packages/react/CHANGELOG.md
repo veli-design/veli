@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.22.0
+
+_Released 2026-11-30._
+
+### Changed
+
+- Tooltips now close as soon as the pointer leaves (`closeDelay` defaults to `0`). Pass `closeDelay` to keep a wait.
+
+### Fixed
+
+- Correct repository access wording in package documentation and licensing notices. The GitHub source is public; hosted resources may have separate access requirements.
+
 ## 0.21.0
 
 _Released 2026-11-29._

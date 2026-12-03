@@ -1120,6 +1120,7 @@ function HeaderStory({
   title,
   language = 'en',
   emptySites = false,
+  siteTileLogos = false,
   withPageContent = false,
   trackCurrent = false,
   controlledSearch = false,
@@ -1130,6 +1131,7 @@ function HeaderStory({
   title?: string;
   language?: string;
   emptySites?: boolean;
+  siteTileLogos?: boolean;
   withPageContent?: boolean;
   trackCurrent?: boolean;
   controlledSearch?: boolean;
@@ -1160,7 +1162,20 @@ function HeaderStory({
   const dir = isDv ? 'rtl' : 'ltr';
   const labels = isDv ? labelsDv : labelsEn;
   const baseApps = isDv ? appsDv : appsEn;
-  const baseSites = emptySites ? [] : isDv ? sitesDv : sitesEn;
+  const localizedSites = isDv ? sitesDv : sitesEn;
+  const baseSites = emptySites
+    ? []
+    : siteTileLogos
+      ? localizedSites.map((site) =>
+          site.id === 'foreign-affairs'
+            ? {
+                ...site,
+                iconSrc: '/blocks/govmv-logo.svg',
+                iconDarkSrc: '/blocks/govmv-logo-dark.svg',
+              }
+            : site,
+        )
+      : localizedSites;
   const catalog = [...baseApps, ...baseSites];
   const currentId = trackCurrent ? switcherIdForHref(catalog, pathname) : undefined;
   const apps = trackCurrent ? withCurrentSwitcherItems(baseApps, currentId) : baseApps;
@@ -1368,6 +1383,9 @@ export const LongMinistry: Story = {
   args: { title: LONG_MINISTRY_TITLE },
 };
 export const EmptySites: Story = { args: { emptySites: true } };
+
+/** Open the app switcher and compare Foreign Affairs with the neighboring emblem tiles. */
+export const SiteTileLogos: Story = { args: { siteTileLogos: true } };
 
 /** Banner, header, and a services page. Open the logo to judge the switcher over page chrome. */
 export const WithPageContent: Story = {

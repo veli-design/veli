@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.2.3
+
+_Released 2026-11-30._
+
+### Fixed
+
+- Correct repository access wording in package documentation and licensing notices. The GitHub source is public; hosted resources may have separate access requirements.
+
 ## 0.2.2
 
 _Released 2026-11-09._
