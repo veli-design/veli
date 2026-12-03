@@ -1,3 +1,9 @@
+## 0.16.1
+
+### Fixed
+
+- Detect text direction from the selected account name when the host leaves it unspecified, so English names and punctuation display correctly in a Dhivehi menu.
+
 ## 0.16.0
 
 ### Added

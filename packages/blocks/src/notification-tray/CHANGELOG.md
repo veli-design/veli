@@ -1,3 +1,9 @@
+## 0.14.1
+
+### Changed
+
+- Document how the built-in notification triggers assemble their accessible names and how to supply localized wording with a custom trigger.
+
 ## 0.14.0
 
 ### Added

@@ -1,3 +1,9 @@
+## 0.22.1
+
+### Fixed
+
+- Keep the Sign In button in sync with the header when switching between the bar and mobile menu.
+
 ## 0.22.0
 
 ### Added
