@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useContext,
   useEffect,
   useId,
   useImperativeHandle,
@@ -18,7 +19,7 @@ import {
 import { createPortal } from 'react-dom';
 import { Button as AriaButton, ModalContext } from 'react-aria-components';
 import { CaretDownIcon, ListIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
-import { Button } from '@veli-design/react/button';
+import { Button, type ButtonProps } from '@veli-design/react/button';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { AppSwitcher, type SiteHeaderAppSwitcherLabels } from './app-switcher';
@@ -54,6 +55,7 @@ import {
   surfaceGeometryTransitionFor,
 } from './motion';
 import {
+  ActionsInBarContext,
   ActionsInBarProvider,
   ClosingMenuActions,
   MobileNavPanel,
@@ -476,7 +478,11 @@ function HeaderActions({
         aria-hidden={inertChrome || undefined}
         inert={inertChrome || undefined}
       >
-        {actionsInBar && actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+        {actionsInBar && actions ? (
+          <ActionsInBarProvider value={actionsInBar}>
+            <div className="flex items-center gap-2">{actions}</div>
+          </ActionsInBarProvider>
+        ) : null}
         {hasBarActions ? (
           <div
             ref={barActionSlotRef}
@@ -1638,3 +1644,27 @@ export function SiteHeader({
 // Re-export language menu for apps that want it outside the header actions slot.
 export { HeaderLanguageMenu };
 export { ACTIONS_IN_BAR_QUERY, useMinWidthMatch } from './use-min-width-match';
+
+/** Sign-in action for the header's `actions` slot. */
+export function SiteHeaderSignInButton({
+  label,
+  ...buttonProps
+}: { label: string } & Pick<ButtonProps, 'onPress' | 'isDisabled' | 'isPending'>) {
+  const headerActionsInBar = useContext(ActionsInBarContext);
+  const standaloneActionsInBar = useMinWidthMatch(
+    headerActionsInBar === null ? ACTIONS_IN_BAR_QUERY : null,
+  );
+  const actionsInBar = headerActionsInBar ?? standaloneActionsInBar;
+
+  return (
+    <Button
+      {...buttonProps}
+      intent="accent"
+      appearance="fill"
+      size={actionsInBar ? 'md' : 'lg'}
+      className={actionsInBar ? undefined : 'w-full rounded-4xl data-[pressed]:scale-100'}
+    >
+      {label}
+    </Button>
+  );
+}

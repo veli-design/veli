@@ -1,3 +1,15 @@
+## 0.14.1
+
+### Changed
+
+- Document how the built-in notification triggers assemble their accessible names and how to supply localized wording with a custom trigger.
+
+## 0.14.0
+
+### Added
+
+- Set `triggerVariant="row"` to show a full-width notification trigger with a bell, localized title and unread count.
+
 ## 0.13.0
 
 ### Changed

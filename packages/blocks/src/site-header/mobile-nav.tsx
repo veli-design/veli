@@ -113,7 +113,7 @@ function matchesActivationKey(event: KeyboardEvent, kind: 'enter' | 'space') {
  * True from `sm` up, where the bar renders the header actions. `SiteHeader`
  * provides it, so the bar and the menu read one breakpoint value.
  */
-const ActionsInBarContext = createContext(false);
+export const ActionsInBarContext = createContext<boolean | null>(null);
 
 /**
  * Passes the bar/menu split down to the menu. Context, not a prop: `AnimatePresence`
