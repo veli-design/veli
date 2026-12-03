@@ -3,10 +3,11 @@ import { useCallback, useSyncExternalStore } from 'react';
 /** Header `actions` and `barActions` move into the bar at this width (`sm`) and out of the mobile menu. */
 export const ACTIONS_IN_BAR_QUERY = '(min-width: 640px)';
 
-/** Subscribes to a media query and returns whether it currently matches. */
-export function useMinWidthMatch(query: string) {
+/** Subscribes to a media query and returns whether it currently matches. Pass null to skip. */
+export function useMinWidthMatch(query: string | null) {
   const subscribe = useCallback(
     (onChange: () => void) => {
+      if (query === null) return () => {};
       const mq = window.matchMedia(query);
       mq.addEventListener('change', onChange);
       return () => mq.removeEventListener('change', onChange);
@@ -15,7 +16,7 @@ export function useMinWidthMatch(query: string) {
   );
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(query).matches,
+    () => query !== null && window.matchMedia(query).matches,
     () => false,
   );
 }

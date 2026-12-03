@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useContext,
   useEffect,
   useId,
   useImperativeHandle,
@@ -54,6 +55,7 @@ import {
   surfaceGeometryTransitionFor,
 } from './motion';
 import {
+  ActionsInBarContext,
   ActionsInBarProvider,
   ClosingMenuActions,
   MobileNavPanel,
@@ -476,7 +478,11 @@ function HeaderActions({
         aria-hidden={inertChrome || undefined}
         inert={inertChrome || undefined}
       >
-        {actionsInBar && actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+        {actionsInBar && actions ? (
+          <ActionsInBarProvider value={actionsInBar}>
+            <div className="flex items-center gap-2">{actions}</div>
+          </ActionsInBarProvider>
+        ) : null}
         {hasBarActions ? (
           <div
             ref={barActionSlotRef}
@@ -1644,7 +1650,11 @@ export function SiteHeaderSignInButton({
   label,
   ...buttonProps
 }: { label: string } & Pick<ButtonProps, 'onPress' | 'isDisabled' | 'isPending'>) {
-  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+  const headerActionsInBar = useContext(ActionsInBarContext);
+  const standaloneActionsInBar = useMinWidthMatch(
+    headerActionsInBar === null ? ACTIONS_IN_BAR_QUERY : null,
+  );
+  const actionsInBar = headerActionsInBar ?? standaloneActionsInBar;
 
   return (
     <Button

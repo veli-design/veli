@@ -51,3 +51,22 @@ test('Storybook site header signed-in: mobile menu hands off to account and noti
   await expect(page.getByRole('dialog', { name: 'Notifications' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 });
+
+test('Storybook site header signed-in: disabled account row preserves an English name in Dhivehi', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(
+    '/storybook/iframe.html?id=blocks-site-header--signed-in-disabled-account&viewMode=story&veli-language=dv',
+  );
+
+  await page.locator('button[aria-controls="mobile-nav-menu"]').click();
+  const menu = page.locator('#mobile-nav-menu');
+  await expect(menu).toHaveCSS('direction', 'rtl');
+
+  const account = menu.getByRole('button', { name: /Nuha \(Admin\)/ });
+  const accountName = account.getByText('Nuha (Admin)', { exact: true });
+  await expect(account).toBeDisabled();
+  await expect(accountName).toHaveAttribute('dir', 'auto');
+  await expect(accountName).toHaveCSS('direction', 'ltr');
+});

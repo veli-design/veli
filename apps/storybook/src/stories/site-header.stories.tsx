@@ -989,17 +989,26 @@ function SignedInNotifications({
   );
 }
 
-function SignedInAccount({ menuRow = false }: { menuRow?: boolean }) {
+function SignedInAccount({
+  menuRow = false,
+  accountName,
+  isDisabled,
+}: {
+  menuRow?: boolean;
+  accountName?: string;
+  isDisabled?: boolean;
+}) {
   const { language } = useVeliLanguage();
   const { colorScheme } = useVeliColorScheme();
   const isDv = language === 'dv';
   const [accountOpen, setAccountOpen] = useState(false);
   const text = (en: string, dv: string) => (isDv ? dv : en);
-  const name = text('Aishath Nuha', 'ޢާއިޝަތު ނުހާ');
+  const name = accountName ?? text('Aishath Nuha', 'ޢާއިޝަތު ނުހާ');
 
   return (
     <AccountPanel
       profileOnly
+      isDisabled={isDisabled}
       triggerVariant={menuRow ? 'row' : 'avatar'}
       isOpen={accountOpen}
       onOpenChange={setAccountOpen}
@@ -1069,6 +1078,8 @@ function HeaderStory({
   controlledSearch = false,
   declineSearchClose = false,
   signedIn = false,
+  accountName,
+  accountDisabled = false,
   initialPathname = '/',
 }: {
   title?: string;
@@ -1082,6 +1093,8 @@ function HeaderStory({
   declineSearchClose?: boolean;
   /** Notification tray and account panel instead of Sign In. */
   signedIn?: boolean;
+  accountName?: string;
+  accountDisabled?: boolean;
   /** Starting location when `trackCurrent` is set. `/tourism` selects that ministry site. */
   initialPathname?: string;
 }) {
@@ -1258,7 +1271,11 @@ function HeaderStory({
                       onFilterChange={setNotificationFilter}
                     />
                   ) : null}
-                  <SignedInAccount menuRow={!actionsInBar} />
+                  <SignedInAccount
+                    menuRow={!actionsInBar}
+                    accountName={accountName}
+                    isDisabled={accountDisabled}
+                  />
                 </>
               ),
               mobileMenuLeading: actionsInBar ? null : (
@@ -1337,6 +1354,10 @@ export const SwitchingSites: Story = {
  */
 export const SignedIn: Story = {
   args: { signedIn: true, trackCurrent: true, initialPathname: '/tourism' },
+};
+
+export const SignedInDisabledAccount: Story = {
+  args: { signedIn: true, language: 'dv', accountName: 'Nuha (Admin)', accountDisabled: true },
 };
 
 /** The host owns `search.open` and answers `onOpenChange`, so the header never opens search on its own. */

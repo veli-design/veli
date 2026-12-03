@@ -519,7 +519,7 @@ export function AccountPanel(props: AccountPanelProps) {
             <AccountAvatar account={selectedAccount} size="44" />
             <span
               lang={selectedAccount.lang}
-              dir={selectedAccount.dir}
+              dir={selectedAccount.dir ?? 'auto'}
               className="type-body-lg-medium min-w-0 flex-1 text-start"
             >
               {selectedAccount.displayName}

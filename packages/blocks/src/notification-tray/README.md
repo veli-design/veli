@@ -26,7 +26,7 @@ The CLI reports required dependencies and incompatible installed versions. Impor
 
 Supply `items` already filtered for the controlled `filter` (`all` or `unread`), and update them through `onFilterChange`. `unreadCount` is the total across all pages. The block does not change application data.
 
-The default trigger displays a numeric unread badge when `unreadCount` is positive. It uses Veli Badge's standard `99+` display above 99, while the button's accessible name retains the full total. The visual count is hidden from assistive technology to avoid announcing it twice. A supplied `trigger` remains entirely application-owned.
+The built-in triggers display a numeric unread badge when `unreadCount` is positive. The badge displays `99+` above 99 and is hidden from assistive technology. The accessible name is `{labels.title}, {unreadCount} {labels.unread}` with unread notifications and `labels.title` alone at zero. Supply a custom `trigger` with a localized accessible name when the locale needs different punctuation, number formatting or word order.
 
 Each `NotificationItem` requires a stable `id`, `content`, `timestamp` and `time`. Optional fields are `dateTime`, `unread`, `intent` (`neutral`, `success`, `warning`, `danger`), `href`, `isPending` and `actions`. Format dates and resolve URLs in your application. Use text or non-interactive markup for `content`; place buttons in `actions` outside the row link.
 
