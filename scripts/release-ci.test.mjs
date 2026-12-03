@@ -365,7 +365,9 @@ test('workflow keeps native approval, all release suites and publication orderin
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
   const ci = parse(read('../.github/workflows/ci.yml'));
   const release = parse(read('../.github/workflows/release.yml'));
-  assert.deepEqual(Object.keys(ci.on), ['pull_request']);
+  assert.deepEqual(Object.keys(ci.on), ['pull_request', 'merge_group']);
+  assert.deepEqual(ci.on.merge_group.types, ['checks_requested']);
+  assert.deepEqual(ci.on.pull_request.branches, ['main', 'merge-queue-pilot']);
   assert.deepEqual(release.on, { push: { branches: ['main'] }, workflow_dispatch: null });
   assert.equal(release.jobs.plan.if, "github.repository_id == '1115705061'");
   assert.equal(release.jobs.release.needs, 'plan');
@@ -374,7 +376,10 @@ test('workflow keeps native approval, all release suites and publication orderin
   const gate = ci.jobs['blocks-consumer'];
   assert.ok(gate.needs.includes('build'));
   const record = gate.steps.find((step) => step.run?.includes('release-ci.mjs stamp'));
-  assert.equal(record.if, "needs.changes.outputs.release == 'true'");
+  const releasePR =
+    "github.event_name == 'pull_request' && needs.changes.outputs.release == 'true'";
+  assert.equal(record.if, releasePR);
+  assert.equal(gate.steps.find((s) => s.uses?.startsWith('actions/upload-artifact')).if, releasePR);
   const publish = release.jobs.release;
   assert.equal(
     publish.if,

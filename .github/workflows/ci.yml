@@ -7,9 +7,12 @@ on:
   pull_request:
     branches:
       - main
+      - merge-queue-pilot
+  merge_group:
+    types: [checks_requested]
 
 concurrency:
-  group: ci-pr-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -37,6 +40,9 @@ jobs:
       - name: Validate Changesets
         run: pnpm changeset:check
 
+      - name: Test merge queue pilot contracts
+        run: node --test scripts/merge-queue-pilot.test.mjs
+
       - name: Test Changeset Tooling
         run: pnpm test:changesets
 
@@ -46,7 +52,7 @@ jobs:
       - name: Warn on Agent Sidecar Drift
         run: pnpm check:agent-sidecar-drift
         env:
-          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_BASE_REF: ${{ github.base_ref || 'merge-queue-pilot' }}
 
       - name: Check Formatting
         run: pnpm format:check
@@ -69,7 +75,7 @@ jobs:
       - name: Validate block source and versions
         run: corepack pnpm test:blocks && corepack pnpm --filter @tradenetcorp/veli-blocks build
         env:
-          BLOCKS_BASE_REF: ${{ github.event.pull_request.base.sha }}
+          BLOCKS_BASE_REF: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
 
       - name: Test Veli CLI
         run: corepack pnpm test:cli
@@ -93,11 +99,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Verify pilot target on queue events
+        if: github.event_name == 'merge_group'
+        env:
+          QUEUE_BASE: ${{ github.event.merge_group.base_ref }}
+          QUEUE_HEAD: ${{ github.event.merge_group.head_sha }}
+        run: |
+          test "$QUEUE_BASE" = refs/heads/merge-queue-pilot
+          test "$QUEUE_HEAD" = "$(git rev-parse HEAD)"
       - id: select
         run: node scripts/consumer-ci.mjs changes "$BASE_SHA" "$HEAD_SHA"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
   candidate:
     name: Pack exact-SHA consumer candidates
@@ -259,12 +273,12 @@ jobs:
         env:
           CONSUMER_JOBS: ${{ toJSON(needs) }}
       - name: Record successful release merge candidate
-        if: needs.changes.outputs.release == 'true'
+        if: github.event_name == 'pull_request' && needs.changes.outputs.release == 'true'
         run: node scripts/release-ci.mjs stamp "$RUNNER_TEMP/release-validation.json"
         env:
           CONSUMER_JOBS: ${{ toJSON(needs) }}
       - uses: actions/upload-artifact@v4
-        if: needs.changes.outputs.release == 'true'
+        if: github.event_name == 'pull_request' && needs.changes.outputs.release == 'true'
         with:
           name: release-validation-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release-validation.json
