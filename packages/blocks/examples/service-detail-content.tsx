@@ -683,3 +683,86 @@ export function serviceDetailFigmaContent(): ServiceDetailProps {
     },
   };
 }
+
+/** Applying content that exercises a long platform name, five steps and multi-paragraph steps. */
+export function serviceDetailLongApplyingContent(
+  language: 'en' | 'dv' = 'en',
+): Pick<ServiceApply, 'platform' | 'information'> {
+  const dv = language === 'dv';
+  const text = (en: string, dhivehi: string) => (dv ? dhivehi : en);
+  return {
+    platform: {
+      name: text(
+        'Ministry of Economic Development Business Registration Portal',
+        'އިޤްތިޞާދީ ތަރައްޤީއާ ބެހޭ ވުޒާރާގެ ވިޔަފާރި ރަޖިސްޓްރީކުރާ ޕޯޓަލް',
+      ),
+    },
+    information: {
+      title: text('How applying works', 'ހުށަހެޅުން ކުރިއަށް ދާ ގޮތް'),
+      steps: [
+        {
+          id: 'choose',
+          title: text('Choose your application', 'އެދުމުގެ ބާވަތް ހޮއްވަވާ'),
+          description: [
+            text(
+              'Select the type of registration or change you need.',
+              'ބޭނުންވާ ރަޖިސްޓްރޭޝަން ނުވަތަ ބަދަލު ހޮއްވަވާ.',
+            ),
+            text(
+              'If you are not sure which application applies, read the guideline before you continue.',
+              'ކޮން އެދުމެއްކަން ނޭނގޭނަމަ، ކުރިއަށް ދިއުމުގެ ކުރިން ގައިޑްލައިން ކިޔުއްވާ.',
+            ),
+          ],
+        },
+        {
+          id: 'sign-in',
+          title: text('Sign in to the portal', 'ޕޯޓަލަށް ސައިން އިން ކުރައްވާ'),
+          description: text(
+            'Use your eFaas account. A business representative must have authority to act for the business.',
+            'އީފާސް އެކައުންޓް ބޭނުންކުރައްވާ. ވިޔަފާރީގެ ފަރާތުން ޢަމަލުކުރުމުގެ ބާރު ލިބިފައިވާ ފަރާތެއް ވާން ޖެހޭނެ.',
+          ),
+        },
+        {
+          id: 'fill',
+          title: text('Fill in the application', 'އެދުމުގެ ފޯމު ފުރުއްވާ'),
+          description: [
+            text(
+              'Complete every required field and upload clear copies of the supporting documents.',
+              'ހުރިހާ ލާޒިމު ބައިތައް ފުރުއްވައި ލިޔެކިޔުންތަކުގެ ސާފު ކޮޕީތައް އަޕްލޯޑް ކުރައްވާ.',
+            ),
+            text(
+              'You can save a draft and return later. Drafts are kept for 30 days.',
+              'ޑްރާފްޓެއް ރައްކާކޮށް ފަހުން އަނބުރާ ވަޑައިގެންނެވިދާނެ. ޑްރާފްޓް 30 ދުވަހު ރައްކާކުރެވޭނެ.',
+            ),
+            text(
+              'Applications with missing documents are returned without processing.',
+              'ލިޔެކިޔުން ނެތް އެދުންތައް ޢަމަލު ނުކޮށް އަނބުރާ ފޮނުވޭނެ.',
+            ),
+          ],
+        },
+        {
+          id: 'pay',
+          title: text('Pay the fee', 'ފީ ދައްކަވާ'),
+          description: text(
+            'Pay online by card or bank transfer. The fee depends on the application type.',
+            'ކާޑު ނުވަތަ ބޭންކް ޓްރާންސްފަރ މެދުވެރިކޮށް އޮންލައިންކޮށް ފީ ދައްކަވާ.',
+          ),
+        },
+        {
+          id: 'track',
+          title: text('Track your application', 'އެދުމުގެ ހާލަތު ބައްލަވާ'),
+          description: [
+            text(
+              'Keep the reference supplied by the provider for any follow-up.',
+              'ޚިދުމަތް ދޭ ފަރާތުން ދޭ ރެފަރެންސް ނަންބަރު ބަހައްޓަވާ.',
+            ),
+            text(
+              'The provider will contact you if more information is needed.',
+              'އިތުރު މަޢުލޫމާތު ބޭނުންވެއްޖެނަމަ ޚިދުމަތް ދޭ ފަރާތުން ގުޅުއްވާނެ.',
+            ),
+          ],
+        },
+      ],
+    },
+  };
+}

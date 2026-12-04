@@ -52,6 +52,27 @@ void [
   ambiguousContent,
 ];
 
+// A step description is one paragraph or an ordered list of paragraphs.
+const steps: ServiceApply = {
+  mode: 'online',
+  information: {
+    title: 'How applying works',
+    steps: [
+      { id: 'one', title: 'Choose', description: 'One paragraph' },
+      { id: 'two', title: 'Fill in', description: ['First paragraph', 'Second paragraph'] },
+    ],
+  },
+};
+const nodeDescription: ServiceApply = {
+  mode: 'online',
+  information: {
+    title: 'How applying works',
+    // @ts-expect-error Step paragraphs are plain strings.
+    steps: [{ id: 'one', title: 'Choose', description: [<p key="p">Paragraph</p>] }],
+  },
+};
+void [steps, nodeDescription];
+
 // Additive summary settings leave the legacy string metadata contract intact.
 const summary: import('./service-detail/types').ServiceSummaryOptions = {
   icon: null,

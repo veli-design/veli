@@ -12,6 +12,7 @@ import {
   serviceDetailContent,
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
+  serviceDetailLongApplyingContent,
 } from '@tradenetcorp/veli-blocks/examples/service-detail-content';
 import { ServiceDetailComposition } from '@tradenetcorp/veli-blocks/examples/service-detail-composition';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -134,6 +135,30 @@ export const MissingData: Story = {
     },
   },
   render: (args) => <ServicePreview {...args} missing />,
+};
+
+export const LongApplyingContent: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A long platform name, five steps and steps with several paragraphs. Open the dialog from the "Apply on" button; only the steps scroll, so the title and close button stay visible. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: () => {
+    const { language } = useVeliLanguage();
+    const content = serviceDetailContent(language, 'online');
+    return (
+      <ServicePreview apply={{ ...content.apply, ...serviceDetailLongApplyingContent(language) }} />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', {
+      name: /Ministry of Economic Development|އިޤްތިޞާދީ ތަރައްޤީ/,
+    });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+  },
 };
 
 export const SupplementaryServiceSummaries: Story = {

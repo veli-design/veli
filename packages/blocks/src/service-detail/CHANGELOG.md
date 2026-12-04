@@ -1,10 +1,18 @@
 ## 0.14.0
 
+### Added
+
+- Accept an array of paragraphs as an applying step `description`; a string still renders one paragraph.
+
 ### Fixed
 
 - Keep a summary value next to "Show fees" on one line of text, without wide gaps between its words in Dhivehi.
 - Keep a comma after an English amount in Dhivehi text on the Dhivehi side of the amount, for example in "MVR 250, ތަފާތުވާނެ".
 - Line up summary values in the same row when only some of them have a breakdown, and keep a wrapped "Show fees" closer to its value. Focus rings stay clear of the label above.
+- Show a circled number for every applying step, including the fifth and later steps.
+- Keep the applying dialog title and close button visible while only its content scrolls.
+- Wrap a long platform name in the "Apply on" button without breaking "Apply on" mid-word.
+- Announce that the "Apply on" button opens a dialog.
 
 ## 0.13.0
 

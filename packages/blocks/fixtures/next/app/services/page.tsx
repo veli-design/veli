@@ -10,6 +10,7 @@ import {
   serviceDetailContent,
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
+  serviceDetailLongApplyingContent,
 } from '../../service-detail-content';
 
 export default function ServicesFixture() {
@@ -25,6 +26,7 @@ export default function ServicesFixture() {
   const [missing, setMissing] = useState(false);
   const [typography, setTypography] = useState(false);
   const [simpleManual, setSimpleManual] = useState(false);
+  const [longApplying, setLongApplying] = useState(false);
   const [serviceCount, setServiceCount] = useState('default');
   const [guidelineState, setGuidelineState] = useState('supplied');
   const [metadataSet, setMetadataSet] = useState('default');
@@ -139,6 +141,7 @@ export default function ServicesFixture() {
         <button onClick={() => setMissing(!missing)}>Missing data</button>
         <button onClick={() => setTypography(!typography)}>Typography fixture</button>
         <button onClick={() => setSimpleManual(!simpleManual)}>Simple manual forms</button>
+        <button onClick={() => setLongApplying(!longApplying)}>Long applying content</button>
         <div data-testid="outside-guideline-typography" dir={language === 'dv' ? 'rtl' : 'ltr'}>
           <h2>Outside heading</h2>
           <ul>
@@ -246,6 +249,7 @@ export default function ServicesFixture() {
               : {
                   platform: content.apply.platform,
                   information: content.apply.information,
+                  ...(longApplying ? serviceDetailLongApplyingContent(language) : {}),
                   notice: content.apply.notice,
                   mode,
                   action: {

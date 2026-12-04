@@ -305,8 +305,12 @@
   width: fit-content;
   max-width: 100%;
   justify-self: center;
+  flex-wrap: wrap;
+  justify-content: center;
   padding: var(--veli-spacing-1) var(--veli-spacing-2-5);
-  gap: var(--veli-spacing-2-5);
+  gap: var(--veli-spacing-1) var(--veli-spacing-2-5);
+  /* Keep words whole so a long platform name wraps to its own line instead. */
+  overflow-wrap: break-word;
   color: var(--veli-color-text-base-subtle);
   font-size: var(--veli-typography-en-body-sm-medium-font-size);
   font-weight: var(--veli-typography-en-body-sm-medium-font-weight);
@@ -438,14 +442,39 @@
   width: calc(100% - var(--veli-spacing-8));
   max-width: var(--veli-service-detail-info-max-width);
   max-height: calc(100dvh - var(--veli-spacing-8));
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border-radius: var(--veli-radius-4xl);
-  padding: var(--veli-spacing-6) var(--veli-spacing-8) var(--veli-spacing-8);
+  padding: var(--veli-spacing-6) var(--veli-spacing-8) 0;
+}
+.veli-service-detail-dialog > .veli-service-detail-dialog-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.veli-service-detail-dialog-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-end: var(--veli-spacing-8);
+  border-radius: var(--veli-radius-lg);
+  outline: none;
+}
+.veli-service-detail-dialog-scroll:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--veli-color-border-focus);
+}
+@media (forced-colors: active) {
+  .veli-service-detail-dialog-scroll:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 .veli-service-detail-dialog:dir(rtl) {
   translate: 50% -50%;
 }
 .veli-service-detail-dialog-header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -491,6 +520,16 @@
 .veli-service-detail-step-icon {
   width: var(--veli-spacing-5);
   height: var(--veli-spacing-5);
+  overflow: visible;
+}
+.veli-service-detail-step-icon-number {
+  font-family: var(--veli-typography-en-body-lg-regular-font-family);
+  font-size: 128px;
+  font-weight: var(--veli-typography-en-body-sm-semibold-font-weight);
+}
+.veli-service-detail-step-icon-number[data-digits='multiple'] {
+  font-size: 96px;
+  letter-spacing: -4px;
 }
 .veli-service-detail-step-connector {
   flex: 1;
@@ -506,6 +545,10 @@
   padding-block: var(--veli-spacing-0-5) var(--veli-spacing-7);
   font-size: var(--veli-typography-en-body-sm-regular-font-size);
   line-height: var(--veli-typography-en-body-sm-regular-line-height);
+}
+.veli-service-detail-step-description {
+  display: grid;
+  gap: var(--veli-spacing-3);
 }
 .veli-service-detail-step:last-child .veli-service-detail-step-content {
   padding-block-end: 0;
@@ -849,12 +892,15 @@
     width: 100%;
     max-width: none;
     max-height: calc(100dvh - var(--veli-spacing-12));
-    padding: var(--veli-spacing-6) var(--veli-spacing-6) var(--veli-spacing-10);
+    padding: var(--veli-spacing-6) var(--veli-spacing-6) 0;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
   .veli-service-detail-dialog:dir(rtl) {
     translate: none;
+  }
+  .veli-service-detail-dialog-scroll {
+    padding-block-end: max(var(--veli-spacing-10), env(safe-area-inset-bottom));
   }
   .veli-service-detail-guideline-sheet {
     height: calc(100dvh - var(--veli-spacing-4));
@@ -1019,9 +1065,6 @@
 .veli-service-detail-platform-trigger {
   white-space: normal;
   height: auto;
-}
-.veli-service-detail-step-number {
-  font-size: var(--veli-typography-en-caption-medium-font-size);
 }
 
 .veli-service-detail-rich-text :is(h1, h2, h3, h4, h5, h6) {

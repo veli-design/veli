@@ -127,3 +127,61 @@ test('manual forms have spacing and readable titles and empty metadata does not 
     'Service guideline is not available yet.',
   );
 });
+
+test('long applying content wraps the trigger, numbers every step and keeps the header visible', async ({
+  page,
+}) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('/services');
+    await page.getByRole('button', { name: 'Long applying content', exact: true }).click();
+    const trigger = page.getByRole('button', { name: /^Apply on Ministry of Economic/ });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    const label = trigger.locator('span').first();
+    // "Apply on" stays on one line; the platform name wraps instead.
+    expect(
+      await label.evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+      }),
+    ).toBe(1);
+    const triggerBox = (await trigger.boundingBox())!;
+    expect(triggerBox.x).toBeGreaterThanOrEqual(0);
+    expect(triggerBox.x + triggerBox.width).toBeLessThanOrEqual(width);
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'How applying works', exact: true });
+    await expect(dialog).toBeVisible();
+    await dialog.evaluate(async (node) => {
+      const modal = node.closest('.veli-service-detail-dialog')!;
+      await Promise.all(modal.getAnimations().map((animation) => animation.finished));
+    });
+    const steps = dialog.locator('.veli-service-detail-step');
+    await expect(steps).toHaveCount(5);
+    for (let index = 0; index < 5; index++) {
+      await expect(steps.nth(index).locator('.veli-service-detail-step-icon circle')).toHaveCount(
+        1,
+      );
+      await expect(steps.nth(index).locator('.veli-service-detail-step-icon text')).toHaveText(
+        String(index + 1),
+      );
+    }
+    await expect(steps.nth(2).locator('.veli-service-detail-step-description p')).toHaveCount(3);
+    await expect(steps.nth(2)).not.toContainText('later.Applications');
+
+    const scroll = dialog.getByRole('region', { name: 'How applying works', exact: true });
+    const heading = dialog.getByRole('heading', { name: 'How applying works', exact: true });
+    const close = dialog.getByRole('button', { name: 'Close applying information', exact: true });
+    expect(await scroll.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+    await scroll.evaluate((node) => node.scrollTo({ top: node.scrollHeight }));
+    await expect(steps.last()).toBeInViewport();
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    const modalBox = (await page.locator('.veli-service-detail-dialog').boundingBox())!;
+    expect(modalBox.y).toBeGreaterThanOrEqual(0);
+    expect(modalBox.y + modalBox.height).toBeLessThanOrEqual(640 + 1);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  }
+});

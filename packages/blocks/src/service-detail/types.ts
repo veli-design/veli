@@ -52,7 +52,8 @@ type ApplyBase = {
   notice?: { title: string; description: string };
   information?: {
     title: string;
-    steps: readonly { id: string; title: string; description: string }[];
+    /** A description array renders one paragraph per item. */
+    steps: readonly { id: string; title: string; description: string | readonly string[] }[];
   };
 };
 export type ServiceApply = ApplyBase &

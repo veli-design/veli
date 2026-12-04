@@ -73,20 +73,20 @@ responsive grid and typography, not a `<main>` landmark. There is no service-mod
 context or implicit action handling. Tailwind source scanning must include the
 copied files, as with other Veli blocks; new layout utilities use Veli's tokens.
 
-| Part                                     | Props and content                                                                                                                                                                                                    |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ServiceDetailRoot`, `ServiceDetailCard` | `children`, `id?`, `className?`.                                                                                                                                                                                     |
-| `ServiceDetailHeader`                    | `title`, inline `description?` and `provider?`, `headingLevel?`; children add badges/status or other content.                                                                                                        |
-| `ServiceDetailSummary`                   | Accessible `label`, optional `variant` (`default` or `compact`); children render SummaryItems, including maps and fragments.                                                                                         |
-| `ServiceDetailExpandableList`            | `items: { id, label }[]`, optional `visibleCount` (default 3), `moreLabel(count)`, `lessLabel`, optional `id` and `className`.                                                                                       |
-| `ServiceDetailTable`                     | Accessible `label`, `items: { id, label, value }[]`, optional `id` and `className`; empty items render nothing.                                                                                                      |
-| `ServiceDetailSummaryItem`               | `label`, decorative `icon?`, `information?: { label, content }`, `span?: 'single' \| 'full'`, `startRow?`; children supply the value.                                                                                |
-| `ServiceDetailContent`                   | `children`, `id?`, `className?`; one shared raised surface for sections, actions, notices and downloads.                                                                                                             |
-| `ServiceDetailActions`                   | Accessible `label`, children for branding and actions. Place inside Content.                                                                                                                                         |
-| `ServiceDetailSection`                   | `title`, `headingLevel?`, children. Place inside Content; no separate background or rounding.                                                                                                                        |
-| `ServiceDetailDownload`                  | `title`, inline `metadata?`, `headingLevel?`, `hideTitle?` (false); children supply actions and optional guidelines.                                                                                                 |
-| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `dialogClassName?`, `overlayClassName?`.                                                                            |
-| `ServiceDetailApplyingInformation`       | `title`, non-interactive inline `trigger`, `closeLabel`, arbitrary dialog children, `dialogClassName?`, `overlayClassName?`. The part provides the trigger button, information icon, named dialog and close control. |
+| Part                                     | Props and content                                                                                                                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ServiceDetailRoot`, `ServiceDetailCard` | `children`, `id?`, `className?`.                                                                                                                                                                                                         |
+| `ServiceDetailHeader`                    | `title`, inline `description?` and `provider?`, `headingLevel?`; children add badges/status or other content.                                                                                                                            |
+| `ServiceDetailSummary`                   | Accessible `label`, optional `variant` (`default` or `compact`); children render SummaryItems, including maps and fragments.                                                                                                             |
+| `ServiceDetailExpandableList`            | `items: { id, label }[]`, optional `visibleCount` (default 3), `moreLabel(count)`, `lessLabel`, optional `id` and `className`.                                                                                                           |
+| `ServiceDetailTable`                     | Accessible `label`, `items: { id, label, value }[]`, optional `id` and `className`; empty items render nothing.                                                                                                                          |
+| `ServiceDetailSummaryItem`               | `label`, decorative `icon?`, `information?: { label, content }`, `span?: 'single' \| 'full'`, `startRow?`; children supply the value.                                                                                                    |
+| `ServiceDetailContent`                   | `children`, `id?`, `className?`; one shared raised surface for sections, actions, notices and downloads.                                                                                                                                 |
+| `ServiceDetailActions`                   | Accessible `label`, children for branding and actions. Place inside Content.                                                                                                                                                             |
+| `ServiceDetailSection`                   | `title`, `headingLevel?`, children. Place inside Content; no separate background or rounding.                                                                                                                                            |
+| `ServiceDetailDownload`                  | `title`, inline `metadata?`, `headingLevel?`, `hideTitle?` (false); children supply actions and optional guidelines.                                                                                                                     |
+| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `dialogClassName?`, `overlayClassName?`.                                                                                                |
+| `ServiceDetailApplyingInformation`       | `title`, non-interactive inline `trigger`, `closeLabel`, arbitrary dialog children, `dialogClassName?`, `overlayClassName?`. The part provides the trigger button, information icon, named dialog, close control and scrollable content. |
 
 Layout parts also accept `id` and `className`. Optional information content remains
 non-interactive for tooltip compatibility. Custom summary children may contain
@@ -135,6 +135,9 @@ such as an external-platform arrow. `target`, `rel` and `renderLink` are caller 
 tracking capability, workflow promises or storage is inferred from the mode.
 Platform branding is a caller-owned React node. `information` supplies the exact
 applying dialog title and ordered steps; `notice` supplies approved alert copy.
+A step `description` is a string or an array of strings, one paragraph each. Every
+step gets a circled number, and only the dialog content scrolls, so its title and
+close button stay visible.
 The platform trigger takes its accessible name from its visible apply/platform
 label; `information.title` supplies the additional accessible description.
 
