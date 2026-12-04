@@ -72,14 +72,23 @@ export function SiteFooter({
 
   return (
     <footer
-      className={`veli-site-footer type-caption-medium text-text-base-muted md:type-body-sm-medium flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-start lg:px-8 ${className}`}
+      className={`veli-site-footer type-caption-medium text-text-base-muted md:type-body-sm-medium flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-start max-sm:justify-center max-sm:gap-x-8 max-sm:gap-y-3 max-sm:text-center lg:px-8 ${className}`}
     >
       <style>{`.veli-site-footer-links a:focus-visible { border-radius: 0 !important; outline-color: -webkit-focus-ring-color !important; transition: none !important; }`}</style>
-      {links(startLinks, startLabel, `gap-5 md:gap-9 ${startGroupClassName}`)}
+      {links(
+        startLinks,
+        startLabel,
+        `gap-5 max-sm:flex-wrap max-sm:justify-center max-sm:gap-x-8 max-sm:gap-y-3 md:gap-9 ${startGroupClassName}`,
+      )}
       {(endLinks.length > 0 || endSlot) && (
-        <div className="ms-auto flex items-center gap-4 md:gap-8">
-          {links(endLinks, endLabel, `gap-6 md:gap-14 ${endGroupClassName}`)}
-          {endSlot}
+        <div className="ms-auto flex items-center gap-4 max-sm:contents md:gap-8">
+          {links(
+            endLinks,
+            endLabel,
+            `gap-6 max-sm:flex-wrap max-sm:justify-center max-sm:gap-x-8 max-sm:gap-y-3 md:gap-14 ${endGroupClassName}`,
+          )}
+          {/* `contents` keeps a CSS-hidden `endSlot` from leaving an empty row on phones. */}
+          {endSlot && <div className="contents max-sm:*:basis-full">{endSlot}</div>}
         </div>
       )}
     </footer>

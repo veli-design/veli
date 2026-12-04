@@ -1,3 +1,9 @@
+## 0.12.0
+
+### Changed
+
+- Center the footer links on one wrapping row below the `sm` breakpoint, with equal gaps between all links, instead of splitting them into unbalanced left- and right-aligned rows. `endSlot` moves to its own centered row below the links. Layouts from `sm` up are unchanged.
+
 ## 0.11.0
 
 ### Changed
