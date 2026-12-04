@@ -256,6 +256,97 @@ export const Table: Story = {
   },
 };
 
+export const GuidelineTables: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Host-authored guideline tables: a fee table using the `veli-service-detail-fee-table` class, which keeps its design at every width, and a text table whose cells keep whole words on narrow screens. Review at desktop and 360px widths. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: (args) => {
+    const { language } = useVeliLanguage();
+    const t = (en: string, dv: string) => (language === 'dv' ? dv : en);
+    const fees = [
+      ['register', t('Register a New Company', 'އާ ކުންފުންޏެއް ރަޖިސްޓްރީކުރުން'), '2,000'],
+      ['directors', t('Change Directors', 'ޑިރެކްޓަރުން ބަދަލުކުރުން'), '100'],
+      ['name', t('Change Company Name', 'ކުންފުނީގެ ނަން ބަދަލުކުރުން'), '100'],
+    ];
+    const documents = [
+      [
+        t('Premises', 'ތަން'),
+        t(
+          'Tenancy agreement or proof of ownership for the business premises, signed by every party.',
+          'ވިޔަފާރި ކުރާ ތަނުގެ ކުއްޔަށް ދިނުމުގެ އެއްބަސްވުން ނުވަތަ މިލްކުވާ ކަމުގެ ލިޔުން.',
+        ),
+        t('Certified', 'ތަސްދީޤުކުރެވިފައި'),
+      ],
+      [
+        t('Shareholders', 'ހިއްސާދާރުން'),
+        t(
+          'Identification for each shareholder and the authorised signatory.',
+          'ކޮންމެ ހިއްސާދާރެއްގެ އަދި ހުއްދަ ލިބިފައިވާ ފަރާތުގެ ކާޑު.',
+        ),
+        t('Original', 'އަސްލު'),
+      ],
+    ];
+    return (
+      <ServicePreview
+        {...args}
+        defaultGuidelineOpen
+        guideline={{
+          title: t('Business registration guideline', 'ވިޔަފާރި ރަޖިސްޓްރީކުރުމުގެ ގައިޑްލައިން'),
+          content: {
+            sections: [
+              {
+                id: 'fees',
+                title: t('Service fees', 'ޚިދުމަތުގެ ފީ'),
+                body: (
+                  <table className="veli-service-detail-fee-table">
+                    <tbody>
+                      {fees.map(([id, label, amount]) => (
+                        <tr key={id}>
+                          <th scope="row">{label}</th>
+                          <td>{t(`MVR ${amount}`, `${amount} ރުފިޔާ`)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ),
+              },
+              {
+                id: 'documents',
+                title: t('Documents to prepare', 'ތައްޔާރުކުރަންވާ ލިޔެކިޔުންތައް'),
+                body: (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('Requirement', 'ޝަރުތު')}</th>
+                        <th scope="col">{t('Details', 'ތަފްސީލު')}</th>
+                        <th scope="col">{t('Copy', 'ކޮޕީ')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {documents.map((cells) => (
+                        <tr key={cells[0]}>
+                          {cells.map((cell) => (
+                            <td key={cell}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ),
+              },
+            ],
+          },
+        }}
+      />
+    );
+  },
+};
+
 export const DocsPreview: Story = {
   tags: ['!dev', '!autodocs'],
   parameters: docsPreviewParameters,

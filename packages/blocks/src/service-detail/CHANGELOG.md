@@ -13,6 +13,8 @@
 - Keep the applying dialog title and close button visible while only its content scrolls.
 - Wrap a long platform name in the "Apply on" button without breaking "Apply on" mid-word.
 - Announce that the "Apply on" button opens a dialog.
+- Apply the `veli-service-detail-fee-table` design at every width, so host-authored fee tables in a guideline match the phone layout on desktop instead of showing as a plain bordered grid.
+- Keep whole words in guideline table cells on narrow screens instead of breaking them mid-word when columns are squeezed. Below 768px, a guideline table wider than the sheet scrolls sideways instead of being cut off.
 
 ## 0.13.0
 
