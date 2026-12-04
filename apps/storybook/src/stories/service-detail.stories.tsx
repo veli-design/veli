@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { DocsPreviewFrame, docsPreviewParameters } from './docs-preview';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import {
   ServiceDetail,
   ServiceDetailTable,
@@ -13,6 +13,7 @@ import {
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
   serviceDetailLongApplyingContent,
+  serviceDetailVariableFeeContent,
 } from '@tradenetcorp/veli-blocks/examples/service-detail-content';
 import { ServiceDetailComposition } from '@tradenetcorp/veli-blocks/examples/service-detail-composition';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -184,6 +185,47 @@ export const ServiceChanges: Story = {
       <ServicePreview summaryOptions={serviceDetailSummaryOptions('dv')} />
     ) : (
       <ServiceDetail {...serviceDetailFigmaContent()} />
+    );
+  },
+};
+
+export const VariableFeeDetails: Story = {
+  name: 'Variable fee details',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A “Varies” fee row with a Details action. The host opens the guideline with `guidelineSection` set to the matching supplementary section. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: () => {
+    const { language } = useVeliLanguage();
+    const [section, setSection] = useState<string | null>(null);
+    return (
+      <ServiceDetail
+        {...serviceDetailVariableFeeContent(language, setSection)}
+        isGuidelineOpen={section !== null}
+        guidelineSection={section || undefined}
+        onGuidelineOpenChange={(open) => setSection(open ? '' : null)}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: /Show fees|ފީތައް ބައްލަވާ/ }));
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: /^(Details|ތަފްޞީލު) (Change directors|ޑިރެކްޓަރުން ބަދަލުކުރުން)$/,
+      }),
+    );
+    const sheet = within(canvasElement.ownerDocument.body).getByRole('dialog');
+    await waitFor(() =>
+      expect(
+        within(sheet).getAllByRole('link', {
+          name: /Change directors|ޑިރެކްޓަރުން ބަދަލުކުރުން/,
+        })[0],
+      ).toHaveAttribute('aria-current', 'location'),
     );
   },
 };

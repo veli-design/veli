@@ -140,3 +140,47 @@ const expandableNames = (
 // @ts-expect-error Consumers must supply the localized collapsed label.
 const missingMoreLabel = <ServiceDetailExpandableList items={[]} lessLabel="Show less" />;
 void [expandableNames, missingMoreLabel];
+
+// Breakdown rows may link elsewhere, and the wrapper can open its guideline at a section.
+import { ServiceDetailGuideline } from './service-detail/service-detail';
+import type {
+  ServiceDetailProps,
+  ServiceGuideline,
+  ServiceSummaryDetail,
+} from './service-detail/types';
+
+const detailWithAction: ServiceSummaryDetail = {
+  id: 'inspection',
+  label: 'Inspection',
+  value: 'Varies',
+  action: { label: 'Details', onPress() {} },
+};
+const linkAction: ServiceSummaryDetail = {
+  id: 'inspection',
+  label: 'Inspection',
+  value: 'Varies',
+  // @ts-expect-error Row actions are callbacks; the host decides what they open.
+  action: { label: 'Details', href: '#inspection' },
+};
+const unnamedAction: ServiceSummaryDetail = {
+  id: 'inspection',
+  label: 'Inspection',
+  value: 'Varies',
+  // @ts-expect-error Row actions require a visible label.
+  action: { onPress() {} },
+};
+const feesWithActions: NonNullable<ServiceDetailProps['metadata']>['fees'] = [detailWithAction];
+const openAtSection: Pick<ServiceDetailProps, 'isGuidelineOpen' | 'guidelineSection'> = {
+  isGuidelineOpen: true,
+  guidelineSection: 'supplementary-inspection',
+};
+declare const guideline: ServiceGuideline;
+declare const guidelineLabels: import('./service-detail/types').ServiceDetailGuidelineLabels;
+const sheetAtSection = (
+  <ServiceDetailGuideline
+    guideline={guideline}
+    labels={guidelineLabels}
+    initialSection="supplementary-inspection"
+  />
+);
+void [detailWithAction, linkAction, unnamedAction, feesWithActions, openAtSection, sheetAtSection];

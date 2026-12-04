@@ -250,6 +250,13 @@
 .veli-service-detail-fee-row:last-child {
   border: 0;
 }
+.veli-service-detail-fee-action {
+  margin-inline-start: var(--veli-spacing-1);
+  font-size: var(--veli-typography-en-caption-regular-font-size);
+  font-weight: var(--veli-typography-en-caption-regular-font-weight);
+  line-height: var(--veli-typography-en-caption-regular-line-height);
+  letter-spacing: var(--veli-typography-en-caption-regular-letter-spacing);
+}
 .veli-service-detail-services-meta {
   min-width: 0;
 }
@@ -814,6 +821,13 @@
 .veli-service-detail-fee-row:lang(dv) {
   direction: rtl;
   text-align: start;
+}
+.veli-service-detail-fee-action:lang(dv) {
+  font-family: var(--veli-typography-dv-caption-regular-font-family);
+  font-size: var(--veli-typography-dv-caption-regular-font-size);
+  font-weight: var(--veli-typography-dv-caption-regular-font-weight);
+  line-height: var(--veli-typography-dv-caption-regular-line-height);
+  letter-spacing: var(--veli-typography-dv-caption-regular-letter-spacing);
 }
 
 /* Conditions mirror canonical md/lg breakpoints; custom properties are not valid here. */

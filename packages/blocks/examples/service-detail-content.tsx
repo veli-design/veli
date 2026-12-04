@@ -5,6 +5,7 @@ import type {
   ServiceDetailProps,
   ServiceAction,
   ServiceGuideline,
+  ServiceSummaryDetail,
 } from '../src/service-detail/types';
 
 import {
@@ -16,7 +17,7 @@ import {
 /** Shared consumer composition used by the standard and Figma-reference stories. */
 function withSupplementaryGuideline(
   guideline: ServiceGuideline,
-  fees: readonly { id: string; label: string; value: string }[],
+  fees: readonly ServiceSummaryDetail[],
   labels: ServiceDetailLabels,
   processingTimes: readonly string[],
 ): ServiceGuideline {
@@ -565,15 +566,53 @@ export function serviceDetailContent(
       content.guideline!,
       fees,
       content.labels,
-      fees.map((_, index) =>
-        language === 'dv'
-          ? index === 0
-            ? 'އެ މަސައްކަތު ދުވަހު'
-            : '5 މަސައްކަތު ދުވަސް'
-          : index === 0
-            ? 'Same working day'
-            : '5 working days',
-      ),
+      supplementaryProcessingTimes(language, fees),
+    ),
+  };
+}
+
+function supplementaryProcessingTimes(
+  language: 'en' | 'dv',
+  fees: readonly ServiceSummaryDetail[],
+) {
+  return fees.map((_, index) =>
+    language === 'dv'
+      ? index === 0
+        ? 'އެ މަސައްކަތު ދުވަހު'
+        : '5 މަސައްކަތު ދުވަސް'
+      : index === 0
+        ? 'Same working day'
+        : '5 working days',
+  );
+}
+
+/** A "Varies" fee whose Details action asks the host to open its guideline section. */
+export function serviceDetailVariableFeeContent(
+  language: 'en' | 'dv',
+  onDetails: (guidelineSection: string) => void,
+): ServiceDetailProps {
+  const content = createServiceDetailContent(language);
+  const dv = language === 'dv';
+  const fees = content.metadata!.fees!.map((fee, index) =>
+    index === 1
+      ? {
+          ...fee,
+          value: dv ? 'ތަފާތުވޭ' : 'Varies',
+          action: {
+            label: dv ? 'ތަފްޞީލު' : 'Details',
+            onPress: () => onDetails(`supplementary-${fee.id}`),
+          },
+        }
+      : fee,
+  );
+  return {
+    ...content,
+    metadata: { ...content.metadata, fees },
+    guideline: withSupplementaryGuideline(
+      content.guideline!,
+      fees,
+      content.labels,
+      supplementaryProcessingTimes(language, fees),
     ),
   };
 }

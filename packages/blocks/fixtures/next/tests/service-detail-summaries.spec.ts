@@ -255,3 +255,56 @@ test('mobile touch controls open details and dismiss information', async ({
     await context.close();
   }
 });
+
+for (const language of ['en', 'dv']) {
+  test(`fee row action opens the guideline at its section: ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1512, height: 982 });
+    await page.goto('/services');
+    if (language === 'dv')
+      await page.getByRole('button', { name: 'Fixture language', exact: true }).click();
+    await page.getByRole('button', { name: 'Variable fee', exact: true }).click();
+    await page
+      .getByRole('button', { name: language === 'dv' ? 'ފީތައް ބައްލަވާ' : 'Show fees' })
+      .click();
+    const title = language === 'dv' ? 'ޑިރެކްޓަރުން ބަދަލުކުރުން' : 'Change directors';
+    const details = page.locator('.veli-service-detail-fee-action');
+    await expect(details).toHaveCount(1);
+    await expect(details).toHaveAccessibleName(
+      `${language === 'dv' ? 'ތަފްޞީލު' : 'Details'} ${title}`,
+    );
+    await details.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(details).toBeFocused();
+    expect(await details.evaluate((node) => getComputedStyle(node).boxShadow)).not.toBe('none');
+    await page.keyboard.press('Enter');
+    const sheet = page.getByRole('dialog');
+    await expect(sheet).toBeVisible();
+    await expect(
+      sheet.getByRole('navigation').getByRole('link', { name: title, exact: true }),
+    ).toHaveAttribute('aria-current', 'location');
+    const region = sheet.getByRole('region', {
+      name: language === 'dv' ? 'ޚިދުމަތުގެ ގައިޑްލައިން' : 'Service Guideline',
+      exact: true,
+    });
+    const heading = region.getByRole('heading', { name: title, exact: true, level: 2 });
+    await expect
+      .poll(async () => {
+        const [top, sectionTop] = await Promise.all([
+          region.evaluate((node) => node.getBoundingClientRect().top),
+          heading.evaluate((node) => node.getBoundingClientRect().top),
+        ]);
+        return Math.abs(sectionTop - top);
+      })
+      .toBeLessThan(120);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expect(details).toBeFocused();
+    await page
+      .getByRole('button', {
+        name: language === 'dv' ? 'ގައިޑްލައިން ކިޔުއްވާ' : 'Read the guideline',
+      })
+      .click();
+    await expect(region).toHaveJSProperty('scrollTop', 0);
+  });
+}

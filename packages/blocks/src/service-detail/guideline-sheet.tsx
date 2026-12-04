@@ -44,6 +44,8 @@ export type ServiceDetailGuidelineProps = {
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Section `id` to scroll to whenever the sheet opens; unknown ids open at the top. */
+  initialSection?: string;
   dialogClassName?: string;
   overlayClassName?: string;
 };
@@ -54,6 +56,7 @@ export function GuidelineSheet({
   isOpen,
   defaultOpen = false,
   onOpenChange,
+  initialSection,
   dialogClassName,
   overlayClassName,
 }: ServiceDetailGuidelineProps) {
@@ -81,7 +84,11 @@ export function GuidelineSheet({
         <span className="veli-service-detail-body-text">{labels.guidelineIntroduction}</span>
       </AriaButton>
       <DialogSurface sheet dialogClassName={dialogClassName} overlayClassName={overlayClassName}>
-        <GuidelineContentView guideline={guideline} labels={labels} />
+        <GuidelineContentView
+          guideline={guideline}
+          labels={labels}
+          initialSection={initialSection}
+        />
       </DialogSurface>
     </DialogTrigger>
   );
@@ -90,9 +97,11 @@ export function GuidelineSheet({
 function GuidelineContentView({
   guideline,
   labels,
+  initialSection,
 }: {
   guideline: ServiceGuideline;
   labels: ServiceDetailGuidelineLabels;
+  initialSection?: string;
 }) {
   const id = useId();
   const language = useVeliLanguage();
@@ -112,6 +121,24 @@ function GuidelineContentView({
     mobile.addEventListener('change', closeOnDesktop);
     return () => mobile.removeEventListener('change', closeOnDesktop);
   }, []);
+  useEffect(() => {
+    if (!initialSection) return;
+    const domId = `${id}-${initialSection}`;
+    // Wait for the sheet layout so the section offset is final.
+    const frame = requestAnimationFrame(() => {
+      const target = Array.from(
+        scrollRef.current?.querySelectorAll<HTMLElement>('.veli-service-detail-guideline-block') ??
+          [],
+      ).find((node) => node.id === domId);
+      if (!target) return;
+      if (target.hasAttribute('data-guideline-section')) {
+        tocSelection.current = true;
+        setActiveSection(domId);
+      }
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [id, initialSection]);
   const sections =
     guideline.content.sections
       ?.filter((section) => hasDisplayContent(section.body))

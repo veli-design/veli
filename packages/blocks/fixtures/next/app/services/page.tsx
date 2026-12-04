@@ -11,6 +11,7 @@ import {
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
   serviceDetailLongApplyingContent,
+  serviceDetailVariableFeeContent,
 } from '../../service-detail-content';
 
 export default function ServicesFixture() {
@@ -30,9 +31,13 @@ export default function ServicesFixture() {
   const [serviceCount, setServiceCount] = useState('default');
   const [guidelineState, setGuidelineState] = useState('supplied');
   const [metadataSet, setMetadataSet] = useState('default');
+  const [variableFee, setVariableFee] = useState(false);
+  const [guidelineSection, setGuidelineSection] = useState<string | null>(null);
   const content = figmaReference
     ? serviceDetailFigmaContent()
-    : serviceDetailContent(language, mode);
+    : variableFee
+      ? serviceDetailVariableFeeContent(language, setGuidelineSection)
+      : serviceDetailContent(language, mode);
   const metadata =
     metadataSet === 'fees only'
       ? { fees: content.metadata?.fees }
@@ -142,6 +147,7 @@ export default function ServicesFixture() {
         <button onClick={() => setTypography(!typography)}>Typography fixture</button>
         <button onClick={() => setSimpleManual(!simpleManual)}>Simple manual forms</button>
         <button onClick={() => setLongApplying(!longApplying)}>Long applying content</button>
+        <button onClick={() => setVariableFee(!variableFee)}>Variable fee</button>
         <div data-testid="outside-guideline-typography" dir={language === 'dv' ? 'rtl' : 'ltr'}>
           <h2>Outside heading</h2>
           <ul>
@@ -219,6 +225,13 @@ export default function ServicesFixture() {
         <ServiceDetail
           summaryOptions={breakdowns ? serviceDetailSummaryOptions(language) : undefined}
           {...content}
+          {...(variableFee
+            ? {
+                isGuidelineOpen: guidelineSection !== null,
+                guidelineSection: guidelineSection || undefined,
+                onGuidelineOpenChange: (open: boolean) => setGuidelineSection(open ? '' : null),
+              }
+            : {})}
           metadata={missing ? {} : metadata}
           services={
             missing

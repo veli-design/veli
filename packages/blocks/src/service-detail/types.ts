@@ -124,7 +124,13 @@ export type ServiceDetailGuidelineLabels = Pick<
   | 'linkCopyFailed'
 >;
 /** One flat, host-formatted breakdown; values are never calculated by the block. */
-export type ServiceSummaryDetail = { id: string; label: string; value: string };
+export type ServiceSummaryDetail = {
+  id: string;
+  label: string;
+  value: string;
+  /** Inline text action after the value, such as opening the guideline at a related section. */
+  action?: { label: string; onPress: () => void };
+};
 export type ServiceSummaryOptions = {
   /** Decorative replacement; null hides the default icon. */
   icon?: ReactNode;
@@ -142,7 +148,7 @@ export type ServiceDetailProps = {
     processingTime?: string;
     eligibility?: string;
     feeSummary?: string;
-    fees?: readonly { id: string; label: string; value: string }[];
+    fees?: readonly ServiceSummaryDetail[];
   };
   /** Optional presentation overrides. Existing metadata values and labels remain unchanged. */
   summaryOptions?: {
@@ -161,6 +167,8 @@ export type ServiceDetailProps = {
   isGuidelineOpen?: boolean;
   defaultGuidelineOpen?: boolean;
   onGuidelineOpenChange?: (open: boolean) => void;
+  /** Guideline section `id` to scroll to whenever the guideline opens. */
+  guidelineSection?: string;
   className?: string;
   /** Applied to both dialog surfaces. Scope any descendant overrides under this class. */
   dialogClassName?: string;

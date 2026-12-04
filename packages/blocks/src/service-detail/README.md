@@ -1,11 +1,11 @@
-Experimental `0.13.0` copied-source block for service details, fees, prerequisites,
+Experimental `0.14.0` copied-source block for service details, fees, prerequisites,
 application options and guidelines. The props-based default preserves the existing
 summary/card and guideline sheet. Composable parts let consumers arrange their own
 fields, sections and actions. This block does not migrate either app.
 
 ## Core package baseline
 
-Version 0.13.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.14.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -85,7 +85,7 @@ copied files, as with other Veli blocks; new layout utilities use Veli's tokens.
 | `ServiceDetailActions`                   | Accessible `label`, children for branding and actions. Place inside Content.                                                                                                                                                             |
 | `ServiceDetailSection`                   | `title`, `headingLevel?`, children. Place inside Content; no separate background or rounding.                                                                                                                                            |
 | `ServiceDetailDownload`                  | `title`, inline `metadata?`, `headingLevel?`, `hideTitle?` (false); children supply actions and optional guidelines.                                                                                                                     |
-| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `dialogClassName?`, `overlayClassName?`.                                                                                                |
+| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `initialSection?`, `dialogClassName?`, `overlayClassName?`.                                                                             |
 | `ServiceDetailApplyingInformation`       | `title`, non-interactive inline `trigger`, `closeLabel`, arbitrary dialog children, `dialogClassName?`, `overlayClassName?`. The part provides the trigger button, information icon, named dialog, close control and scrollable content. |
 
 Layout parts also accept `id` and `className`. Optional information content remains
@@ -261,6 +261,48 @@ Figma 9224:74489 for visual review. It does not assert parity for the surroundin
 page, mobile, or Dhivehi, for which this reference supplies no matching design.
 The collapsed fee action reads “Show fees” per the confirmed product decision,
 correcting the reference's inconsistent “Hide fees” label in collapsed states.
+
+### Breakdown row actions and guideline sections
+
+A fee or time breakdown row accepts an optional `action: { label, onPress }`. It
+renders a small text button after the value, for example "Details" beside a
+"Varies" fee whose rules are in the guideline. Its accessible name is the action
+label followed by the row label, so each row's action is distinct. The block only
+calls `onPress`; the host decides what it opens.
+
+Set `guidelineSection` to a section `id` to open the guideline scrolled to that
+section, with its TOC link marked as current. The sheet scrolls each time it opens,
+and again if the ID changes while open; unknown IDs open at the top. Composed pages
+pass the same ID as `initialSection` to `ServiceDetailGuideline`. Focus still
+moves to the sheet as usual and returns to the pressed action on close.
+
+```tsx
+const [section, setSection] = useState<string | null>(null);
+
+<ServiceDetail
+  {...content}
+  metadata={{
+    ...content.metadata,
+    fees: fees.map((fee) =>
+      fee.varies
+        ? {
+            ...fee,
+            action: {
+              label: labels.feeDetails,
+              onPress: () => setSection(`supplementary-${fee.id}`),
+            },
+          }
+        : fee,
+    ),
+  }}
+  isGuidelineOpen={section !== null}
+  guidelineSection={section || undefined}
+  onGuidelineOpenChange={(open) => setSection(open ? '' : null)}
+/>;
+```
+
+See `serviceDetailVariableFeeContent` in the shared examples and the Storybook
+**Variable fee details** story.
 
 ### Guideline summary state
 

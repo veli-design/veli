@@ -3,6 +3,8 @@
 ### Added
 
 - Accept an array of paragraphs as an applying step `description`; a string still renders one paragraph.
+- Add an optional `action: { label, onPress }` to fee and time breakdown rows, shown as a small text button after the value, such as "Details" for a fee that varies.
+- Add `guidelineSection` to `ServiceDetail` and `initialSection` to `ServiceDetailGuideline` to open the guideline scrolled to a section, with its contents link marked as current.
 
 ### Fixed
 
