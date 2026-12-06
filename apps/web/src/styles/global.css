@@ -1299,7 +1299,7 @@ body {
 
 /* Documentation workspace */
 .docs-workspace {
-  grid-template-columns: 273px minmax(0, 1fr);
+  grid-template-columns: 267px minmax(0, 1fr);
 }
 
 .docs-navigation {
@@ -2579,7 +2579,7 @@ html[data-color-scheme='dark'] .docs-page-header__art-lottie--shared {
 
 @media (max-width: 1180px) {
   .docs-workspace {
-    grid-template-columns: 252px minmax(0, 1fr);
+    grid-template-columns: 246px minmax(0, 1fr);
   }
 
   .docs-utilities {
