@@ -35,8 +35,10 @@ export function entryMarkdown(entry: CollectionEntry<'whatsNew'>) {
 }
 export async function newsMarkdown() {
   return (
-    ['# ' + news.title, news.description, ...(await getNewsEntries()).map(entryMarkdown)].join(
-      '\n\n',
-    ) + '\n'
+    [
+      '# ' + news.title,
+      news.description,
+      ...(await getNewsEntries()).map((entry) => entryMarkdown(entry).trimEnd()),
+    ].join('\n\n') + '\n'
   );
 }
