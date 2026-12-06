@@ -10,7 +10,7 @@ interface Props {
 const { entry } = Astro.props;
 const isLaunch = entry.id === 'launch';
 const { Content } = await render(entry);
-const { stats, highlights, links, contributors, contributorScope, changeCount } = entry.data;
+const { stats, highlights, links, contributors, changeCount } = entry.data;
 ---
 
 <div class="news-entry" data-launch={isLaunch ? 'true' : undefined}>
@@ -80,7 +80,7 @@ const { stats, highlights, links, contributors, contributorScope, changeCount } 
           <div class="news-contributor-group">
             <NewsContributorAvatars client:load contributors={contributors} />
             <span>
-              {contributors.length} {contributorScope === 'code' ? 'code ' : ''}
+              {contributors.length}
               {contributors.length === 1 ? 'contributor' : 'contributors'}
             </span>
           </div>
