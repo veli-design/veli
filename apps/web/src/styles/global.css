@@ -1395,6 +1395,10 @@ body {
   padding-block: 8px;
 }
 
+.docs-nav-section__title {
+  color: var(--veli-color-text-base-muted);
+}
+
 .docs-nav-group > summary {
   cursor: pointer;
   list-style: none;
