@@ -275,7 +275,7 @@ body {
   border-radius: 8px;
   background: var(--veli-color-bg-surface-raised);
   color: var(--veli-color-text-base-strong);
-  padding: 8px 12px;
+  padding: 8px 8px 8px 6px;
   font-size: 16px;
   line-height: 24px;
 }
@@ -1162,7 +1162,7 @@ body {
     position: relative;
   }
 
-  .docs-mobile-menu summary {
+  .docs-mobile-menu > summary {
     display: grid;
     width: 40px;
     height: 40px;
@@ -1173,11 +1173,11 @@ body {
     color: var(--veli-color-text-base-emphasis);
   }
 
-  .docs-mobile-menu summary::-webkit-details-marker {
+  .docs-mobile-menu > summary::-webkit-details-marker {
     display: none;
   }
 
-  .docs-mobile-menu summary:hover {
+  .docs-mobile-menu > summary:hover {
     background: var(--veli-color-bg-secondary-subtle-default);
   }
 
@@ -1211,7 +1211,7 @@ body {
     margin-top: 0;
   }
 
-  .docs-mobile-menu a {
+  .docs-mobile-menu a:not(.docs-nav-link) {
     border-radius: 5px;
     color: var(--veli-color-text-base-muted);
     padding: 9px 10px;
@@ -1219,7 +1219,7 @@ body {
     text-decoration: none;
   }
 
-  .docs-mobile-menu a:hover {
+  .docs-mobile-menu a:not(.docs-nav-link):hover {
     background: var(--veli-color-bg-secondary-subtle-default);
     color: var(--veli-color-text-base-emphasis);
   }
@@ -1302,7 +1302,7 @@ body {
 }
 
 .docs-workspace {
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 273px minmax(0, 1fr);
 }
 
 .docs-navigation {
@@ -1319,7 +1319,7 @@ body {
 }
 
 .docs-nav-filter {
-  margin-top: 40px;
+  margin-top: 50px;
 }
 
 .docs-search {
@@ -1373,7 +1373,7 @@ body {
 }
 
 .docs-nav-section--build {
-  border-top: 1px solid var(--veli-color-border-base-subtle);
+  border-top: 1px solid var(--veli-color-border-base-muted);
   padding-top: 8px;
 }
 
@@ -1396,12 +1396,12 @@ body {
 }
 
 .docs-nav-section__title {
+  padding-inline: 8px;
   color: var(--veli-color-text-base-muted);
 }
 
 .docs-nav-group > summary {
   border-radius: 8px;
-  margin-inline: -8px;
   padding-inline: 8px;
   cursor: pointer;
   list-style: none;
@@ -1425,8 +1425,7 @@ body {
 
 .docs-nav-list .docs-nav-link {
   border-radius: 8px;
-  margin-inline: -8px;
-  padding: 8px 20px;
+  padding: 8px 16px;
 }
 
 .docs-nav-list .docs-nav-link--top {
@@ -1440,8 +1439,7 @@ body {
 
 .docs-nav-list .docs-nav-link:hover,
 .docs-nav-group > summary:hover {
-  background: var(--veli-color-bg-secondary-subtle-default);
-  color: var(--veli-color-text-base-emphasis);
+  background: var(--veli-color-neutral-alpha-200);
 }
 
 .docs-navigation__footer {
