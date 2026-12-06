@@ -1618,7 +1618,7 @@ html[data-color-scheme='system'] [data-theme-icon='system'] {
   box-sizing: border-box;
   min-width: 0;
   height: 100svh;
-  padding: 6px 6px 6px 0;
+  padding: 6px;
 }
 
 .docs-main {
