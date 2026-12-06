@@ -114,17 +114,9 @@ const areas = /** @type {const} */ ([
     searchBand: 0,
   },
   {
-    id: 'patterns',
-    title: 'Patterns',
-    segment: 'patterns',
-    collection: 'patterns',
-    membership: 'inventory',
-    catalogOverview: true,
-    searchBand: 2,
-  },
-  {
     id: 'blocks',
     title: 'Blocks',
+    navTitle: 'UI Blocks',
     segment: 'blocks',
     membership: 'blocks',
     catalogOverview: false,
@@ -138,6 +130,15 @@ const areas = /** @type {const} */ ([
         },
       },
     ],
+  },
+  {
+    id: 'patterns',
+    title: 'Patterns',
+    segment: 'patterns',
+    collection: 'patterns',
+    membership: 'inventory',
+    catalogOverview: true,
+    searchBand: 2,
   },
 ]);
 

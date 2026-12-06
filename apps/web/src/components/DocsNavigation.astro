@@ -1,0 +1,67 @@
+---
+import { CaretDownIcon } from '@phosphor-icons/react';
+import { docsSections } from '../lib/site';
+import { news } from '../lib/whats-new';
+
+interface Props {
+  activePath: string;
+  className: string;
+  label: string;
+}
+
+const { activePath, className, label } = Astro.props;
+const foundation = docsSections.filter((section) => section.id === 'foundations');
+const buildSections = docsSections.filter((section) => section.id !== 'foundations');
+---
+
+<nav class:list={['docs-nav-list', className]} aria-label={label}>
+  <a
+    class:list={['docs-nav-link', 'docs-nav-link--top', activePath === '/docs/' && 'is-active']}
+    href="/docs/"
+    aria-current={activePath === '/docs/' ? 'page' : undefined}
+    data-doc-link
+  >
+    Get Started
+  </a>
+  {[foundation, buildSections].map((sections, index) => (
+    <div class:list={['docs-nav-section', index === 1 && 'docs-nav-section--build']}>
+      {index === 1 && <div class="docs-nav-section__title">Build with Veli</div>}
+      {sections.map((section) => {
+        const sectionActive = section.items.some((item) => item.href === activePath);
+        return (
+          <details
+            class="docs-nav-group"
+            data-doc-group
+            data-default-open={sectionActive ? 'true' : undefined}
+            open={sectionActive}
+          >
+            <summary>
+              <span>{section.title}</span>
+              <CaretDownIcon className="docs-nav-group__caret" size={16} aria-hidden="true" />
+            </summary>
+            <div class="docs-nav-group__links">
+              {section.items.map((item) => (
+                <a
+                  class:list={['docs-nav-link', item.href === activePath && 'is-active']}
+                  href={item.href}
+                  aria-current={item.href === activePath ? 'page' : undefined}
+                  data-doc-link
+                >
+                  {item.title}
+                </a>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  ))}
+  <a
+    class:list={['docs-nav-link', 'docs-nav-link--top', activePath === news.href && 'is-active']}
+    href={news.href}
+    aria-current={activePath === news.href ? 'page' : undefined}
+    data-doc-link
+  >
+    {news.title}
+  </a>
+</nav>
