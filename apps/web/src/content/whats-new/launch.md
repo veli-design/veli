@@ -1,6 +1,6 @@
 ---
 title: Veli launches
-date: 2026-12-01
+date: 2026-12-23
 stats:
   - value: '15+'
     label: Government services using Veli
