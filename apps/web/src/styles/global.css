@@ -1400,6 +1400,9 @@ body {
 }
 
 .docs-nav-group > summary {
+  border-radius: 8px;
+  margin-inline: -8px;
+  padding-inline: 8px;
   cursor: pointer;
   list-style: none;
 }
@@ -1422,11 +1425,12 @@ body {
 
 .docs-nav-list .docs-nav-link {
   border-radius: 8px;
-  padding: 8px 12px;
+  margin-inline: -8px;
+  padding: 8px 20px;
 }
 
 .docs-nav-list .docs-nav-link--top {
-  padding-inline: 0;
+  padding-inline: 8px;
 }
 
 .docs-nav-list .docs-nav-link.is-active {
@@ -1434,7 +1438,8 @@ body {
   color: var(--veli-color-text-base-emphasis);
 }
 
-.docs-nav-list .docs-nav-link:hover {
+.docs-nav-list .docs-nav-link:hover,
+.docs-nav-group > summary:hover {
   background: var(--veli-color-bg-secondary-subtle-default);
   color: var(--veli-color-text-base-emphasis);
 }
