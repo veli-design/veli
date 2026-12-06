@@ -276,7 +276,7 @@ body {
   border-radius: 8px;
   background: var(--veli-color-bg-surface-raised);
   color: var(--veli-color-text-base-strong);
-  padding: 8px 8px 8px 6px;
+  padding: 8px 12px;
   font-size: 16px;
   line-height: 24px;
 }
@@ -295,6 +295,13 @@ body {
   justify-content: flex-start;
   gap: 10px;
   padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.docs-search-trigger > span > svg {
+  margin-inline: 0;
 }
 
 .docs-search-trigger__label {
