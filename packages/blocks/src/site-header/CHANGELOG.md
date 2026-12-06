@@ -1,3 +1,9 @@
+## 0.21.2
+
+### Changed
+
+- Pilot-only: align the exact tested baseline with the React 0.22.1 candidate; no copied-source API changes.
+
 ## 0.21.1
 
 ### Changed
