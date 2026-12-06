@@ -1,0 +1,28 @@
+Author a new update as a .md file in this directory with frontmatter:
+title, date (YYYY-MM-DD), optional stats, highlights, links, contributors, changeCount.
+Use kind: figma or kind: code on release links; code is the default.
+Only provide verified contributor names, distinct change counts and real release URLs.
+Missing contributor/change metadata is omitted rather than fabricated.
+The latest date is expanded above the archive. The first archive item starts
+expanded; the rest are collapsed. With one entry the archive and section navigation
+are absent.
+
+Use an ordinary Markdown image on a line of its own for a full-width figure.
+The Markdown image title becomes a caption:
+![Descriptive alt text](/images/docs/example.webp "Caption")
+
+For a side-by-side section, leave blank lines before and after the markers:
+:::feature{layout="image-left"}
+
+![Descriptive alt text](/images/docs/example.webp)
+
+### Feature title
+
+Write the update here in Markdown.
+
+:::
+
+Use image-right for the other alignment. Both stack on small devices.
+Set preview: true for sample updates, which appear only in development.
+To preview launch-only, run VELI_WHATS_NEW_LAUNCH_ONLY=1 pnpm dev.
+Production builds omit preview entries, including their Markdown and search content.

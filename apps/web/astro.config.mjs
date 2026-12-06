@@ -19,6 +19,7 @@ import rehypePreviewCode from './src/lib/rehype-preview-code.mjs';
 import { shikiConfig } from './src/lib/shiki-config.mjs';
 import { remarkDocsMarkdown } from './src/lib/remark-docs-markdown.mjs';
 import { remarkComponentTabs } from './src/lib/remark-component-tabs.mjs';
+import { remarkNewsLayout } from './src/lib/remark-news-layout.mjs';
 import { remarkDocsTabs } from './src/lib/remark-docs-tabs.mjs';
 
 const site = process.env.PUBLIC_SITE_URL?.trim();
@@ -48,7 +49,13 @@ export default defineConfig({
   markdown: {
     shikiConfig,
     processor: unified({
-      remarkPlugins: [remarkDocsTabs, remarkDocsMarkdown, remarkDocsSearch, remarkComponentTabs],
+      remarkPlugins: [
+        remarkDocsTabs,
+        remarkDocsMarkdown,
+        remarkDocsSearch,
+        remarkComponentTabs,
+        remarkNewsLayout,
+      ],
       rehypePlugins: [rehypePreviewCode, rehypeCodeBlocks, rehypeDocTables],
     }),
   },

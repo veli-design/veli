@@ -1,15 +1,17 @@
 # Marketing motion references
 
-The homepage follows Reesha’s PD-1481 v4 handoff. The hero and interactive
-foundation scenes retain the original PD-1326/PD-1417 motion. The new benefits
-illustrations and Why-we-built-it composition render without a Lottie player.
+The homepage follows Reesha’s PD-1481 v4 handoff. The hero retains the calibrated PD-1326/PD-1417 motion and v4 scroll behavior. The Made for Maldives card uses the updated v4 drifting Thaana glyph/stipple canvas, with a self-hosted Noto Sans Thaana subset (SIL OFL). Designing Veli retains its separate interactive renderer. The benefits illustrations and Why-we-built-it composition render without a Lottie player.
 
 - `src/scripts/home-motion-settings.js` holds the designer's final numeric
   overrides. No tuning controls or prototype settings storage ship to users.
 - `src/scripts/home-stipple.js` runs the hero field. Its collision boundary is
   the logo's alpha mask, including the spaces and counters between glyphs.
 - `src/scripts/home-experience.js` coordinates the opening outline/fill sequence,
-  scroll reveals and the unchanged foundation scenes.
+  scroll reveals and the contribution scene.
+- `src/scripts/home-statement-reveal.js` scrubs the headline’s character colour
+  and inline icon reveal with scroll; the text and links remain accessible.
+- `src/scripts/home-thaana-field.js` renders the homepage’s drifting glyph and
+  grain field only while visible, with a complete still under reduced motion.
 - `src/assets/marketing/home-*.svg` preserves the prototype's hero and government
   wordmark. Explore uses Reesha’s scalable v4 layer illustrations in
   `public/images/marketing/explore/` with a CSS pulse on the complete icon.

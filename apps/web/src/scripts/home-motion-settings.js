@@ -1,4 +1,5 @@
-// Designer overrides from PD-1417 hero-settings.json.
+// Hero field values from Reesha’s PD-1481 veli-home-v4.html handoff.
+// Keep the calibrated dark diameter and density; light mode uses slightly larger rendered dots.
 // Future designer tuning belongs here,
 // rather than in a production control panel or persisted browser settings.
 export const homeMotionSettings = {
@@ -6,9 +7,30 @@ export const homeMotionSettings = {
   bgSpeed: 0.76,
   scrollLag: 0.031,
   dotSize: 2.3,
+  dotSizeLight: 2.7,
   flowScale: 493,
   colorA: '#50cf00',
   colorB: '#50cf00',
+  colorADark: '#2d7a00',
+  colorBDark: '#2d7a00',
+  heatColor: '#9af366',
+  heatColorDark: '#9af366',
+  heat: 1,
+  heroRestFlow: 0,
+  heroHoverFlow: 1,
+  heroHoverTime: 0.5,
+  heroScatter: 2600,
+  heroScatterRadius: 110,
+  heroStopFade: 380,
+  heroStopGap: 90,
+  heroAwayStart: 0.45,
+  heroAwayDist: 0.85,
+  heroAwayLift: 140,
+  logoDustEnd: 1,
+  logoDustPitch: 4.2,
+  logoDustSpread: 60,
+  logoDustKeep: 0.12,
+  logoDustSway: 12,
   coverage: 0.19,
   heroHeight: 1060,
   falloff: 170,

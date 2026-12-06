@@ -8,34 +8,6 @@ const design = variant === 'design';
 const github = 'https://github.com/veli-design/veli';
 ---
 
-<div
-  class="marketing-official"
-  data-intro={path === '/' ? '' : undefined}
-  data-solid="rect"
-  data-group="banner"
->
-  <img
-    src={design ? '/images/marketing/35ffe.png' : '/blocks/maldives-flag.svg'}
-    width="24"
-    height="16"
-    alt="Maldives flag"
-  />
-  <span>An official website of the Maldives Government</span>
-  <details>
-    <summary>
-      Here’s how you know{' '}
-      {design ? (
-        <img src="/images/marketing/6b820.svg" width="14" height="14" alt="" />
-      ) : (
-        <span aria-hidden="true">⌄</span>
-      )}
-    </summary>
-    <p>
-      Veli is the design system for Maldives government services. Check that you are visiting{' '}
-      <strong>veli.design</strong> and that your browser shows a secure HTTPS connection.
-    </p>
-  </details>
-</div>
 <header class="marketing-header" data-nav-after={path === '/' ? '.marketing-hero-logo' : undefined}>
   <a href="/" aria-label="Veli Design home">
     <img
@@ -52,7 +24,7 @@ const github = 'https://github.com/veli-design/veli';
       Design{' '}
     </a>
     <a href="/docs/">Documentation</a>
-    <a href="https://github.com/veli-design/veli/releases">What’s new</a>
+    <a href="/docs/whats-new/">What’s new</a>
     <span class="marketing-resource-links">
       <a
         href="https://www.figma.com/design/tW1kYAZ4r80k2EUadpotTa/Design-System-Doc-Site"
@@ -93,7 +65,7 @@ const github = 'https://github.com/veli-design/veli';
         Design{' '}
       </a>
       <a href="/docs/">Documentation</a>
-      <a href="https://github.com/veli-design/veli/releases">What’s new</a>
+      <a href="/docs/whats-new/">What’s new</a>
       <a href={github}>GitHub</a>
       <a href="https://www.figma.com/design/tW1kYAZ4r80k2EUadpotTa/Design-System-Doc-Site">Figma</a>
       <a href="https://www.npmjs.com/package/@veli-design/react">Packages</a>

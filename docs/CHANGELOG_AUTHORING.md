@@ -82,8 +82,10 @@ README is restored after publishing.
 ## Curate the public What’s new page
 
 The docs sidebar links to `/docs/whats-new/`. For a release that changes how a service
-team builds or upgrades, edit `apps/web/src/lib/whats-new.ts`. Group highlights by
-calendar month, newest first. Explain the practical change in plain language and link
-to the published package release, or to a version-pinned block changelog. Do not announce
-unreleased work or infer system-wide version numbers from an individual package version.
-The page, search entry and Markdown export use the same editorial source.
+team builds or upgrades, add an authored Markdown entry to
+`apps/web/src/content/whats-new/`, following the local `AUTHORING.txt` guide.
+Entries are ordered by publication date, newest first; the launch post does not
+imply a system-wide version number. Explain the practical change in plain language
+and link to the published package release or version-pinned block changelog.
+Only include verified contributors and change counts. Preview entries are excluded
+from production. The page, search entry and Markdown export use the same editorial source.

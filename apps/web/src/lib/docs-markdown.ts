@@ -194,7 +194,7 @@ export async function getDocsCatalog(): Promise<DocsCatalogPage[]> {
       description: news.description,
       htmlPath: news.href,
       markdownPath: news.href + 'index.md',
-      source: { kind: 'curated', markdown: newsMarkdown() },
+      source: { kind: 'curated', markdown: await newsMarkdown() },
     },
   ];
 

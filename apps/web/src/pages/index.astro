@@ -1,13 +1,17 @@
 ---
 import MarketingLayout from '../layouts/marketing-layout.astro';
+import HomeThaana from '../components/marketing/HomeThaana.astro';
 import HomeBenefits from '../components/marketing/HomeBenefits.astro';
 import HomeWhyArt from '../components/marketing/HomeWhyArt.astro';
-import designIcon from '../assets/marketing/get-started/design.svg?url';
-import developIcon from '../assets/marketing/get-started/develop.svg?url';
+import StatementCharacters from '../components/marketing/StatementCharacters.astro';
+import designIcon from '../assets/marketing/get-started/design.svg?raw';
+import developIcon from '../assets/marketing/get-started/develop.svg?raw';
 import HomeHeroLogo from '../components/marketing/HomeHeroLogo.astro';
 import HomeExploreIcon from '../components/marketing/HomeExploreIcon.astro';
 import govmv from '../assets/marketing/home-govmv.svg?raw';
+import contributionGlow from '../assets/marketing/home-contribution-glow.svg?url';
 import { Button } from '@veli-design/react/button';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import '../styles/home-experience.css';
 import '../styles/home-v4.css';
 
@@ -38,12 +42,6 @@ const explore = [
       'Ready-made page sections, like start pages, to assemble a service fast. Combine them into full flows without designing each screen.',
   },
 ] as const;
-const foundations = [
-  ['colour', 'color', 'Explore Veli colour'],
-  ['type', 'typography', 'Explore Veli typography'],
-  ['motion', 'motion', 'Explore purposeful motion'],
-  ['grid', 'spacing', 'Explore Veli spacing'],
-];
 ---
 
 <MarketingLayout
@@ -75,7 +73,7 @@ const foundations = [
       <h1 id="home-title" aria-label="Veli Design">
         <HomeHeroLogo />
       </h1>
-      <div class="home-hero-caption marketing-container">
+      <div class="home-hero-caption marketing-container" data-intro>
         <span>
           Maldives Government
           <br />
@@ -89,16 +87,12 @@ const foundations = [
     </section>
     <div class="marketing-container marketing-home-content">
       <section class="home-introduction" id="about-veli" aria-labelledby="home-introduction-title">
-        <h2
-          id="home-introduction-title"
-          data-intro
-          data-field-stop
-          data-solid="text"
-          data-group="text"
-        >
+        <h2 id="home-introduction-title" data-field-stop data-solid="text" data-group="text">
           {['Veli', 'brings', 'together', 'the'].map((word, index) => (
             <Fragment>
-              <span data-intro-word={index}>{word}</span>{' '}
+              <span data-intro-word={index}>
+                <StatementCharacters text={word} />
+              </span>{' '}
             </Fragment>
           ))}
           {explore.map((item, i) => (
@@ -108,40 +102,55 @@ const foundations = [
                   <img
                     src={`/images/marketing/explore/${item.slug}.svg`}
                     alt=""
+                    data-intro-icon
                     width="56"
                     height="56"
                   />
-                  {(item.slug === 'blocks' ? 'UI Blocks' : item.title.toLowerCase()) +
-                    (i < 2 ? ',' : '')}
+                  <StatementCharacters
+                    text={
+                      (item.slug === 'blocks' ? 'UI Blocks' : item.title.toLowerCase()) +
+                      (i < 2 ? ',' : '')
+                    }
+                  />
                 </a>
-              </span>
-              {i === 2 ? ' and ' : ' '}
+              </span>{' '}
+              {i === 2 && (
+                <Fragment>
+                  <span data-intro-word>
+                    <StatementCharacters text="and" />
+                  </span>{' '}
+                </Fragment>
+              )}
             </Fragment>
           ))}
           {['government', 'teams', 'need', 'to', 'build', 'digital', 'services.'].map(
             (word, index) => (
               <Fragment>
-                <span data-intro-word={8 + index}>{word}</span>{' '}
+                <span data-intro-word={8 + index}>
+                  <StatementCharacters text={word} />
+                </span>{' '}
               </Fragment>
             ),
           )}
         </h2>
-        <div data-intro>
-          <Button as="a" href="/docs/" intent="secondary" appearance="transparent" size="xl">
+        <div>
+          <Button as="a" href="/docs/" intent="secondary" appearance="transparent" size="md">
             Documentation
           </Button>
         </div>
       </section>
-      <section class="home-rationale" aria-labelledby="home-why">
-        <div>
-          <h2 id="home-why">Why we built it</h2>
-          <p>
-            Every government service looks and works differently, making people relearn how to
-            navigate each one. Veli creates a more familiar, consistent experience across services.
-          </p>
-        </div>
-        <HomeWhyArt />
-      </section>
+    </div>
+    <section class="home-rationale" aria-labelledby="home-why">
+      <div>
+        <h2 id="home-why">Why we built it</h2>
+        <p>
+          Every government service looks and works differently, making people relearn how to
+          navigate each one.
+        </p>
+      </div>
+      <HomeWhyArt />
+    </section>
+    <div class="marketing-container marketing-home-content">
       <HomeBenefits />
       <section class="marketing-explore" aria-labelledby="explore-title" data-reveal>
         <div class="marketing-statement" data-reveal-item>
@@ -203,41 +212,7 @@ const foundations = [
           </ul>
         </div>
       </section>
-      <section class="marketing-foundations foundation" aria-labelledby="foundation-title">
-        <div class="marketing-statement" data-reveal>
-          <h2 id="foundation-title" data-reveal-item>
-            Unified foundation,
-            <br />
-            Streamlined Design
-          </h2>
-          <p data-reveal-item>
-            Veli design system foundations focus on consistent colors, clear typography, and
-            purposeful motion inspired by the Maldives islands and its formation.
-          </p>
-          <div data-reveal-item>
-            <Button as="a" href="/docs/foundations/" intent="accent" size="xl">
-              {' '}
-              Foundation{' '}
-            </Button>
-          </div>
-        </div>
-        <div class="marketing-foundation-grid fd-grid">
-          {foundations.map(([kind, slug, label]) => (
-            <article class="fcard">
-              <div
-                class="fd-panel"
-                data-fd={kind}
-                role="button"
-                tabindex="0"
-                aria-label={`${label} preview; replay animation`}
-              />
-              <a class="home-foundation-fallback" href={`/docs/foundations/${slug}/`}>
-                {label}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+      <HomeThaana />
       <section class="home-get-started" aria-labelledby="home-start">
         <h2 id="home-start">Get started</h2>
         <p>Everything you need to go from your first idea to your next build.</p>
@@ -266,9 +241,10 @@ const foundations = [
               </h3>
               <p>{card.description}</p>
               <div>
-                <img src={card.icon} width="76" height="77" loading="lazy" alt="" />
-                <a href={card.href}>
-                  {card.link} <span aria-hidden="true">↗</span>
+                <span class="home-start-icon" aria-hidden="true" set:html={card.icon} />
+                <a href={card.href} class="home-start-link type-body-sm-medium">
+                  {card.link}
+                  <ArrowRightIcon weight="bold" size={16} aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -277,7 +253,16 @@ const foundations = [
       </section>
     </div>
     <section class="marketing-contribute" aria-labelledby="contribute-title" data-cta="light">
-      <div class="cta-light-src" aria-hidden="true"></div>
+      <div class="cta-light-src" aria-hidden="true">
+        <img
+          src={contributionGlow}
+          width="2058"
+          height="1644"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div class="marketing-contribute-copy">
         <h2 id="contribute-title">
           Let’s build it
@@ -306,37 +291,8 @@ const foundations = [
 </MarketingLayout>
 <script>
   import { initHomeExperience } from '../scripts/home-experience.js';
-  initHomeExperience();
+  import { initHomeStatementReveal } from '../scripts/home-statement-reveal.js';
 
-  // Reveal the statement once as the reader reaches it. Content and real links
-  // remain usable before the enhancement loads and when motion is disabled.
-  const statement = document.querySelector<HTMLElement>('#home-introduction-title');
-  if (statement && 'IntersectionObserver' in window) {
-    const animations: Animation[] = [];
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (
-          document.documentElement.dataset.reducedMotion !== 'false' ||
-          statement.contains(document.activeElement)
-        )
-          return;
-        statement.querySelectorAll<HTMLElement>('[data-intro-word]').forEach((word, i) => {
-          animations.push(
-            word.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 180,
-              delay: i * 38,
-              fill: 'backwards',
-            }),
-          );
-        });
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(statement);
-    const finish = () => animations.forEach((item) => item.cancel());
-    statement.addEventListener('focusin', finish);
-    window.addEventListener('veli:motion-change', finish);
-  }
+  initHomeStatementReveal();
+  initHomeExperience();
 </script>

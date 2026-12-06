@@ -1,4 +1,5 @@
 ---
+import outerRing from '../../assets/marketing/home-benefit-outer-ring.png?url';
 import icons from '../../assets/marketing/home-benefit-icons.svg?url';
 ---
 
@@ -7,13 +8,13 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     Built once. Used everywhere.
   </h2>
   <div class="bn-stack">
-    <span class="benefit-flight" hidden aria-hidden="true"></span>
+    <div class="benefit-flight" hidden aria-hidden="true"></div>
     <article class="bn-card" style="--i:0">
       <div class="bn-copy">
         <h3>One familiar experience</h3>
         <p>
           Consistent by design, Veli brings familiar layouts, controls and language to every
-          service. The experience works the same on every device, in both Dhivehi and English.
+          service. The experience works the same across any device both Dhivehi and English.
         </p>
       </div>
       <div class="bn-vis bn-vis-grad" aria-hidden="true">
@@ -51,9 +52,7 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
             <span class="ux-t ux-ph" style="left:88.05px;top:138.84px">
               Search services
             </span>
-            <span class="ux-t ux-ph ux-typed" style="left:81.27px;top:138.84px">
-              Register
-            </span>
+            <span class="ux-t ux-ph ux-typed" style="left:81.27px;top:138.84px"></span>
             <i
               class="ux-r"
               style="left:27.09px;top:203.19px;width:255.446px;height:37.251px;border-radius:18.625px;background:#f4f4f4"
@@ -203,9 +202,9 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
         <div class="bn-art">
           <i class="tk-grid"></i>
           <span class="tk-grp tk-move">
-            <b class="tk-heading" style="left:102.18px;top:143.88px">
-              Search government services
-            </b>
+            <svg class="tk-abs" style="left:102.18px;top:149.88px;width:380.231px;height:27.047px">
+              <use href={icons + '#design-heading'} />
+            </svg>
             <i class="tk-sel" style="left:90.05px;top:138.13px;width:402.623px;height:48.384px"></i>
             <i class="tk-hd" style="left:88.32px;top:136.4px"></i>
             <i class="tk-hd" style="left:487.49px;top:136.4px"></i>
@@ -311,7 +310,13 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
       </div>
       <div class="bn-vis bn-vis-dark" aria-hidden="true">
         <div class="bn-art">
-          <span class="rg rg-w" style="--d:1;left:278px;top:174px;width:140px;height:140px"></span>
+          <span class="rg rg-w" style="--d:1;left:278px;top:174px;width:140px;height:140px">
+            <span class="fi" style="inset:-1.43%">
+              <svg>
+                <use href={icons + '#ring-0'} />
+              </svg>
+            </span>
+          </span>
           <span class="rp" style="left:296.83px;top:192.83px;width:102.332px;height:102.332px">
             <i></i>
             <i></i>
@@ -321,11 +326,39 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
             class="rg"
             data-morph="home"
             style="left:296.83px;top:192.83px;width:102.332px;height:102.332px"
-          ></span>
-          <span class="rg rg-w" style="--d:2;left:198px;top:94px;width:300px;height:300px"></span>
-          <span class="rg rg-w" style="--d:3;left:113px;top:9px;width:470px;height:470px"></span>
-          <span class="rg rg-w" style="--d:4;left:28px;top:-76px;width:640px;height:640px"></span>
-          <span class="rg rg-w" style="--d:5;left:-62px;top:-166px;width:820px;height:820px"></span>
+          >
+            <span class="fi" style="inset:0">
+              <svg>
+                <use href={icons + '#ring-1'} />
+              </svg>
+            </span>
+          </span>
+          <span class="rg rg-w" style="--d:2;left:198px;top:94px;width:300px;height:300px">
+            <span class="fi" style="inset:-0.5%">
+              <svg>
+                <use href={icons + '#ring-2'} />
+              </svg>
+            </span>
+          </span>
+          <span class="rg rg-w" style="--d:3;left:113px;top:9px;width:470px;height:470px">
+            <span class="fi" style="inset:-0.32%">
+              <svg>
+                <use href={icons + '#ring-3'} />
+              </svg>
+            </span>
+          </span>
+          <span class="rg rg-w" style="--d:4;left:28px;top:-76px;width:640px;height:640px">
+            <span class="fi" style="inset:-0.23%">
+              <svg>
+                <use href={icons + '#ring-4'} />
+              </svg>
+            </span>
+          </span>
+          <span class="rg rg-w" style="--d:5;left:-62px;top:-166px;width:820px;height:820px">
+            <span class="fi" style="inset:0">
+              <img src={outerRing} alt="" />
+            </span>
+          </span>
 
           <span class="ag" style="--ad:0.5s;left:38.09px;top:137.42px;width:149.821px">
             <i style="background:#ffd3ff"></i>
@@ -373,13 +406,13 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   }
   .bn-card {
     position: sticky;
-    top: calc(clamp(4rem, 12vh, 7.5rem) + var(--i) * 24px);
-    min-height: clamp(25rem, 42vw, 37.5rem);
+    top: calc(120px + var(--i) * 24px);
+    height: 600px;
     display: flex;
     gap: 64px;
     padding: 56px;
     border: 1px solid var(--border-muted);
-    border-radius: 32px;
+    border-radius: 72px;
     background: var(--marketing-paper);
     transform: scale(calc(1 - 0.04 * var(--cover, 0)));
     transform-origin: 50% 0;
@@ -387,17 +420,20 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
 
   .bn-copy {
     flex: none;
-    width: min(38%, 30rem);
+    width: 480px;
     display: flex;
     flex-direction: column;
     gap: 24px;
   }
   .bn-copy h3 {
     margin: 0;
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 32px;
+    line-height: 44px;
     font-weight: 600;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.32px;
+    color: var(--veli-color-green-900);
+  }
+  :global(:root[data-theme='dark']) .bn-copy h3 {
     color: var(--marketing-ink);
   }
   .bn-copy p {
@@ -560,8 +596,7 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   }
   /* the search fields' stroke runs teal into green, as in the Figma render */
   .ux-search,
-  .tk-field,
-  .benefit-flight {
+  .tk-field {
     --sw: 4.797px;
     box-sizing: border-box;
     padding: var(--sw);
@@ -764,12 +799,6 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   .bn-vis {
     min-height: 0;
   }
-  .bn-art {
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) scale(var(--s, 1));
-    transform-origin: center;
-  }
   .bn-art,
   .ux {
     pointer-events: none;
@@ -777,135 +806,81 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   .bn-card {
     box-sizing: border-box;
   }
-  .tk-heading {
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 1.25;
-    white-space: nowrap;
-    color: #353633;
+  .fi {
+    position: absolute;
+    display: block;
   }
-  .rg-w {
-    border: 3px dotted #9af366;
-    border-radius: 50%;
-  }
-  .rg[data-morph] {
-    background: #9af366;
-    border-radius: 50%;
-  }
-  .ux-typed {
-    opacity: 0;
+  .fi :is(svg, img) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
   }
   .benefit-flight {
     position: fixed;
-    z-index: 4;
+    inset: 0;
+    z-index: 12;
     pointer-events: none;
-    border-radius: 999px;
   }
   .benefit-flight[hidden] {
     display: none;
   }
-  @keyframes search-type {
-    0%,
-    22%,
-    100% {
-      clip-path: inset(0 100% 0 0);
-    }
-    46%,
-    78% {
-      clip-path: inset(0);
-    }
+  .benefit-flight :global(.flight-clip) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
   }
-  @keyframes search-hint {
-    0%,
-    20%,
-    100% {
-      opacity: 1;
-    }
-    22%,
-    94% {
-      opacity: 0;
-    }
+  .benefit-flight :global(.flight-piece) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
   }
-  @keyframes search-caret {
-    0%,
-    22%,
-    100% {
-      translate: 0;
-    }
-    46%,
-    78% {
-      translate: 71px;
-    }
+  .benefit-flight :global(.flight-bg) {
+    background: #9af366;
   }
-  @keyframes heading-drag {
-    0%,
-    12% {
-      translate: -460px;
-    }
-    28%,
-    100% {
-      translate: 0;
-    }
+  .benefit-flight :global(.flight-stroke) {
+    padding: var(--sw);
+    background: linear-gradient(90deg, #5bccca, #9af366);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
-  @keyframes toolbar-drag {
-    0%,
-    33% {
-      translate: 0 170px;
-    }
-    49%,
-    100% {
-      translate: 0;
-    }
+  .bn-stack[data-enhanced] .ag {
+    opacity: 0;
+    transform: scale(0.85);
   }
-  @keyframes pointer-drag {
-    0%,
-    55%,
-    100% {
-      translate: 0;
-    }
-    12% {
-      translate: -779px -129px;
-    }
-    28% {
-      translate: -319px -129px;
-    }
-    33% {
-      translate: -99px 279px;
-    }
-    49% {
-      translate: -99px 109px;
-    }
-  }
-  .bn-card.play .ux-typed {
+  .bn-stack[data-enhanced] .bn-card.arrived .ag {
     opacity: 1;
-    animation: search-type 6s steps(8, end) infinite;
+    transform: none;
+    transition-delay: var(--ad, 0.4s);
   }
-  .bn-card.play .ux-ph:not(.ux-typed) {
-    animation: search-hint 6s step-end infinite;
+  :global(:root[data-reduced-motion='true']) .bn-stack[data-enhanced] .ag {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-  .bn-card.play .ux-caret {
-    animation: search-caret 6s steps(8, end) infinite;
-  }
-  .bn-card.play .tk-move {
-    animation: heading-drag 9.6s ease-in-out infinite;
-  }
-  .bn-card.play .tk-tool {
-    animation: toolbar-drag 9.6s ease-in-out infinite;
-  }
-  .bn-card.play .tk-cf {
-    animation: pointer-drag 9.6s ease-in-out infinite;
-  }
-  @media (max-width: 75rem) {
+  @media (max-width: 1180px) {
+    .bn-copy {
+      width: 360px;
+    }
     .bn-card {
       padding: 2.5rem;
       gap: 2.5rem;
     }
   }
-  @media (max-width: 52rem), (max-height: 42rem) {
+  @media (max-width: 960px), (max-height: 48rem) {
     .bn-card {
       position: relative;
       top: auto;
-      min-height: 0;
+      height: auto;
       flex-direction: column;
       gap: 1.5rem;
       padding: clamp(1.25rem, 3vw, 2rem);
@@ -935,10 +910,19 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .bn-card {
+    :global(:root:not([data-reduced-motion='false'])) .bn-card {
       position: relative;
       top: auto;
       transform: none;
+    }
+  }
+  :global(:root[data-reduced-motion='true']) :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i, .rg-w) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root:not([data-reduced-motion='false']))
+      :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i, .rg-w) {
+      animation: none;
     }
   }
   :global(:root[data-reduced-motion='true']) .bn-card {
@@ -952,107 +936,270 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   const section = document.querySelector<HTMLElement>('[data-benefits]');
   if (section) {
     const cards = Array.from(section.querySelectorAll<HTMLElement>('.bn-card'));
-    const panels = cards.map((card) => card.querySelector<HTMLElement>('.bn-vis')!);
-    const flight = section.querySelector<HTMLElement>('.benefit-flight')!;
-    const targets = cards.map(
-      (card) =>
-        card.querySelector<HTMLElement>('[data-morph~="stroke"]') ??
-        card.querySelector<HTMLElement>('[data-morph="home"]')!,
-    );
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const compact = matchMedia('(max-width: 52rem), (max-height: 42rem)');
-    const visible = new Set<Element>();
+    const arts = cards.map((c) => c.querySelector<HTMLElement>('.bn-art')!);
+    const panels = cards.map((c) => c.querySelector<HTMLElement>('.bn-vis')!);
+    const stack = section.querySelector<HTMLElement>('.bn-stack')!;
+    const sky = section.querySelector<HTMLElement>('.benefit-flight')!;
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = matchMedia('(max-width: 960px), (max-height: 48rem)');
+    const root = document.documentElement;
     const reduced = () =>
-      motion.matches || document.documentElement.dataset.reducedMotion === 'true';
-    let scheduled = false;
-    function draw() {
-      scheduled = false;
-      flight.hidden = true;
-      // Once the next card covers this one, pause the underlying illustration as well.
-      cards.forEach((card, index) => {
-        const next = cards[index + 1];
-        const covered =
-          next && next.getBoundingClientRect().top < panels[index].getBoundingClientRect().top;
-        card.classList.toggle(
-          'play',
-          visible.has(card) && !covered && !reduced() && !document.hidden,
-        );
-      });
-      if (!visible.size || reduced() || compact.matches) return;
-      // A search-field stroke is shared across the cards. Carry its outline between the
-      // two real screen positions, ending in the home medallion of the third scene.
+      root.dataset.reducedMotion === 'true' ||
+      (root.dataset.reducedMotion === undefined && media.matches);
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+    const smooth = (a: number, b: number, p: number) => {
+      const t = clamp((p - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const visible = new Set<Element>();
+    const progress = cards.map(() => 0);
+    const pairs = arts.flatMap((art, i) => {
+      if (i === arts.length - 1) return [];
+      return Array.from(art.querySelectorAll<HTMLElement>('[data-morph]')).flatMap((src) =>
+        src.dataset.morph!.split(' ').flatMap((kind) => {
+          const dst = arts[i + 1].querySelector<HTMLElement>(`[data-morph~="${kind}"]`);
+          if (!dst) return [];
+          const clip = document.createElement('div');
+          clip.className = 'flight-clip';
+          sky.append(clip);
+          const pieces = (kind === 'home' ? ['stroke', 'bg'] : [kind]).map((part) => {
+            const piece = document.createElement('span');
+            piece.className = `flight-piece flight-${part}`;
+            clip.append(piece);
+            return piece;
+          });
+          return [{ i, src, dst, kind, clip, pieces }];
+        }),
+      );
+    });
+    const shape = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect(),
+        k = r.width / (el.offsetWidth || 1),
+        cs = getComputedStyle(el);
+      return {
+        x: r.left,
+        y: r.top,
+        w: r.width,
+        h: r.height,
+        rad: el.classList.contains('rg')
+          ? r.width / 2
+          : (parseFloat(cs.borderTopLeftRadius) || 0) * k,
+        sw: (parseFloat(cs.getPropertyValue('--sw')) || 1.6) * k,
+      };
+    };
+    let pending = 0;
+    const FLY = 0.3;
+    function drawCover() {
+      pending = 0;
       for (let i = 0; i < cards.length - 1; i++) {
-        const card = cards[i],
-          next = cards[i + 1];
-        const box = card.getBoundingClientRect(),
-          front = next.getBoundingClientRect();
-        const progress = Math.max(
-          0,
-          Math.min(1, (box.bottom - front.top) / Math.max(1, box.height - 24)),
-        );
-        card.style.setProperty('--cover', String(progress));
-        if (progress <= 0.07 || progress >= 0.93 || !visible.has(card)) continue;
-        const a = targets[i].getBoundingClientRect(),
-          b = targets[i + 1].getBoundingClientRect();
-        const lerp = (from: number, to: number) => from + (to - from) * progress;
-        flight.hidden = false;
-        const fromPanel = panels[i].getBoundingClientRect(),
-          toPanel = panels[i + 1].getBoundingClientRect();
-        // Some source artwork deliberately extends beyond its panel. Clip the travelling
-        // outline to the interpolated aperture rather than painting over copy or off-page.
-        const inset = (edge: 'top' | 'left' | 'right' | 'bottom', sign: number) =>
-          Math.max(0, sign * (lerp(fromPanel[edge], toPanel[edge]) - lerp(a[edge], b[edge]))) +
-          'px';
-        Object.assign(flight.style, {
-          left: lerp(a.left, b.left) + 'px',
-          top: lerp(a.top, b.top) + 'px',
-          width: lerp(a.width, b.width) + 'px',
-          height: lerp(a.height, b.height) + 'px',
-          clipPath:
-            'inset(' +
-            [inset('top', 1), inset('right', -1), inset('bottom', -1), inset('left', 1)].join(' ') +
-            ')',
-          opacity: String(Math.min(1, (progress - 0.07) * 6, (0.93 - progress) * 6)),
+        const a = cards[i].getBoundingClientRect(),
+          b = cards[i + 1].getBoundingClientRect();
+        const overlap = a.bottom - b.top;
+        cards[i].style.setProperty('--cover', clamp(overlap / a.height).toFixed(3));
+        progress[i] = clamp(overlap / Math.max(1, a.height - 24));
+      }
+      const sticky =
+        !reduced() && !compact.matches && getComputedStyle(cards[0]).position === 'sticky';
+      const active = !reduced() && !document.hidden;
+      stack.toggleAttribute('data-enhanced', !reduced());
+      cards.forEach((card, i) => {
+        // Do not run a concealed card while the next card covers its artwork.
+        const covered = sticky && i < cards.length - 1 && progress[i] > 0.95;
+        card.classList.toggle('play', active && visible.has(card) && !covered);
+      });
+      const last = cards[cards.length - 1],
+        at = sticky ? progress[cards.length - 2] : last.classList.contains('play') ? 1 : 0;
+      if (at > 0.92 || reduced()) last.classList.add('arrived');
+      else if (at < 0.4) last.classList.remove('arrived');
+      sky.hidden = !sticky || !active || !visible.size;
+      if (!sticky) {
+        arts.forEach((a) => (a.style.opacity = ''));
+        pairs.forEach((q) => {
+          q.src.style.opacity = q.dst.style.opacity = '';
+        });
+        return;
+      }
+      arts.forEach((art, k) => {
+        const out = k < cards.length - 1 ? 1 - smooth(FLY, 0.65, progress[k]) : 1;
+        const inn = k > 0 ? smooth(0.5, 0.95, progress[k - 1]) : 1;
+        art.style.opacity = (out * inn).toFixed(3);
+      });
+      const shown = new Map<HTMLElement, number>();
+      for (const q of pairs) {
+        shown.set(q.dst, (shown.get(q.dst) ?? 1) * smooth(0.9, 1, progress[q.i]));
+        shown.set(q.src, (shown.get(q.src) ?? 1) * (progress[q.i] > FLY ? 0 : 1));
+      }
+      shown.forEach((v, el) => (el.style.opacity = v.toFixed(3)));
+      for (const q of pairs) {
+        const p = progress[q.i],
+          flying = p > FLY && p < 1;
+        q.clip.style.visibility = flying ? 'visible' : 'hidden';
+        if (!flying || sky.hidden) continue;
+        const t = ease((p - FLY) / (1 - FLY)),
+          A = shape(q.src),
+          B = shape(q.dst);
+        const va = panels[q.i].getBoundingClientRect(),
+          vb = panels[q.i + 1].getBoundingClientRect();
+        const cx = lerp(va.left, vb.left, t),
+          cy = lerp(va.top, vb.top, t);
+        Object.assign(q.clip.style, {
+          width: lerp(va.width, vb.width, t) + 'px',
+          height: lerp(va.height, vb.height, t) + 'px',
+          borderRadius: (48 * vb.width) / 694 + 'px',
+          transform: `translate(${cx}px,${cy}px)`,
+          opacity: (1 - smooth(0.9, 1, p)).toFixed(3),
+        });
+        const u = (p - FLY) / (1 - FLY);
+        const g = q.kind === 'home' ? ease(clamp(u / 0.75)) : t;
+        const fill = q.kind === 'home' ? smooth(0.75, 0.95, u) : 0;
+        q.pieces.forEach((el, n) => {
+          Object.assign(el.style, {
+            width: lerp(A.w, B.w, g) + 'px',
+            height: lerp(A.h, B.h, g) + 'px',
+            borderRadius: lerp(A.rad, B.rad, g) + 'px',
+            transform: `translate(${lerp(A.x, B.x, g) - cx}px,${lerp(A.y, B.y, g) - cy}px)`,
+          });
+          el.style.setProperty('--sw', (q.kind === 'home' ? A.sw : lerp(A.sw, B.sw, t)) + 'px');
+          if (q.kind === 'home') el.style.opacity = (n ? fill : 1 - smooth(0.9, 1, u)).toFixed(3);
         });
       }
     }
-    function requestDraw() {
-      if (!scheduled) {
-        scheduled = true;
-        requestAnimationFrame(draw);
-      }
+    function requestCover() {
+      if (!pending) pending = requestAnimationFrame(drawCover);
     }
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
+    // Exact typing cadence and blink from Reesha's handoff.
+    const hint = cards[0].querySelector<HTMLElement>('.ux-ph:not(.ux-typed)')!;
+    const typed = cards[0].querySelector<HTMLElement>('.ux-typed')!;
+    const caret = cards[0].querySelector<HTMLElement>('.ux-caret')!;
+    const word = 'Register';
+    let n = 0,
+      dir = 1,
+      wait = 1.2,
+      blink = 0;
+    function showText() {
+      typed.textContent = word.slice(0, n);
+      hint.style.opacity = n ? '0' : '';
+      caret.style.transform = n ? `translateX(${typed.offsetWidth + 3}px)` : '';
+    }
+    function type(dt: number) {
+      blink += dt;
+      caret.style.opacity = wait > 0.2 && blink % 1.06 > 0.53 ? '0' : '';
+      if ((wait -= dt) > 0) return;
+      n += dir;
+      showText();
+      if (n >= word.length) {
+        dir = -1;
+        wait = 2.6;
+        blink = 0;
+      } else if (n <= 0) {
+        dir = 1;
+        wait = 1.8;
+        blink = 0;
+      } else wait = dir > 0 ? 0.09 + Math.random() * 0.07 : 0.045;
+    }
+    // V4 cursor grabs the heading, then the toolbar. It presses in slightly,
+    // moves each piece into place, holds, and restarts after the content fades.
+    const cur = cards[1].querySelector<HTMLElement>('.tk-cf')!;
+    const head = cards[1].querySelector<HTMLElement>('.tk-move')!;
+    const tool = cards[1].querySelector<HTMLElement>('.tk-tool')!;
+    const at = (x: number, y: number) => [x - 448.86, y - 293.6];
+    const keyframes = [
+      [0, 0, 0, 0, -460, 170, 1],
+      [0.3, 0, 0, 0, -460, 170, 1],
+      [1.1, ...at(-330, 165), 0, -460, 170, 1],
+      [1.25, ...at(-330, 165), 1, -460, 170, 1],
+      [2.2, ...at(130, 165), 1, 0, 170, 1],
+      [2.35, ...at(130, 165), 0, 0, 170, 1],
+      [3.1, ...at(350, 572), 0, 0, 170, 1],
+      [3.25, ...at(350, 572), 1, 0, 170, 1],
+      [4.1, ...at(350, 402), 1, 0, 0, 1],
+      [4.25, ...at(350, 402), 0, 0, 0, 1],
+      [5, 0, 0, 0, 0, 0, 1],
+      [8.6, 0, 0, 0, 0, 0, 1],
+      [9.1, 0, 0, 0, 0, 0, 0],
+      [9.11, 0, 0, 0, -460, 170, 0],
+      [9.6, 0, 0, 0, -460, 170, 1],
+    ];
+    let dragTime = 0,
+      was = false;
+    function apply(v: number[]) {
+      cur.style.transform = `translate(${v[0]}px,${v[1]}px) scale(${1 - 0.12 * v[2]})`;
+      head.style.transform = v[3] ? `translateX(${v[3]}px)` : '';
+      tool.style.transform = v[4] ? `translateY(${v[4]}px)` : '';
+      head.style.opacity = tool.style.opacity = v[5] < 1 ? v[5].toFixed(3) : '';
+    }
+    function drag(dt: number) {
+      if (!was) dragTime = 0;
+      was = true;
+      dragTime = (dragTime + dt) % 9.6;
+      let k = 1;
+      while (k < keyframes.length - 1 && keyframes[k][0] < dragTime) k++;
+      const a = keyframes[k - 1],
+        b = keyframes[k],
+        e = ease((dragTime - a[0]) / (b[0] - a[0] || 1));
+      apply(a.slice(1).map((v, i) => lerp(v, b[i + 1], e)));
+    }
+    let idle = 0,
+      previous = 0;
+    function wake() {
+      if (idle || document.hidden || reduced() || !visible.size) return;
+      previous = 0;
+      idle = requestAnimationFrame(tick);
+    }
+    function tick(now: number) {
+      idle = 0;
+      if (document.hidden || reduced() || !visible.size) return;
+      const dt = previous ? Math.min(0.05, (now - previous) / 1000) : 1 / 60;
+      previous = now;
+      if (cards[0].classList.contains('play')) type(dt);
+      if (cards[1].classList.contains('play')) drag(dt);
+      else was = false;
+      // The drifting tokens themselves can move while a shared token flies.
+      if (!sky.hidden && progress.some((p) => p > FLY && p < 1) && !pending) drawCover();
+      idle = requestAnimationFrame(tick);
+    }
+    function sync() {
+      if (reduced()) {
+        n = word.length;
+        dir = -1;
+        wait = 2.6;
+        showText();
+        caret.style.opacity = '';
+        was = false;
+        apply([0, 0, 0, 0, 0, 1]);
+        cancelAnimationFrame(idle);
+        idle = 0;
       }
-      requestDraw();
-    });
-    cards.forEach((card) => observer.observe(card));
-    const size = new ResizeObserver((entries) => {
-      entries.forEach(({ target, contentRect: rect }) => {
-        (target as HTMLElement).style.setProperty(
-          '--s',
-          String(Math.max(rect.width / 694, rect.height / 486)),
-        );
-      });
-      requestDraw();
-    });
-    panels.forEach((panel) => size.observe(panel));
-    addEventListener(
-      'scroll',
-      () => {
-        if (visible.size) requestDraw();
+      requestCover();
+      wake();
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.intersectionRatio >= 0.2) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        requestCover();
+        wake();
       },
-      { passive: true },
+      { threshold: [0, 0.2] },
     );
-    motion.addEventListener('change', requestDraw);
-    compact.addEventListener('change', requestDraw);
-    document.addEventListener('visibilitychange', requestDraw);
-    new MutationObserver(requestDraw).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-reduced-motion'],
+    cards.forEach((c) => observer.observe(c));
+    const resize = new ResizeObserver((entries) => {
+      entries.forEach(({ target, contentRect }) => {
+        (target as HTMLElement).style.setProperty('--s', (contentRect.width / 694).toFixed(4));
+      });
+      requestCover();
     });
+    panels.forEach((p) => resize.observe(p));
+    addEventListener('scroll', requestCover, { passive: true });
+    addEventListener('resize', requestCover);
+    media.addEventListener('change', sync);
+    compact.addEventListener('change', sync);
+    window.addEventListener('veli:motion-change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
   }
 </script>

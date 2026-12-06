@@ -1609,6 +1609,10 @@ html[data-color-scheme='system'] [data-theme-icon='system'] {
   scrollbar-gutter: stable;
 }
 
+.docs-main--no-section-nav .docs-main__inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .docs-main--component .docs-main__inner {
   row-gap: 72px;
 }

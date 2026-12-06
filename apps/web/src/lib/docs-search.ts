@@ -227,7 +227,7 @@ export async function buildDocsSearchIndex(): Promise<DocsSearchItem[]> {
       category: 'Overview',
       title: news.title,
       description: news.description,
-      content: newsMarkdown(),
+      content: await newsMarkdown(),
       order: -90,
     }),
   );

@@ -30,6 +30,7 @@ interface Props {
   headings?: Heading[];
   fullBleedHeader?: boolean;
   showPageActions?: boolean;
+  showSectionNav?: boolean;
   contentLayout: DocsContentLayout;
 }
 
@@ -41,6 +42,7 @@ const {
   headings = [],
   fullBleedHeader = false,
   showPageActions = true,
+  showSectionNav = true,
   contentLayout,
 } = Astro.props;
 
@@ -183,30 +185,38 @@ function isSectionActive(section: (typeof docsSections)[number]) {
         'docs-main',
         fullBleedHeader && 'docs-main--full-bleed-header',
         `docs-main--${contentLayout}`,
+        !showSectionNav && 'docs-main--no-section-nav',
       ]}
     >
       <div class="docs-main__inner">
         <slot />
 
-        <aside class="docs-utilities" aria-label="Page utilities">
-          <div class="docs-utilities__sticky">
-            {markdownPath && showPageActions && (
-              <DocsPageActions {markdownPath} placement="utility" />
-            )}
-            <nav class="docs-contents" aria-label="On this page">
-              <h2>On this page</h2>
-              {headings.length > 0 ? (
-                headings.map((heading) => (
-                  <a class:list={[heading.depth === 3 && 'is-nested']} href={`#${heading.slug}`}>
-                    {heading.text}
-                  </a>
-                ))
-              ) : (
-                <a href="#main">Overview</a>
+        {(showSectionNav || (markdownPath && showPageActions)) && (
+          <aside class="docs-utilities" aria-label="Page utilities">
+            <div class="docs-utilities__sticky">
+              {markdownPath && showPageActions && (
+                <DocsPageActions {markdownPath} placement="utility" />
               )}
-            </nav>
-          </div>
-        </aside>
+              {showSectionNav && (
+                <nav class="docs-contents" aria-label="On this page">
+                  <h2>On this page</h2>
+                  {headings.length > 0 ? (
+                    headings.map((heading) => (
+                      <a
+                        class:list={[heading.depth === 3 && 'is-nested']}
+                        href={`#${heading.slug}`}
+                      >
+                        {heading.text}
+                      </a>
+                    ))
+                  ) : (
+                    <a href="#main">Overview</a>
+                  )}
+                </nav>
+              )}
+            </div>
+          </aside>
+        )}
       </div>
     </main>
   </div>

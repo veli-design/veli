@@ -35,40 +35,9 @@
   width: min(1352px, calc(100% - 160px));
   margin-inline: auto;
 }
-.marketing-official {
-  position: relative;
-  z-index: 4;
-  min-height: 38px;
-  padding: 9px 64px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 14px;
-  line-height: 20px;
-}
-.marketing-official details {
-  position: relative;
-}
-.marketing-official summary {
-  color: #19767e;
-  cursor: pointer;
-  text-decoration: underline;
-  list-style: none;
-}
-.marketing-official details p {
-  position: absolute;
-  top: 32px;
-  left: 0;
-  width: min(400px, 85vw);
-  background: var(--marketing-paper);
-  padding: 24px;
-  border: 1px solid var(--marketing-border);
-  border-radius: 16px;
-  box-shadow: 0 12px 36px #0001;
-}
 .marketing-header {
   position: absolute;
-  inset: 62px 32px auto;
+  inset: 24px 32px auto;
   z-index: 5;
   height: 80px;
   padding: 18px 40px;
@@ -301,85 +270,7 @@
   line-height: 28px;
   color: var(--marketing-muted);
 }
-.marketing-foundations {
-  margin-top: 180px;
-}
-.marketing-foundation-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 33px;
-}
-.marketing-foundation-tile {
-  min-width: 0;
-  height: 280px;
-  padding: 32px;
-  border: 1px solid var(--marketing-border);
-  border-radius: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.marketing-foundation-tile:hover {
-  background: var(--marketing-soft);
-}
-.marketing-palette > div {
-  width: 100%;
-}
-.marketing-palette > div > div {
-  display: flex;
-  gap: 1px;
-  margin-top: 1px;
-}
-.marketing-palette span {
-  flex: 1;
-  aspect-ratio: 1;
-}
-.marketing-type {
-  flex-direction: column;
-  gap: 36px;
-}
-.marketing-type img {
-  max-width: 100%;
-  height: auto;
-}
-.marketing-type span {
-  font-size: 78px;
-  line-height: 1;
-  letter-spacing: -0.85px;
-  color: var(--veli-color-teal-700, #309a9f);
-  font-weight: 600;
-}
-.marketing-motion-art {
-  gap: 40px;
-}
-.marketing-motion-art > img {
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
-}
-.marketing-motion-track {
-  position: relative;
-  width: 239px;
-}
-.marketing-motion-track > img:first-child {
-  width: 100%;
-}
-.marketing-motion-ball {
-  position: absolute;
-  left: 0;
-  top: -8px;
-  animation: marketing-ball 4s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
-}
-.marketing-spacing {
-  gap: 24px;
-}
-.marketing-spacing span {
-  height: 207px;
-  background: #ff2e2e24;
-  flex: 1;
-}
+
 .marketing-adoption {
   margin-top: 160px;
   text-align: center;
@@ -490,11 +381,6 @@
 .marketing-contribute a {
   margin-top: 34px;
 }
-@keyframes marketing-ball {
-  to {
-    transform: translateX(190px);
-  }
-}
 @media (max-width: 1100px) {
   .marketing-container {
     width: calc(100% - 80px);
@@ -502,41 +388,13 @@
   .marketing-footer-top {
     grid-template-columns: 1fr;
   }
-  .marketing-motion-art {
-    gap: 16px;
-  }
-  .marketing-motion-art > img {
-    width: 120px;
-  }
-  .marketing-type span {
-    font-size: 64px;
-  }
-  .marketing-spacing {
-    gap: 16px;
-  }
 }
 @media (max-width: 760px) {
   .marketing-container {
     width: calc(100% - 40px);
   }
-  .marketing-official {
-    min-height: 66px;
-    padding: 9px 16px;
-    gap: 0 10px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    font-size: 12px;
-    line-height: 18px;
-  }
-  .marketing-official img {
-    width: 24px;
-    height: 16px;
-  }
-  .marketing-official details {
-    width: 100%;
-  }
   .marketing-header {
-    top: 82px;
+    top: 16px;
     left: 16px;
     right: 16px;
     height: 64px;
@@ -597,47 +455,7 @@
     font-size: 18px;
     line-height: 28px;
   }
-  .marketing-foundations {
-    margin-top: 96px;
-  }
-  .marketing-foundation-grid {
-    grid-template-columns: 1fr;
-    margin-top: 33px;
-    gap: 24px;
-  }
-  .marketing-foundation-tile {
-    height: 146px;
-    border-radius: 32px;
-    padding: 20px;
-  }
-  .marketing-type {
-    gap: 20px;
-  }
-  .marketing-type img {
-    width: 180px;
-  }
-  .marketing-type span {
-    font-size: 44px;
-  }
-  .marketing-motion-art {
-    gap: 28px;
-  }
-  .marketing-motion-art > img {
-    width: 90px;
-    height: 90px;
-  }
-  .marketing-motion-track {
-    width: 140px;
-  }
-  .marketing-motion-ball {
-    animation-name: marketing-ball-small;
-  }
-  .marketing-spacing {
-    gap: 12px;
-  }
-  .marketing-spacing span {
-    height: 106px;
-  }
+
   .marketing-adoption {
     margin-top: 112px;
     font-size: 16px;
@@ -717,11 +535,6 @@
     flex-direction: column;
   }
 }
-@keyframes marketing-ball-small {
-  to {
-    transform: translateX(100px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .marketing-page * {
     scroll-behavior: auto;
@@ -770,7 +583,4 @@
   .marketing-mobile-menu nav a {
     padding: 12px 16px;
   }
-}
-.marketing-official {
-  background: var(--marketing-paper);
 }
