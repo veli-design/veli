@@ -1,10 +1,5 @@
-.docs-workspace:has(.docs-main--get-started) {
-  grid-template-columns: 264px minmax(0, 1fr);
-}
 /* Figma 1805:7588. Keep the landing page independent of article layouts. */
 .docs-main.docs-main--get-started {
-  height: calc(100svh - 16px);
-  margin: 8px 8px 8px 11px;
   border-radius: 24px 8px 8px 24px;
 }
 .docs-main--get-started .docs-main__inner {
@@ -236,8 +231,6 @@
 }
 @media (max-width: 760px) {
   .docs-main.docs-main--get-started {
-    height: auto;
-    margin: 0;
     border-radius: 0;
   }
   .docs-main--get-started .docs-main__inner {
@@ -269,9 +262,4 @@
 .docs-main--get-started .get-started-content > ul:nth-of-type(2) > li:nth-child(2)::before {
   width: 79px;
   height: 79px;
-}
-@media (max-width: 1180px) and (min-width: 761px) {
-  .docs-workspace:has(.docs-main--get-started) {
-    grid-template-columns: 252px minmax(0, 1fr);
-  }
 }

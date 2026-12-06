@@ -1606,12 +1606,18 @@ html[data-color-scheme='system'] [data-theme-icon='system'] {
   display: block;
 }
 
+.docs-main-shell {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100svh;
+  padding: 6px 6px 6px 0;
+}
+
 .docs-main {
   position: relative;
   isolation: isolate;
-  height: calc(100svh - 12px);
+  height: 100%;
   min-width: 0;
-  margin: 6px 6px 6px 0;
   align-self: start;
   overflow: hidden;
   border: 0;
@@ -2580,11 +2586,6 @@ html[data-color-scheme='dark'] .docs-page-header__art-lottie--shared {
     display: none;
   }
 
-  .docs-main {
-    margin-right: 6px;
-    border-radius: 16px 8px 8px 16px;
-  }
-
   .docs-main__inner,
   .docs-main--full-bleed-header .docs-main__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -2627,8 +2628,12 @@ html[data-color-scheme='dark'] .docs-page-header__art-lottie--shared {
     margin-top: 32px;
   }
 
+  .docs-main-shell {
+    height: auto;
+    padding: 0;
+  }
+
   .docs-main {
-    margin: 0;
     display: block;
     height: auto;
     overflow: visible;
