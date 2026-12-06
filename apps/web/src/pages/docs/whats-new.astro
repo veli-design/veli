@@ -32,9 +32,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
   </header>
   <article class="news-content">
     <section id="recent-release" aria-labelledby="recent-release-title">
-      {hasArchive && (
-        <time datetime={latest.data.date.toISOString()}>{dateFormat.format(latest.data.date)}</time>
-      )}
+      <time datetime={latest.data.date.toISOString()}>{dateFormat.format(latest.data.date)}</time>
       <h2 id="recent-release-title">{latest.data.title}</h2>
       <NewsEntry entry={latest} />
     </section>
