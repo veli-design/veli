@@ -27,6 +27,6 @@ Write the update here in Markdown.
 :::
 
 Use image-right for the other alignment. Both stack on small devices.
-Set preview: true for sample updates, which appear only in development.
-To preview launch-only, run VELI_WHATS_NEW_LAUNCH_ONLY=1 pnpm dev.
+Set preview: true for sample updates, which appear only in opted-in development previews.
+To include sample entries, run VELI_WHATS_NEW_PREVIEWS=1 pnpm dev.
 Production builds omit preview entries, including their Markdown and search content.

@@ -8,7 +8,7 @@ export const news = {
 };
 
 export const getNewsEntries = async () => {
-  const includePreview = import.meta.env.DEV && process.env.VELI_WHATS_NEW_LAUNCH_ONLY !== '1';
+  const includePreview = import.meta.env.DEV && process.env.VELI_WHATS_NEW_PREVIEWS === '1';
   return (await getCollection('whatsNew', (entry) => includePreview || !entry.data.preview)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
   );
