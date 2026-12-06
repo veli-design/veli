@@ -8,6 +8,13 @@ links:
     href: https://www.figma.com/design/4h7LJTwcIvXiwx5a1hQJqk/Veli-Design-System
   - label: React 0.21.0 release notes
     href: https://github.com/veli-design/veli/releases/tag/%40veli-design%2Freact%400.21.0
+contributorScope: code
+contributors:
+  - name: Hussain Fazaal
+    avatar: /images/whats-new/contributors/fazofazaal.webp
+  - name: Ismath
+    avatar: /images/whats-new/contributors/ismathz.webp
+changeCount: 3
 ---
 
 A more usable page picker, cleaner verification fields and a responsive app directory for government services.

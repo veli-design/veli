@@ -2,25 +2,25 @@
 title: Veli launches
 date: 2026-12-01
 stats:
-  - value: '4'
-    label: System layers
+  - value: '15+'
+    label: Government services using Veli
   - value: '2'
-    label: Languages, Dhivehi and English
+    label: Languages — Dhivehi and English
 highlights:
   - title: Foundations
-    text: Colour, typography, spacing and motion form the shared language behind every service.
+    text: Colour, type, spacing and motion tokens, drawn from the islands
     href: /docs/foundations/
     icon: foundations
   - title: Components
-    text: Accessible, bilingual building blocks for government services.
+    text: Accessible, bilingual building blocks, from buttons to date pickers
     href: /docs/components/
     icon: components
   - title: Patterns
-    text: Guidance for common service journeys and multilingual experiences.
+    text: Tested ways to ask questions, check answers and handle errors
     href: /docs/patterns/
     icon: patterns
   - title: Blocks
-    text: Ready-made sections to assemble services faster.
+    text: Ready-made page sections, like start pages, to assemble a service fast
     href: /docs/blocks/
     icon: blocks
 links:
@@ -29,6 +29,14 @@ links:
     href: https://www.figma.com/design/4h7LJTwcIvXiwx5a1hQJqk/Veli-Design-System
   - label: Code release notes
     href: https://github.com/veli-design/veli/releases
+contributorScope: code
+contributors:
+  - name: Hussain Fazaal
+    avatar: /images/whats-new/contributors/fazofazaal.webp
+  - name: Ismath
+    avatar: /images/whats-new/contributors/ismathz.webp
+  - name: Shaazin
+    avatar: /images/whats-new/contributors/shaazxn.webp
 ---
 
-Veli brings design guidance, accessible components and reusable page sections together for teams building public services in Dhivehi and English. It gives government teams a shared foundation for creating consistent, inclusive digital experiences.
+Our first release. Built for every government service. It gives every government team one shared foundation for building digital services: consistent, accessible, and ready in both Dhivehi and English. It launches with 15+ services already on board, across every ministry in the Cabinet.

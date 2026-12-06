@@ -49,7 +49,7 @@ export function NewsCopyButton({ markdown }: { markdown: string }) {
       <Button
         size="sm"
         intent="secondary"
-        appearance="transparent"
+        appearance="ghost"
         className="news-copy-button"
         onPress={copyNote}
         isPending={copying}

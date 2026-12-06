@@ -8,6 +8,13 @@ links:
     href: https://www.figma.com/design/4h7LJTwcIvXiwx5a1hQJqk/Veli-Design-System
   - label: Code release notes
     href: https://github.com/veli-design/veli/releases
+contributorScope: code
+contributors:
+  - name: Shaazin
+    avatar: /images/whats-new/contributors/shaazxn.webp
+  - name: Ismath
+    avatar: /images/whats-new/contributors/ismathz.webp
+changeCount: 2
 ---
 
 Secondary actions can stand out on high-contrast backgrounds while retaining an obvious focus indicator for keyboard users.

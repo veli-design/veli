@@ -15,7 +15,8 @@ export const getNewsEntries = async () => {
 };
 
 export function entryMarkdown(entry: CollectionEntry<'whatsNew'>) {
-  const { title, date, stats, highlights, links, contributors, changeCount } = entry.data;
+  const { title, date, stats, highlights, links, contributors, contributorScope, changeCount } =
+    entry.data;
   return (
     [
       '# ' + title,
@@ -26,7 +27,12 @@ export function entryMarkdown(entry: CollectionEntry<'whatsNew'>) {
       ...stats.map(({ value, label }) => '- **' + value + '** ' + label),
       ...highlights.map(({ title, text, href }) => '- [' + title + '](' + href + '): ' + text),
       ...links.map(({ label, href }) => '[' + label + '](' + href + ')'),
-      ...(contributors.length ? ['Contributors: ' + contributors.join(', ')] : []),
+      ...(contributors.length
+        ? [
+            (contributorScope === 'code' ? 'Code contributors: ' : 'Contributors: ') +
+              contributors.map(({ name }) => name).join(', '),
+          ]
+        : []),
       ...(changeCount !== undefined ? ['Changes: ' + changeCount] : []),
     ].join('\n\n') + '\n'
   );

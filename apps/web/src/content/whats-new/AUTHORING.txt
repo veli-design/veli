@@ -1,8 +1,12 @@
 Author a new update as a .md file in this directory with frontmatter:
 title, date (YYYY-MM-DD), optional stats, highlights, links, contributors, changeCount.
 Use kind: figma or kind: code on release links; code is the default.
-Only provide verified contributor names, distinct change counts and real release URLs.
+Contributors are objects with name and optional local avatar path.
+Use contributorScope: code when attribution is limited to public repository code contributors.
+Only provide verified contributors, distinct change counts and real release URLs.
 Missing contributor/change metadata is omitted rather than fabricated.
+The launch code contributor list comes from the public GitHub repository contributor list.
+Preview actions: PRs #275 and #309; preview navigation: #357, #379 and directory work #366/#378 (three distinct changes).
 The latest date is expanded above the archive. The first archive item starts
 expanded; the rest are collapsed. With one entry the archive and section navigation
 are absent.

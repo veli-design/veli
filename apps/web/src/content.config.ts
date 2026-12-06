@@ -49,7 +49,15 @@ export const collections = {
           }),
         )
         .default([]),
-      contributors: z.array(z.string().trim().min(1)).default([]),
+      contributors: z
+        .array(
+          z.object({
+            name: z.string().trim().min(1),
+            avatar: z.string().optional(),
+          }),
+        )
+        .default([]),
+      contributorScope: z.enum(['project', 'code']).default('project'),
       changeCount: z.number().int().nonnegative().optional(),
     }),
   }),
