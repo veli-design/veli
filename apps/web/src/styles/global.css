@@ -161,7 +161,8 @@ body {
 
 /* Documentation shell */
 .docs-page {
-  background: var(--veli-color-bg-surface-base);
+  --docs-shell-background: var(--veli-color-neutral-100);
+  background: var(--docs-shell-background);
   color: var(--veli-color-text-base-default);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -179,7 +180,7 @@ body {
   top: 0;
   height: 100svh;
   align-self: start;
-  background: var(--veli-color-bg-surface-base);
+  background: var(--docs-shell-background);
 }
 
 .docs-navigation {
@@ -1138,7 +1139,7 @@ body {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--veli-color-border-base-subtle);
-    background: color-mix(in srgb, var(--veli-color-bg-surface-base) 92%, transparent);
+    background: color-mix(in srgb, var(--docs-shell-background) 92%, transparent);
     padding: 0 18px;
     backdrop-filter: blur(14px);
   }
@@ -1195,7 +1196,7 @@ body {
     overscroll-behavior: contain;
     overflow-y: auto;
     border-top: 1px solid var(--veli-color-border-base-subtle);
-    background: var(--veli-color-bg-surface-base);
+    background: var(--docs-shell-background);
     padding: 24px 20px 48px;
   }
 
@@ -1297,10 +1298,6 @@ body {
 }
 
 /* Documentation workspace */
-.docs-page {
-  background: var(--veli-color-bg-surface-base);
-}
-
 .docs-workspace {
   grid-template-columns: 273px minmax(0, 1fr);
 }
@@ -1454,7 +1451,7 @@ body {
   bottom: 100%;
   left: 0;
   height: 56px;
-  background: linear-gradient(to top, var(--veli-color-bg-surface-base), transparent);
+  background: linear-gradient(to top, var(--docs-shell-background), transparent);
   content: '';
   pointer-events: none;
 }
