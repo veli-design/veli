@@ -67,16 +67,14 @@ function isSectionActive(section: (typeof docsSections)[number]) {
           <DocsSearch client:load />
 
           <nav class="docs-nav" aria-label="Veli documentation">
-            {[{ title: 'Get Started', href: '/docs/' }, news].map((link) => (
-              <a
-                class:list={['docs-nav-link', activePath === link.href && 'is-active']}
-                href={link.href}
-                aria-current={activePath === link.href ? 'page' : undefined}
-                data-doc-link
-              >
-                {link.title}
-              </a>
-            ))}
+            <a
+              class:list={['docs-nav-link', isActive('/docs/') && 'is-active']}
+              href="/docs/"
+              aria-current={isActive('/docs/') ? 'page' : undefined}
+              data-doc-link
+            >
+              Get Started
+            </a>
             {docsSections.map((section) => {
               const sectionActive = isSectionActive(section);
               return (
@@ -108,6 +106,14 @@ function isSectionActive(section: (typeof docsSections)[number]) {
                 </details>
               );
             })}
+            <a
+              class:list={['docs-nav-link', isActive(news.href) && 'is-active']}
+              href={news.href}
+              aria-current={isActive(news.href) ? 'page' : undefined}
+              data-doc-link
+            >
+              {news.title}
+            </a>
           </nav>
         </div>
       </div>
@@ -129,16 +135,14 @@ function isSectionActive(section: (typeof docsSections)[number]) {
           <DocsSearch client:load enableShortcut={false} />
 
           <nav class="docs-mobile-nav" aria-label="Mobile documentation navigation">
-            {[{ title: 'Get Started', href: '/docs/' }, news].map((link) => (
-              <a
-                class:list={['docs-nav-link', activePath === link.href && 'is-active']}
-                href={link.href}
-                aria-current={activePath === link.href ? 'page' : undefined}
-                data-doc-link
-              >
-                {link.title}
-              </a>
-            ))}
+            <a
+              class:list={['docs-nav-link', isActive('/docs/') && 'is-active']}
+              href="/docs/"
+              aria-current={isActive('/docs/') ? 'page' : undefined}
+              data-doc-link
+            >
+              Get Started
+            </a>
             {docsSections.map((section) => {
               const sectionActive = isSectionActive(section);
               return (
@@ -170,6 +174,14 @@ function isSectionActive(section: (typeof docsSections)[number]) {
                 </details>
               );
             })}
+            <a
+              class:list={['docs-nav-link', isActive(news.href) && 'is-active']}
+              href={news.href}
+              aria-current={isActive(news.href) ? 'page' : undefined}
+              data-doc-link
+            >
+              {news.title}
+            </a>
           </nav>
 
           <div class="docs-mobile-menu__footer">
