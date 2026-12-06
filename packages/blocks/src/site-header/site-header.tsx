@@ -16,7 +16,6 @@ import {
   type RefObject,
   type TransitionEvent,
 } from 'react';
-import { createPortal } from 'react-dom';
 import { Button as AriaButton, ModalContext } from 'react-aria-components';
 import { CaretDownIcon, ListIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import { Button, type ButtonProps } from '@veli-design/react/button';
@@ -75,7 +74,7 @@ import {
   OFFICIAL_BANNER_COLLAPSED_HEIGHT,
   useHeaderScrollMode,
 } from './use-header-scroll';
-import { ACTIONS_IN_BAR_QUERY, useMinWidthMatch } from './use-min-width-match';
+import { ACTIONS_IN_BAR_QUERY, DESKTOP_NAV_QUERY, useMinWidthMatch } from './use-min-width-match';
 
 export type {
   SiteHeaderMobileActions,
@@ -250,11 +249,13 @@ function PersistentActionAnchor({
   slot,
   parked,
   rescueRef,
+  showInBar = false,
   children,
 }: {
   slot: HTMLElement | null;
   parked: boolean;
   rescueRef?: RefObject<(() => void) | null>;
+  showInBar?: boolean;
   children: ReactNode;
 }) {
   const homeRef = useRef<HTMLDivElement>(null);
@@ -286,18 +287,16 @@ function PersistentActionAnchor({
   }, [anchor, parked, slot]);
 
   return (
-    <>
-      <div
-        ref={homeRef}
-        data-sheet-action-park=""
-        className="pointer-events-none fixed start-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
-        aria-hidden
-        inert
-      >
-        <div ref={setAnchor} className="contents" />
+    <div
+      ref={homeRef}
+      data-sheet-action-park={showInBar ? undefined : ''}
+      className={showInBar ? 'hidden items-center gap-2 sm:flex' : 'hidden'}
+    >
+      {/* Render the controls on the server and move the same mounted instance into the menu. */}
+      <div ref={setAnchor} className="contents">
+        {children}
       </div>
-      {anchor ? createPortal(children, anchor) : null}
-    </>
+    </div>
   );
 }
 
@@ -419,8 +418,7 @@ function HeaderActions({
   searchControl,
   actions,
   actionsInBar,
-  hasBarActions,
-  barActionSlotRef,
+  barActions,
   labels,
 }: {
   isOpen: boolean;
@@ -433,8 +431,7 @@ function HeaderActions({
   searchControl?: ReactNode;
   actions?: ReactNode;
   actionsInBar: boolean;
-  hasBarActions: boolean;
-  barActionSlotRef: (node: HTMLDivElement | null) => void;
+  barActions?: ReactNode;
   labels: Pick<SiteHeaderLabels, 'menuOpen' | 'menuClose'>;
 }) {
   const iconTransition = prefersReducedMotion
@@ -455,8 +452,8 @@ function HeaderActions({
               : !actionsInBar
                 ? 'absolute size-0'
                 : isOpen && !isSearchRendered
-                  ? 'pointer-events-none opacity-0 transition-opacity duration-[140ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
-                  : 'opacity-100 transition-opacity duration-[240ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none'
+                  ? 'pointer-events-none opacity-0 transition-opacity duration-[140ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none max-sm:hidden'
+                  : 'opacity-100 transition-opacity duration-[240ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none max-sm:hidden'
           }
           aria-hidden={(isOpen && !isSearchRendered) || undefined}
           inert={(isOpen && !isSearchRendered) || undefined}
@@ -480,15 +477,10 @@ function HeaderActions({
       >
         {actionsInBar && actions ? (
           <ActionsInBarProvider value={actionsInBar}>
-            <div className="flex items-center gap-2">{actions}</div>
+            <div className="hidden items-center gap-2 sm:flex">{actions}</div>
           </ActionsInBarProvider>
         ) : null}
-        {hasBarActions ? (
-          <div
-            ref={barActionSlotRef}
-            className={actionsInBar ? 'flex items-center gap-2' : 'hidden'}
-          />
-        ) : null}
+        {barActions}
         <span className="min-[1121px]:hidden">
           <Button
             intent="secondary"
@@ -668,7 +660,6 @@ export function SiteHeader({
   const [hasOwnedSheet, setHasOwnedSheet] = useState(false);
   const [sheetHandoffActive, setSheetHandoffActive] = useState(false);
   const [sheetActionsParked, setSheetActionsParked] = useState(false);
-  const [barActionSlot, setBarActionSlot] = useState<HTMLDivElement | null>(null);
   const [mobileBarActionSlot, setMobileBarActionSlot] = useState<HTMLDivElement | null>(null);
   const [mobileLeadingActionSlot, setMobileLeadingActionSlot] = useState<HTMLDivElement | null>(
     null,
@@ -776,7 +767,13 @@ export function SiteHeader({
   const selectedTheme = themeOptionFromScheme(colorScheme);
   // Matches Tailwind's `sm` breakpoint. The bar and the mobile menu never both render
   // `actions` or `barActions`.
-  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+  // CSS hides the server-rendered actions on narrow screens before hydration.
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY, true);
+  const desktopNav = useMinWidthMatch(DESKTOP_NAV_QUERY);
+  if (desktopNav && isMobileMenuVisible) {
+    setIsMobileMenuOpen(false);
+    setIsMobileMenuVisible(false);
+  }
 
   const geometryTransition =
     (isOpen || isRendered) && !prefersReducedMotion
@@ -1030,7 +1027,7 @@ export function SiteHeader({
     setIsMobileMenuOpen(false);
   }, []);
 
-  // When the mobile menu closes while focus is inside it, return focus to the menu button.
+  // When the mobile menu closes, return focus to its trigger or the logo at desktop width.
   // If an action moved focus elsewhere (for example into a dialog), leave focus there.
   const wasMobileMenuOpenRef = useRef(false);
   useEffect(() => {
@@ -1042,13 +1039,15 @@ export function SiteHeader({
     const focusInMenu = Boolean(
       active &&
       (document.getElementById('mobile-nav-menu')?.contains(active) ||
-        active.closest('[data-sheet-action-park]')),
+        active.closest('[data-sheet-action-park], [aria-controls="mobile-nav-menu"]')),
     );
     if (!focusLost && !focusInMenu) return;
     surfaceRef.current
-      ?.querySelector<HTMLElement>('[aria-controls="mobile-nav-menu"]')
+      ?.querySelector<HTMLElement>(
+        desktopNav ? '[data-header-logo]' : '[aria-controls="mobile-nav-menu"]',
+      )
       ?.focus({ preventScroll: true });
-  }, [isMobileMenuOpen, sheetHandoffActive]);
+  }, [desktopNav, isMobileMenuOpen, sheetHandoffActive]);
 
   const actionsInBarRef = useRef(actionsInBar);
   const isMobileMenuVisibleRef = useRef(isMobileMenuVisible);
@@ -1503,8 +1502,28 @@ export function SiteHeader({
             }
             actions={actions}
             actionsInBar={actionsInBar}
-            hasBarActions={Boolean(barActions)}
-            barActionSlotRef={setBarActionSlot}
+            barActions={
+              barActions ? (
+                <ActionsInBarProvider value={actionsInBar}>
+                  <PersistentActionAnchor
+                    slot={mobileBarActionSlot}
+                    parked={actionsInBar || !isMobileMenuVisible || sheetActionsParked}
+                    rescueRef={barAnchorRescueRef}
+                    showInBar
+                  >
+                    <ModalContext.Provider value={ownedSheetModalContext}>
+                      <ClosingMenuActions
+                        onClose={closeMobileMenu}
+                        enabled={!actionsInBar && isMobileMenuOpen && !sheetHandoffActive}
+                        className="contents"
+                      >
+                        {barActions}
+                      </ClosingMenuActions>
+                    </ModalContext.Provider>
+                  </PersistentActionAnchor>
+                </ActionsInBarProvider>
+              ) : null
+            }
             labels={labels}
           />
         </div>
@@ -1564,23 +1583,6 @@ export function SiteHeader({
       />
 
       <ActionsInBarProvider value={actionsInBar}>
-        {barActions ? (
-          <PersistentActionAnchor
-            slot={actionsInBar ? barActionSlot : mobileBarActionSlot}
-            parked={!actionsInBar && (!isMobileMenuVisible || sheetActionsParked)}
-            rescueRef={barAnchorRescueRef}
-          >
-            <ModalContext.Provider value={ownedSheetModalContext}>
-              <ClosingMenuActions
-                onClose={closeMobileMenu}
-                enabled={!actionsInBar && isMobileMenuOpen && !sheetHandoffActive}
-                className="contents"
-              >
-                {barActions}
-              </ClosingMenuActions>
-            </ModalContext.Provider>
-          </PersistentActionAnchor>
-        ) : null}
         {!actionsInBar && (isMobileMenuVisible || sheetHandoffActive) && mobileMenuLeading ? (
           <PersistentActionAnchor
             slot={mobileLeadingActionSlot}

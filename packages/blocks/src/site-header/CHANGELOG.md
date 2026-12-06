@@ -1,3 +1,11 @@
+## 0.22.2
+
+### Fixed
+
+- Render desktop search and other header actions in the initial HTML, with their space reserved while JavaScript loads.
+- Keep search, navigation and bottom controls reachable by scrolling on short mobile viewports.
+- Close an open mobile menu when the viewport reaches desktop width, restore page scrolling and return focus to the app switcher when focus was in the menu.
+
 ## 0.22.1
 
 ### Fixed

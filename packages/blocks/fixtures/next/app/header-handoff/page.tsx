@@ -179,6 +179,7 @@ export default function HeaderHandoffPage() {
           language="en"
           colorScheme="light"
           flagSrc={FLAG_SRC}
+          search={{ label: 'Search gov.mv', onSubmit: () => {} }}
           barActions={
             <>
               <StatefulNotificationControl />
