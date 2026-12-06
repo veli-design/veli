@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { parse as parseYaml } from 'yaml';
 import { legacyRedirects } from './site-routes.mjs';
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -219,8 +220,29 @@ if (
 ) {
   fail('What’s new must be discoverable in both the docs catalog and search');
 }
-if (!newsMarkdown.includes('## Earlier releases') || !newsMarkdown.includes('/releases/tag/')) {
-  fail('What’s new Markdown must include the release archive and its source links');
+const newsHtml = readFileSync(resolve(distRoot, 'docs/whats-new/index.html'), 'utf8');
+const newsSearch = search.find((item) => item.href === newsPath);
+if (newsSearch.content !== newsMarkdown) fail('What’s new search must match the Markdown export');
+const newsSources = collectFiles(resolve(appRoot, 'src/content/whats-new'), '.md').map((file) => {
+  const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontmatter) fail(`Missing What's New frontmatter: ${file}`);
+  return parseYaml(frontmatter[1]);
+});
+const publishedNews = newsSources.filter((entry) => !entry.preview);
+const exportedTitles = newsMarkdown.split('\n').filter((line) => line.startsWith('## '));
+const expectedTitles = publishedNews.map((entry) => '## ' + entry.title);
+if (JSON.stringify(exportedTitles.sort()) !== JSON.stringify(expectedTitles.sort())) {
+  fail('What’s new Markdown must include only published entries with H2 titles');
+}
+for (const entry of publishedNews) {
+  for (const link of entry.links ?? []) {
+    if (!newsMarkdown.includes(`[${link.label}](${link.href})`)) {
+      fail(`What’s new Markdown is missing a published source link: ${link.label}`);
+    }
+  }
+}
+if (newsHtml.includes('id="earlier-releases"') !== publishedNews.length > 1) {
+  fail('What’s new archive must appear only when multiple entries are published');
 }
 for (const item of search) {
   if (!item.href.startsWith('/docs/')) fail(`search has a legacy URL ${item.href}`);

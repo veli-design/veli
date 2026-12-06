@@ -14,11 +14,11 @@ export const getNewsEntries = async () => {
   );
 };
 
-export function entryMarkdown(entry: CollectionEntry<'whatsNew'>) {
+export function entryMarkdown(entry: CollectionEntry<'whatsNew'>, headingLevel: 1 | 2 = 1) {
   const { title, date, stats, highlights, links, contributors, changeCount } = entry.data;
   return (
     [
-      '# ' + title,
+      '#'.repeat(headingLevel) + ' ' + title,
       date.toISOString().slice(0, 10),
       entry.body
         ?.replace(/^:::feature\{layout="(?:image-left|image-right)"\}\s*$|^:::\s*$/gm, '')
@@ -38,7 +38,7 @@ export async function newsMarkdown() {
     [
       '# ' + news.title,
       news.description,
-      ...(await getNewsEntries()).map((entry) => entryMarkdown(entry).trimEnd()),
+      ...(await getNewsEntries()).map((entry) => entryMarkdown(entry, 2).trimEnd()),
     ].join('\n\n') + '\n'
   );
 }
