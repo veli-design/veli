@@ -10,6 +10,8 @@ export interface LoadingTextProps
   children: string;
 }
 
+const trailingEllipsis = /(?:…|\.{3})\s*$/;
+
 export function LoadingText({
   children,
   className,
@@ -31,7 +33,7 @@ export function LoadingText({
       className={twMerge('veli-loading-text', className)}
     >
       <span aria-hidden="true" className="veli-loading-text__label">
-        {children.replace(/(?:…|\.{3})\s*$/, '')}
+        {children.replace(trailingEllipsis, '')}
       </span>
       <span aria-hidden="true" className="veli-loading-text__grains">
         <span className="veli-loading-text__grain" />
