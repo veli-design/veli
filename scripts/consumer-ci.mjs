@@ -101,7 +101,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.env.GITHUB_REPOSITORY,
       process.env.GITHUB_ACTOR,
     );
-    const selected = selectChecks(paths, release);
+    const selected = selectChecks(paths, release || process.env.PILOT_REHEARSAL === 'true');
     for (const [key, value] of Object.entries(selected))
       appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
     appendFileSync(process.env.GITHUB_OUTPUT, `release=${release}\n`);

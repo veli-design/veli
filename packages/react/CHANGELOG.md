@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.22.1
+
+_Released 2026-12-07._
+
+### Changed
+
+- Isolated release rehearsal: extract the existing LoadingText ellipsis pattern without changing behaviour. Never publish this pilot changeset.
+
 ## 0.22.0
 
 _Released 2026-11-30._

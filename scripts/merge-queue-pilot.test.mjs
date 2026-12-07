@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { groupPR, checkPR, checkTree } from './merge-queue-pilot.mjs';
+import { groupPR, checkPR, checkTree, isRehearsalPR } from './merge-queue-pilot.mjs';
 import { approvedReleaseEvent } from './release-ci.mjs';
 const repo = 'veli-design/veli',
   a = 'a'.repeat(40),
@@ -50,4 +50,23 @@ test('unknown or mismatching trees cannot pass', () => {
 });
 test('queue check is not release evidence even for github-actions bot', () => {
   assert.equal(approvedReleaseEvent(group, repo, 'github-actions[bot]'), false);
+});
+
+test('isolated rehearsal selection cannot classify production PRs or fork heads', () => {
+  const candidate = { ...pr, head: { ...pr.head, ref: 'queue-smoke/versioned-release-rehearsal' } };
+  assert.equal(isRehearsalPR(candidate, repo), true);
+  assert.equal(
+    approvedReleaseEvent({ pull_request: candidate }, repo, 'github-actions[bot]'),
+    false,
+  );
+  assert.equal(isRehearsalPR(pr, repo), false);
+  assert.equal(isRehearsalPR({ ...candidate, base: { ...pr.base, ref: 'main' } }, repo), false);
+  assert.equal(
+    isRehearsalPR(
+      { ...candidate, head: { ...candidate.head, repo: { full_name: 'fork/veli' } } },
+      repo,
+    ),
+    false,
+  );
+  assert.equal(isRehearsalPR(candidate, 'fork/veli'), false);
 });
