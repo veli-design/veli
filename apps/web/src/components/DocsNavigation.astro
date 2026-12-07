@@ -57,7 +57,12 @@ const buildSections = docsSections.filter((section) => section.id !== 'foundatio
     </div>
   ))}
   <a
-    class:list={['docs-nav-link', 'docs-nav-link--top', activePath === news.href && 'is-active']}
+    class:list={[
+      'docs-nav-link',
+      'docs-nav-link--top',
+      'docs-nav-link--news',
+      activePath === news.href && 'is-active',
+    ]}
     href={news.href}
     aria-current={activePath === news.href ? 'page' : undefined}
     data-doc-link

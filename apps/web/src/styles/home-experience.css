@@ -108,11 +108,21 @@
     row-gap: 56px;
   }
 }
-@media (max-width: 600px) {
-  .explore {
+@media (max-width: 760px) {
+  .marketing-explore-grid.explore {
+    grid-template-columns: minmax(0, 1fr);
     padding-inline: 0;
-    gap: 40px 16px;
+    gap: 48px;
   }
+  .explore .xcol {
+    margin: 0;
+    padding: 16px 0;
+  }
+  .explore .xcol .head {
+    max-width: 320px;
+  }
+}
+@media (max-width: 600px) {
   .xi-box {
     height: 112px;
   }
@@ -367,8 +377,15 @@
     top: 16px;
     left: 16px;
     right: 16px;
-    height: 64px;
+    --marketing-bar-height: 64px;
+    height: var(--marketing-bar-height);
     padding: 0 10px 0 24px;
+    transition:
+      height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 320ms ease-out,
+      visibility 0s;
   }
   .marketing-header[data-nav-after] .marketing-desktop-nav {
     display: none;

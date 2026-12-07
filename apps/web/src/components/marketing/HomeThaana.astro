@@ -1,5 +1,7 @@
 ---
 import { Button } from '@veli-design/react/button';
+import fallbackSvg from '../../../public/animations/design/thaana.svg?raw';
+import thaanaFont from '../../../public/fonts/noto-sans-thaana-700.woff2?inline';
 ---
 
 <section class="home-thaana" aria-label="Made for the Maldives">
@@ -13,27 +15,17 @@ import { Button } from '@veli-design/react/button';
     </Button>
   </div>
   <div class="home-thaana-pane" data-home-thaana aria-hidden="true">
-    <img
-      src="/animations/design/thaana.svg"
-      width="1349"
-      height="720"
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
+    <Fragment set:html={fallbackSvg} />
     <canvas class="home-thaana-field"></canvas>
   </div>
 </section>
 
+<style
+  is:inline
+  set:html={`@font-face { font-family: 'Veli Homepage Thaana'; font-style: normal; font-weight: 700; font-display: swap; src: url('${thaanaFont}') format('woff2'); unicode-range: U+0780-07B1; }`}
+/>
+
 <style>
-  @font-face {
-    font-family: 'Veli Homepage Thaana';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('/fonts/noto-sans-thaana-700.woff2') format('woff2');
-    unicode-range: U+0780-07B1;
-  }
   .home-thaana {
     margin-top: var(--home-subsection-gap);
     background: var(--marketing-soft);
@@ -71,7 +63,7 @@ import { Button } from '@veli-design/react/button';
   :global(:root[data-theme='dark']) .home-thaana-pane {
     background: #081e21;
   }
-  .home-thaana-pane > img {
+  .home-thaana-pane > :global(svg) {
     position: absolute;
     max-width: none;
     width: 200.744%;
@@ -80,6 +72,9 @@ import { Button } from '@veli-design/react/button';
     top: 0;
     transform: translateX(-50%);
   }
+  :global(:root[data-theme='dark']) .home-thaana-pane > :global(svg [fill='#10100F']) {
+    fill: white;
+  }
   .home-thaana-field {
     position: absolute;
     inset: 0;
@@ -87,12 +82,15 @@ import { Button } from '@veli-design/react/button';
     height: 100%;
     display: block;
   }
-  .home-thaana-pane[data-ready] > img {
+  .home-thaana-pane[data-ready] > :global(svg) {
     visibility: hidden;
   }
   @media (max-width: 900px) {
     .home-thaana {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .home-thaana-pane {
+      grid-row: 1;
     }
     .home-thaana-copy {
       padding: 24px;

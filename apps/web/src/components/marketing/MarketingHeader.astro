@@ -1,4 +1,7 @@
 ---
+import { ListIcon } from '@phosphor-icons/react/dist/ssr/List';
+import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
+
 const path = Astro.url.pathname;
 interface Props {
   variant?: 'home' | 'design';
@@ -57,7 +60,18 @@ const github = 'https://github.com/veli-design/veli';
   </nav>
   <details class="marketing-mobile-menu">
     <summary aria-label="Main navigation">
-      <span aria-hidden="true">☰</span>
+      <ListIcon
+        className="marketing-menu-icon marketing-menu-icon--list"
+        size={24}
+        weight="bold"
+        aria-hidden="true"
+      />
+      <XIcon
+        className="marketing-menu-icon marketing-menu-icon--close"
+        size={24}
+        weight="bold"
+        aria-hidden="true"
+      />
     </summary>
     <nav aria-label="Mobile main navigation">
       <a href="/design/" aria-current={path === '/design/' ? 'page' : undefined}>
@@ -83,6 +97,10 @@ const github = 'https://github.com/veli-design/veli';
     update();
   }
   const menu = document.querySelector<HTMLDetailsElement>('.marketing-mobile-menu');
+  const desktop = window.matchMedia('(min-width: 1001px)');
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && menu) menu.open = false;
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu?.open) {
       menu.open = false;
@@ -90,7 +108,7 @@ const github = 'https://github.com/veli-design/veli';
     }
   });
   document.addEventListener('click', (event) => {
-    if (menu?.open && event.target instanceof Node && !menu.contains(event.target))
+    if (menu?.open && event.target instanceof Node && !header?.contains(event.target))
       menu.open = false;
   });
 </script>
