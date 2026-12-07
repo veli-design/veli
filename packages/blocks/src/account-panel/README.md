@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.15.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.15.1 targets Veli React 0.22.1 or later in 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -96,7 +96,7 @@ Veli Sheet supplies the mobile scrim: black at 60% opacity with uniform 6px back
 
 The mobile surface uses the shared Veli Sheet. Native swipe motion, settling, dismissal, background scroll locking and focus containment follow Sheet; the block does not define separate drag thresholds or animation durations. Swipe from the grabber or content boundaries as supported by Sheet. The account list scrolls independently and sign-out stays pinned. The panel retains its 85svh maximum height, safe-area handling, 32px top corners and existing header: a 60×4px notch starts 8px below the sheet top, followed by 24px to the profile card. The close button stays outside normal layout and appears on keyboard-visible focus. Reduced motion follows the shared component.
 
-Version 0.15.0 requires `@veli-design/react@^0.22.0`, including the composable Sheet API. Update the core dependency before adopting this block version. Older block archives retain their original dependency requirements.
+Version 0.15.1 requires `@veli-design/react@^0.22.1`, including the composable Sheet API. Update the core dependency before adopting this block version. Older block archives retain their original dependency requirements.
 
 Names and secondary text truncate visually while retaining their full accessible text. Host-provided language/direction metadata and logical layout support mixed English/LTR and Dhivehi/RTL. Loading, pending, and error meanings include text rather than relying on color. Motion respects reduced-motion preferences. Keep the default `sm` breakpoint when adopting, or update both the media query and responsive utilities in your copy.
 
