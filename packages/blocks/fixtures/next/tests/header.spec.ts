@@ -14,19 +14,26 @@ test.describe('header before hydration', () => {
 
     await page.goto('/header-handoff');
     const search = header.getByRole('button', { name: 'Search gov.mv' });
+    const account = header.getByRole('button', { name: 'Account' });
+    const notifications = header.getByRole('button', { name: 'Notifications' });
     await expect(search).toBeVisible();
-    await expect(header.getByRole('button', { name: 'Account' })).toBeVisible();
+    for (const trigger of [account, notifications]) {
+      await expect(trigger).toBeVisible();
+      await expect(trigger).toHaveCSS('width', '44px');
+      await expect(trigger).toHaveCSS('height', '44px');
+    }
 
     await page.setViewportSize({ width: 375, height: 720 });
     await expect(search).toHaveCount(0);
-    await expect(header.getByRole('button', { name: 'Account' })).toHaveCount(0);
+    await expect(account).toHaveCount(0);
+    await expect(notifications).toHaveCount(0);
     await expect(header.getByRole('button', { name: 'Open menu' })).toBeVisible();
   });
 });
 
 for (const { path, searchName, lastAction } of [
-  { path: '/', searchName: 'Search', lastAction: 'Sign In' },
-  { path: '/header-handoff', searchName: 'Search gov.mv', lastAction: 'Account' },
+  { path: '/', searchName: 'Search', lastAction: /^Sign In$/ },
+  { path: '/header-handoff', searchName: 'Search gov.mv', lastAction: /^Account, Aisha Ahmed$/ },
 ]) {
   test(`short mobile menu keeps search, links and actions reachable on ${path}`, async ({
     page,
@@ -42,7 +49,7 @@ for (const { path, searchName, lastAction } of [
     await search.scrollIntoViewIfNeeded();
     await expect(search).toBeInViewport();
 
-    const action = menu.getByRole('button', { name: lastAction, exact: true });
+    const action = menu.getByRole('button', { name: lastAction });
     await action.scrollIntoViewIfNeeded();
     await expect(action).toBeInViewport();
 

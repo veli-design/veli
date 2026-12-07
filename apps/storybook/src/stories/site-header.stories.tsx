@@ -1111,7 +1111,7 @@ function HeaderStory({
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notificationFilter, setNotificationFilter] = useState<'all' | 'unread'>('all');
-  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY, true);
 
   const lang = providerLanguage;
   const isDv = lang === 'dv';

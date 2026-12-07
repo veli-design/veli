@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BellSimpleIcon, CaretRightIcon, QuestionIcon } from '@phosphor-icons/react';
-import { Avatar } from '@veli-design/react/avatar';
-import { Badge } from '@veli-design/react/badge';
+import { QuestionIcon } from '@phosphor-icons/react';
 import { Button } from '@veli-design/react/button';
 import { Popover, PopoverDialog, PopoverTrigger } from '@veli-design/react/popover';
 import { VeliProvider } from '@veli-design/react/provider';
@@ -76,7 +74,7 @@ const notifications: NotificationItem[] = [
 ];
 
 function StatefulAccountControl() {
-  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY, true);
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(accounts[0].id);
   const selected = accounts.find((account) => account.id === selectedId) ?? accounts[0];
@@ -101,32 +99,13 @@ function StatefulAccountControl() {
         setOpen(false);
       }}
       signOut={{ label: 'Sign out', onPress: () => setOpen(false) }}
-      trigger={
-        actionsInBar ? undefined : (
-          <Button
-            intent="secondary"
-            appearance="transparent"
-            size="md"
-            aria-label="Account"
-            className="h-auto w-full justify-start rounded-full bg-surface-raised p-2 pe-4"
-          >
-            <Avatar
-              size="44"
-              appearance="neutral"
-              initials={selected.displayName}
-              type="initials"
-            />
-            <span className="min-w-0 flex-1 text-start">{selected.displayName}</span>
-            <CaretRightIcon aria-hidden size={16} />
-          </Button>
-        )
-      }
+      triggerVariant={actionsInBar ? 'avatar' : 'row'}
     />
   );
 }
 
 function StatefulNotificationControl() {
-  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY);
+  const actionsInBar = useMinWidthMatch(ACTIONS_IN_BAR_QUERY, true);
   const [filter, setFilter] = useState<NotificationFilter>('all');
   const unreadCount = notifications.filter((item) => item.unread).length;
   const visibleItems = notifications.filter((item) => filter === 'all' || item.unread);
@@ -137,21 +116,7 @@ function StatefulNotificationControl() {
       unreadCount={unreadCount}
       filter={filter}
       onFilterChange={setFilter}
-      trigger={
-        actionsInBar ? undefined : (
-          <Button
-            intent="secondary"
-            appearance="transparent"
-            size="md"
-            aria-label="Notifications"
-            className="h-auto w-full justify-start rounded-full bg-surface-raised p-3 pe-4"
-          >
-            <BellSimpleIcon aria-hidden size={16} weight="bold" />
-            <span className="min-w-0 flex-1 text-start">Notifications</span>
-            <Badge size="sm" intent="danger" appearance="emphasis" count={unreadCount} dir="ltr" />
-          </Button>
-        )
-      }
+      triggerVariant={actionsInBar ? 'icon' : 'row'}
     />
   );
 }

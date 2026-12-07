@@ -1,3 +1,9 @@
+## 0.22.3
+
+### Fixed
+
+- Document the server fallback that keeps account and notification triggers compact in the desktop header before JavaScript loads.
+
 ## 0.22.2
 
 ### Fixed
