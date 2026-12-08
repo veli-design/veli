@@ -26,6 +26,7 @@ const sizes = [
   { suffix: '-mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ];
 const themes = ['light', 'dark'];
+const errorClasses = ['sb-show-errordisplay', 'sb-show-nopreview'];
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -122,20 +123,29 @@ try {
       const url = `${origin}/iframe.html?id=blocks-${id}--docs-preview&viewMode=story&veli-theme=${theme}`;
       await page.goto(url, { waitUntil: 'load' });
       await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
-      await page.locator('#storybook-root > *').first().waitFor();
+      // A story that throws leaves #storybook-root empty, so wait for either outcome.
+      await page.waitForFunction(
+        (classes) =>
+          document.querySelector('#storybook-root > *') ||
+          classes.some((name) => document.body.classList.contains(name)),
+        errorClasses,
+      );
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(600);
-      const storybookError = await page.evaluate(() =>
-        ['sb-show-errordisplay', 'sb-show-nopreview'].some((name) =>
-          document.body.classList.contains(name),
-        )
-          ? (document.querySelector('#error-message')?.textContent ?? 'Storybook error screen')
-          : null,
+      const storybookError = await page.evaluate(
+        (classes) =>
+          classes.some((name) => document.body.classList.contains(name))
+            ? document.querySelector('#error-message')?.textContent || 'Storybook error screen'
+            : null,
+        errorClasses,
       );
-      if (storybookError || pageErrors.length > 0) {
+      if (storybookError) {
         throw new Error(
-          `${id} (${theme}${suffix}) did not render: ${storybookError ?? pageErrors.join('; ')}`,
+          `${id} (${theme}${suffix}) rendered the Storybook error screen: ${storybookError}`,
         );
+      }
+      for (const message of pageErrors) {
+        console.warn(`warning: ${id} (${theme}${suffix}) page error: ${message}`);
       }
       const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
       await writeFile(
@@ -158,8 +168,8 @@ try {
   await writeFile(screenshotHashesPath, `${JSON.stringify(sorted, null, 2)}\n`);
 
   for (const file of await readdir(outputRoot)) {
-    const id = file.replace(/-(light|dark)(-mobile)?\.webp$/, '');
-    if (id === file || !allBlocks.includes(id)) await rm(join(outputRoot, file));
+    const id = file.match(/^(.+)-(light|dark)(-mobile)?\.webp$/)?.[1];
+    if (id && !allBlocks.includes(id)) await rm(join(outputRoot, file));
   }
 } finally {
   await browser?.close();

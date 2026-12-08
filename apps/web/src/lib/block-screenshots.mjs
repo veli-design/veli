@@ -11,6 +11,10 @@ export const screenshotHashesPath = fileURLToPath(
 const blocksRoot = join(repoRoot, 'packages/blocks/src');
 const examplesRoot = join(repoRoot, 'packages/blocks/examples');
 const storiesRoot = join(repoRoot, 'apps/storybook/src/stories');
+// Decorators, providers and fonts that every preview renders with.
+const storybookConfigFiles = ['preview.tsx', 'preview-head.html'].map((name) =>
+  join(repoRoot, 'apps/storybook/.storybook', name),
+);
 // Release metadata changes on every publish without changing how a block looks.
 const ignoredBlockFiles = new Set(['CHANGELOG.md', 'README.md', 'manifest.json']);
 
@@ -46,6 +50,7 @@ export function screenshotInputs(id) {
     ...examples,
     story,
     join(storiesRoot, 'docs-preview.tsx'),
+    ...storybookConfigFiles,
   ].sort();
 }
 
