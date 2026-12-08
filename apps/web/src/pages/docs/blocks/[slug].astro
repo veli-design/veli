@@ -15,10 +15,12 @@ import { SideNavDemo } from '../../../components/SideNavDemo';
 import { ServiceDetailDemo } from '../../../components/ServiceDetailDemo';
 import { FilterBarDemo } from '../../../components/FilterBarDemo';
 import rehypeCodeBlocks from '../../../lib/rehype-code-blocks.mjs';
+import { shikiConfig } from '../../../lib/shiki-config.mjs';
 
 // Cache one processor/highlighter for all block pages — Shiki is a singleton and
 // creating a new instance per request leaks and can fail on large block markdown.
 const blockMarkdownProcessor = await createMarkdownProcessor({
+  shikiConfig,
   rehypePlugins: [rehypeCodeBlocks],
 });
 
