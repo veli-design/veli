@@ -23,6 +23,8 @@ export type NotificationTrayProps = Omit<NotificationTrayContentProps, 'onClose'
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
+  /** Show the bell, title and unread count in a full-width trigger. */
+  triggerVariant?: 'icon' | 'row';
   /** A Veli/React Aria Button with an accessible name. */
   trigger?: ReactElement;
 };
@@ -42,12 +44,20 @@ export function NotificationTray({
   defaultOpen = false,
   onOpenChange,
   trigger,
+  triggerVariant = 'icon',
   ...contentProps
 }: NotificationTrayProps) {
   const [localOpen, setLocalOpen] = useState(defaultOpen);
   const open = isOpen ?? localOpen;
   const mobile = useSyncExternalStore(subscribeToViewport, isMobileViewport, serverViewport);
   const labels = { ...notificationTrayLabels, ...contentProps.labels };
+  const { unreadCount } = contentProps;
+  const triggerLabel =
+    unreadCount > 0 ? `${labels.title}, ${unreadCount} ${labels.unread}` : labels.title;
+  const unreadBadge =
+    unreadCount > 0 ? (
+      <Badge size="sm" intent="danger" appearance="emphasis" count={unreadCount} dir="ltr" />
+    ) : null;
   const isEmpty = contentProps.items.length === 0 && !contentProps.isLoading && !contentProps.error;
 
   function changeOpen(next: boolean) {
@@ -57,34 +67,47 @@ export function NotificationTray({
 
   return (
     <PopoverTrigger isOpen={open} onOpenChange={changeOpen}>
-      {trigger ?? (
-        <Button
-          aria-label={`${labels.title}${contentProps.unreadCount > 0 ? `, ${contentProps.unreadCount} ${labels.unread}` : ''}`}
-          intent="secondary"
-          appearance="transparent"
-          size="md"
-          iconOnly
-          className="relative overflow-visible"
-        >
-          <span className="relative inline-flex size-4 shrink-0">
-            <BellSimpleIcon className="size-4" weight="bold" aria-hidden />
-            {contentProps.unreadCount > 0 ? (
-              <span
-                aria-hidden
-                className="absolute -top-1.5 start-full ms-1 flex w-max -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
-              >
-                <Badge
-                  size="sm"
-                  intent="danger"
-                  appearance="emphasis"
-                  count={contentProps.unreadCount}
-                  dir="ltr"
-                />
-              </span>
-            ) : null}
-          </span>
-        </Button>
-      )}
+      {trigger ??
+        (triggerVariant === 'row' ? (
+          <Button
+            aria-label={triggerLabel}
+            intent="secondary"
+            appearance="ghost"
+            size="md"
+            className="h-auto w-full justify-start rounded-full bg-neutral-alpha-200 px-4 py-3.5 text-text-base-emphasis data-[hovered]:bg-neutral-alpha-300 data-[pressed]:scale-100 data-[pressed]:bg-neutral-alpha-300 [&>span]:w-full [&>span]:px-0 [&>span]:gap-2 [&>span>svg]:mx-0"
+          >
+            <span className="flex w-full items-center gap-2">
+              <BellSimpleIcon className="size-5 shrink-0" weight="bold" aria-hidden />
+              <span className="type-body-lg-medium min-w-0 flex-1 text-start">{labels.title}</span>
+              {unreadBadge ? (
+                <span aria-hidden className="shrink-0">
+                  {unreadBadge}
+                </span>
+              ) : null}
+            </span>
+          </Button>
+        ) : (
+          <Button
+            aria-label={triggerLabel}
+            intent="secondary"
+            appearance="transparent"
+            size="md"
+            iconOnly
+            className="relative overflow-visible"
+          >
+            <span className="relative inline-flex size-4 shrink-0">
+              <BellSimpleIcon className="size-4" weight="bold" aria-hidden />
+              {unreadBadge ? (
+                <span
+                  aria-hidden
+                  className="absolute -top-1.5 start-full ms-1 flex w-max -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
+                >
+                  {unreadBadge}
+                </span>
+              ) : null}
+            </span>
+          </Button>
+        ))}
       {mobile ? (
         <Sheet
           isOpen={open}

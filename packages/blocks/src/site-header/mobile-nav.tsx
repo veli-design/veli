@@ -113,7 +113,7 @@ function matchesActivationKey(event: KeyboardEvent, kind: 'enter' | 'space') {
  * True from `sm` up, where the bar renders the header actions. `SiteHeader`
  * provides it, so the bar and the menu read one breakpoint value.
  */
-const ActionsInBarContext = createContext(false);
+export const ActionsInBarContext = createContext<boolean | null>(null);
 
 /**
  * Passes the bar/menu split down to the menu. Context, not a prop: `AnimatePresence`
@@ -391,7 +391,7 @@ export function MobileNavPanel({
           aria-modal={yieldToSheet ? undefined : true}
           aria-hidden={yieldToSheet || undefined}
           aria-label={labels.siteMenu}
-          className={`bg-surface-raised fixed inset-0 z-50 flex h-dvh w-full origin-top flex-col gap-4 rounded-b-[32px] pb-5 outline-none min-[1121px]:hidden ${yieldToSheet ? 'pointer-events-none' : ''}`}
+          className={`bg-surface-raised fixed inset-0 z-50 flex h-dvh w-full origin-top flex-col gap-4 rounded-b-[32px] outline-none min-[1121px]:hidden ${yieldToSheet ? 'pointer-events-none' : ''}`}
           initial={
             prefersReducedMotion
               ? { opacity: 0 }
@@ -417,88 +417,94 @@ export function MobileNavPanel({
         >
           <div className="shrink-0" style={{ height: headerHeight }} aria-hidden />
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6">
-            {searchAction ? <div className="pt-3 pb-4">{searchAction}</div> : null}
-            {searchAction ? <Divider appearance="muted" className="shrink-0" /> : null}
-            <nav className="flex flex-col py-4" aria-label={labels.primaryNav}>
-              {navItems.map((item, index) => {
-                const { href, label, external, current } = item;
-                const className = current
-                  ? 'type-body-lg-medium text-text-base-emphasis bg-primary-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2'
-                  : 'type-body-lg-medium text-text-base hover:bg-neutral-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2';
-                return (
-                  <motion.div
-                    key={href}
-                    className="w-full"
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }
-                    }
-                    animate={{ opacity: 1, transform: 'translateY(0px)' }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { ...navItemEntranceTransition, delay: DURATION.navStagger * index }
-                    }
-                  >
-                    {renderLink ? (
-                      renderLink(item, className, label, { onClick: onClose })
-                    ) : (
-                      <ShellNavLink
-                        href={href}
-                        external={external}
-                        onClick={onClose}
-                        className={className}
-                        aria-current={current ? 'page' : undefined}
-                      >
-                        {label}
-                      </ShellNavLink>
-                    )}
-                  </motion.div>
-                );
-              })}
-            </nav>
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain pb-5">
+            <div className="shrink-0 px-6">
+              {searchAction ? <div className="pt-3 pb-4">{searchAction}</div> : null}
+              {searchAction ? <Divider appearance="muted" className="shrink-0" /> : null}
+              <nav className="flex flex-col py-4" aria-label={labels.primaryNav}>
+                {navItems.map((item, index) => {
+                  const { href, label, external, current } = item;
+                  const className = current
+                    ? 'type-body-lg-medium text-text-base-emphasis bg-primary-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2'
+                    : 'type-body-lg-medium text-text-base hover:bg-neutral-alpha-200 focus-visible:ring-border-focus flex w-full items-center rounded-4xl px-5 py-3 outline-none focus-visible:ring-2';
+                  return (
+                    <motion.div
+                      key={href}
+                      className="w-full"
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }
+                      }
+                      animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { ...navItemEntranceTransition, delay: DURATION.navStagger * index }
+                      }
+                    >
+                      {renderLink ? (
+                        renderLink(item, className, label, { onClick: onClose })
+                      ) : (
+                        <ShellNavLink
+                          href={href}
+                          external={external}
+                          onClick={onClose}
+                          className={className}
+                          aria-current={current ? 'page' : undefined}
+                        >
+                          {label}
+                        </ShellNavLink>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="mt-auto flex shrink-0 flex-col gap-4">
+              <MobileMenuActions
+                actions={actions}
+                mobileActions={mobileActions}
+                hasBarActions={hasBarActions}
+                barActionSlotRef={barActionSlotRef}
+                hasLeadingActions={hasLeadingActions}
+                leadingActionSlotRef={leadingActionSlotRef}
+                navCount={navItems.length}
+                onClose={onClose}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+
+              <motion.div
+                className="flex shrink-0 items-center justify-between px-6"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }
+                }
+                animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        ...navItemEntranceTransition,
+                        delay: DURATION.navStagger * navItems.length,
+                      }
+                }
+              >
+                <ThemeSegmentedControl
+                  iconOnly
+                  selectedTheme={selectedTheme}
+                  onThemeChange={onThemeChange}
+                  labels={labels}
+                />
+
+                <HeaderLanguageMenu
+                  variant="pill"
+                  languages={languages}
+                  language={language}
+                  onLanguageChange={onLanguageChange}
+                  labels={labels}
+                />
+              </motion.div>
+            </div>
           </div>
-
-          <MobileMenuActions
-            actions={actions}
-            mobileActions={mobileActions}
-            hasBarActions={hasBarActions}
-            barActionSlotRef={barActionSlotRef}
-            hasLeadingActions={hasLeadingActions}
-            leadingActionSlotRef={leadingActionSlotRef}
-            navCount={navItems.length}
-            onClose={onClose}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-
-          <motion.div
-            className="flex shrink-0 items-center justify-between px-6"
-            initial={prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }}
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : {
-                    ...navItemEntranceTransition,
-                    delay: DURATION.navStagger * navItems.length,
-                  }
-            }
-          >
-            <ThemeSegmentedControl
-              iconOnly
-              selectedTheme={selectedTheme}
-              onThemeChange={onThemeChange}
-              labels={labels}
-            />
-
-            <HeaderLanguageMenu
-              variant="pill"
-              languages={languages}
-              language={language}
-              onLanguageChange={onLanguageChange}
-              labels={labels}
-            />
-          </motion.div>
         </motion.div>
       ) : null}
     </AnimatePresence>
