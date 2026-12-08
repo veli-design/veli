@@ -85,6 +85,8 @@ type AccountPanelBaseProps = {
   };
   className?: string;
   panelClassName?: string;
+  /** Show the avatar and display name in a full-width trigger. */
+  triggerVariant?: 'avatar' | 'row';
   /**
    * Replaces the avatar button. Must be a button the popover can attach to.
    * Apply `labels.trigger` as its accessible name, and `isDisabled` when the
@@ -492,9 +494,11 @@ export function AccountPanel(props: AccountPanelProps) {
     [isOpen, onOpenChange],
   );
   const mobile = useSyncExternalStore(subscribe, isMobileViewport, serverViewport);
+  const showTriggerRow = !props.trigger && props.triggerVariant === 'row';
+  const { selectedAccount } = props;
 
   return (
-    <div className={`flex ${props.className ?? ''}`}>
+    <div className={`flex ${showTriggerRow ? 'w-full ' : ''}${props.className ?? ''}`}>
       <PopoverTrigger isOpen={props.isOpen} onOpenChange={props.onOpenChange}>
         {props.trigger && isValidElement(props.trigger) ? (
           // eslint-disable-next-line react-hooks/refs -- The cloned trigger forwards the ref without reading it.
@@ -502,6 +506,25 @@ export function AccountPanel(props: AccountPanelProps) {
             ref: setTrigger,
             ...(props.isDisabled ? { isDisabled: true } : {}),
           } as { ref: Ref<HTMLButtonElement>; isDisabled?: boolean })
+        ) : showTriggerRow ? (
+          <Button
+            ref={setTrigger}
+            intent="secondary"
+            appearance="ghost"
+            size="md"
+            aria-label={`${props.labels.trigger}, ${selectedAccount.displayName}`}
+            isDisabled={props.isDisabled}
+            className="h-auto w-full justify-start rounded-full bg-neutral-alpha-200 p-1.5 text-text-base-emphasis data-[hovered]:bg-neutral-alpha-300 data-[pressed]:scale-100 data-[pressed]:bg-neutral-alpha-300 [&>span]:w-full [&>span]:justify-start [&>span]:px-0 [&>span]:gap-2"
+          >
+            <AccountAvatar account={selectedAccount} size="44" />
+            <span
+              lang={selectedAccount.lang}
+              dir={selectedAccount.dir ?? 'auto'}
+              className="type-body-lg-medium min-w-0 flex-1 text-start"
+            >
+              {selectedAccount.displayName}
+            </span>
+          </Button>
         ) : (
           <Button
             ref={setTrigger}
@@ -517,7 +540,7 @@ export function AccountPanel(props: AccountPanelProps) {
                 : undefined
             }
           >
-            <AccountAvatar account={props.selectedAccount} size="44" />
+            <AccountAvatar account={selectedAccount} size="44" />
           </Button>
         )}
         {mobile ? (

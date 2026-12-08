@@ -1,3 +1,15 @@
+## 0.16.1
+
+### Fixed
+
+- Detect text direction from the selected account name when the host leaves it unspecified, so English names and punctuation display correctly in a Dhivehi menu.
+
+## 0.16.0
+
+### Added
+
+- Set `triggerVariant="row"` to show a full-width account trigger with the selected account's avatar and display name.
+
 ## 0.15.0
 
 ### Changed

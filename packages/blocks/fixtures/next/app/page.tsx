@@ -6,6 +6,7 @@ import { Button } from '@veli-design/react/button';
 import { VeliProvider } from '@veli-design/react/provider';
 import { ApplicationFooter } from '../footer-adapter';
 import { ApplicationHeader } from '../header-adapter';
+import { SiteHeaderSignInButton } from '../components/blocks/site-header/site-header';
 import {
   SiteFooter,
   SiteFooterThemeToggle,
@@ -54,9 +55,7 @@ export default function Page() {
               >
                 <MagnifyingGlassIcon aria-hidden size={16} weight="regular" />
               </Button>
-              <Button intent="accent" appearance="fill" size="md">
-                Sign In
-              </Button>
+              <SiteHeaderSignInButton label="Sign In" />
             </>
           }
           mobileActions={
@@ -74,15 +73,7 @@ export default function Page() {
                       <MagnifyingGlassIcon aria-hidden size={16} weight="regular" />
                       Search
                     </Button>
-                    <Button
-                      intent="accent"
-                      appearance="fill"
-                      size="md"
-                      className="w-full"
-                      onPress={closeMenu}
-                    >
-                      Sign In
-                    </Button>
+                    <SiteHeaderSignInButton label="Sign In" onPress={closeMenu} />
                   </>
                 )
           }

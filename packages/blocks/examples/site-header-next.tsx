@@ -9,6 +9,7 @@ import {
   type SiteHeaderLabels,
   type SiteHeaderMobileActions,
   type SiteHeaderNavItem,
+  type SiteHeaderSearchConfig,
   type SiteHeaderSwitcherItem,
 } from '../components/blocks/site-header/site-header';
 
@@ -348,6 +349,7 @@ export function ApplicationHeader({
   mobileActions,
   barActions,
   mobileMenuLeading,
+  search,
   /** Banner flag image URL owned by the application. */
   flagSrc,
   title,
@@ -360,6 +362,7 @@ export function ApplicationHeader({
   mobileActions?: SiteHeaderMobileActions;
   barActions?: ReactNode;
   mobileMenuLeading?: ReactNode;
+  search?: SiteHeaderSearchConfig;
   flagSrc: string;
   title?: string;
 }) {
@@ -410,6 +413,7 @@ export function ApplicationHeader({
       mobileActions={mobileActions}
       barActions={barActions}
       mobileMenuLeading={mobileMenuLeading}
+      search={search}
       renderNavLink={(item, className, children, options) =>
         item.external ? (
           <a
