@@ -18,7 +18,7 @@ test('prose collections follow the registry and skip blocks', () => {
   assert.deepEqual(proseCollections(), ['foundations', 'docs', 'patterns']);
   assert.deepEqual(
     docAreas.map((area) => area.id),
-    ['foundations', 'components', 'patterns', 'blocks'],
+    ['foundations', 'components', 'blocks', 'patterns'],
   );
 });
 

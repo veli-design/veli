@@ -1,0 +1,57 @@
+---
+import { CaretDownIcon } from '@phosphor-icons/react';
+import DocsLayout from '../../layouts/docs-layout.astro';
+import NewsEntry from '../../components/docs/NewsEntry.astro';
+import { getNewsEntries, news } from '../../lib/whats-new';
+import '../../styles/whats-new.css';
+const [latest, ...earlier] = await getNewsEntries();
+if (!latest) throw new Error('What’s New must contain at least one published entry');
+const hasArchive = earlier.length > 0;
+const headings = hasArchive
+  ? [
+      { depth: 2, slug: 'recent-release', text: 'Recent release' },
+      { depth: 2, slug: 'earlier-releases', text: 'Earlier releases' },
+    ]
+  : [];
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<DocsLayout
+  title={news.title + ' | Veli Design System'}
+  description={news.description}
+  activePath={news.href}
+  markdownPath={news.href + 'index.md'}
+  contentLayout="article"
+  {headings}
+  showPageActions={false}
+  showSectionNav={hasArchive}
+>
+  <header class="docs-page-header news-header">
+    <h1>{news.title}</h1>
+    <p>{news.description}</p>
+  </header>
+  <article class="news-content">
+    <section id="recent-release" aria-labelledby="recent-release-title">
+      <time datetime={latest.data.date.toISOString()}>{dateFormat.format(latest.data.date)}</time>
+      <h2 id="recent-release-title">{latest.data.title}</h2>
+      <NewsEntry entry={latest} />
+    </section>
+    {hasArchive && (
+      <section id="earlier-releases" class="news-archive" aria-labelledby="archive-title">
+        <h2 id="archive-title">Earlier releases</h2>
+        {earlier.map((entry, i) => (
+          <details open={i === 0}>
+            <summary>
+              <time datetime={entry.data.date.toISOString()}>
+                {dateFormat.format(entry.data.date)}
+              </time>
+              <strong>{entry.data.title}</strong>
+              <CaretDownIcon size={18} aria-hidden="true" />
+            </summary>
+            <NewsEntry {entry} />
+          </details>
+        ))}
+      </section>
+    )}
+  </article>
+</DocsLayout>

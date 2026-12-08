@@ -1,7 +1,7 @@
 /* Desktop reference: Figma 2382:89507 at 1512px. Keep editorial flow in
    document order; only the supplied artwork uses its native coordinate space. */
 .marketing-page--design .marketing-header {
-  top: 43px;
+  top: 24px;
   background: color-mix(in srgb, var(--marketing-paper) 72%, transparent);
 }
 .marketing-page--design .marketing-desktop-nav a[aria-current='page'] {
@@ -9,21 +9,6 @@
 }
 .marketing-page--design .marketing-resource-links {
   margin-left: 24px;
-}
-.marketing-page--design .marketing-official {
-  font-weight: 500;
-  background: transparent;
-}
-.marketing-page--design .marketing-official > span {
-  width: 317px;
-}
-.marketing-page--design .marketing-official summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.marketing-page--design .marketing-official summary img {
-  display: block;
 }
 .marketing-page--design .design-page {
   position: relative;
@@ -619,10 +604,7 @@
 }
 @media (max-width: 760px) {
   .marketing-page--design .marketing-header {
-    top: 82px;
-  }
-  .marketing-page--design .marketing-official > span {
-    width: auto;
+    top: 16px;
   }
   .marketing-page--design .design-container,
   .marketing-page--design .design-hero {
