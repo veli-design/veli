@@ -66,30 +66,29 @@ const labelsEn: SiteHeaderLabels = {
 
 const labelsDv: SiteHeaderLabels = {
   skipToMain: 'މައި ކޮންޓެންޓަށް ދިއުމަށް',
-  openAppSwitcher: 'އެޕް މެނޫ ހުޅުއްވާ',
-  closeAppSwitcher: 'އެޕް މެނޫ ބަންދުކުރައްވާ',
-  browse: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ',
-  introPrefix:
-    'އިތުރު ތަފްޞީލު ހޯއްދެވުމަށް ކޮންމެ އެޕަކަށްވެސް ވަދެވަޑައިގަންނަވާ، ނުވަތަ އެޕެއް ހޯއްދެވުމަށް ސާޗް ބޭނުންކުރައްވާ.',
-  introEmphasis: 'ހޯމް ޕޭޖަށް އެނބުރި ވަޑައިގަތުމަށް ގަވް.އެމްވީ ޚިޔާރުކުރައްވާ.',
-  appsBlurb: 'ސަރުކާރުގެ ޙިއްޞާކުރެވޭ ޚިދުމަތްތައް، ހުރިހާ އެއްޗެއް gov.mv ގެ ދަށުން.',
-  sitesBlurb: 'މިނިސްޓްރީތަކާއި އޭޖެންސީތައް، ހުރިހާ އެއްޗެއް gov.mv ގައި.',
-  apps: 'އެޕްތައް',
+  openAppSwitcher: 'އެޕު މެނޫ ހުޅުވާ',
+  closeAppSwitcher: 'އެޕު މެނޫ ބަންދުކުރޭ',
+  browse: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބަލަން',
+  introPrefix: 'އިތުރު ތަފުސީލު ބަލަން އެޕަކަށް ވަދޭ.ނުވަތަ އެޕެއް ހޯދަން ސާޗުކުރޭ',
+  introEmphasis: 'މައި ސަފުހާއަށް ދާން  Gov.mv އަށް ފިތާލާ',
+  appsBlurb: 'ސަރުކާރުގެ ޚިދުމަތްތައް އެއް ފުރާޅެއްގެ ދަށުން.',
+  sitesBlurb: 'gov.mv ގައިވާ ސަރުކާރުގެ ވުޒާރާތަކާއި އިދާރާތައް.',
+  apps: 'އެޕުތައް',
   sites: 'ސައިޓުތައް',
   youAreHere: 'މިހާރު މި އެޕްގައި',
   scrollToViewMore: 'އިތުރަށް ބެލުމަށް ސްކްރޯލް ކުރައްވާ',
-  searchAppsAndSites: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ',
-  search: 'ހޯއްދަވާ',
+  searchAppsAndSites: 'އެޕުތަކާއި ސައިޓްތައް ހޯދަން',
+  search: 'ހޯދަން',
   filter: 'ފިލްޓަރ',
   showAll: 'ހުރިހާ',
-  appsOnly: 'އެޕްތައް އެކަނި',
+  appsOnly: 'އެޕުތައް އެކަނި',
   sitesOnly: 'ސައިޓުތައް އެކަނި',
   showingApps: (count) => ({ lead: 'ހުރިހާ އެޕެއް: ', countLabel: `${count} ނަތީޖާ` }),
   showingSites: (count) => ({ lead: 'ހުރިހާ ސައިޓެއް: ', countLabel: `${count} ނަތީޖާ` }),
   searchSummary: (query, appCount, siteCount) => {
     const parts: string[] = [];
-    if (appCount > 0) parts.push(`${appCount} އެޕް`);
-    if (siteCount > 0) parts.push(`${siteCount} ސައިޓް`);
+    if (appCount > 0) parts.push(`${appCount} އެޕު`);
+    if (siteCount > 0) parts.push(`${siteCount} ސައިޓު`);
     return {
       countLabel: `${appCount + siteCount} ނަތީޖާ`,
       rest: ` “${query}” އަށް: ${parts.join(' އަދި ')}`,
@@ -103,19 +102,21 @@ const labelsDv: SiteHeaderLabels = {
   label: 'މިއީ ދިވެހި ސަރުކާރުގެ ރަސްމީ ވެބްސައިޓެއް',
   howToIdentify: 'ރަސްމީ ސައިޓެއްކަން ދެނެގަންނާނީ',
   officialLinksTitle: 'ރަސްމީ ވެބްސައިޓްތަކުގެ ލިންކު .gov.mv އިން ނިމޭނެ',
-  officialLinksDescription: 'ސަރުކާރުގެ އިދާރާތަކުން .gov.mv ވެބްސައިޓްތަކުން މުއާމަލާތްކުރާނެ.',
-  secureWebsitesTitle: 'ސަލާމަތް ވެބްސައިޓްތަކުގައި HTTPS ބޭނުންކުރާނެ',
-  secureWebsitesDescription: 'އިތުރު އިހުތިޔާތަކަށް ތާޅު ނުވަތަ https:// ހުރިތޯ ބައްލަވާ.',
+  officialLinksDescription:
+    'ސަރުކާރުގެ އިދާރާތަކުން މުޢާމަލާތުކުރަނީ .gov.mv ވެބްސައިޓްތައް މެދުވެރިކޮށް',
+  secureWebsitesTitle: 'ރައްކާތެރި ވެބްސައިޓްތަކުގައި HTTPS ބޭނުންކުރާނެ',
+  secureWebsitesDescription:
+    'ރައްކާތެރިކަމުގެ ފިޔަވަޅެއްގެ ގޮތުން، ތަޅެއްގެ ނިޝާން ނުވަތަ https:// ފެންނަން ހުރިތޯ ބަލާ',
   languageLabel: 'ބަސް',
-  languageChange: 'ބަސް ބަދަލުކުރައްވާ',
-  themeLabel: 'ތީމް',
+  languageChange: 'ބަސް ބަދަލުކުރޭ',
+  themeLabel: 'ތީމު',
   themeLight: 'އަލި',
   themeDark: 'އަނދިރި',
   themeAuto: 'އޮޓޯ',
-  menuOpen: 'މެނޫ ހުޅުއްވާ',
-  menuClose: 'މެނޫ ބަންދުކުރައްވާ',
-  siteMenu: 'ސައިޓް މެނޫ',
-  primaryNav: 'މައި',
+  menuOpen: 'މެނޫ ހުޅުވާ',
+  menuClose: 'މެނޫ ބަންދުކުރޭ',
+  siteMenu: 'ސައިޓު މެނޫ',
+  primaryNav: 'އަސާސީ',
 };
 
 const appsEn: SiteHeaderSwitcherItem[] = [

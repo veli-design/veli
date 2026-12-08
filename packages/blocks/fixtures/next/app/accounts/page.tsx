@@ -43,7 +43,7 @@ export default function AccountsPage() {
     ? {
         trigger: 'އެކައުންޓު',
         dialog: 'ތިޔަ އެކައުންޓު',
-        close: 'ބަންދުކުރައްވާ',
+        close: 'ބަންދުކުރޭ',
         otherAccounts: 'އެހެން އެކައުންޓުތައް',
         loading: 'ލޯޑުވަނީ…',
         pending: 'ބަދަލުކުރަނީ…',
@@ -85,7 +85,7 @@ export default function AccountsPage() {
         ? {
             ...selected,
             displayName: 'އާއިޝާ އަޙްމަދު',
-            badge: 'މައި ޔޫޒަރު',
+            badge: 'މައި ޔޫޒަރ',
             lang: 'dv',
             dir: 'rtl' as const,
           }

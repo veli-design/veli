@@ -278,7 +278,7 @@ export function projectOTPTrack(
 
 export const otpIncompleteMessages = {
   en: (slotCount: number) => `Enter all ${slotCount} characters.`,
-  dv: (slotCount: number) => `ހުރިހާ ${slotCount} އަކުރު ލިޔުއްވާ.`,
+  dv: (slotCount: number) => `ހުރިހާ ${slotCount} އަކުރު ލިޔޭ`,
 } as const satisfies Record<VeliLanguage, (slotCount: number) => string>;
 
 /**

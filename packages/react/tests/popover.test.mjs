@@ -77,7 +77,7 @@ test('PopoverHeader close button is localized and overridable', () => {
   );
   assert.match(
     renderDialog(h(PopoverHeader, { title: 'ފިލްޓަރސް', onClose }), { language: 'dv' }),
-    /aria-label="ޕޮޕްއޯވަރ ބަންދުކުރައްވާ"/,
+    /aria-label="ޕޮޕްއޯވަރ ލައްޕާލާ"/,
   );
   assert.match(
     renderDialog(h(PopoverHeader, { title: 'Filters', onClose, closeButtonLabel: 'Dismiss' })),

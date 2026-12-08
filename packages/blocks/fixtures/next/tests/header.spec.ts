@@ -271,7 +271,7 @@ test('banner language switch toggles to the target language', async ({ page }) =
   await enSwitch.click();
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
 
-  const dvSwitch = page.getByRole('button', { name: 'ބަސް ބަދަލުކުރައްވާ' });
+  const dvSwitch = page.getByRole('button', { name: 'ބަސް ބަދަލުކުރޭ' });
   await expect(dvSwitch).toHaveText('English');
   await dvSwitch.click();
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'ltr');
@@ -652,12 +652,12 @@ test('Dhivehi mode forces Thaana search and never falls back to English names', 
   await page.getByRole('button', { name: 'Fixture language' }).click();
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
 
-  await page.getByRole('button', { name: 'އެޕް މެނޫ ހުޅުއްވާ' }).click();
+  await page.getByRole('button', { name: 'އެޕު މެނޫ ހުޅުވާ' }).click();
   await expect(
-    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ' }),
+    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބަލަން' }),
   ).toBeVisible();
 
-  const search = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+  const search = page.getByRole('searchbox', { name: 'އެޕުތަކާއި ސައިޓްތައް ހޯދަން' }).first();
 
   await page.keyboard.type('lokar');
   await expect(search).toHaveValue('ލޮކަރ');
@@ -718,13 +718,13 @@ test('language switch while open changes matching and Thaana translation immedia
   });
   await expect(page.locator('.min-h-screen')).toHaveAttribute('dir', 'rtl');
   await expect(
-    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ' }),
+    page.getByRole('heading', { name: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބަލަން' }),
   ).toBeVisible();
 
   await expect(page.getByRole('option', { name: 'Locker' })).toHaveCount(0);
   await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toHaveCount(0);
 
-  const searchDv = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+  const searchDv = page.getByRole('searchbox', { name: 'އެޕުތަކާއި ސައިޓްތައް ހޯދަން' }).first();
   await searchDv.fill('');
   await searchDv.focus();
   await page.keyboard.type('lok');
@@ -747,9 +747,9 @@ test('Dhivehi type-to-search from the dialog surface remaps to Thaana', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Fixture language' }).click();
-  await page.getByRole('button', { name: 'އެޕް މެނޫ ހުޅުއްވާ' }).click();
+  await page.getByRole('button', { name: 'އެޕު މެނޫ ހުޅުވާ' }).click();
 
-  const search = page.getByRole('searchbox', { name: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ' }).first();
+  const search = page.getByRole('searchbox', { name: 'އެޕުތަކާއި ސައިޓްތައް ހޯދަން' }).first();
   await page.keyboard.type('lokar');
   await expect(search).toBeFocused();
   await expect(search).toHaveValue('ލޮކަރ');

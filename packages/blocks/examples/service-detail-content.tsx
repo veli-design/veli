@@ -79,39 +79,42 @@ function createServiceDetailContent(
   const dv = language === 'dv';
   const text = (en: string, dhivehi: string) => (dv ? dhivehi : en);
   const labels: ServiceDetailLabels = {
-    providedBy: text('Provided by', 'ޚިދުމަތް ދެއްވާ ފަރާތް'),
+    providedBy: text('Provided by', 'ޚިދުމަތްދޭ ފަރާތް'),
     serviceSummary: text('Service summary', 'ޚިދުމަތުގެ ޚުލާސާ'),
-    applicationTime: text('Application time', 'ހުށަހެޅުމަށް ނަގާ ވަގުތު'),
-    processingTime: text('Processing time', 'މުއާމަލާތް ނިމުމަށް ނަގާ ވަގުތު'),
+    applicationTime: text('Application time', 'ހުށަހަޅަން ހޭދަވާ ވަގުތު'),
+    processingTime: text('Processing time', 'މުއާމަލާތު  ނިމުމަށް ހޭދަވާ ވަގުތު'),
     eligibility: text('Who can apply', 'ހުށަހެޅޭނެ ފަރާތް'),
     fees: text('Fees', 'ފީ'),
-    feesByType: text('Fees by application type', 'އެޕްލިކޭޝަނުގެ ބާވަތުން ފީ'),
-    showFees: text('Show fees', 'ފީތައް ބައްލަވާ'),
-    hideFees: text('Hide fees', 'ފީތައް ފޮރުއްވާ'),
+    feesByType: text('Fees by application type', 'އެޕްލިކޭޝަންގެ ބާވަތުން ނެގޭ ފީ'),
+    showFees: text('Show fees', 'ފީތައް ބަލަން'),
+    hideFees: text('Hide fees', 'ފީތައް ފޮރުވަން'),
     services: text('What you can do with this service', 'މި ޚިދުމަތުން ކުރެވޭނެ ކަންތައްތައް'),
-    showLess: text('Show less', 'މަދުކޮށް ދައްކަވާ'),
+    showLess: text('Show less', 'ފެންނަވަރު މަދުކޮށްލާ'),
     moreServices: (count) => (dv ? `+${count} އިތުރު` : `+${count} more`),
-    apply: text('Apply for this service', 'މި ޚިދުމަތަށް ހުށަހެޅުން'),
-    applyOn: mode === 'manual' ? text('Apply', 'ހުށަހަޅުއްވާ') : text('Apply on', 'ހުށަހަޅާނީ'),
+    apply: text('Apply for this service', 'މި ޚިދުމަތަށް އެދުން'),
+    applyOn: mode === 'manual' ? text('Apply', 'ހުށަހަޅާ') : text('Apply on', 'ހުށަހަޅާނީ'),
     beforeYouStart: text('Before you start', 'ފެށުމުގެ ކުރިން'),
     prerequisiteIntroduction: text('Before applying, ensure:', 'ހުށަހެޅުމުގެ ކުރިން:'),
-    readGuideline: text('Read the guideline', 'ގައިޑްލައިން ކިޔުއްވާ'),
+    readGuideline: text('Read the guideline', 'ގައިޑްލައިން ކިޔާލާ'),
     guidelineIntroduction: text(
       'Read the guideline to prepare your documents, understand the application steps and avoid delays.',
-      'ހުށަހެޅުމުގެ ކުރިން ބޭނުންވާ ލިޔެކިޔުންތަކާއި ފިޔަވަޅުތައް ބައްލަވާ.',
+      'ޚިދުމަތް ލަސްވިޔަ ނުދިނުމަށްޓަކައި، ލިޔެކިޔުންތައް ތައްޔާރުކޮށް، އެޕްލިކޭޝަން ހުށަހަޅާނެ ގޮތް ދެނެގަންނަން ގައިޑްލައިން ކިޔާލާ',
     ),
     guidelineUnavailable: text(
       'Service guideline is not available yet.',
-      'ޚިދުމަތުގެ ގައިޑްލައިން އަދި ލިބެން ނެތް.',
+      'ޚިދުމަތުގެ ގައިޑްލައިން އަދި ލިބޭކަށް ނެތް.',
     ),
-    closeGuideline: text('Close guideline', 'ގައިޑްލައިން ބަންދުކުރައްވާ'),
-    closeInformation: text('Close applying information', 'ހުށަހެޅުމުގެ މަޢުލޫމާތު ބަންދުކުރައްވާ'),
-    guidelineContents: text('On this page', 'މި ސަފްހާގައި'),
+    closeGuideline: text('Close guideline', 'ގައިޑްލައިން ލައްޕާލާ'),
+    closeInformation: text(
+      'Close applying information',
+      'ޚިދުމަތަށް އެދޭނެ ގޮތުގެ މަލޫމާތުގެ ބައި ލައްޕާލާ',
+    ),
+    guidelineContents: text('On this page', 'މި ސަފުހާގައި'),
     guidelineCaption: text('Service Guideline', 'ޚިދުމަތުގެ ގައިޑްލައިން'),
-    showSummary: text('Show guideline summary', 'ގައިޑްލައިންގެ ޚުލާސާ ދައްކަވާ'),
-    showFullGuideline: text('Show full guideline', 'ފުރިހަމަ ގައިޑްލައިން ދައްކަވާ'),
+    showSummary: text('Show guideline summary', 'ގައިޑްލައިންގެ ޚުލާސާ ދައްކައިދީ'),
+    showFullGuideline: text('Show full guideline', 'ފުރިހަމަ ގައިޑްލައިން ދައްކައިދީ'),
     summaryPending: text('Loading summary', 'ޚުލާސާ ލޯޑްވަނީ'),
-    copyGuidelineLink: text('Copy guideline link', 'ގައިޑްލައިންގެ ލިންކު ކޮޕީކުރައްވާ'),
+    copyGuidelineLink: text('Copy guideline link', 'ގައިޑްލައިންގެ ލިންކު ކޮޕީކޮށްލާ'),
     linkCopied: text('Guideline link copied', 'ގައިޑްލައިންގެ ލިންކު ކޮޕީކުރެވިއްޖެ'),
     linkCopyFailed: text('Could not copy link', 'ލިންކު ކޮޕީނުކުރެވުނު'),
   };
@@ -251,7 +254,7 @@ function createServiceDetailContent(
         },
         {
           id: 'apply',
-          title: text('How to apply', 'ހުށަހެޅޭނެ ގޮތް'),
+          title: text('How to apply', 'ހުށަހަޅާނެ ގޮތް'),
           body: (
             <ol>
               <li>
@@ -329,7 +332,7 @@ function createServiceDetailContent(
           isDisabled: true,
           disabledReason: text(
             'Interactive preview only. No application will be submitted.',
-            'މިއީ މިސާލެކެވެ. އެދުމެއް ހުށަނުހެޅޭނެއެވެ.',
+            'މިއީ ބަލައިލުމަށް ތައްޔާރުކޮށްފައިވާ ނަމޫނާއެކެވެ. މިތަނުން އެއްވެސް ހުށަހެޅުމެއް ހުށައެއް ނޭޅޭނެއެވެ.',
           ),
           ...extra,
         };
@@ -339,10 +342,10 @@ function createServiceDetailContent(
       ? [
           {
             id: 'download',
-            title: text('Download and complete the form', 'ފޯމު ޑައުންލޯޑްކޮށް ފުރުއްވާ'),
+            title: text('Download and complete the form', 'ޑައުންލޯޑް ކޮށްގެން ފޯމު ފުރާލާ'),
             description: text(
               'Choose the application or cancellation form and complete the relevant sections.',
-              'އެދުމުގެ ނުވަތަ ކެންސަލްކުރުމުގެ ފޯމު ހޮވައި ފުރުއްވާ.',
+              'ޚިދުމަތަށް އެދޭ ފޯމު ނުވަތަ ޚިދުމަތް މެދުކަނޑާލުމަށް އެދޭ ފޯމު އިޚްތިޔާރުކުރެއްވުމަށްފަހު، އޭގައިވާ ކަމާގުޅޭ ބައިތައް ފުރިހަމަކޮށްލާ',
             ),
           },
           {
@@ -350,7 +353,7 @@ function createServiceDetailContent(
             title: text('Submit to the service provider', 'ޚިދުމަތް ދޭ ފަރާތަށް ހުށަހަޅާ'),
             description: text(
               'Follow the submission instructions supplied with your form and keep a copy for your records.',
-              'ފޯމާއެކު ދީފައިވާ އިރުޝާދަށް ތަބާވެ ހުށަހަޅާ. ކޮޕީއެއް ބަހައްޓަވާ.',
+              'ފޯމާއެކު ދީފައިވާ ހުށަހެޅުމުގެ އިރުޝާދުތައް ފުރިހަމަކޮށް، އޭގެ ކޮޕީއެއް ރެކޯޑަށްޓަކައި ރައްކާކޮށްލާ',
             ),
           },
         ]
@@ -358,28 +361,34 @@ function createServiceDetailContent(
         ? [
             {
               id: 'start',
-              title: text('Continue to the service portal', 'ޚިދުމަތުގެ ޕޯޓަލަށް ދުރުވާ'),
+              title: text('Continue to the service portal', 'ޚިދުމަތުގެ ޕޯޓަލްއަށް ވަދޭ'),
               description: text(
                 'Select Start to continue on the provider’s portal.',
-                'ޚިދުމަތް ދޭ ފަރާތުގެ ޕޯޓަލަށް ދިއުމަށް ފައްޓަވާ ފިތާލައްވާ.',
+                "ޚިދުމަތްދޭ ފަރާތުގެ ޕޯޓަލްގައި ކުރިއަށް ގެންދިއުމަށް 'ފަށާ' (Start) އަށް ފިތާލާ",
               ),
             },
             {
               id: 'follow',
-              title: text('Follow the portal instructions', 'ޕޯޓަލްގެ އިރުޝާދަށް ތަބާވެ ހުށަހަޅާ'),
+              title: text(
+                'Follow the portal instructions',
+                'ޕޯޓަލްގައިވާ އިރުޝާދުތަކާ އެއްގޮތަށް ކުރިއަށްގެންދޭ',
+              ),
               description: text(
                 'The provider manages the application and any follow-up on that platform.',
-                'އެ ޕޯޓަލްގައި އެދުމާއި އެދުމުގެ ކުރިއެރުން ބައްލަވާ.',
+                'އެ ޕްލެޓްފޯމް މެދުވެރިކޮށް ހުށަހަޅާ ހުށަހެޅުންތަކާއި، އެއާ ގުޅިގެން ކުރަންޖެހޭ އެންމެހައި ކަންކަން ޚިދުމަތްދޭ ފަރާތުން ބަލަހައްޓާނެ',
               ),
             },
           ]
         : [
             {
               id: 'choose',
-              title: text('Choose your application', 'އެދުމުގެ ބާވަތް ހޮއްވަވާ'),
+              title: text(
+                'Choose your application',
+                'ބޭނުންކުރާނެ އެޕްލިކޭޝަނެއް އިޚްތިޔާރު ކޮށްލާ',
+              ),
               description: text(
                 'Select the type of registration or change you need.',
-                'ބޭނުންވާ ރަޖިސްޓްރޭޝަން ނުވަތަ ބަދަލު ހޮއްވަވާ.',
+                'ބޭނުންފުޅުވާ ރަޖިސްޓްރީ ނުވަތަ ގެންނަން ބޭނުންވާ ބަދަލުގެ ބާވަތް އިޚްތިޔާރުކުރޭ',
               ),
             },
             ...(mode === 'mixed'
@@ -388,29 +397,32 @@ function createServiceDetailContent(
                     id: 'continue',
                     title: text(
                       'Continue on another platform if needed',
-                      'ބޭނުންވެއްޖެނަމަ އެހެން ޕޯޓަލަކުން ކުރިއަށް ދުރުވާ',
+                      'ބޭނުންވެއްޖެ ނަމަ އެހެން ޕްލެޓްފޯމަކުން ކުރިއަށް ގެންދޭ',
                     ),
                     description: text(
                       'Some application types continue on a provider’s platform. Follow the instructions for your selection.',
-                      'ބައެއް އެދުންތައް އެހެން ޕޯޓަލަކަށް ގެންދާނެއެވެ. ހޮވާފައިވާ އެދުމުގެ އިރުޝާދަށް ތަބާވެ ހުށަހަޅާ.',
+                      'ބައެއް ބާވަތުގެ އެޕްލިކޭޝަންތައް ކުރިއަށްދާނީ ޚިދުމަތްދޭ ފަރާތުގެ ޕްލެޓްފޯމުގައެވެ. ތިޔަ ޚިޔާރުކުރi ބަޔަށް ކަނޑައެޅިފައިވާ އިރުޝާދުތަކަށް ޢަމަލުކުރޭ',
                     ),
                   },
                 ]
               : []),
             {
               id: 'review',
-              title: text('Review and submit', 'މަޢުލޫމާތު ބަލައި ހުށަހަޅާ'),
+              title: text('Review and submit', 'މުރާޖައާކޮށްފައި ހުށަހަޅާ'),
               description: text(
                 'Check the details and supporting documents before sending the request.',
-                'އެދުން ފޮނުވުމުގެ ކުރިން މަޢުލޫމާތާއި ލިޔެކިޔުންތައް ބައްލަވާ.',
+                'ހުށަހެޅުމުގެ ކުރިން، އޭގައިވާ ތަފްސީލުތަކާއި އެކަމާ ގުޅޭ އެންމެހައި ލިޔެކިޔުންތައް ހަމަކުރޭ',
               ),
             },
             {
               id: 'keep',
-              title: text('Keep your application reference', 'އެދުމުގެ ނަންބަރު ބަހައްޓަވާ'),
+              title: text(
+                'Keep your application reference',
+                'އެޕްލިކޭޝަންގެ ރިފަރެންސް ނަންބަރު ރައްކާކުރޭ',
+              ),
               description: text(
                 'Use the reference supplied by the provider for any follow-up.',
-                'އެދުމާއި ގުޅޭ ސުވާލުތަކުގައި ރެފަރެންސް ނަންބަރު ބޭނުންކުރައްވާ.',
+                'މިކަމާބެހޭ މުއާމަލާތްތަކުގައި ޚިދުމަތްދޭ ފަރާތުން ދީފައިވާ ރިފަރެންސް ނަންބަރު ބޭނުންކުރޭ',
               ),
             },
           ];
@@ -423,7 +435,7 @@ function createServiceDetailContent(
             ? text('Business Services Portal', 'ވިޔަފާރީގެ ޚިދުމަތުގެ ޕޯޓަލް')
             : text('Public Services', 'އާންމު ޚިދުމަތް'),
     },
-    information: { title: text('How to apply', 'ހުށަހެޅޭނެ ގޮތް'), steps },
+    information: { title: text('How to apply', 'ހުށަހަޅާނެ ގޮތް'), steps },
     notice:
       mode === 'online'
         ? undefined
@@ -431,32 +443,32 @@ function createServiceDetailContent(
           ? {
               title: text(
                 'Submit the completed form to the service provider',
-                'ފުރާފައިވާ ފޯމު ޚިދުމަތް ދޭ ފަރާތަށް ހުށަހަޅާ',
+                'ފުރިހަމަކޮށްފައިވާ ފޯމު، ޚިދުމަތްދޭ ފަރާތަށް ހުށަހަޅާ',
               ),
               description: text(
                 'Download the appropriate form and follow its submission instructions.',
-                'ބޭނުންވާ ފޯމު ޑައުންލޯޑްކޮށް އިރުޝާދަށް ތަބާވެ ހުށަހަޅާ.',
+                'ކަމާގުޅޭ ފޯމު ޑައުންލޯޑް ކުރުމަށްފަހު، އެ ފޯމު ހުށަހެޅުމަށް ދީފައިވާ އިރުޝާދުތަކަށް ޢަމަލުކުރޭ',
               ),
             }
           : mode === 'external'
             ? {
                 title: text(
                   'This service continues on another platform',
-                  'މި ޚިދުމަތް އެހެން ޕޯޓަލަކުން ކުރިއަށް ގެންދަވާ',
+                  'މި ޚިދުމަތް ދެން ކުރިއަށްދާނީ އެހެން މަންސައެއްގައި',
                 ),
                 description: text(
                   'Complete the application and follow up with the provider on its own portal.',
-                  'އެދުން ފުރުމަށާއި ކުރިއެރުން ބެލުމަށް ޚިދުމަތް ދޭ ފަރާތުގެ ޕޯޓަލް ބޭނުންކުރައްވާ.',
+                  'އެޕްލިކޭޝަން ފުރިހަމަކުރުމަށްފަހު، ޚިދުމަތްދޭ ފަރާތުގެ ޕޯޓަލް މެދުވެރިކޮށް އެ ކަމާ ގުޅޭ އެންމެހައި ކަންކަން ކުރިއަށްދާގޮތް ބައްލަވަމުން ގެންދޭ',
                 ),
               }
             : {
                 title: text(
                   'You may continue on an external platform',
-                  'އެހެން ޕޯޓަލަކަށް ދިއުމަށް ޖެހިދާނެ',
+                  'އިތުރަށް ކުރިއަށް ގެންދިއުމަށް ބޭރުގެ އެހެން ޕޯޓަލެއް ބޭނުންކުރެވިދާނެ',
                 ),
                 description: text(
                   'Some applications continue on a provider’s platform. Check the instructions for the option you select.',
-                  'ބައެއް އެދުންތައް އެހެން ޕޯޓަލަކުން ކުރިއަށް ގެންދަވާން ޖެހޭނެއެވެ. ހޮވާފައިވާ ބާވަތުގެ އިރުޝާދު ބައްލަވާ.',
+                  'ބައެއް އެޕްލިކޭޝަންތައް ފުރިހަމަކުރުމުގެ މަރުހަލާ ކުރިއަށްދާނީ ޚިދުމަތްދޭ ފަރާތުގެ ޕްލެޓްފޯމުގައި. އެހެންކަމުން، ތިޔަ އިޚުތިޔާރުކުރާ ގޮތަކާ ގުޅޭގޮތުން ދީފައިވާ އިރުޝާދުތައް ރަނގަޅަށް ކިޔާލާ',
                 ),
               },
   };
@@ -494,7 +506,7 @@ function createServiceDetailContent(
                   'ވިޔަފާރި ރަޖިސްޓްރީކުރުމުގެ އެދުން',
                 ),
                 fileMeta: 'PDF · 240 KB',
-                action: action('application', text('Download Form', 'ފޯމު ޑައުންލޯޑްކުރައްވާ')),
+                action: action('application', text('Download Form', 'ފޯމު ޑައުންލޯޑުކުރަން')),
                 guideline: {
                   title: text('Completing the registration form', 'ރަޖިސްޓްރީ ފޯމު ފުރުން'),
                   content: {
@@ -518,7 +530,7 @@ function createServiceDetailContent(
                 fileMeta: 'PDF · 180 KB',
                 action: action(
                   'cancellation',
-                  text('Download Cancellation Form', 'ކެންސަލްކުރުމުގެ ފޯމު ޑައުންލޯޑްކުރައްވާ'),
+                  text('Download Cancellation Form', 'ކެންސަލްކުރުމުގެ ފޯމު ޑައުންލޯޑުކުރަން'),
                   { appearance: 'transparent' },
                 ),
                 guideline: {
@@ -542,7 +554,7 @@ function createServiceDetailContent(
             mode,
             action: action(
               'start',
-              text('Start', 'ފައްޓަވާ'),
+              text('Start', 'ފަށާ'),
               mode === 'external'
                 ? { trailingIcon: <ArrowUpRightIcon weight="bold" size={20} /> }
                 : {},
@@ -589,7 +601,7 @@ export function serviceDetailSummaryOptions(
       information: {
         label: content.labels.applicationTime,
         content: dv
-          ? 'ހުށަހެޅުމަށް ނަގާ ވަގުތު ޚިދުމަތާއެކު ތަފާތުވެދާނެ.'
+          ? 'އެޕްލިކޭޝަން ފުރިހަމަކުރުމަށް ހޭދަވާ ވަގުތު، ހޯދާ ޚިދުމަތަކާ ގުޅިގެން ތަފާތުވާނެ'
           : 'The time needed to complete the application varies by service.',
       },
       details: content.services?.map((service, index) => ({
@@ -602,7 +614,7 @@ export function serviceDetailSummaryOptions(
       information: {
         label: content.labels.processingTime,
         content: dv
-          ? 'ހުށަހެޅުމަށްފަހު މުއާމަލާތް ނިމުމަށް ނަގާ ވަގުތު.'
+          ? 'އެޕްލިކޭޝަން ހުށަހެޅުމަށްފަހު، ޕްރޮސެސްކުރަން އާންމުގޮތެއްގައި ހޭދަވާ ވަގުތު. އިތުރު މައުލޫމާތު ބޭނުންވެއްޖެ ހާލަތެއްގައި، މި އޮފީހުން ގުޅާފާނެ'
           : 'How long we usually take to process your application after you submit it. We may contact you if we need more information.',
       },
       details: content.services?.map((service, index) => ({

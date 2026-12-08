@@ -250,8 +250,7 @@ export function PopoverHeader({
   const intent = usePopoverIntent();
   const languageConfig = useVeliLanguage();
   const resolvedCloseButtonLabel =
-    closeButtonLabel ??
-    (languageConfig.language === 'dv' ? 'ޕޮޕްއޯވަރ ބަންދުކުރައްވާ' : 'Close popover');
+    closeButtonLabel ?? (languageConfig.language === 'dv' ? 'ޕޮޕްއޯވަރ ލައްޕާލާ' : 'Close popover');
 
   return (
     <div {...props} className={twMerge('flex shrink-0 flex-col px-4', className)}>
