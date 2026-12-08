@@ -110,10 +110,27 @@ for (const block of getBlocks())
   test(`${block.manifest.id}: latest CLI release contains the current source inventory and bytes`, () => {
     const latest = getBlockVersions(block, provenance)[0].block;
     assert.equal(latest.manifest.version, block.manifest.version);
+    assert.deepEqual(latest.manifest, block.manifest);
+    assert.equal(latest.readme, block.readme);
+    assert.equal(latest.changelog, block.changelog);
     assert.deepEqual(
       latest.files.map(({ path, sha256 }) => ({ path, sha256 })),
       block.files.map(({ path, sha256 }) => ({ path, sha256 })),
     );
+  });
+
+for (const { manifest, readme } of getBlocks())
+  test(`${manifest.id}: README baseline and pinned install commands agree with its manifest`, () => {
+    const baseline = readme.match(/^Version (\d+\.\d+\.\d+) targets /m);
+    assert.equal(baseline?.[1], manifest.version);
+    for (const line of readme.split('\n')) {
+      if (!/^\s*(?:corepack\s+)?(?:pnpm add|npm install|npm i)\s/.test(line)) continue;
+      for (const [, name, version] of line.matchAll(
+        /(?:^|\s)(@?[\w./-]+)@(\d+\.\d+\.\d+)(?=\s|$)/g,
+      )) {
+        assert.equal(version, manifest.testedDependencies[name], `${manifest.id}: ${name} pin`);
+      }
+    }
   });
 
 test('unsafe destinations and missing inventory files are rejected', () => {

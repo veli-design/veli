@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.12.0 targets Veli React 0.21.x and tokens 0.11.x. Install the applicable new core versions
+Version 0.14.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -26,7 +26,7 @@ The CLI reports required dependencies and incompatible installed versions. Impor
 
 Supply `items` already filtered for the controlled `filter` (`all` or `unread`), and update them through `onFilterChange`. `unreadCount` is the total across all pages. The block does not change application data.
 
-The default trigger displays a numeric unread badge when `unreadCount` is positive. It uses Veli Badge's standard `99+` display above 99, while the button's accessible name retains the full total. The visual count is hidden from assistive technology to avoid announcing it twice. A supplied `trigger` remains entirely application-owned.
+The built-in triggers display a numeric unread badge when `unreadCount` is positive. The badge displays `99+` above 99 and is hidden from assistive technology. The accessible name is `{labels.title}, {unreadCount} {labels.unread}` with unread notifications and `labels.title` alone at zero. Supply a custom `trigger` with a localized accessible name when the locale needs different punctuation, number formatting or word order.
 
 Each `NotificationItem` requires a stable `id`, `content`, `timestamp` and `time`. Optional fields are `dateTime`, `unread`, `intent` (`neutral`, `success`, `warning`, `danger`), `href`, `isPending` and `actions`. Format dates and resolve URLs in your application. Use text or non-interactive markup for `content`; place buttons in `actions` outside the row link.
 
@@ -40,7 +40,8 @@ Each `NotificationItem` requires a stable `id`, `content`, `timestamp` and `time
 | `labels`                                | Translate visible and assistive copy. English defaults are exported as `notificationTrayLabels`.        |
 | `renderLink`                            | Integrate a router link by forwarding all supplied props and the ref. Ordinary anchors work without it. |
 | `isOpen`, `defaultOpen`, `onOpenChange` | Control the overlay or let it manage its own open state.                                                |
-| `trigger`, `className`                  | Replace the bell with an accessible Veli/React Aria button or customize the content root.               |
+| `triggerVariant`                        | Defaults to `icon`. Use `row` for a full-width trigger with the bell, localized title and unread badge. |
+| `trigger`, `className`                  | Override the trigger variant with an accessible Veli/React Aria button or customize the content root.   |
 
 Use `NotificationTrayContent` inside an application-owned overlay. It accepts the content props and optional `onClose`. Give its container an accessible name, height constraint, focus management and dismissal behavior.
 
@@ -60,7 +61,7 @@ Pending retry and paging actions use the shared `Spinner` button variant. The ma
 
 ## Updating your copy
 
-Version 0.12.0 requires `@veli-design/react@^0.21.0`, including the composable Sheet API. Upgrade the core dependency before adopting this block version. Existing notification props and host callbacks are unchanged; previous archives retain their original requirements.
+Version 0.13.0 requires `@veli-design/react@^0.22.0`, including the composable Sheet API. Upgrade the core dependency before adopting this block version. Existing notification props and host callbacks are unchanged; previous archives retain their original requirements.
 
 Version 0.5.1 replaces the default unread dot with a numeric counter aligned to the header reference. Continue supplying the total unread count across all pages; the displayed count is capped at `99+`. Custom triggers are unchanged.
 

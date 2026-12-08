@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.14.0 targets Veli React 0.21.x and tokens 0.11.x. Install the applicable new core versions
+Version 0.16.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -36,21 +36,24 @@ If the copied directory is outside Tailwind's automatically scanned tree, add an
 
 `AccountPanel` is controlled. Supply `selectedAccount`, `labels`, `isOpen`, `onOpenChange`, and `signOut`. In the default switching mode (`profileOnly` omitted or `false`), also supply `onAccountSelect`; omit that callback when `profileOnly` is `true`. All visible and assistive copy comes from the host; there are no built-in product translations.
 
-| Prop                          | Contract                                                                                                                                                                                                                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `selectedAccount`             | `AccountPanelAccount` for the profile and avatar trigger. The host updates it after selection succeeds.                                                                                                                                                                   |
-| `accountGroups`               | Ordered `{ id, label?, accounts }` groups. Empty groups are omitted and nonempty groups have separators. The host filters accounts, excludes the selected account, and supplies stable unique group/account IDs.                                                          |
-| `onAccountSelect`             | Required `(id: string) => void` when `profileOnly` is omitted or `false`; not accepted when `profileOnly` is `true`. The host performs switching and updates the selected account after success.                                                                          |
-| `labels`                      | Required localized `trigger`, `dialog`, `close`, `otherAccounts`, `loading` and `pending` strings.                                                                                                                                                                        |
-| `isOpen`, `onOpenChange`      | Required overlay state and change callback. Actions do not automatically close the panel. The host can close it on navigation or successful completion.                                                                                                                   |
-| `isDisabled`                  | Disables the avatar trigger, for example while another shell overlay is active.                                                                                                                                                                                           |
-| `isLoading`, `error`          | Announced loading/error presentation. Loading replaces additional accounts with three skeleton rows while retaining the profile and sign-out; loading and failed empty results suppress the delegation empty state.                                                       |
-| `signOut`                     | Required `AccountPanelAction`; the host owns logout and session-cache updates.                                                                                                                                                                                            |
-| `accountManagement`           | Optional action, displayed regardless of the additional-account count.                                                                                                                                                                                                    |
-| `emptyState`                  | Optional `{ title, description?, action? }`, displayed only when there are no additional accounts and no loading/error.                                                                                                                                                   |
-| `appearance`                  | Optional desktop-only `{ label, value, options, onChange }`; options have `{ id, label, icon? }`. Values and translated labels are host-owned.                                                                                                                            |
-| `trigger`                     | Optional button that replaces the avatar trigger, for example a named row in the mobile menu. It must be a button the popover can attach to. Give it `labels.trigger` as its accessible name, and disable it when `isDisabled` is set. Omit it to keep the avatar button. |
-| `className`, `panelClassName` | Customize the trigger wrapper and overlay surface. Preserve focus indicators, readable contrast, scrolling, and responsive constraints.                                                                                                                                   |
+| Prop                          | Contract                                                                                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `selectedAccount`             | `AccountPanelAccount` for the profile and avatar trigger. The host updates it after selection succeeds.                                                                                                             |
+| `accountGroups`               | Ordered `{ id, label?, accounts }` groups. Empty groups are omitted and nonempty groups have separators. The host filters accounts, excludes the selected account, and supplies stable unique group/account IDs.    |
+| `onAccountSelect`             | Required `(id: string) => void` when `profileOnly` is omitted or `false`; not accepted when `profileOnly` is `true`. The host performs switching and updates the selected account after success.                    |
+| `labels`                      | Required localized `trigger`, `dialog`, `close`, `otherAccounts`, `loading` and `pending` strings.                                                                                                                  |
+| `isOpen`, `onOpenChange`      | Required overlay state and change callback. Actions do not automatically close the panel. The host can close it on navigation or successful completion.                                                             |
+| `isDisabled`                  | Disables the trigger (avatar, row or custom), for example while another shell overlay is active.                                                                                                                    |
+| `isLoading`, `error`          | Announced loading/error presentation. Loading replaces additional accounts with three skeleton rows while retaining the profile and sign-out; loading and failed empty results suppress the delegation empty state. |
+| `signOut`                     | Required `AccountPanelAction`; the host owns logout and session-cache updates.                                                                                                                                      |
+| `accountManagement`           | Optional action, displayed regardless of the additional-account count.                                                                                                                                              |
+| `emptyState`                  | Optional `{ title, description?, action? }`, displayed only when there are no additional accounts and no loading/error.                                                                                             |
+| `appearance`                  | Optional desktop-only `{ label, value, options, onChange }`; options have `{ id, label, icon? }`. Values and translated labels are host-owned.                                                                      |
+| `triggerVariant`              | Defaults to `avatar`. Use `row` for a full-width button with the selected account's avatar and display name.                                                                                                        |
+| `trigger`                     | Optional button that takes precedence over `triggerVariant`. It must be a button the popover can attach to. Give it `labels.trigger` as its accessible name, and disable it when `isDisabled` is set.               |
+| `className`, `panelClassName` | Customize the trigger wrapper and overlay surface. Preserve focus indicators, readable contrast, scrolling, and responsive constraints.                                                                             |
+
+The row trigger's accessible name is `{labels.trigger}, {selectedAccount.displayName}`. Supply a custom `trigger` with a localized accessible name when the locale needs different punctuation or word order.
 
 `AccountPanelAccount` requires `id` and `displayName`. Optional presentation fields are `secondaryText`, `avatar: { src?, initials? }`, `badge`, `badgeIntent`, `lang`, and `dir` (`ltr`, `rtl`, `auto`). The default badge intent is `info`; the host can choose another public Veli Badge intent, such as `neutral` for a delegated-user badge. Content defaults to automatic text direction. The avatar falls back from a failed image to initials, using Veli Avatar's locale-aware formatting. Supply initials when the host needs a specific abbreviation.
 
@@ -84,7 +87,7 @@ Keep `profileOnly` omitted for gov.mv. Its existing selected-account mapping, ac
 
 This option adds no external switching flow. The existing default `accountManagement` callback is unchanged; this update adds no external action.
 
-The compact reference is [GOV.MV Figma node 7913:138788](https://www.figma.com/design/UJmgh6ihn8EsMuOnwEJrOn/gov.mv?node-id=7913-138788). For profile-only updates, adopt block 0.13.0 with the React 0.21.x baseline. Existing default-mode consumers require no changes.
+The compact reference is [GOV.MV Figma node 7913:138788](https://www.figma.com/design/UJmgh6ihn8EsMuOnwEJrOn/gov.mv?node-id=7913-138788). For profile-only updates, adopt block 0.15.0 with the React 0.22.x baseline. Existing default-mode consumers require no changes.
 
 ## Accessibility and responsive behavior
 
@@ -96,7 +99,7 @@ Veli Sheet supplies the mobile scrim: black at 60% opacity with uniform 6px back
 
 The mobile surface uses the shared Veli Sheet. Native swipe motion, settling, dismissal, background scroll locking and focus containment follow Sheet; the block does not define separate drag thresholds or animation durations. Swipe from the grabber or content boundaries as supported by Sheet. The account list scrolls independently and sign-out stays pinned. The panel retains its 85svh maximum height, safe-area handling, 32px top corners and existing header: a 60×4px notch starts 8px below the sheet top, followed by 24px to the profile card. The close button stays outside normal layout and appears on keyboard-visible focus. Reduced motion follows the shared component.
 
-Version 0.13.0 requires `@veli-design/react@^0.21.0`, including the composable Sheet API. Update the core dependency before adopting this block version. Older block archives retain their original dependency requirements.
+Version 0.15.0 requires `@veli-design/react@^0.22.0`, including the composable Sheet API. Update the core dependency before adopting this block version. Older block archives retain their original dependency requirements.
 
 Names and secondary text truncate visually while retaining their full accessible text. Host-provided language/direction metadata and logical layout support mixed English/LTR and Dhivehi/RTL. Loading, pending, and error meanings include text rather than relying on color. Motion respects reduced-motion preferences. Keep the default `sm` breakpoint when adopting, or update both the media query and responsive utilities in your copy.
 

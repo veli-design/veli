@@ -1,3 +1,21 @@
+## 0.14.1
+
+### Changed
+
+- Document how the built-in notification triggers assemble their accessible names and how to supply localized wording with a custom trigger.
+
+## 0.14.0
+
+### Added
+
+- Set `triggerVariant="row"` to show a full-width notification trigger with a bell, localized title and unread count.
+
+## 0.13.0
+
+### Changed
+
+- Require Veli React ^0.22.0 and record the exact React 0.22.0 and tokens 0.11.2 candidate baseline. The copied-source rendering API and supported token range are unchanged; previous block archives retain their existing requirements.
+
 ## 0.12.1
 
 ### Changed

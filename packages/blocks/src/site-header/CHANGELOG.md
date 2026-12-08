@@ -1,3 +1,36 @@
+## 0.22.3
+
+### Fixed
+
+- Document the server fallback that keeps account and notification triggers compact in the desktop header before JavaScript loads.
+
+## 0.22.2
+
+### Fixed
+
+- Render desktop search and other header actions in the initial HTML, with their space reserved while JavaScript loads.
+- Keep search, navigation and bottom controls reachable by scrolling on short mobile viewports.
+- Close an open mobile menu when the viewport reaches desktop width, restore page scrolling and return focus to the app switcher when focus was in the menu.
+
+## 0.22.1
+
+### Fixed
+
+- Keep the Sign In button in sync with the header when switching between the bar and mobile menu.
+
+## 0.22.0
+
+### Added
+
+- Use `SiteHeaderSignInButton` in the `actions` slot for a compact Sign In button in the header bar and a full-width button in the mobile menu.
+
+## 0.21.1
+
+### Changed
+
+- Require Veli React ^0.22.0 and record the exact React 0.22.0 and tokens 0.11.2 candidate baseline. The copied-source rendering API and supported token range are unchanged; previous block archives retain their existing requirements.
+- Includes the site logo rendering fix from 0.20.2.
+
 ## 0.20.2
 
 ### Fixed
