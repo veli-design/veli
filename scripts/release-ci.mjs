@@ -11,6 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { groupPR, verifiedQueuePR } from './merge-queue.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
@@ -69,6 +70,56 @@ export function validationEvidence(event, env, candidate) {
     run: Number(env.GITHUB_RUN_ID),
     attempt: Number(env.GITHUB_RUN_ATTEMPT),
   };
+}
+
+// The queue issues a receipt only for an authenticated Changesets PR whose
+// exact single-PR squash tree has been independently verified against its head.
+export function queueValidationEvidence(event, env, candidate, pr) {
+  assert.equal(env.GITHUB_EVENT_NAME, 'merge_group');
+  assert.equal(candidate.commit, env.GITHUB_SHA);
+  assert.equal(groupPR(event, candidate.commit), pr.number);
+  assert.ok(isReleasePR(pr, env.GITHUB_REPOSITORY));
+  assert.deepEqual(candidate.parents, [event.merge_group.base_sha]);
+  for (const value of [candidate.commit, candidate.tree, pr.head.sha, ...candidate.parents])
+    assert.match(value, sha);
+  return {
+    schema: 2,
+    repository: env.GITHUB_REPOSITORY,
+    pr: pr.number,
+    head: pr.head.sha,
+    base: candidate.parents[0],
+    candidate: candidate.commit,
+    tree: candidate.tree,
+    run: Number(env.GITHUB_RUN_ID),
+    attempt: Number(env.GITHUB_RUN_ATTEMPT),
+  };
+}
+
+export function verifyQueueEvidence(evidence, { repository, pr, commit, run, workflowId }) {
+  assert.ok(isReleasePR(pr, repository), 'Not the authenticated Changesets release PR');
+  assert.equal(pr.merged, true);
+  assert.equal(pr.merge_commit_sha, commit.sha);
+  assert.equal(commit.parents.length, 1);
+  assert.equal(run.event, 'merge_group');
+  assert.equal(run.status, 'completed');
+  assert.equal(run.conclusion, 'success');
+  assert.equal(run.workflow_id, workflowId);
+  assert.equal(run.path, '.github/workflows/ci.yml');
+  assert.equal(run.head_repository?.full_name, repository);
+  assert.equal(run.head_sha, commit.sha, 'Only the exact tested squash commit is accepted');
+  assert.equal(run.head_branch, `gh-readonly-queue/main/pr-${pr.number}-${commit.parents[0].sha}`);
+  assert.deepEqual(evidence, {
+    schema: 2,
+    repository,
+    pr: pr.number,
+    head: pr.head.sha,
+    base: commit.parents[0].sha,
+    candidate: commit.sha,
+    tree: commit.tree.sha,
+    run: run.id,
+    attempt: run.run_attempt,
+  });
+  return true;
 }
 
 export function verifyEvidence(evidence, { repository, pr, commit, run, workflowId, candidate }) {
@@ -159,6 +210,34 @@ export async function verifyPublication(api, env, readEvidence) {
   const pr = await mergedRelease(api, env.GITHUB_REPOSITORY, env.GITHUB_SHA);
   assert.ok(pr, 'Publication requires a merged Changesets release PR');
   const workflow = await api('/actions/workflows/ci.yml');
+  const queueRuns = await pages(
+    api,
+    `/actions/workflows/${workflow.id}/runs?event=merge_group&head_sha=${commit.sha}`,
+    'workflow_runs',
+  );
+  for (const run of queueRuns) {
+    if (run.status !== 'completed' || run.conclusion !== 'success') continue;
+    const artifacts = await pages(api, `/actions/runs/${run.id}/artifacts`, 'artifacts');
+    const artifact = artifacts.find(
+      (item) => item.name === `release-validation-${run.run_attempt}` && !item.expired,
+    );
+    if (!artifact) continue;
+    const evidence = await readEvidence(artifact);
+    verifyQueueEvidence(evidence, {
+      repository: env.GITHUB_REPOSITORY,
+      pr,
+      commit,
+      run,
+      workflowId: workflow.id,
+    });
+    console.log(`Release PR #${pr.number}: validated queue commit ${commit.sha} in run ${run.id}`);
+    return;
+  }
+  assert.equal(
+    queueRuns.length,
+    0,
+    'Queue validation missing for the merged commit. Publication blocked.',
+  );
   const runs = await pages(
     api,
     `/actions/workflows/${workflow.id}/runs?event=pull_request&head_sha=${pr.head.sha}&status=success`,
@@ -222,7 +301,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
     const commit = git('rev-parse', 'HEAD');
     assert.equal(commit, process.env.GITHUB_SHA);
-    const evidence = validationEvidence(event, process.env, {
+    const candidate = {
       commit,
       tree: git('rev-parse', 'HEAD^{tree}'),
       // Log/rev-list hide parents at checkout's depth-one shallow boundary.
@@ -230,7 +309,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       parents: [...git('cat-file', '-p', 'HEAD').matchAll(/^parent ([a-f0-9]{40})$/gm)].map(
         (match) => match[1],
       ),
-    });
+    };
+    const evidence =
+      process.env.GITHUB_EVENT_NAME === 'merge_group'
+        ? queueValidationEvidence(event, process.env, candidate, await verifiedQueuePR(event))
+        : validationEvidence(event, process.env, candidate);
     writeFileSync(target, JSON.stringify(evidence, null, 2) + '\n');
   } else if (command === 'plan') {
     const pending = readdirSync('.changeset').some(
