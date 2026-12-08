@@ -85,6 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       next: ${{ steps.select.outputs.next }}
       blocks: ${{ steps.select.outputs.blocks }}
@@ -92,6 +93,7 @@ jobs:
       cold: ${{ steps.select.outputs.cold }}
       candidate: ${{ steps.select.outputs.candidate }}
       release: ${{ steps.select.outputs.release }}
+      rehearsal: ${{ steps.rehearsal.outputs.rehearsal }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -107,9 +109,14 @@ jobs:
         run: |
           test "$QUEUE_BASE" = refs/heads/merge-queue-pilot
           test "$QUEUE_HEAD" = "$(git rev-parse HEAD)"
+      - id: rehearsal
+        run: node scripts/merge-queue-pilot.mjs select-rehearsal
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: select
         run: node scripts/consumer-ci.mjs changes "$BASE_SHA" "$HEAD_SHA"
         env:
+          PILOT_REHEARSAL: ${{ steps.rehearsal.outputs.rehearsal }}
           BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
 
@@ -131,7 +138,7 @@ jobs:
           node scripts/prepare-consumer-candidate.mjs "$RUNNER_TEMP/candidate" "$RELEASE_CANDIDATE"
           node scripts/consumer-ci.mjs stamp "$RUNNER_TEMP/candidate"
         env:
-          RELEASE_CANDIDATE: ${{ needs.changes.outputs.release }}
+          RELEASE_CANDIDATE: ${{ needs.changes.outputs.release == 'true' || needs.changes.outputs.rehearsal == 'true' }}
       - name: Rehearse installed npm packages and CLI Blocks
         run: node scripts/check-npm-migration.mjs "$RUNNER_TEMP/npm-migration-consumer" "$RUNNER_TEMP/candidate"
       - uses: actions/upload-artifact@v4
@@ -270,6 +277,11 @@ jobs:
           node-version: 24
       - name: Require selected checks and intentional skips
         run: node scripts/consumer-ci.mjs aggregate
+        env:
+          CONSUMER_JOBS: ${{ toJSON(needs) }}
+      - name: Require exhaustive isolated rehearsal checks
+        if: needs.changes.outputs.rehearsal == 'true'
+        run: node scripts/merge-queue-rehearsal-check.mjs
         env:
           CONSUMER_JOBS: ${{ toJSON(needs) }}
       - name: Record successful release merge candidate

@@ -3,7 +3,7 @@
 // the exact event base. No queue run can issue a publication receipt.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +37,18 @@ export function checkPR(pr, repository, number) {
   );
 }
 
+// Explicit, pilot-only selection. This never grants production publication authority.
+export function isRehearsalPR(pr, repository) {
+  return (
+    repository === 'veli-design/veli' &&
+    pr?.state === 'open' &&
+    pr.base?.repo?.full_name === repository &&
+    pr.base?.ref === base &&
+    pr.head?.repo?.full_name === repository &&
+    pr.head?.ref === 'queue-smoke/versioned-release-rehearsal'
+  );
+}
+
 export function checkTree(expected, actual) {
   assert.match(expected, sha);
   assert.equal(
@@ -49,8 +61,16 @@ export function checkTree(expected, actual) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  const number = groupPR(event, git('rev-parse', 'HEAD'));
   const repository = process.env.GITHUB_REPOSITORY;
+  const outputSelection = process.argv[2] === 'select-rehearsal';
+  if (outputSelection && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `rehearsal=${isRehearsalPR(event.pull_request, repository)}\n`,
+    );
+    process.exit(0);
+  }
+  const number = groupPR(event, git('rev-parse', 'HEAD'));
   assert.equal(repository, 'veli-design/veli');
   const api = await fetch(`https://api.github.com/repos/${repository}/pulls/${number}`, {
     headers: { Authorization: 'Bearer ' + process.env.GH_TOKEN },
@@ -66,4 +86,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     git('merge-tree', '--write-tree', event.merge_group.base_sha, pr.head.sha),
     git('rev-parse', 'HEAD^{tree}'),
   );
+  if (outputSelection)
+    appendFileSync(process.env.GITHUB_OUTPUT, `rehearsal=${isRehearsalPR(pr, repository)}\n`);
 }
