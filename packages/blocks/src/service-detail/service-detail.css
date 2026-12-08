@@ -164,6 +164,11 @@
   margin: calc(-1 * var(--veli-spacing-1));
   font: inherit;
 }
+/* The focus ring fills the label gap, so values stay in line with the rest of their row. */
+.veli-service-detail-meta-value .veli-service-detail-breakdown-trigger {
+  padding-block: 0;
+  margin-block: 0;
+}
 .veli-service-detail-inline-action:hover,
 .veli-service-detail-guideline-link:hover {
   color: var(--veli-color-text-links-hover);

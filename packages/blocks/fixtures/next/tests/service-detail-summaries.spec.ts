@@ -143,6 +143,90 @@ test('Show fees starts at the value edge when there is no fee summary', async ({
   }
 });
 
+test('summary values in the same row line up with clear focus rings', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 982 });
+  await page.goto('/services');
+  for (const language of ['en', 'dv']) {
+    if (language === 'dv')
+      await page.getByRole('button', { name: 'Fixture language', exact: true }).click();
+    for (const breakdowns of [false, true]) {
+      if (breakdowns)
+        await page.getByRole('button', { name: 'Summary breakdowns', exact: true }).click();
+      // Text boxes move once the Dhivehi font replaces its fallback.
+      await page.evaluate(() => document.fonts.ready);
+      const rows = await page.locator('.veli-service-detail-meta-item').evaluateAll((items) => {
+        const firstLine = (node: Element) => {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode())
+            if (walker.currentNode.textContent!.trim()) {
+              const range = document.createRange();
+              range.selectNodeContents(walker.currentNode);
+              return range.getClientRects()[0].top;
+            }
+          throw new Error('Missing summary value text');
+        };
+        const tops = new Map<number, number[]>();
+        for (const item of items) {
+          const top = Math.round(item.getBoundingClientRect().top);
+          tops.set(top, [...(tops.get(top) ?? []), firstLine(item.querySelector('dd')!)]);
+        }
+        return Array.from(tops.values()).filter((values) => values.length > 1);
+      });
+      expect(rows.length).toBeGreaterThan(0);
+      for (const values of rows) expect(Math.max(...values) - Math.min(...values)).toBeLessThan(1);
+      const triggers = page.locator('.veli-service-detail-breakdown-trigger');
+      for (let index = 0; index < (await triggers.count()); index++) {
+        const trigger = triggers.nth(index);
+        await trigger.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        await expect(trigger).toBeFocused();
+        // The ring is a 2px gap plus a 2px ring outside the button.
+        const clearance = await trigger.evaluate((node) => {
+          const label = node.closest('.veli-service-detail-meta-item')!.querySelector('dt')!;
+          return node.getBoundingClientRect().top - 4 - label.getBoundingClientRect().bottom;
+        });
+        expect(clearance).toBeGreaterThanOrEqual(-0.5);
+      }
+      if (breakdowns)
+        await page.getByRole('button', { name: 'Summary breakdowns', exact: true }).click();
+    }
+  }
+});
+
+test('wrapped Show fees keeps its focus ring clear of the value above', async ({ page }) => {
+  await page.goto('/services');
+  let wrapped = 0;
+  for (const language of ['en', 'dv']) {
+    if (language === 'dv')
+      await page.getByRole('button', { name: 'Fixture language', exact: true }).click();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 400, 440]) {
+      await page.setViewportSize({ width, height: 982 });
+      const trigger = page.locator('.veli-service-detail-meta-value-row button');
+      await trigger.focus();
+      const geometry = await trigger.evaluate((node) => {
+        const value = node.parentElement!.querySelector('span')!.getBoundingClientRect();
+        const label = node.closest('.veli-service-detail-meta-item')!.querySelector('dt')!;
+        const button = node.getBoundingClientRect();
+        const isWrapped = button.top >= value.bottom - 1;
+        return {
+          isWrapped,
+          clearance: button.top - 4 - (isWrapped ? value : label.getBoundingClientRect()).bottom,
+        };
+      });
+      if (geometry.isWrapped) wrapped++;
+      expect(geometry.clearance).toBeGreaterThanOrEqual(-0.5);
+    }
+  }
+  expect(wrapped).toBeGreaterThan(0);
+  // Only the breakdown triggers drop their vertical padding.
+  await expect(page.locator('.veli-service-detail-service-summary button')).toHaveCSS(
+    'padding-top',
+    '4px',
+  );
+});
+
 test('mobile touch controls open details and dismiss information', async ({
   browser,
   browserName,

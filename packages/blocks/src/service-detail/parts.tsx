@@ -150,12 +150,12 @@ export function ServiceDetailSummaryItem({
         {label}
         {information && <SummaryInformation information={information} />}
       </dt>
-      <dd className={`veli-service-detail-meta-value ${disclosure ? 'pt-2' : ''}`}>
+      <dd className="veli-service-detail-meta-value">
         {disclosure ? (
           <Disclosure>
             {({ isExpanded }) => (
               <>
-                <div className="veli-service-detail-meta-value-row gap-4">
+                <div className="veli-service-detail-meta-value-row gap-x-4 gap-y-2">
                   {/* One flex item, so the gap separates the value from the trigger, not its words. */}
                   {disclosure.triggerStyle === 'text' &&
                     (typeof children === 'string' ? (

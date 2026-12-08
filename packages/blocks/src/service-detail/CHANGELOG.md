@@ -4,6 +4,7 @@
 
 - Keep a summary value next to "Show fees" on one line of text, without wide gaps between its words in Dhivehi.
 - Keep a comma after an English amount in Dhivehi text on the Dhivehi side of the amount, for example in "MVR 250, ތަފާތުވާނެ".
+- Line up summary values in the same row when only some of them have a breakdown, and keep a wrapped "Show fees" closer to its value. Focus rings stay clear of the label above.
 
 ## 0.13.0
 
