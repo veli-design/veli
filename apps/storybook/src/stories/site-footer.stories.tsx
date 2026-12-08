@@ -91,7 +91,7 @@ export const DocsPreview: Story = {
     <DocsPreviewFrame>
       <GhostAppBar />
       <GhostPage className="min-h-0 flex-1 overflow-hidden px-5 pt-6 sm:px-10" />
-      <SiteFooter {...args} />
+      <LocalizedFooter {...args} />
     </DocsPreviewFrame>
   ),
 };

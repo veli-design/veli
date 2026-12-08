@@ -115,13 +115,28 @@ try {
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const id of blocks) {
+      pageErrors.length = 0;
       const url = `${origin}/iframe.html?id=blocks-${id}--docs-preview&viewMode=story&veli-theme=${theme}`;
       await page.goto(url, { waitUntil: 'load' });
       await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
       await page.locator('#storybook-root > *').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(600);
+      const storybookError = await page.evaluate(() =>
+        ['sb-show-errordisplay', 'sb-show-nopreview'].some((name) =>
+          document.body.classList.contains(name),
+        )
+          ? (document.querySelector('#error-message')?.textContent ?? 'Storybook error screen')
+          : null,
+      );
+      if (storybookError || pageErrors.length > 0) {
+        throw new Error(
+          `${id} (${theme}${suffix}) did not render: ${storybookError ?? pageErrors.join('; ')}`,
+        );
+      }
       const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
       await writeFile(
         join(outputRoot, `${id}-${theme}${suffix}.webp`),
