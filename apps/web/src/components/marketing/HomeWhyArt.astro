@@ -1,0 +1,457 @@
+---
+/**
+ * Reesha’s PD-1481 v4 Why-we-built-it artwork: preserve the 24 service
+ * stacks, every original offset/opacity, and the supplied Foundations mark.
+ * Native SVG units scale the complete composition across viewport sizes.
+ */
+type Square = [x: number, y: number, color: string, opacity: number, variant: string];
+const stacks: Square[][] = [
+  [
+    [103.27, 56.41, 'var(--scene-ink)', 0.15, 'outline'],
+    [98.07, 52.07, 'var(--scene-ink)', 0.27, 'outline'],
+    [93.73, 48.6, 'var(--scene-ink)', 0.39, 'outline'],
+    [89.39, 44.26, 'var(--scene-ink)', 0.51, 'outline'],
+    [84.18, 40.79, 'var(--scene-ink)', 0.63, 'outline'],
+    [79.84, 36.45, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [378.38, 59.88, 'var(--scene-teal)', 0.15, 'outline'],
+    [382.72, 56.41, 'var(--scene-teal)', 0.25, 'outline'],
+    [387.93, 52.07, 'var(--scene-teal)', 0.35, 'outline'],
+    [392.27, 48.6, 'var(--scene-teal)', 0.45, 'outline'],
+    [396.61, 44.26, 'var(--scene-teal)', 0.55, 'outline'],
+    [401.81, 40.79, 'var(--scene-teal)', 0.65, 'outline'],
+    [406.15, 36.45, 'var(--scene-teal)', 1.0, 'line'],
+  ],
+  [
+    [96.33, 98.93, '#008bff', 0.15, 'outline'],
+    [90.26, 95.46, '#008bff', 0.35, 'outline'],
+    [85.05, 92.86, '#008bff', 0.55, 'outline'],
+    [79.84, 90.26, '#008bff', 1.0, 'line'],
+  ],
+  [
+    [157.95, 102.41, 'var(--scene-ink)', 0.15, 'outline'],
+    [153.61, 98.07, 'var(--scene-ink)', 0.35, 'outline'],
+    [148.4, 94.6, 'var(--scene-ink)', 0.55, 'outline'],
+    [144.06, 90.26, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [328.05, 102.41, '#9af266', 0.15, 'outline'],
+    [332.39, 98.07, '#9af266', 0.35, 'outline'],
+    [337.59, 94.6, '#9af266', 0.55, 'outline'],
+    [341.93, 90.26, '#9af266', 1.0, 'fill'],
+  ],
+  [
+    [389.67, 98.93, 'var(--scene-ink)', 0.15, 'outline'],
+    [395.74, 95.46, 'var(--scene-ink)', 0.35, 'outline'],
+    [400.95, 92.86, 'var(--scene-ink)', 0.55, 'outline'],
+    [406.15, 90.26, 'var(--scene-ink)', 1.0, 'teal'],
+  ],
+  [
+    [115.42, 150.14, 'var(--scene-ink)', 0.15, 'outline'],
+    [109.35, 149.27, 'var(--scene-ink)', 0.25, 'outline'],
+    [104.14, 148.4, 'var(--scene-ink)', 0.35, 'outline'],
+    [98.07, 147.53, 'var(--scene-ink)', 0.45, 'outline'],
+    [91.99, 145.8, 'var(--scene-ink)', 0.55, 'outline'],
+    [85.92, 144.93, 'var(--scene-ink)', 0.65, 'outline'],
+    [79.84, 144.06, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [167.49, 151.0, '#9af266', 0.15, 'outline'],
+    [161.42, 149.27, '#9af266', 0.3, 'outline'],
+    [155.34, 147.53, '#9af266', 0.45, 'outline'],
+    [150.14, 145.8, '#9af266', 0.6, 'outline'],
+    [144.06, 144.06, '#9af266', 1.0, 'line'],
+  ],
+  [
+    [231.71, 164.02, 'var(--scene-ink)', 0.15, 'outline'],
+    [226.51, 159.68, 'var(--scene-ink)', 0.27, 'outline'],
+    [222.17, 156.21, 'var(--scene-ink)', 0.39, 'outline'],
+    [217.83, 151.87, 'var(--scene-ink)', 0.51, 'outline'],
+    [212.62, 148.4, 'var(--scene-ink)', 0.63, 'outline'],
+    [208.28, 144.06, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [263.83, 156.21, 'var(--scene-teal)', 0.15, 'outline'],
+    [268.17, 151.87, 'var(--scene-teal)', 0.35, 'outline'],
+    [273.37, 148.4, 'var(--scene-teal)', 0.55, 'outline'],
+    [277.71, 144.06, 'var(--scene-teal)', 1.0, 'line'],
+  ],
+  [
+    [318.5, 151.0, 'var(--scene-ink)', 0.15, 'outline'],
+    [324.58, 149.27, 'var(--scene-ink)', 0.3, 'outline'],
+    [330.65, 147.53, 'var(--scene-ink)', 0.45, 'outline'],
+    [335.86, 145.8, 'var(--scene-ink)', 0.6, 'outline'],
+    [341.93, 144.06, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [370.57, 150.14, '#9af266', 0.15, 'outline'],
+    [376.65, 149.27, '#9af266', 0.25, 'outline'],
+    [381.86, 148.4, '#9af266', 0.35, 'outline'],
+    [387.93, 147.53, '#9af266', 0.45, 'outline'],
+    [394.01, 145.8, '#9af266', 0.55, 'outline'],
+    [400.08, 144.93, '#9af266', 0.65, 'outline'],
+    [406.16, 144.06, '#9af266', 1.0, 'line'],
+  ],
+  [
+    [104.14, 198.74, 'var(--scene-teal)', 0.15, 'outline'],
+    [98.07, 199.6, 'var(--scene-teal)', 0.3, 'outline'],
+    [91.99, 201.34, 'var(--scene-teal)', 0.45, 'outline'],
+    [85.92, 202.21, 'var(--scene-teal)', 0.6, 'outline'],
+    [79.84, 203.07, 'var(--scene-teal)', 1.0, 'line'],
+  ],
+  [
+    [178.78, 192.66, '#9af266', 0.15, 'outline'],
+    [173.57, 194.4, '#9af266', 0.25, 'outline'],
+    [167.49, 196.13, '#9af266', 0.35, 'outline'],
+    [161.42, 197.87, '#9af266', 0.45, 'outline'],
+    [155.34, 199.61, '#9af266', 0.55, 'outline'],
+    [150.14, 201.34, '#9af266', 0.65, 'outline'],
+    [144.06, 203.08, '#9af266', 1.0, 'line'],
+  ],
+  [
+    [236.05, 179.64, 'var(--scene-teal)', 0.15, 'outline'],
+    [231.71, 183.11, 'var(--scene-teal)', 0.25, 'outline'],
+    [226.51, 187.45, 'var(--scene-teal)', 0.35, 'outline'],
+    [222.17, 190.93, 'var(--scene-teal)', 0.45, 'outline'],
+    [217.83, 195.26, 'var(--scene-teal)', 0.55, 'outline'],
+    [212.62, 198.74, 'var(--scene-teal)', 0.65, 'outline'],
+    [208.28, 203.08, 'var(--scene-teal)', 1.0, 'line'],
+  ],
+  [
+    [263.83, 190.93, 'var(--scene-ink)', 0.15, 'outline'],
+    [268.17, 195.27, 'var(--scene-ink)', 0.35, 'outline'],
+    [273.37, 198.74, 'var(--scene-ink)', 0.55, 'outline'],
+    [277.71, 203.08, 'var(--scene-ink)', 1.0, 'dark'],
+  ],
+  [
+    [318.5, 196.13, '#008bff', 0.15, 'outline'],
+    [324.58, 197.87, '#008bff', 0.3, 'outline'],
+    [330.65, 199.61, '#008bff', 0.45, 'outline'],
+    [335.86, 201.34, '#008bff', 0.6, 'outline'],
+    [341.93, 203.08, '#008bff', 1.0, 'line'],
+  ],
+  [
+    [387.93, 199.6, '#9af266', 0.15, 'outline'],
+    [394.0, 201.34, '#9af266', 0.35, 'outline'],
+    [400.08, 202.21, '#9af266', 0.55, 'outline'],
+    [406.15, 203.08, '#9af266', 1.0, 'line'],
+  ],
+  [
+    [96.33, 248.21, 'var(--scene-ink)', 0.15, 'outline'],
+    [90.26, 251.68, 'var(--scene-ink)', 0.35, 'outline'],
+    [85.05, 254.28, 'var(--scene-ink)', 0.55, 'outline'],
+    [79.84, 256.88, 'var(--scene-ink)', 1.0, 'line'],
+  ],
+  [
+    [162.29, 241.26, '#9af266', 0.15, 'outline'],
+    [157.95, 244.73, '#9af266', 0.3, 'outline'],
+    [153.61, 249.07, '#9af266', 0.45, 'outline'],
+    [148.4, 252.54, '#9af266', 0.6, 'outline'],
+    [144.06, 256.88, '#9af266', 1.0, 'fill'],
+  ],
+  [
+    [328.05, 244.73, 'var(--scene-teal)', 0.15, 'outline'],
+    [332.39, 249.07, 'var(--scene-teal)', 0.35, 'outline'],
+    [337.59, 252.54, 'var(--scene-teal)', 0.55, 'outline'],
+    [341.93, 256.88, 'var(--scene-teal)', 1.0, 'line'],
+  ],
+  [
+    [389.67, 248.21, '#008bff', 0.15, 'outline'],
+    [395.74, 251.68, '#008bff', 0.35, 'outline'],
+    [400.95, 254.28, '#008bff', 0.55, 'outline'],
+    [406.15, 256.88, '#008bff', 1.0, 'line'],
+  ],
+  [
+    [107.61, 287.26, 'var(--scene-teal)', 0.15, 'outline'],
+    [103.27, 290.73, 'var(--scene-teal)', 0.25, 'outline'],
+    [98.07, 295.07, 'var(--scene-teal)', 0.35, 'outline'],
+    [93.73, 298.54, 'var(--scene-teal)', 0.45, 'outline'],
+    [89.39, 302.88, 'var(--scene-teal)', 0.55, 'outline'],
+    [84.18, 306.35, 'var(--scene-teal)', 0.65, 'outline'],
+    [79.84, 310.69, 'var(--scene-teal)', 1.0, 'teal'],
+  ],
+  [
+    [382.72, 290.73, '#008bff', 0.15, 'outline'],
+    [387.93, 295.07, '#008bff', 0.27, 'outline'],
+    [392.27, 298.54, '#008bff', 0.39, 'outline'],
+    [396.61, 302.88, '#008bff', 0.51, 'outline'],
+    [401.81, 306.35, '#008bff', 0.63, 'outline'],
+    [406.15, 310.69, '#008bff', 1.0, 'line'],
+  ],
+];
+const size = 34.714;
+const radius = 3.471;
+---
+
+<svg
+  class="home-why-art"
+  data-why-art
+  width="487"
+  height="428"
+  viewBox="35 6 487 428"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="why-ink-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="var(--scene-ink)" />
+      <stop offset="1" stop-color="color-mix(in srgb, var(--scene-ink) 45%, #8fb0b3)" />
+    </linearGradient>
+    <linearGradient id="why-teal-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#206759" />
+      <stop offset="1" stop-color="#42cbb4" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(17.85 41)">
+    <g class="service-stacks">
+      {stacks.map((stack, index) =>
+        stack.map(([x, y, color, opacity, variant], n) => {
+          const front = n === stack.length - 1;
+          const stroke = variant === 'outline' ? 1.302 : variant === 'line' ? 0.868 : 0;
+          const fill =
+            variant === 'dark'
+              ? 'url(#why-ink-gradient)'
+              : variant === 'teal'
+                ? 'url(#why-teal-gradient)'
+                : variant === 'fill'
+                  ? color
+                  : variant === 'line'
+                    ? 'var(--why-panel, #fafafa)'
+                    : 'none';
+          return (
+            <g
+              data-why-square
+              data-stack={index}
+              data-front={front ? 'true' : undefined}
+              data-x={x}
+              data-y={y}
+              data-opacity={opacity}
+              transform={`translate(${x} ${y})`}
+              opacity={opacity}
+            >
+              <rect
+                x={stroke / 2}
+                y={stroke / 2}
+                width={size - stroke}
+                height={size - stroke}
+                rx={radius - stroke / 2}
+                fill={fill}
+                stroke={stroke ? color : 'none'}
+                stroke-width={stroke}
+              />
+              {front && (
+                <rect
+                  class="gather-overlay"
+                  width={size}
+                  height={size}
+                  rx={radius}
+                  fill="#9af366"
+                  opacity="0"
+                />
+              )}
+            </g>
+          );
+        }),
+      )}
+    </g>
+    <svg
+      class="wb-icon"
+      x="212.4"
+      y="144.06"
+      width="95.906"
+      height="95.889"
+      viewBox="0 0 95.9062 95.8891"
+      fill="none"
+    >
+      <defs>
+        <mask id="why-icon-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+          <rect width="96" height="96" fill="#fff" />
+          <rect
+            class="wb-h"
+            x="4.02"
+            y="11.44"
+            width="87.49"
+            height="72.6"
+            rx="23.17"
+            fill="#000"
+          />
+        </mask>
+      </defs>
+      <rect
+        class="wb-base"
+        x="0.008"
+        y="0"
+        width="95.516"
+        height="95.496"
+        rx="20.94"
+        fill="#9AF266"
+        mask="url(#why-icon-hole)"
+      />
+      <path
+        class="wb-mid"
+        d="M56.9184 15.404H38.6131C25.8157 15.404 15.4524 25.7665 15.4524 38.5628V56.9168C15.4524 69.7131 25.8157 80.0881 38.6131 80.0881H56.9184C69.7158 80.0881 80.0918 69.7131 80.0918 56.9168V38.5628C80.0918 25.7665 69.7158 15.404 56.9184 15.404ZM75.9639 53.9309C75.9639 62.0856 69.3517 68.6968 61.1965 68.6968H34.3474C26.1921 68.6968 19.5802 62.0856 19.5802 53.9309V41.5612C19.5802 33.3941 26.1921 26.7827 34.3474 26.7827H61.1965C69.3517 26.7827 75.9639 33.3941 75.9639 41.5612V53.9309Z"
+        fill="#9AF266"
+      />
+      <path
+        class="wb-in"
+        d="M51.8118 30.7101H43.7195C36.706 30.7101 31.0225 36.3932 31.0225 43.4061V52.0751C31.0225 59.0879 36.706 64.7833 43.7195 64.7833H51.8118C58.8255 64.7833 64.5215 59.0879 64.5215 52.0751V43.4061C64.5215 36.3932 58.8255 30.7101 51.8118 30.7101ZM47.496 52.5766C40.4951 52.5766 34.8241 50.2183 34.8241 47.3078C34.8241 44.3972 40.4951 42.0261 47.496 42.0261C54.4967 42.0261 60.1803 44.3846 60.1803 47.3078C60.1803 50.2308 54.4967 52.5766 47.496 52.5766Z"
+        fill="#9AF266"
+      />
+    </svg>
+  </g>
+</svg>
+
+<style>
+  .home-why-art {
+    display: block;
+    width: 100%;
+    max-width: 487px;
+    height: auto;
+    --scene-ink: #0f2528;
+    --scene-teal: #41cdb0;
+  }
+  :global(html[data-theme='dark']) .home-why-art {
+    --scene-ink: #e8eae5;
+    --scene-teal: #75edf5;
+  }
+  .wb-icon {
+    visibility: hidden;
+    overflow: visible;
+  }
+  .wb-icon :is(.wb-h, .wb-mid, .wb-in) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .home-why-art[data-iconic] .wb-icon {
+    visibility: visible;
+  }
+  .home-why-art[data-iconic] .service-stacks {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
+  const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+  const smooth = (a: number, b: number, x: number) => {
+    const t = clamp((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const out = (t: number) => 1 - (1 - t) ** 3;
+
+  const art = document.querySelector<SVGSVGElement>('[data-why-art]');
+  if (art) {
+    const squares = Array.from(art.querySelectorAll<SVGGElement>('[data-why-square]'));
+    const fronts = new Map(squares.filter((s) => s.dataset.front).map((s) => [s.dataset.stack, s]));
+    const end = { x: 212.4, y: 144.06, scale: 95.906 / 34.714 };
+    const points = squares.map((el) => {
+      const lead = fronts.get(el.dataset.stack)!;
+      const x = Number(el.dataset.x),
+        y = Number(el.dataset.y),
+        bx = Number(lead.dataset.x),
+        by = Number(lead.dataset.y);
+      return {
+        el,
+        x,
+        y,
+        bx,
+        by,
+        opacity: Number(el.dataset.opacity),
+        overlay: el.querySelector<SVGRectElement>('.gather-overlay'),
+        lag: Math.hypot(bx + 34.714 / 2 - (end.x + 47.95), by + 34.714 / 2 - (end.y + 47.95)) / 260,
+      };
+    });
+    const base = art.querySelector<SVGRectElement>('.wb-base')!;
+    const hole = art.querySelector<SVGRectElement>('.wb-h')!;
+    const mid = art.querySelector<SVGPathElement>('.wb-mid')!;
+    const core = art.querySelector<SVGPathElement>('.wb-in')!;
+    function show(p: number, m: number) {
+      art!.toggleAttribute('data-iconic', m > 0);
+      if (m === 0) {
+        const fold = smooth(0, 0.3, p);
+        for (const item of points) {
+          const t = ease(clamp((p - 0.28 - item.lag * 0.22) / 0.5));
+          const x = item.overlay ? mix(item.bx, end.x, t) : mix(item.x, item.bx, ease(fold));
+          const y = item.overlay ? mix(item.by, end.y, t) : mix(item.y, item.by, ease(fold));
+          const scale = item.overlay ? mix(1, end.scale, t) : 1;
+          item.el.setAttribute(
+            'transform',
+            `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})`,
+          );
+          if (item.overlay) item.overlay.setAttribute('opacity', smooth(0.15, 0.8, t).toFixed(3));
+          else item.el.setAttribute('opacity', (item.opacity * (1 - fold)).toFixed(3));
+        }
+      }
+      const h = ease(smooth(0, 0.6, m)),
+        g = out(smooth(0.25, 0.8, m)),
+        c = out(smooth(0.45, 1, m));
+      base.setAttribute('rx', mix(9.59, 20.94, smooth(0, 0.4, m)).toFixed(2));
+      hole.style.transform = `scale(${h.toFixed(4)})`;
+      mid.style.transform = `scale(${mix(0.3, 1, g).toFixed(4)})`;
+      mid.style.opacity = g.toFixed(3);
+      core.style.transform = `scale(${mix(0.2, 1, c).toFixed(4)})`;
+      core.style.opacity = c.toFixed(3);
+    }
+
+    // Exact v4 11.4s loop: gather 0.8–3.6s, open 3.6–5s, hold
+    // until 7.4s, close through 8.6s, then unfold until 10.6s.
+    function draw(t: number) {
+      const p = t < 3.6 ? clamp((t - 0.8) / 2.8) : t < 8.6 ? 1 : 1 - clamp((t - 8.6) / 2);
+      const m = t < 7.4 ? clamp((t - 3.6) / 1.4) : 1 - clamp((t - 7.4) / 1.2);
+      show(m > 0 ? 1 : p, m);
+    }
+    let time = 0,
+      previous = 0,
+      frame = 0,
+      seen = false,
+      visible = false;
+    const root = document.documentElement;
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = () =>
+      root.dataset.reducedMotion === 'true' ||
+      (root.dataset.reducedMotion === undefined && media.matches);
+    const stop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+    };
+    function tick(now: number) {
+      frame = 0;
+      if (reduced() || document.hidden || !visible) return stop();
+      time = (time + (previous ? Math.min(0.05, (now - previous) / 1000) : 0)) % 11.4;
+      previous = now;
+      draw(time);
+      frame = requestAnimationFrame(tick);
+    }
+    function update() {
+      if (reduced()) {
+        stop();
+        show(1, 1);
+        return;
+      }
+      if (document.hidden || !visible || !seen) {
+        stop();
+        return;
+      }
+      if (!frame) {
+        previous = 0;
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.98) seen = true;
+        visible = entry.isIntersecting;
+        update();
+      },
+      { threshold: [0, 0.98] },
+    );
+    observer.observe(art);
+    window.addEventListener('veli:motion-change', update);
+    media.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    update();
+  }
+</script>

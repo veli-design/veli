@@ -31,13 +31,22 @@ const markdownPath = foundationsOverview.markdownPath;
       </p>
       <DocsPageActions {markdownPath} placement="inline" />
     </div>
-    <img
-      class="docs-overview-hero"
-      src="/images/foundations-overview-figma.png"
-      alt=""
-      width="1001"
-      height="400"
-    />
+    <div class="docs-overview-hero foundation-overview-hero" aria-hidden="true">
+      <img
+        class="foundation-overview-hero__light"
+        src="/images/foundations-overview-light.png"
+        alt=""
+        width="3000"
+        height="1198"
+      />
+      <img
+        class="foundation-overview-hero__dark"
+        src="/images/foundations-overview-dark.png"
+        alt=""
+        width="3000"
+        height="1198"
+      />
+    </div>
   </header>
 
   <div class="docs-overview-content">
@@ -85,12 +94,46 @@ const markdownPath = foundationsOverview.markdownPath;
               <h2>{foundation.title === 'Color' ? 'Colors' : foundation.title}</h2>
               <p>{foundation.description}</p>
             </div>
-            <span class="foundation-directory__arrow" aria-hidden="true">
-              →
-            </span>
           </a>
         </section>
       ))}
     </div>
   </div>
 </DocsLayout>
+
+<style>
+  .foundation-overview-hero {
+    position: relative;
+    aspect-ratio: 1069 / 409;
+  }
+
+  .foundation-overview-hero img {
+    position: absolute;
+    max-width: none;
+  }
+
+  .foundation-overview-hero__light {
+    inset: -9.29% auto auto -9.32%;
+    width: 109.31%;
+    height: 109.29%;
+  }
+
+  .foundation-overview-hero__dark {
+    display: none;
+    inset: -2.56% auto auto -2.82%;
+    width: 105.82%;
+    height: 101.46%;
+  }
+
+  :global(html[data-theme='dark']) .foundation-overview-hero {
+    aspect-ratio: 1069 / 447;
+  }
+
+  :global(html[data-theme='dark']) .foundation-overview-hero__light {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .foundation-overview-hero__dark {
+    display: block;
+  }
+</style>

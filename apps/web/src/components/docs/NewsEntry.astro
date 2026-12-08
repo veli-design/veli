@@ -1,0 +1,96 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { NewsCopyButton } from './NewsCopyButton';
+import { FigmaLogoIcon, GithubLogoIcon } from '@phosphor-icons/react';
+import { NewsContributorAvatars } from './NewsContributorAvatars';
+import { entryMarkdown } from '../../lib/whats-new';
+interface Props {
+  entry: CollectionEntry<'whatsNew'>;
+}
+const { entry } = Astro.props;
+const isLaunch = entry.id === 'launch';
+const { Content } = await render(entry);
+const { stats, highlights, links, contributors, changeCount } = entry.data;
+---
+
+<div class="news-entry" data-launch={isLaunch ? 'true' : undefined}>
+  <div class="news-body">
+    <Content />
+  </div>
+  {stats.length > 0 && (
+    <dl class="news-stats">
+      {stats.map(({ value, label }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {highlights.length > 0 && (
+    <ul class="news-highlights">
+      {highlights.map((item) => (
+        <li>
+          <a href={item.href}>
+            <span class="news-highlight-icon">
+              <img src={'/images/whats-new/' + item.icon + '.svg'} alt="" />
+            </span>
+            <span>
+              <strong>{item.title}</strong>
+              <span>{item.text}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <footer class="news-entry-footer">
+    <div class="news-footer-actions">
+      {!isLaunch && (
+        <div class="news-copy-action">
+          <NewsCopyButton client:load markdown={entryMarkdown(entry)} />
+        </div>
+      )}
+      {links.length > 0 && (
+        <div class="news-links">
+          {links.map((link) => (
+            <a
+              class="news-text-link type-body-sm-medium text-links hover:text-links-hover active:text-links-hover"
+              href={link.href}
+            >
+              {link.kind === 'figma' || /(^|\.)figma\.com$/.test(new URL(link.href).hostname) ? (
+                <FigmaLogoIcon size={16} aria-hidden="true" />
+              ) : (
+                <GithubLogoIcon size={16} aria-hidden="true" />
+              )}
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+      {isLaunch && (
+        <div class="news-copy-action">
+          <NewsCopyButton client:load markdown={entryMarkdown(entry)} />
+        </div>
+      )}
+    </div>
+    {(contributors.length > 0 || changeCount !== undefined) && (
+      <div class="news-contributors">
+        {contributors.length > 0 && (
+          <div class="news-contributor-group">
+            <NewsContributorAvatars client:load contributors={contributors} />
+            <span>
+              {contributors.length}
+              {contributors.length === 1 ? 'contributor' : 'contributors'}
+            </span>
+          </div>
+        )}
+        {changeCount !== undefined && (
+          <span class="news-change-count">
+            {changeCount} {changeCount === 1 ? 'change' : 'changes'}
+          </span>
+        )}
+      </div>
+    )}
+  </footer>
+</div>

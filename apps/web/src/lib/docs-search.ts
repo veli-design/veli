@@ -219,6 +219,19 @@ export async function buildDocsSearchIndex(): Promise<DocsSearchItem[]> {
     ).map((item) => (item.kind === 'page' ? { ...item, id: 'documentation:overview' } : item)),
   );
 
+  const { news, newsMarkdown } = await import('./whats-new');
+  items.push(
+    createOverviewSearchItem({
+      id: 'whats-new',
+      href: news.href,
+      category: 'Overview',
+      title: news.title,
+      description: news.description,
+      content: await newsMarkdown(),
+      order: -90,
+    }),
+  );
+
   for (const area of areas) {
     const band = area.searchBand * 10_000;
 
