@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useEffect, useState, type ReactNode } from 'react';
 import { MonitorIcon, MoonIcon, SunIcon } from '@phosphor-icons/react';
 import { addons } from 'storybook/internal/preview-api';
@@ -1077,11 +1078,13 @@ function HeaderStory({
   trackCurrent = false,
   controlledSearch = false,
   declineSearchClose = false,
+  docsPreview = false,
   signedIn = false,
   accountName,
   accountDisabled = false,
   initialPathname = '/',
 }: {
+  docsPreview?: boolean;
   title?: string;
   language?: string;
   emptySites?: boolean;
@@ -1292,7 +1295,11 @@ function HeaderStory({
               actions: <SiteHeaderSignInButton label={signIn} />,
             })}
       />
-      {trackCurrent ? (
+      {docsPreview ? (
+        <div className="bg-surface-base mx-2 rounded-3xl p-5 sm:p-10">
+          <GhostPage />
+        </div>
+      ) : trackCurrent ? (
         <CurrentLocationPage
           isDv={isDv}
           pathname={pathname}
@@ -1314,6 +1321,7 @@ function HeaderStory({
 const meta = {
   title: 'Blocks/Site header',
   component: HeaderStory,
+  argTypes: { docsPreview: { table: { disable: true } } },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof HeaderStory>;
 
@@ -1485,3 +1493,14 @@ function getSearchTrigger(canvasElement: HTMLElement): HTMLElement {
   if (!trigger) throw new Error('Expected the header search trigger');
   return trigger;
 }
+
+export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { docsPreview: true },
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <HeaderStory {...args} />
+    </DocsPreviewFrame>
+  ),
+};

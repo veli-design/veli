@@ -44,3 +44,9 @@ Follow [the Blocks versioning and lifecycle guide](docs/BLOCKS_VERSIONING.md):
 new blocks are `experimental`; only a deliberate approval may promote a block
 to `stable` and its first stable release is `1.0.0`; `deprecated` blocks must
 name a replacement or migration path. Do not invent other status values.
+
+Each block has a `DocsPreview` story in `apps/storybook/src/stories/<id>.stories.tsx`
+that the docs site screenshots. After changing a block or its preview story, run
+`corepack pnpm --filter @tradenetcorp/veli-web capture:blocks <id>` and commit the
+updated images and `apps/web/src/lib/block-screenshots.json`. The docs tests fail
+while a screenshot is out of date.
