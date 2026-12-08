@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
 import { Button } from '@veli-design/react/button';
 import { Search } from '@veli-design/react/search';
@@ -25,6 +25,10 @@ export function FilterBarSearch({
   const searchRef = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const restoreSearchFocus = useRef(false);
+  useLayoutEffect(() => {
+    // Keep a field focused before hydration open when a mobile guess was wrong.
+    if (!mobile && document.activeElement === searchRef.current) setSearchOpen(true);
+  }, [mobile]);
   useEffect(() => {
     if (!mobile && searchVisible && searchOpen) {
       const frame = requestAnimationFrame(() => searchRef.current?.focus());

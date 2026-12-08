@@ -10,6 +10,7 @@ import type {
   FilterLayoutProps,
 } from './types';
 import { getFilterLabelIds, normalizeFilterValue } from './state';
+import { InitialMobileContext } from './mobile';
 
 export interface FilterBarRootProps extends FilterLayoutProps {
   label: string;
@@ -19,6 +20,8 @@ export interface FilterBarRootProps extends FilterLayoutProps {
   filters?: readonly FilterExtension[];
   chipSummary?: FilterChipSummary;
   isDisabled?: boolean;
+  /** Phone layout for the server render and hydration, e.g. guessed from the user agent. Defaults to false. */
+  initialMobile?: boolean;
 }
 interface FilterBarController {
   categories: readonly FilterCategory[];
@@ -56,6 +59,7 @@ export function FilterBarRoot({
   filters = noExtensions,
   chipSummary,
   isDisabled = false,
+  initialMobile = false,
   children,
   id,
   className = '',
@@ -184,16 +188,18 @@ export function FilterBarRoot({
   };
   return (
     <Context.Provider value={controller}>
-      <section
-        ref={rootRef}
-        id={id}
-        aria-label={label}
-        lang={lang}
-        dir={direction}
-        className={`min-w-0 font-sans ${className}`}
-      >
-        {children}
-      </section>
+      <InitialMobileContext.Provider value={initialMobile}>
+        <section
+          ref={rootRef}
+          id={id}
+          aria-label={label}
+          lang={lang}
+          dir={direction}
+          className={`min-w-0 font-sans ${className}`}
+        >
+          {children}
+        </section>
+      </InitialMobileContext.Provider>
     </Context.Provider>
   );
 }

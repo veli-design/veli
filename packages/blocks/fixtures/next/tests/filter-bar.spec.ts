@@ -1594,3 +1594,30 @@ test('panel filtering restores an explicit remembered category when cleared', as
     'false',
   );
 });
+
+test.describe('server render with a phone user agent', () => {
+  test.use({
+    javaScriptEnabled: false,
+    viewport: { width: 375, height: 812 },
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  });
+  test('initialMobile renders the phone toolbar before hydration', async ({ page }) => {
+    await page.goto('/filters');
+    await expect(page.locator('[data-filter-search]')).toHaveAttribute('data-expanded', 'true');
+    await expect(page.getByRole('button', { name: 'Filters', exact: true })).toHaveText('Filters');
+  });
+  test('initialMobile on a composed FilterBarRoot reaches its parts', async ({ page }) => {
+    await page.goto('/filters/composition');
+    await expect(page.locator('[data-filter-search]')).toHaveAttribute('data-expanded', 'true');
+  });
+});
+
+test.describe('server render with a desktop user agent', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the desktop toolbar stays the default', async ({ page }) => {
+    await page.goto('/filters');
+    await expect(page.locator('[data-filter-search]')).toHaveAttribute('data-expanded', 'false');
+    await expect(page.getByRole('button', { name: 'Filters', exact: true })).toHaveText('');
+  });
+});

@@ -21,10 +21,22 @@ import {
   FilterBarAppliedFilters,
   FilterBarClear,
   useFilterBar,
+  type FilterBarCategoriesProps,
   type FilterBarValue,
 } from '../src/filter-bar/filter-bar';
 import { useFilterBarMobile } from '../src/filter-bar/mobile';
 import { getFilterBarExampleContent } from './filter-bar-content';
+
+// Reads the breakpoint inside FilterBarRoot so `initialMobile` applies to the first render.
+function LayoutCategories({
+  mobile,
+  labels,
+}: {
+  mobile: boolean;
+  labels: FilterBarCategoriesProps['labels'];
+}) {
+  return useFilterBarMobile() === mobile ? <FilterBarCategories labels={labels} /> : null;
+}
 
 function CustomFooter() {
   const { language } = useVeliLanguage();
@@ -43,7 +55,6 @@ function CustomFooter() {
 }
 /** A second arrangement: application-owned date presets, header, footer and panel width. */
 export function FilterBarCompositionExample() {
-  const mobile = useFilterBarMobile();
   const { language } = useVeliLanguage();
   const content = getFilterBarExampleContent(language);
   const messages = content.messages;
@@ -80,7 +91,7 @@ export function FilterBarCompositionExample() {
       filters={filters}
       className="flex flex-col gap-6 py-6"
     >
-      {mobile ? <FilterBarCategories labels={messages} /> : null}
+      <LayoutCategories mobile labels={messages} />
       <FilterBarToolbar className="justify-between">
         <h2 className="type-body-lg-semibold text-base-strong max-[600px]:hidden">
           {content.browse}
@@ -128,7 +139,7 @@ export function FilterBarCompositionExample() {
           </FilterBarPopover>
         </FilterBarActions>
       </FilterBarToolbar>
-      {!mobile ? <FilterBarCategories labels={messages} /> : null}
+      <LayoutCategories mobile={false} labels={messages} />
       <FilterBarSummary>
         <FilterBarStatus formatCount={messages.filterCount}>{content.resultsHint}</FilterBarStatus>
         <FilterBarAppliedFilters

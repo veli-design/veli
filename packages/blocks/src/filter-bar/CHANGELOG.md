@@ -1,3 +1,13 @@
+## 0.5.0
+
+### Added
+
+- Add `initialMobile` to `FilterBar` and `FilterBarRoot` so the server can render the phone layout, for example from a user-agent guess. Phones then get the mobile search field and Filters button from the first paint instead of the desktop icons. It defaults to `false`, so existing layouts are unchanged; a wrong guess is corrected after hydration.
+
+### Fixed
+
+- Keep a focused search field open when the layout switches from mobile to desktop, for example after a wrong phone guess or when a phone-width window is widened, instead of collapsing it to the icon and losing focus.
+
 ## 0.4.0
 
 ### Changed

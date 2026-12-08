@@ -99,6 +99,7 @@ export function FilterBar({
   showScrollArrows,
   mobileMaxRows = 2,
   isDisabled = false,
+  initialMobile,
   className = '',
 }: FilterBarProps) {
   return (
@@ -110,6 +111,7 @@ export function FilterBar({
       filters={filters}
       chipSummary={{ formatCount: messages.selected, ...chipSummary }}
       isDisabled={isDisabled}
+      initialMobile={initialMobile}
       className={`space-y-7 py-6 min-[601px]:pt-14 ${className}`}
     >
       <FilterBarToolbar>
