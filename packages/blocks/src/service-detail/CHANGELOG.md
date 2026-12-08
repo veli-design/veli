@@ -1,3 +1,10 @@
+## 0.14.0
+
+### Fixed
+
+- Keep a summary value next to "Show fees" on one line of text, without wide gaps between its words in Dhivehi.
+- Keep a comma after an English amount in Dhivehi text on the Dhivehi side of the amount, for example in "MVR 250, ތަފާތުވާނެ".
+
 ## 0.13.0
 
 ### Changed

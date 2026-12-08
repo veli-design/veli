@@ -156,9 +156,17 @@ export function ServiceDetailSummaryItem({
             {({ isExpanded }) => (
               <>
                 <div className="veli-service-detail-meta-value-row gap-4">
-                  {disclosure.triggerStyle === 'text' && (
-                    <SummaryContent>{children}</SummaryContent>
-                  )}
+                  {/* One flex item, so the gap separates the value from the trigger, not its words. */}
+                  {disclosure.triggerStyle === 'text' &&
+                    (typeof children === 'string' ? (
+                      children.trim() ? (
+                        <span>
+                          <DisplayText text={children} />
+                        </span>
+                      ) : null
+                    ) : (
+                      children
+                    ))}
                   <AriaButton
                     slot="trigger"
                     className={`veli-service-detail-inline-action veli-service-detail-breakdown-trigger ${disclosure.triggerStyle === 'value' ? 'veli-service-detail-time-trigger' : ''}`}
@@ -169,7 +177,9 @@ export function ServiceDetailSummaryItem({
                     }
                   >
                     {disclosure.triggerStyle === 'value' ? (
-                      <DisplayText text={disclosure.value} />
+                      <span>
+                        <DisplayText text={disclosure.value} />
+                      </span>
                     ) : isExpanded ? (
                       disclosure.hideLabel
                     ) : (

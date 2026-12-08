@@ -42,7 +42,12 @@ export default function ServicesFixture() {
               processingTime: content.metadata?.processingTime,
               eligibility: content.metadata?.eligibility,
             }
-          : content.metadata;
+          : metadataSet === 'mixed-script fees'
+            ? {
+                ...content.metadata,
+                feeSummary: language === 'dv' ? 'MVR 250, ތަފާތުވާނެ' : 'MVR 250, varies',
+              }
+            : content.metadata;
   const longName =
     language === 'dv'
       ? 'ވިޔަފާރީގެ ރަޖިސްޓްރޭޝަން މަޢުލޫމާތު ބަދަލުކުރުން '.repeat(5)
@@ -162,9 +167,11 @@ export default function ServicesFixture() {
         <label>
           Metadata{' '}
           <select value={metadataSet} onChange={(event) => setMetadataSet(event.target.value)}>
-            {['default', 'fees only', 'processing only', 'without fees'].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
+            {['default', 'fees only', 'processing only', 'without fees', 'mixed-script fees'].map(
+              (value) => (
+                <option key={value}>{value}</option>
+              ),
+            )}
           </select>
         </label>
         <label>
