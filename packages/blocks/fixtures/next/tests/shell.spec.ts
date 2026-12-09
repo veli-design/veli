@@ -57,6 +57,25 @@ test('reduced motion still fades chrome when the app switcher opens', async ({ p
   );
 });
 
+test('widening an open mobile menu restores shell content and scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1120, height: 800 });
+  await page.goto('/shell');
+
+  const content = page.locator('[data-shell-chrome="content"]');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(content).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+  await menu.getByRole('link', { name: 'Home' }).focus();
+
+  await page.setViewportSize({ width: 1121, height: 800 });
+  await expect(menu).toHaveCount(0);
+  await expect(content).not.toHaveAttribute('aria-hidden', 'true');
+  await expect(content).toHaveCSS('opacity', '1');
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  await expect(page.getByRole('button', { name: 'Open app switcher' })).toBeFocused();
+});
+
 test('RTL shell does not overflow and passes axe', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/shell');

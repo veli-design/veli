@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useEffect, useState, type ReactNode } from 'react';
 import { addons } from 'storybook/internal/preview-api';
 import { Button } from '@veli-design/react/button';
@@ -208,9 +209,11 @@ function GovmvLogo() {
 function ShellStory({
   language = 'en',
   withPreviewBanner = false,
+  docsPreview = false,
 }: {
   language?: string;
   withPreviewBanner?: boolean;
+  docsPreview?: boolean;
 }) {
   const { colorScheme } = useVeliColorScheme();
   const { language: providerLanguage } = useVeliLanguage();
@@ -321,10 +324,14 @@ function ShellStory({
           />
         }
       >
-        <div className="p-6">
-          <p className="type-body-md-regular text-text-base">{mainCopy}</p>
-          <div className="h-[60vh]" aria-hidden />
-        </div>
+        {docsPreview ? (
+          <GhostPage className="p-5 sm:p-10" />
+        ) : (
+          <div className="p-6">
+            <p className="type-body-md-regular text-text-base">{mainCopy}</p>
+            <div className="h-[60vh]" aria-hidden />
+          </div>
+        )}
       </SiteShell>
     </div>
   );
@@ -333,6 +340,7 @@ function ShellStory({
 const meta = {
   title: 'Blocks/Site shell',
   component: ShellStory,
+  argTypes: { docsPreview: { table: { disable: true } } },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ShellStory>;
 
@@ -343,4 +351,15 @@ export const Default: Story = {};
 
 export const WithPreviewBanner: Story = {
   args: { withPreviewBanner: true },
+};
+
+export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { docsPreview: true },
+  parameters: docsPreviewParameters,
+  render: (args) => (
+    <DocsPreviewFrame>
+      <ShellStory {...args} />
+    </DocsPreviewFrame>
+  ),
 };

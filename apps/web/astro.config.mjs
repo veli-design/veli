@@ -16,8 +16,10 @@ import { remarkDocsSearch } from './src/lib/remark-docs-search';
 import rehypeCodeBlocks from './src/lib/rehype-code-blocks.mjs';
 import rehypeDocTables from './src/lib/rehype-doc-tables.mjs';
 import rehypePreviewCode from './src/lib/rehype-preview-code.mjs';
+import { shikiConfig } from './src/lib/shiki-config.mjs';
 import { remarkDocsMarkdown } from './src/lib/remark-docs-markdown.mjs';
 import { remarkComponentTabs } from './src/lib/remark-component-tabs.mjs';
+import { remarkNewsLayout } from './src/lib/remark-news-layout.mjs';
 import { remarkDocsTabs } from './src/lib/remark-docs-tabs.mjs';
 
 const site = process.env.PUBLIC_SITE_URL?.trim();
@@ -45,19 +47,15 @@ export default defineConfig({
   ),
   compressHTML: true,
   markdown: {
-    shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
-      transformers: [
-        {
-          pre(node) {
-            const title = this.options.meta?.__raw?.match(/title="([^"]+)"/)?.[1];
-            if (title) node.properties.dataCodeTitle = title;
-          },
-        },
-      ],
-    },
+    shikiConfig,
     processor: unified({
-      remarkPlugins: [remarkDocsTabs, remarkDocsMarkdown, remarkDocsSearch, remarkComponentTabs],
+      remarkPlugins: [
+        remarkDocsTabs,
+        remarkDocsMarkdown,
+        remarkDocsSearch,
+        remarkComponentTabs,
+        remarkNewsLayout,
+      ],
       rehypePlugins: [rehypePreviewCode, rehypeCodeBlocks, rehypeDocTables],
     }),
   },

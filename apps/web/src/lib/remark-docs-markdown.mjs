@@ -311,6 +311,8 @@ export function createCanonicalMarkdown(tree, file) {
 
 export function remarkDocsMarkdown() {
   return (tree, file) => {
+    const path = String(file.path ?? file.history?.at(-1) ?? '').replaceAll('\\', '/');
+    if (path.includes('/src/content/whats-new/')) return;
     const astro = (file.data.astro ??= {});
     const frontmatter = (astro.frontmatter ??= {});
     frontmatter[docsMarkdownFrontmatterKey] = createCanonicalMarkdown(tree, file);

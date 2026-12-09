@@ -6,9 +6,10 @@ import {
 import { assertHeadersCover, renderHeaders } from '../src/lib/doc-areas.mjs';
 import console from 'node:console';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { parse as parseYaml } from 'yaml';
 import { legacyRedirects } from './site-routes.mjs';
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -177,6 +178,8 @@ for (const path of [
   '/design/',
   '/docs/',
   '/docs/index.md',
+  '/docs/whats-new/',
+  '/docs/whats-new/index.md',
   '/docs/foundations/',
   '/docs/components/',
   '/docs/patterns/',
@@ -209,6 +212,38 @@ for (const [from, to] of Object.entries(legacyRedirects)) {
 if (legacyRedirects['/docs/'] || legacyRedirects['/blocks/govmv-logo.svg'])
   fail('redirects shadow a current page or static asset');
 const search = JSON.parse(readFileSync(resolve(distRoot, 'search-index.json'), 'utf8'));
+const newsPath = '/docs/whats-new/';
+const newsMarkdown = readFileSync(resolve(distRoot, 'docs/whats-new/index.md'), 'utf8');
+if (
+  !catalogPaths.includes(newsPath + 'index.md') ||
+  !search.some((item) => item.href === newsPath)
+) {
+  fail('What’s new must be discoverable in both the docs catalog and search');
+}
+const newsHtml = readFileSync(resolve(distRoot, 'docs/whats-new/index.html'), 'utf8');
+const newsSearch = search.find((item) => item.href === newsPath);
+if (newsSearch.content !== newsMarkdown) fail('What’s new search must match the Markdown export');
+const newsSources = collectFiles(resolve(appRoot, 'src/content/whats-new'), '.md').map((file) => {
+  const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontmatter) fail(`Missing What's New frontmatter: ${file}`);
+  return parseYaml(frontmatter[1]);
+});
+const publishedNews = newsSources.filter((entry) => !entry.preview);
+const exportedTitles = newsMarkdown.split('\n').filter((line) => line.startsWith('## '));
+const expectedTitles = publishedNews.map((entry) => '## ' + entry.title);
+if (JSON.stringify(exportedTitles.sort()) !== JSON.stringify(expectedTitles.sort())) {
+  fail('What’s new Markdown must include only published entries with H2 titles');
+}
+for (const entry of publishedNews) {
+  for (const link of entry.links ?? []) {
+    if (!newsMarkdown.includes(`[${link.label}](${link.href})`)) {
+      fail(`What’s new Markdown is missing a published source link: ${link.label}`);
+    }
+  }
+}
+if (newsHtml.includes('id="earlier-releases"') !== publishedNews.length > 1) {
+  fail('What’s new archive must appear only when multiple entries are published');
+}
 for (const item of search) {
   if (!item.href.startsWith('/docs/')) fail(`search has a legacy URL ${item.href}`);
   requireBuiltPath(item.href);
@@ -226,6 +261,11 @@ for (const block of registry.blocks) {
     if (createHash('sha256').update(bytes).digest('hex') !== version.archiveSha256)
       fail('versioned archive checksum differs from registry');
   }
+}
+const maxAssetBytes = 25 * 1024 * 1024;
+for (const file of collectFiles(distRoot, '')) {
+  if (statSync(file).size > maxAssetBytes)
+    fail(`${relative(distRoot, file)} is over the 25 MiB Cloudflare asset limit`);
 }
 for (const path of ['/docs/', '/docs/components/button/', '/docs/foundations/color/']) {
   const html = readFileSync(resolve(distRoot, `.${path}`, 'index.html'), 'utf8');
