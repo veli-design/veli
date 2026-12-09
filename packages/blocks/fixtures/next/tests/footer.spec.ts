@@ -37,6 +37,36 @@ test('copied footer renders, hydrates, preserves keyboard focus and Next navigat
   expect(errors).toEqual([]);
 });
 
+test('mobile footer links share centered rows and the slot follows underneath', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 440, height: 800 });
+  await page.goto('/');
+  for (const width of [440, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const footer = page.getByRole('contentinfo');
+    const bounds = await footer.evaluate((node) => {
+      const root = node.getBoundingClientRect();
+      const links = Array.from(node.querySelectorAll('a'), (a) => a.getBoundingClientRect());
+      const toggle = node.querySelector('button')!.getBoundingClientRect();
+      return {
+        center: root.x + root.width / 2,
+        linkCenter:
+          (Math.min(...links.map((box) => box.left)) + Math.max(...links.map((box) => box.right))) /
+          2,
+        linkTops: links.map((box) => box.top),
+        linkBottom: Math.max(...links.map((box) => box.bottom)),
+        toggleTop: toggle.top,
+        toggleCenter: toggle.x + toggle.width / 2,
+      };
+    });
+    expect(Math.abs(bounds.linkCenter - bounds.center)).toBeLessThan(1);
+    expect(Math.max(...bounds.linkTops) - Math.min(...bounds.linkTops)).toBeLessThan(1);
+    expect(bounds.toggleTop).toBeGreaterThan(bounds.linkBottom);
+    expect(Math.abs(bounds.toggleCenter - bounds.center)).toBeLessThan(1);
+  }
+});
+
 test('RTL footer theme toggle follows the end links and cycles the scheme', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
