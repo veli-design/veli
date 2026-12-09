@@ -1,12 +1,12 @@
 ---
-import { CaretDownIcon, ListIcon } from '@phosphor-icons/react';
+import { ListIcon } from '@phosphor-icons/react';
 import DocsCodeBlocks from '../components/DocsCodeBlocks.astro';
 import DocsFooterControls from '../components/DocsFooterControls.astro';
 import DocsPageActions from '../components/DocsPageActions.astro';
 import { DocsSearch } from '../components/DocsSearch';
 import VeliLogo from '../components/VeliLogo.astro';
-import { docsSections } from '../lib/site';
 import Layout from './layout.astro';
+import DocsNavigation from '../components/DocsNavigation.astro';
 
 type Heading = {
   depth: number;
@@ -29,6 +29,7 @@ interface Props {
   headings?: Heading[];
   fullBleedHeader?: boolean;
   showPageActions?: boolean;
+  showSectionNav?: boolean;
   contentLayout: DocsContentLayout;
 }
 
@@ -40,16 +41,9 @@ const {
   headings = [],
   fullBleedHeader = false,
   showPageActions = true,
+  showSectionNav = true,
   contentLayout,
 } = Astro.props;
-
-function isActive(href: string) {
-  return activePath === href;
-}
-
-function isSectionActive(section: (typeof docsSections)[number]) {
-  return section.items.some((item) => isActive(item.href));
-}
 ---
 
 <Layout title={title} description={description} pageClass="docs-page" {markdownPath}>
@@ -63,47 +57,7 @@ function isSectionActive(section: (typeof docsSections)[number]) {
         <div class="docs-nav-filter">
           <DocsSearch client:load />
 
-          <nav class="docs-nav" aria-label="Veli documentation">
-            <a
-              class:list={['docs-nav-link', activePath === '/docs/' && 'is-active']}
-              href="/docs/"
-              aria-current={activePath === '/docs/' ? 'page' : undefined}
-              data-doc-link
-            >
-              Get Started
-            </a>
-            {docsSections.map((section) => {
-              const sectionActive = isSectionActive(section);
-              return (
-                <details
-                  class="docs-nav-group"
-                  data-doc-group
-                  data-default-open={sectionActive ? 'true' : undefined}
-                  open={sectionActive}
-                >
-                  <summary>
-                    <span>{section.title}</span>
-                    <CaretDownIcon className="docs-nav-group__caret" size={16} aria-hidden="true" />
-                  </summary>
-                  <div class="docs-nav-group__links">
-                    {section.items.map((item) => {
-                      const itemActive = isActive(item.href);
-                      return (
-                        <a
-                          class:list={['docs-nav-link', itemActive && 'is-active']}
-                          href={item.href}
-                          aria-current={itemActive ? 'page' : undefined}
-                          data-doc-link
-                        >
-                          {item.title}
-                        </a>
-                      );
-                    })}
-                  </div>
-                </details>
-              );
-            })}
-          </nav>
+          <DocsNavigation {activePath} className="docs-nav" label="Veli documentation" />
         </div>
       </div>
 
@@ -123,47 +77,11 @@ function isSectionActive(section: (typeof docsSections)[number]) {
         <div class="docs-mobile-menu__panel">
           <DocsSearch client:load enableShortcut={false} />
 
-          <nav class="docs-mobile-nav" aria-label="Mobile documentation navigation">
-            <a
-              class:list={['docs-nav-link', activePath === '/docs/' && 'is-active']}
-              href="/docs/"
-              aria-current={activePath === '/docs/' ? 'page' : undefined}
-              data-doc-link
-            >
-              Get Started
-            </a>
-            {docsSections.map((section) => {
-              const sectionActive = isSectionActive(section);
-              return (
-                <details
-                  class="docs-nav-group"
-                  data-doc-group
-                  data-default-open={sectionActive ? 'true' : undefined}
-                  open={sectionActive}
-                >
-                  <summary>
-                    <span>{section.title}</span>
-                    <CaretDownIcon className="docs-nav-group__caret" size={16} aria-hidden="true" />
-                  </summary>
-                  <div class="docs-nav-group__links">
-                    {section.items.map((item) => {
-                      const itemActive = isActive(item.href);
-                      return (
-                        <a
-                          class:list={['docs-nav-link', itemActive && 'is-active']}
-                          href={item.href}
-                          aria-current={itemActive ? 'page' : undefined}
-                          data-doc-link
-                        >
-                          {item.title}
-                        </a>
-                      );
-                    })}
-                  </div>
-                </details>
-              );
-            })}
-          </nav>
+          <DocsNavigation
+            {activePath}
+            className="docs-mobile-nav"
+            label="Mobile documentation navigation"
+          />
 
           <div class="docs-mobile-menu__footer">
             <DocsFooterControls />
@@ -172,38 +90,48 @@ function isSectionActive(section: (typeof docsSections)[number]) {
       </details>
     </header>
 
-    <main
-      id="main"
-      class:list={[
-        'docs-main',
-        fullBleedHeader && 'docs-main--full-bleed-header',
-        `docs-main--${contentLayout}`,
-      ]}
-    >
-      <div class="docs-main__inner">
-        <slot />
+    <div class="docs-main-shell">
+      <main
+        id="main"
+        class:list={[
+          'docs-main',
+          fullBleedHeader && 'docs-main--full-bleed-header',
+          `docs-main--${contentLayout}`,
+          !showSectionNav && 'docs-main--no-section-nav',
+        ]}
+      >
+        <div class="docs-main__inner">
+          <slot />
 
-        <aside class="docs-utilities" aria-label="Page utilities">
-          <div class="docs-utilities__sticky">
-            {markdownPath && showPageActions && (
-              <DocsPageActions {markdownPath} placement="utility" />
-            )}
-            <nav class="docs-contents" aria-label="On this page">
-              <h2>On this page</h2>
-              {headings.length > 0 ? (
-                headings.map((heading) => (
-                  <a class:list={[heading.depth === 3 && 'is-nested']} href={`#${heading.slug}`}>
-                    {heading.text}
-                  </a>
-                ))
-              ) : (
-                <a href="#main">Overview</a>
-              )}
-            </nav>
-          </div>
-        </aside>
-      </div>
-    </main>
+          {(showSectionNav || (markdownPath && showPageActions)) && (
+            <aside class="docs-utilities" aria-label="Page utilities">
+              <div class="docs-utilities__sticky">
+                {markdownPath && showPageActions && (
+                  <DocsPageActions {markdownPath} placement="utility" />
+                )}
+                {showSectionNav && (
+                  <nav class="docs-contents" aria-label="On this page">
+                    <h2>On this page</h2>
+                    {headings.length > 0 ? (
+                      headings.map((heading) => (
+                        <a
+                          class:list={[heading.depth === 3 && 'is-nested']}
+                          href={`#${heading.slug}`}
+                        >
+                          {heading.text}
+                        </a>
+                      ))
+                    ) : (
+                      <a href="#main">Overview</a>
+                    )}
+                  </nav>
+                )}
+              </div>
+            </aside>
+          )}
+        </div>
+      </main>
+    </div>
   </div>
 
   <script is:inline>

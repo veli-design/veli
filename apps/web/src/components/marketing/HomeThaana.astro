@@ -1,0 +1,116 @@
+---
+import { Button } from '@veli-design/react/button';
+import fallbackSvg from '../../../public/animations/design/thaana.svg?raw';
+import thaanaFont from '../../../public/fonts/noto-sans-thaana-700.woff2?inline';
+---
+
+<section class="home-thaana" aria-label="Made for the Maldives">
+  <div class="home-thaana-copy">
+    <p>
+      Inspired by the language, island formations, and natural rhythms, Veli creates a cohesive
+      digital experience grounded in Maldivian identity.
+    </p>
+    <Button as="a" href="/design/" intent="accent" size="xl">
+      Designing Veli
+    </Button>
+  </div>
+  <div class="home-thaana-pane" data-home-thaana aria-hidden="true">
+    <Fragment set:html={fallbackSvg} />
+    <canvas class="home-thaana-field"></canvas>
+  </div>
+</section>
+
+<style
+  is:inline
+  set:html={`@font-face { font-family: 'Veli Homepage Thaana'; font-style: normal; font-weight: 700; font-display: swap; src: url('${thaanaFont}') format('woff2'); unicode-range: U+0780-07B1; }`}
+/>
+
+<style>
+  .home-thaana {
+    margin-top: var(--home-subsection-gap);
+    background: var(--marketing-soft);
+    display: grid;
+    grid-template-columns: minmax(0, 656fr) minmax(0, 672fr);
+    gap: 25px;
+    padding: 16px;
+    border-radius: 48px;
+    overflow: hidden;
+  }
+  .home-thaana-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 24px;
+  }
+  .home-thaana-copy p {
+    font-size: clamp(1.375rem, 2.38vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.333;
+    letter-spacing: -0.01em;
+    color: var(--marketing-ink);
+  }
+  .home-thaana-pane {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 672/533;
+    border-radius: 32px;
+    background: #fff;
+    overflow: hidden;
+  }
+  :global(:root[data-theme='dark']) .home-thaana-pane {
+    background: #081e21;
+  }
+  .home-thaana-pane > :global(svg) {
+    position: absolute;
+    max-width: none;
+    width: 200.744%;
+    height: 127.434%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+  :global(:root[data-theme='dark']) .home-thaana-pane > :global(svg [fill='#10100F']) {
+    fill: white;
+  }
+  .home-thaana-field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .home-thaana-pane[data-ready] > :global(svg) {
+    visibility: hidden;
+  }
+  @media (max-width: 900px) {
+    .home-thaana {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-thaana-pane {
+      grid-row: 1;
+    }
+    .home-thaana-copy {
+      padding: 24px;
+    }
+  }
+  @media (max-width: 600px) {
+    .home-thaana {
+      border-radius: 32px;
+    }
+    .home-thaana-pane {
+      border-radius: 20px;
+    }
+    .home-thaana-copy {
+      padding: 8px;
+    }
+  }
+</style>
+<script>
+  import { initHomeThaanaField } from '../../scripts/home-thaana-field.js';
+
+  const pane = document.querySelector('[data-home-thaana]');
+  if (pane) initHomeThaanaField(pane);
+</script>

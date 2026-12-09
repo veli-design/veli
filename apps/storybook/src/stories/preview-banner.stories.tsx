@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useEffect } from 'react';
 import { addons } from 'storybook/internal/preview-api';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -68,4 +69,27 @@ export const Draft: Story = {};
 
 export const Published: Story = {
   args: { status: 'published' },
+};
+
+export const DocsPreview: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: docsPreviewParameters,
+  render: () => (
+    <DocsPreviewFrame>
+      <GhostAppBar />
+      <GhostPage className="px-5 pt-6 sm:px-10" />
+      <PreviewBanner
+        notices={[
+          {
+            id: 'draft-mode',
+            title: 'Preview',
+            message: 'Only editors can see this version',
+            previewStatus: 'draft',
+            statusLabel: 'Draft',
+            action: { href: '#', label: 'Exit preview' },
+          },
+        ]}
+      />
+    </DocsPreviewFrame>
+  ),
 };

@@ -3,6 +3,72 @@ import AxeBuilder from '@axe-core/playwright';
 import { warnAccessibilityViolations } from './accessibility.mjs';
 import { waitForMotion } from './wait-for-motion';
 
+test.describe('header before hydration', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 720 } });
+
+  test('server HTML shows desktop actions and CSS hides them on mobile', async ({ page }) => {
+    await page.goto('/');
+    const header = page.locator('[data-header-surface]');
+    await expect(header.getByRole('button', { name: 'Sign In' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Notifications' })).toBeVisible();
+
+    await page.goto('/header-handoff');
+    const search = header.getByRole('button', { name: 'Search gov.mv' });
+    const account = header.getByRole('button', { name: 'Account' });
+    const notifications = header.getByRole('button', { name: 'Notifications' });
+    await expect(search).toBeVisible();
+    for (const trigger of [account, notifications]) {
+      await expect(trigger).toBeVisible();
+      await expect(trigger).toHaveCSS('width', '44px');
+      await expect(trigger).toHaveCSS('height', '44px');
+    }
+
+    await page.setViewportSize({ width: 375, height: 720 });
+    await expect(search).toHaveCount(0);
+    await expect(account).toHaveCount(0);
+    await expect(notifications).toHaveCount(0);
+    await expect(header.getByRole('button', { name: 'Open menu' })).toBeVisible();
+  });
+});
+
+for (const { path, searchName, lastAction } of [
+  { path: '/', searchName: 'Search', lastAction: /^Sign In$/ },
+  { path: '/header-handoff', searchName: 'Search gov.mv', lastAction: /^Account, Aisha Ahmed$/ },
+]) {
+  test(`short mobile menu keeps search, links and actions reachable on ${path}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 260 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+
+    const menuButton = page.getByRole('button', { name: 'Open menu' });
+    await menuButton.click();
+    const menu = page.getByRole('dialog', { name: 'Site menu' });
+    const search = menu.getByRole('button', { name: searchName });
+    await search.scrollIntoViewIfNeeded();
+    await expect(search).toBeInViewport();
+
+    const action = menu.getByRole('button', { name: lastAction });
+    await action.scrollIntoViewIfNeeded();
+    await expect(action).toBeInViewport();
+
+    const privacy = menu.getByRole('link', { name: 'Privacy' });
+    await privacy.focus();
+    await expect(privacy).toBeInViewport();
+    await page.setViewportSize({ width: 1121, height: 720 });
+    await expect(menu).toHaveCount(0);
+    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+    await expect(page.getByRole('button', { name: 'Open app switcher' })).toBeFocused();
+
+    await page.setViewportSize({ width: 375, height: 260 });
+    await menuButton.click();
+    await search.scrollIntoViewIfNeeded();
+    await expect(search).toBeInViewport();
+  });
+}
+
 test('app switcher opens, filters, closes with Escape, and returns focus', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -53,6 +119,7 @@ test('mobile menu moves search and sign in out of the header bar', async ({ page
   const signIn = menu.getByRole('button', { name: 'Sign In' });
   await expect(search).toBeVisible();
   await expect(signIn).toBeVisible();
+  await expect(signIn).toHaveClass(/\bw-full\b/);
   await expect(menu.getByRole('button', { name: 'Notifications' })).toBeVisible();
   await expect(menu.getByRole('button', { name: 'Account' })).toBeVisible();
 
@@ -210,7 +277,7 @@ test('each mobile header action mounts once across breakpoints', async ({ page }
   const signIn = page.getByRole('button', { name: 'Sign In', includeHidden: true });
   const notifications = page.getByRole('button', { name: 'Notifications', includeHidden: true });
   await expect(signIn).toHaveCount(0);
-  // barActions keeps a single mounted instance parked inertly off-tree so state survives 639/640px.
+  // barActions keeps one mounted instance hidden in the bar while the mobile menu is closed.
   await expect(notifications).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Notifications' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Open menu' }).click();

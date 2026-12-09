@@ -1,5 +1,5 @@
 import { homeMotionSettings } from './home-motion-settings.js';
-// Adapted from the designer’s veli-home-v2.html prototype in PD-1326.
+// Adapted from the designer’s veli-home-v2.html prototype in PD-1326, aligned to Reesha’s PD-1481 v4 field.
 // Keep the designer’s field parameters here so future motion revisions stay local.
 export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, feather: 260 }) {
   const canvasElement = document.getElementById('field');
@@ -12,6 +12,9 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   const FRAME = [],
     ONBOOT = [];
 
+  // The v4 field settles at rest and reacts only to mouse hover.
+  const hover = { amount: 0, target: 0, flow: 1, x: 0, y: 0, active: false };
+  let logoReleased = false;
   let LOW =
     html.dataset.reducedMotion === 'true' ||
     (html.dataset.reducedMotion === undefined &&
@@ -213,7 +216,6 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     heroHeight: 1810,
     falloff: 990,
     tail: 0.31,
-    stopFade: 200,
     bgSpeed: 0.77,
     scrollLag: 0.297,
     scrollBounce: 0,
@@ -481,7 +483,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   function solidOn(s) {
     return (
       (s.group === 'banner' && S.solidBanner) ||
-      (s.group === 'logo' && S.solidLogo) ||
+      (s.group === 'logo' && S.solidLogo && !logoReleased) ||
       (s.group === 'text' && S.solidText) ||
       (s.group === 'cards' && S.solidCards)
     );
@@ -715,10 +717,10 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       (s) =>
         solidOn(s) && s.y1 - sy > winY0 - S.boundary - 80 && s.y0 - sy < winY1 + S.boundary + 80,
     );
-    time += dt * S.evolve;
+    time += dt * S.evolve * hover.flow;
     buildFlow(active, sy);
     const k = 1 - Math.exp(-dt / Math.max(0.02, S.inertia));
-    const speed = S.flowSpeed * S.flowScale,
+    const speed = S.flowSpeed * S.flowScale * hover.flow,
       vmax = S.maxSpeed,
       jit = S.jitter;
     const bc = S.bandCount,
@@ -734,6 +736,16 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       FVY[i] = fvy;
       let vx = VX[i] + (fvx - VX[i]) * k,
         vy = VY[i] + (fvy - VY[i]) * k + S.gravity * dt;
+      if (hover.active && hover.amount > 0.001) {
+        const dx = X[i] - hover.x;
+        const dy = Y[i] - hover.y - bgOff;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0.001 && dist < S.heroScatterRadius) {
+          const force = S.heroScatter * hover.amount * (1 - dist / S.heroScatterRadius) ** 2 * dt;
+          vx += (dx / dist) * force;
+          vy += (dy / dist) * force;
+        }
+      }
       if (jit) {
         vx += (rand() - 0.5) * jit;
         vy += (rand() - 0.5) * jit;
@@ -1169,8 +1181,10 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   let atlasKey = '';
   function buildPalette() {
     palette = [];
-    for (const base of [S.colorA, S.colorB])
-      for (let h = 0; h < 3; h++) palette.push(mixHex(base, S.heatColor, (h / 2) * S.heat));
+    const dark = html.dataset.theme === 'dark';
+    for (const base of dark ? [S.colorADark, S.colorBDark] : [S.colorA, S.colorB])
+      for (let h = 0; h < 3; h++)
+        palette.push(mixHex(base, dark ? S.heatColorDark : S.heatColor, (h / 2) * S.heat));
   }
   function buildAtlas() {
     if (!gl.length) {
@@ -1221,9 +1235,12 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     layoutDirty = true;
+    dustDirty = true;
   }
   const bucketLists = Array.from({ length: 6 * ALEV }, () => []);
   const REVEAL = reveal;
+  const awayAt = (sy) => smooth(S.heroAwayStart * H, (S.heroAwayStart + S.heroAwayDist) * H, sy);
+  const fieldY = (i, lift) => Y[i] - bgOff - lift * (0.4 + RND2[i]);
   function render() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1239,19 +1256,22 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
           q.y0 - sy < H + 30,
       );
     const stopEl = document.querySelector('[data-field-stop]'),
-      stopY = stopEl ? stopEl.getBoundingClientRect().top : Infinity;
+      stopY = stopEl ? stopEl.getBoundingClientRect().top - S.heroStopGap : Infinity;
+    const away = awayAt(sy),
+      lift = LOW ? 0 : away * S.heroAwayLift;
     for (let i = 0; i < N; i++) {
       if (!running || LOW) {
         VIS[i] = visTarget(i);
         WS[i] = weightTarget(i);
       } // paused / still: show edits at once
-      const ys = Y[i] - bgOff;
+      const ys = fieldY(i, lift);
       if (ys < -40 || ys > H + 40) {
         BUCKET[i] = 0;
         continue;
       } // off screen
       let vis = VIS[i];
-      if (ys > stopY - S.stopFade) vis *= 1 - smooth(stopY - S.stopFade, stopY, ys);
+      if (ys > stopY - S.heroStopFade) vis *= 1 - smooth(stopY - S.heroStopFade, stopY, ys);
+      if (away > 0) vis *= 1 - smooth(RND2[i] * 0.65, RND2[i] * 0.65 + 0.35, away);
       if (REVEAL.active) {
         const d = Math.hypot(X[i] - REVEAL.cx, ys - REVEAL.cy) + RND2[i] * REVEAL.feather * 0.6;
         vis *= smooth(REVEAL.r, REVEAL.r - REVEAL.feather, d);
@@ -1287,7 +1307,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
           const ang = S.rotate === 'upright' ? 0 : ANG[i];
           const c = Math.cos(ang) * kk,
             s = Math.sin(ang) * kk;
-          ctx.setTransform(c, s, -s, c, X[i] * DPR, (Y[i] - bgOff) * DPR);
+          ctx.setTransform(c, s, -s, c, X[i] * DPR, fieldY(i, lift) * DPR);
           const idx = A.index.get(g.g) * LEVELS + lvl;
           ctx.drawImage(
             A.canvas,
@@ -1305,6 +1325,8 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     } else {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      // Light-mode contrast tuning changes only the drawn radius, not particle positions or count.
+      const dotScale = html.dataset.theme === 'dark' ? 1 : S.dotSizeLight / S.dotSize;
       for (let b = 0; b < 6 * ALEV; b++) {
         const L = bucketLists[b];
         if (!L.length) continue;
@@ -1313,9 +1335,9 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
         ctx.globalAlpha = op * (dens ? (a + 1) / ALEV : 1);
         ctx.beginPath();
         for (const i of L) {
-          const r = R[i] * (dens ? 0.6 + 0.4 * VIS[i] : VIS[i]);
+          const r = R[i] * dotScale * (dens ? 0.6 + 0.4 * VIS[i] : VIS[i]);
           if (r < 0.3) continue;
-          const ys = Y[i] - bgOff;
+          const ys = fieldY(i, lift);
           ctx.moveTo(X[i] + r, ys);
           ctx.arc(X[i], ys, r, 0, Math.PI * 2);
         }
@@ -1324,6 +1346,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     }
     ctx.globalAlpha = 1;
     if (S.showSolids) drawSolids();
+    renderLogoDust(sy, away, lift);
   }
   function drawSolids() {
     const sy = window.scrollY;
@@ -1339,9 +1362,196 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     }
     ctx.setLineDash([]);
   }
+  // The v4 logo and the signature line become same-sized particles as the
+  // page scrolls. Sample the existing local mask once per layout, not per frame.
+  const logo = document.querySelector('.hero-logo');
+  const line = document.querySelector('.home-hero-caption > i');
+  const dustParts = [logo, line].filter(Boolean);
+  let dustDirty = true;
+  let dust = [];
+  let dustShown = false;
+  function hideLogoDust() {
+    logoReleased = false;
+    if (!dustShown) return;
+    dustShown = false;
+    dustParts.forEach((el) => {
+      el.style.opacity = '';
+    });
+  }
+  function sampleLogoDust() {
+    if (!logo) return;
+    const mask = maskImageFor(logo);
+    if (!mask.complete || !mask.naturalWidth) return;
+    const rect = logo.getBoundingClientRect();
+    const w = Math.round(rect.width),
+      h = Math.round(rect.height);
+    if (!w || !h) return;
+    dustDirty = false;
+    const map = document.createElement('canvas');
+    map.width = w;
+    map.height = h;
+    const mctx = map.getContext('2d', { willReadFrequently: true });
+    mctx.drawImage(mask, 0, 0, w, h);
+    const data = mctx.getImageData(0, 0, w, h).data;
+    const pitch = S.logoDustPitch,
+      rnd = mulberry32(911);
+    const spacing = pitch * 0.8,
+      cell = spacing / Math.SQRT2;
+    const gw = Math.ceil(w / cell),
+      gh = Math.ceil(h / cell);
+    const grid = new Int32Array(gw * gh).fill(-1),
+      points = [];
+    const inside = (x, y) =>
+      x >= 0 && y >= 0 && x < w && y < h && data[((y | 0) * w + (x | 0)) * 4 + 3] > 128;
+    const edge = pitch * 0.6;
+    const ring = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [0.7, 0.7],
+      [-0.7, -0.7],
+      [0.7, -0.7],
+      [-0.7, 0.7],
+    ];
+    for (let k = Math.round(((w * h) / spacing ** 2) * 8); k > 0; k--) {
+      const x = rnd() * w,
+        y = rnd() * h;
+      if (!inside(x, y)) continue;
+      const gx = (x / cell) | 0,
+        gy = (y / cell) | 0;
+      let free = true;
+      for (let v = Math.max(0, gy - 2); v <= Math.min(gh - 1, gy + 2) && free; v++)
+        for (let u = Math.max(0, gx - 2); u <= Math.min(gw - 1, gx + 2); u++) {
+          const j = grid[v * gw + u];
+          if (j >= 0 && (points[j].x - x) ** 2 + (points[j].y - y) ** 2 < spacing ** 2) {
+            free = false;
+            break;
+          }
+        }
+      if (!free || (ring.some(([a, b]) => !inside(x + a * edge, y + b * edge)) && rnd() > 0.6))
+        continue;
+      grid[gy * gw + gx] = points.length;
+      points.push({ x, y, source: 0 });
+    }
+    if (line) {
+      const lr = line.getBoundingClientRect();
+      for (let x = rnd() * spacing; x < lr.width; x += spacing + rnd() * (pitch - spacing) * 1.6)
+        points.push({
+          x: lr.left - rect.left + x,
+          y: lr.top + lr.height / 2 - rect.top + rnd() - 0.5,
+          source: 1,
+        });
+    }
+    dust = points.map(({ x, y, source }) => {
+      const angle = noise3(x * 0.005, y * 0.005, 7.3) * Math.PI * 3 + rnd() * 0.6,
+        spread = S.logoDustSpread * (0.5 + 0.5 * rnd());
+      return {
+        x: rect.left + scrollX + x,
+        y: rect.top + scrollY + y,
+        source,
+        dx: Math.cos(angle) * spread * 1.5,
+        dy: Math.sin(angle) * spread * 0.8 - S.logoDustSpread * 0.15,
+        start: source
+          ? clamp01(0.72 + 0.28 * (0.5 + noise3(x * 0.004, 0, 5.7)) + 0.04 * rnd())
+          : clamp01((0.82 * y) / h + 0.12 * (0.5 + noise3(x * 0.02, y * 0.01, 3.1)) + 0.03 * rnd()),
+        phase: noise3(x * 0.01, y * 0.01, 9.4) * 4 + rnd() * 0.8,
+        seed: rnd(),
+        keep: rnd() < S.logoDustKeep,
+      };
+    });
+  }
+  const dustAlpha = 8,
+    dustColours = 4;
+  const dustBuckets = Array.from({ length: 2 * dustAlpha * dustColours }, () => []);
+  let dustPalette = [];
+  function updateDustPalette() {
+    // CSS custom properties can resolve to OKLCH, so convert the actual
+    // rendered colours to sRGB before mixing the dust into the field.
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 1;
+    const colors = sample.getContext('2d', { willReadFrequently: true });
+    function rgb(color) {
+      colors.clearRect(0, 0, 1, 1);
+      colors.fillStyle = color;
+      colors.fillRect(0, 0, 1, 1);
+      const [r, g, b] = colors.getImageData(0, 0, 1, 1).data;
+      return `rgb(${r},${g},${b})`;
+    }
+    dustPalette = [
+      getComputedStyle(logo).color,
+      line ? getComputedStyle(line).backgroundColor : getComputedStyle(logo).color,
+    ]
+      .map(rgb)
+      .flatMap((col) =>
+        Array.from({ length: dustColours }, (_, i) =>
+          mixHex(col, palette[0], i / (dustColours - 1)),
+        ),
+      );
+  }
+  function renderLogoDust(sy, away, lift) {
+    if (!logo || LOW || sy < 1 || away >= 1) return hideLogoDust();
+    if (dustDirty) sampleLogoDust();
+    if (!dust.length) return hideLogoDust();
+    if (!dustShown) {
+      dustShown = true;
+      updateDustPalette();
+    }
+    const q = sy / (S.logoDustEnd * H),
+      into = smooth(0, 0.03, q),
+      lag = sy - bgOff;
+    dustParts.forEach((el) => {
+      el.style.opacity = (1 - into).toFixed(3);
+    });
+    logoReleased = q > 0.2;
+    const radius = (html.dataset.theme === 'dark' ? S.dotSize : S.dotSizeLight) / 2;
+    for (const b of dustBuckets) b.length = 0;
+    for (const point of dust) {
+      const u = (q - 0.03 - point.start * 0.55) / 0.42,
+        t = clamp01(u);
+      const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      const f = e + Math.max(0, u - 1) * 1.2;
+      const alpha =
+        (point.keep ? 1 - 0.15 * e : 1 - smooth(0.2, 0.9, t)) *
+        (1 - smooth(point.seed * 0.65, point.seed * 0.65 + 0.35, away)) *
+        into;
+      if (alpha < 0.04) continue;
+      const y = point.y - sy + point.dy * f + lag * e - lift * (0.4 + point.seed) * e;
+      if (y < -10 || y > H + 10) continue;
+      point.drawX =
+        point.x -
+        scrollX +
+        point.dx * f +
+        Math.sin(point.phase + q * Math.PI * 3) * S.logoDustSway * e;
+      point.drawY = y;
+      const c = Math.min(dustColours - 1, (smooth(0.05, 0.6, t) * dustColours) | 0);
+      const a = Math.min(dustAlpha - 1, (alpha * dustAlpha) | 0);
+      dustBuckets[(point.source * dustColours + c) * dustAlpha + a].push(point);
+    }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (let i = 0; i < dustBuckets.length; i++) {
+      const list = dustBuckets[i];
+      if (!list.length) continue;
+      ctx.fillStyle = dustPalette[(i / dustAlpha) | 0];
+      ctx.globalAlpha = ((i % dustAlpha) + 1) / dustAlpha;
+      ctx.beginPath();
+      for (const pt of list) {
+        ctx.moveTo(pt.drawX + radius, pt.drawY);
+        ctx.arc(pt.drawX, pt.drawY, radius, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   let running = true;
   function heroFrame(dt) {
-    if (layoutDirty) readSolids();
+    hover.amount += (hover.target - hover.amount) * (1 - Math.exp(-dt / S.heroHoverTime));
+    hover.flow = S.heroRestFlow + (S.heroHoverFlow - S.heroRestFlow) * hover.amount;
+    if (layoutDirty) {
+      readSolids();
+      dustDirty = true;
+    }
 
     if (LOW) {
       bgOff = window.scrollY;
@@ -1386,6 +1596,22 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   defineDefaults(homeMotionSettings);
 
   for (const boot of ONBOOT) boot();
+  const hero = document.querySelector('[data-field-cover]');
+  const trackMouse = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hover.active = true;
+    hover.target = 1;
+    hover.x = event.clientX;
+    hover.y = event.clientY;
+    wake();
+  };
+  hero?.addEventListener('pointerenter', trackMouse);
+  hero?.addEventListener('pointermove', trackMouse, { passive: true });
+  hero?.addEventListener('pointerleave', () => {
+    hover.active = false;
+    hover.target = 0;
+    wake();
+  });
   let raf = 0,
     previous = 0;
   const visible = () =>
@@ -1403,6 +1629,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     if (!LOW && visible()) raf = requestAnimationFrame(tick);
   }
   function clearField() {
+    hideLogoDust();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
@@ -1424,6 +1651,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   });
   window.addEventListener('veli:color-scheme-change', () => {
     buildPalette();
+    if (dustShown) updateDustPalette();
     wake();
   });
   window.addEventListener('scroll', wake, { passive: true });

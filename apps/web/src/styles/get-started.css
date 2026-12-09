@@ -1,14 +1,6 @@
-.docs-workspace:has(.docs-main--get-started) {
-  grid-template-columns: 264px minmax(0, 1fr);
-}
 /* Figma 1805:7588. Keep the landing page independent of article layouts. */
 .docs-main.docs-main--get-started {
-  height: calc(100svh - 16px);
-  margin: 8px 8px 8px 11px;
   border-radius: 24px 8px 8px 24px;
-}
-.docs-main--get-started .docs-main__inner {
-  padding: 80px;
 }
 .docs-main--get-started .get-started-header {
   padding: 0;
@@ -86,16 +78,14 @@
   margin: 0;
   border-radius: 32px;
   padding: 24px;
-  background: var(--veli-color-bg-surface-base);
-}
-.docs-main--get-started .get-started-content > ul:first-of-type > li:first-child,
-.docs-main--get-started .get-started-content > ul:nth-of-type(2) > li {
-  background: var(--veli-color-neutral-alpha-100, rgba(155, 180, 155, 0.04));
+  background: var(--veli-color-neutral-alpha-100);
 }
 .docs-main--get-started
   .get-started-content
   > ul:is(:first-of-type, :nth-of-type(2))
-  > li:has(a:hover),
+  > li:has(a:hover) {
+  background: var(--veli-color-bg-surface-base);
+}
 .docs-main--get-started
   .get-started-content
   > ul:is(:first-of-type, :nth-of-type(2))
@@ -216,17 +206,8 @@
   filter: invert(1);
 }
 @media (max-width: 1280px) {
-  .docs-main--get-started .docs-main__inner {
-    column-gap: 48px;
-    padding: 64px 48px 80px;
-  }
   .docs-main--get-started .get-started-content > ul:first-of-type > li > p:first-child {
     font-size: 24px;
-  }
-}
-@media (max-width: 1180px) {
-  .docs-main--get-started .docs-main__inner {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 960px) {
@@ -236,15 +217,10 @@
 }
 @media (max-width: 760px) {
   .docs-main.docs-main--get-started {
-    height: auto;
-    margin: 0;
     border-radius: 0;
   }
-  .docs-main--get-started .docs-main__inner {
-    padding: 48px 20px 80px;
-  }
   .docs-main--get-started .get-started-header h1 {
-    font-size: clamp(42px, 12vw, 58px);
+    font-size: clamp(42px, 13vw, 58px);
     line-height: 1.34;
     letter-spacing: -0.02em;
   }
@@ -270,8 +246,54 @@
   width: 79px;
   height: 79px;
 }
-@media (max-width: 1180px) and (min-width: 761px) {
-  .docs-workspace:has(.docs-main--get-started) {
-    grid-template-columns: 252px minmax(0, 1fr);
+
+/* Static Veli Link treatment for editorial links; card titles and resources
+   retain their dedicated treatments. */
+.docs-main--get-started
+  .get-started-content
+  a:not(:where(.preview *, .get-started-resource, .get-started-content > ul:first-of-type *)) {
+  max-width: 100%;
+  border-radius: var(--veli-radius-md);
+  color: var(--veli-color-text-links-default);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--veli-duration-normal) var(--veli-ease-out);
+}
+
+.docs-main--get-started
+  .get-started-content
+  a:not(:where(.preview *, .get-started-resource, .get-started-content > ul:first-of-type *)):is(
+    :hover,
+    :active
+  ) {
+  color: var(--veli-color-text-links-hover);
+  text-decoration: underline;
+}
+
+.docs-main--get-started
+  .get-started-content
+  a:not(
+    :where(.preview *, .get-started-resource, .get-started-content > ul:first-of-type *)
+  ):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--veli-color-border-focus);
+}
+
+@media (forced-colors: active) {
+  .docs-main--get-started
+    .get-started-content
+    a:not(
+      :where(.preview *, .get-started-resource, .get-started-content > ul:first-of-type *)
+    ):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-main--get-started
+    .get-started-content
+    a:not(:where(.preview *, .get-started-resource, .get-started-content > ul:first-of-type *)) {
+    transition: none;
   }
 }
