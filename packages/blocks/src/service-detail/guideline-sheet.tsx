@@ -122,6 +122,42 @@ function GuidelineContentView({
     return () => mobile.removeEventListener('change', closeOnDesktop);
   }, []);
   useEffect(() => {
+    const content = scrollRef.current?.querySelector<HTMLElement>(
+      '.veli-service-detail-guideline-content',
+    );
+    if (!content) return;
+    // Safari skips scroll containers in the tab order. Keep native table semantics and
+    // add a tab stop only when the host-authored table itself can scroll sideways.
+    const update = () => {
+      for (const table of content.querySelectorAll<HTMLTableElement>('table')) {
+        const owned = table.hasAttribute('data-veli-scroll-focus');
+        if (!owned && table.hasAttribute('tabindex')) continue;
+        if (
+          ['auto', 'scroll'].includes(getComputedStyle(table).overflowX) &&
+          table.scrollWidth > table.clientWidth + 1
+        ) {
+          table.tabIndex = 0;
+          table.setAttribute('data-veli-scroll-focus', '');
+        } else if (owned) {
+          table.removeAttribute('tabindex');
+          table.removeAttribute('data-veli-scroll-focus');
+        }
+      }
+    };
+    update();
+    const resize = new ResizeObserver(update);
+    resize.observe(content);
+    const mutation = new MutationObserver(update);
+    mutation.observe(content, { childList: true, subtree: true, characterData: true });
+    void document.fonts.ready.then(() => {
+      if (content.isConnected) update();
+    });
+    return () => {
+      resize.disconnect();
+      mutation.disconnect();
+    };
+  }, []);
+  useEffect(() => {
     if (!initialSection) return;
     const domId = `${id}-${initialSection}`;
     // Wait for the sheet layout so the section offset is final.
@@ -247,6 +283,23 @@ function GuidelineContentView({
           onTouchStart={resumeTracking}
           onPointerDown={resumeTracking}
           onKeyDown={(event) => {
+            const table = event.target;
+            // WebKit does not consistently scroll a focused table with arrow keys.
+            // Handle only unmodified horizontal navigation on the table itself,
+            // leaving links, form controls and host-owned focus behavior alone.
+            if (
+              table instanceof HTMLTableElement &&
+              table.hasAttribute('data-veli-scroll-focus') &&
+              !event.defaultPrevented &&
+              !event.altKey &&
+              !event.ctrlKey &&
+              !event.metaKey &&
+              !event.shiftKey &&
+              (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+            ) {
+              event.preventDefault();
+              table.scrollBy({ left: event.key === 'ArrowLeft' ? -40 : 40, behavior: 'instant' });
+            }
             if (
               ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)
             )

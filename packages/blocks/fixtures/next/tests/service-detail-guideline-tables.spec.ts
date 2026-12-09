@@ -52,3 +52,47 @@ test('guideline fee tables keep their design and text tables keep whole words', 
     expect(broken).toEqual([]);
   }
 });
+
+test('a guideline table that scrolls sideways can be scrolled with the keyboard', async ({
+  page,
+}) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 956 });
+    await page.goto('/services');
+    await page.locator('.veli-service-detail-root .veli-service-detail-guideline-trigger').click();
+    const sheet = page.locator('.veli-service-detail-guideline-sheet');
+    await expect(sheet).toBeVisible();
+    await sheet
+      .locator('.veli-service-detail-rich-text')
+      .first()
+      .evaluate((node) => {
+        node.insertAdjacentHTML(
+          'beforeend',
+          `<button type="button" data-testid="before-wide">Previous control</button>
+        <table data-testid="wide"><tbody>
+          <tr><td style="white-space: nowrap">Certificate of incorporation issued by the registrar</td><td style="white-space: nowrap">Memorandum and articles of association</td></tr>
+        </tbody></table>
+        <table data-testid="owned" tabindex="-1"><tbody>
+          <tr><td style="white-space: nowrap">Certificate of incorporation issued by the registrar</td><td style="white-space: nowrap">Memorandum and articles of association</td></tr>
+        </tbody></table>`,
+        );
+      });
+
+    const wide = sheet.getByTestId('wide');
+    await expect(sheet.getByTestId('owned')).toHaveAttribute('tabindex', '-1');
+    if (width === 1280) {
+      await expect(wide).not.toHaveAttribute('tabindex');
+      continue;
+    }
+    await expect(wide).toHaveAttribute('tabindex', '0');
+    await sheet.getByTestId('before-wide').focus();
+    await page.keyboard.press('Tab');
+    await expect(wide).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => wide.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => wide.evaluate((node) => node.scrollLeft)).toBe(0);
+    await page.setViewportSize({ width: 1280, height: 956 });
+    await expect(wide).not.toHaveAttribute('tabindex');
+  }
+});

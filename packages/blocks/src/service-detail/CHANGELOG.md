@@ -1,3 +1,9 @@
+## 0.14.1
+
+### Fixed
+
+- Make horizontally overflowing guideline tables keyboard-focusable only when needed, with a visible focus indicator and horizontal arrow-key scrolling in WebKit. Preserve host-provided table tab stops.
+
 ## 0.14.0
 
 ### Added
