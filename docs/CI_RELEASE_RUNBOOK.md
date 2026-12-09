@@ -34,6 +34,9 @@ current package metadata without rewriting immutable published artifacts.
 Merge the queue-capable CI workflows through normal review before enabling the
 queue in the main ruleset. Keep the existing required statuses, independent
 approval, stale-review dismissal, resolved conversations and other protections.
+The two required status checks must be `Published-package block consumer`
+(the final aggregate including receipt upload) and `Conventional PR Title`.
+`Build and Test` alone is not sufficient.
 Configure squash merges, build concurrency 1, minimum and maximum merge limit 1,
 only non-failing PRs, and a 60-minute check timeout. The implementation deliberately
 rejects combined candidates: do not increase concurrency or merge limits without
@@ -43,10 +46,14 @@ Both required checks run on `merge_group` as well as `pull_request`. The queue
 reference nominates a PR, but CI verifies its current head, the exact event base,
 the single-parent squash candidate and its calculated tree before selecting
 consumers. The authenticated Changesets bot PR still selects every release
-consumer; queue receipts require the exact tested merge commit, original base,
+consumer; queue validation additionally requires the latest successful bot-originated
+PR CI run for the exact release head, checked during selection, stamping and publication.
+Queue receipts require the exact tested merge commit, original base,
 PR head, tree, workflow, run and attempt. No publishing credentials or permissions
 are granted to queue checks. The existing native PR receipt path remains for
 ordinary merges; a successful queue run without its receipt blocks publication.
+Publication waits briefly for queued workflow completion if its final required check
+has passed but GitHub has not yet marked the run completed.
 
 After activation, use an ordinary low-risk PR to verify that both required checks
 report on the merge-group SHA and that the merged commit equals the validated

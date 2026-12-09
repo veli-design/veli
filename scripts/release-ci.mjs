@@ -11,6 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 import { groupPR, verifiedQueuePR } from './merge-queue.mjs';
 
 const sha = /^[a-f0-9]{40}$/;
@@ -187,6 +188,38 @@ async function pages(api, path, key) {
   throw new Error('Pagination limit reached; refusing incomplete release evidence');
 }
 
+// A queue run is normally triggered by a human enqueuer. Preserve native bot
+// provenance using the latest PR CI run for the exact release head instead.
+export async function requireBotReleaseHead(api, repository, pr, workflowId) {
+  assert.ok(isReleasePR(pr, repository));
+  const runs = await pages(
+    api,
+    `/actions/workflows/${workflowId}/runs?event=pull_request&head_sha=${pr.head.sha}`,
+    'workflow_runs',
+  );
+  const run = runs.sort((a, b) => b.id - a.id)[0];
+  assert.ok(run, 'No PR CI provenance for release head');
+  assert.equal(run.workflow_id, workflowId);
+  assert.equal(run.path, '.github/workflows/ci.yml');
+  assert.equal(run.event, 'pull_request');
+  assert.equal(run.head_repository?.full_name, repository);
+  assert.equal(run.head_branch, pr.head.ref);
+  assert.equal(run.head_sha, pr.head.sha);
+  assert.equal(
+    run.actor?.login,
+    'github-actions[bot]',
+    'Release head must originate from bot PR CI',
+  );
+  assert.equal(run.status, 'completed');
+  assert.equal(run.conclusion, 'success');
+}
+
+export async function requireQueuedReleaseHead(pr, env = process.env) {
+  const api = githubAPI({ ...env, GITHUB_TOKEN: env.GH_TOKEN });
+  const workflow = await api('/actions/workflows/ci.yml');
+  await requireBotReleaseHead(api, env.GITHUB_REPOSITORY, pr, workflow.id);
+}
+
 export async function mergedRelease(api, repository, commit) {
   const associated = await pages(api, `/commits/${commit}/pulls`);
   const releases = associated.filter(
@@ -203,18 +236,26 @@ export async function releaseMode(pending, api, env) {
 
 // This runs before installing dependencies or invoking any publication command.
 // Evidence is JSON data, never an executable artifact or build-output cache.
-export async function verifyPublication(api, env, readEvidence) {
+export async function verifyPublication(api, env, readEvidence, wait = delay) {
   const commit = await api(`/git/commits/${env.GITHUB_SHA}`);
   assert.equal(git('rev-parse', 'HEAD'), env.GITHUB_SHA);
   assert.equal(git('rev-parse', 'HEAD^{tree}'), commit.tree.sha);
   const pr = await mergedRelease(api, env.GITHUB_REPOSITORY, env.GITHUB_SHA);
   assert.ok(pr, 'Publication requires a merged Changesets release PR');
   const workflow = await api('/actions/workflows/ci.yml');
-  const queueRuns = await pages(
-    api,
-    `/actions/workflows/${workflow.id}/runs?event=merge_group&head_sha=${commit.sha}`,
-    'workflow_runs',
-  );
+  const queuePath = `/actions/workflows/${workflow.id}/runs?event=merge_group&head_sha=${commit.sha}`;
+  let queueRuns = await pages(api, queuePath, 'workflow_runs');
+  // The final required job has uploaded the receipt before merge; the workflow
+  // status may briefly lag behind that check. Wait boundedly, never accept pending CI.
+  for (
+    let attempt = 0;
+    attempt < 12 && queueRuns.some((run) => run.status !== 'completed');
+    attempt++
+  ) {
+    await wait(5000);
+    queueRuns = await pages(api, queuePath, 'workflow_runs');
+  }
+  if (queueRuns.length) await requireBotReleaseHead(api, env.GITHUB_REPOSITORY, pr, workflow.id);
   for (const run of queueRuns) {
     if (run.status !== 'completed' || run.conclusion !== 'success') continue;
     const artifacts = await pages(api, `/actions/runs/${run.id}/artifacts`, 'artifacts');
@@ -310,10 +351,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         (match) => match[1],
       ),
     };
-    const evidence =
-      process.env.GITHUB_EVENT_NAME === 'merge_group'
-        ? queueValidationEvidence(event, process.env, candidate, await verifiedQueuePR(event))
-        : validationEvidence(event, process.env, candidate);
+    let evidence;
+    if (process.env.GITHUB_EVENT_NAME === 'merge_group') {
+      const pr = await verifiedQueuePR(event);
+      await requireQueuedReleaseHead(pr);
+      evidence = queueValidationEvidence(event, process.env, candidate, pr);
+    } else evidence = validationEvidence(event, process.env, candidate);
     writeFileSync(target, JSON.stringify(evidence, null, 2) + '\n');
   } else if (command === 'plan') {
     const pending = readdirSync('.changeset').some(

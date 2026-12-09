@@ -10,6 +10,7 @@ import {
   approvedReleaseEvent,
   isReleasePR,
   requireReleaseChecks,
+  requireBotReleaseHead,
   releaseMode,
   validationEvidence,
   queueValidationEvidence,
@@ -108,6 +109,9 @@ function fixture() {
     [`/commits/${commitSHA}/pulls?per_page=100&page=1`]: [pr],
     '/pulls/290': pr,
     '/actions/workflows/ci.yml': { id: 42 },
+    [`/actions/workflows/42/runs?event=pull_request&head_sha=${head}&per_page=100&page=1`]: {
+      workflow_runs: [run],
+    },
     [`/actions/workflows/42/runs?event=pull_request&head_sha=${head}&status=success&per_page=100&page=1`]:
       { workflow_runs: [run] },
     [`/actions/workflows/42/runs?event=merge_group&head_sha=${commitSHA}&per_page=100&page=1`]: {
@@ -294,6 +298,24 @@ test('API failures, absent runs and missing evidence fail closed', async () => {
   );
 });
 
+test('queued release preserves exact-head bot provenance', async () => {
+  const f = fixture();
+  const path = `/actions/workflows/42/runs?event=pull_request&head_sha=${head}&per_page=100&page=1`;
+  await requireBotReleaseHead(f.api, repository, f.context.pr, 42);
+  for (const patch of [
+    { actor: { login: 'contributor' } },
+    { head_sha: base },
+    { status: 'in_progress' },
+    { conclusion: 'failure' },
+    { workflow_id: 99 },
+  ]) {
+    f.responses[path].workflow_runs = [f.context.run, { ...f.context.run, id: 124, ...patch }];
+    await assert.rejects(() => requireBotReleaseHead(f.api, repository, f.context.pr, 42));
+  }
+  f.responses[path].workflow_runs = [];
+  await assert.rejects(() => requireBotReleaseHead(f.api, repository, f.context.pr, 42));
+});
+
 test('publication recognizes exact queue receipt even without ordinary PR receipt', async () => {
   const f = fixture();
   const pr = f.context.pr;
@@ -325,6 +347,39 @@ test('publication recognizes exact queue receipt even without ordinary PR receip
     `/actions/workflows/42/runs?event=merge_group&head_sha=${commitSHA}&per_page=100&page=1`
   ].workflow_runs = [queued];
   await verifyPublication(f.api, f.env, async () => evidence);
+  const provenancePath = `/actions/workflows/42/runs?event=pull_request&head_sha=${head}&per_page=100&page=1`;
+  f.responses[provenancePath].workflow_runs = [
+    { ...f.context.run, actor: { login: 'contributor' } },
+  ];
+  await assert.rejects(
+    () => verifyPublication(f.api, f.env, async () => evidence),
+    /must originate from bot/,
+  );
+  f.responses[provenancePath].workflow_runs = [f.context.run];
+  queued.status = 'in_progress';
+  let waits = 0;
+  await verifyPublication(
+    f.api,
+    f.env,
+    async () => evidence,
+    async () => {
+      waits++;
+      queued.status = 'completed';
+    },
+  );
+  assert.equal(waits, 1);
+  queued.status = 'in_progress';
+  await assert.rejects(
+    () =>
+      verifyPublication(
+        f.api,
+        f.env,
+        async () => evidence,
+        async () => {},
+      ),
+    /Queue validation missing/,
+  );
+  queued.status = 'completed';
   queued.head_sha = candidateSHA;
   await assert.rejects(() => verifyPublication(f.api, f.env, async () => evidence));
   queued.head_sha = commitSHA;
@@ -421,6 +476,9 @@ test('workflow keeps native approval, all release suites and publication orderin
   assert.equal(release.jobs.plan.permissions['id-token'], undefined);
   const gate = ci.jobs['blocks-consumer'];
   assert.ok(gate.needs.includes('build'));
+  assert.equal(gate.name, 'Published-package block consumer');
+  assert.equal(gate.permissions.actions, 'read');
+  assert.equal(ci.jobs.changes.permissions.actions, 'read');
   const record = gate.steps.find((step) => step.run?.includes('release-ci.mjs stamp'));
   assert.equal(record.if, "needs.changes.outputs.release == 'true'");
   const publish = release.jobs.release;

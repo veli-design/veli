@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifiedQueuePR } from './merge-queue.mjs';
-import { isReleasePR, approvedReleaseEvent } from './release-ci.mjs';
+import { isReleasePR, approvedReleaseEvent, requireQueuedReleaseHead } from './release-ci.mjs';
 
 export const checks = ['next', 'blocks', 'sites', 'cold'];
 export function classify(paths) {
@@ -97,10 +97,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       .split('\0')
       .filter(Boolean);
     const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-    const release =
-      process.env.GITHUB_EVENT_NAME === 'merge_group'
-        ? isReleasePR(await verifiedQueuePR(event), process.env.GITHUB_REPOSITORY)
-        : approvedReleaseEvent(event, process.env.GITHUB_REPOSITORY, process.env.GITHUB_ACTOR);
+    let release;
+    if (process.env.GITHUB_EVENT_NAME === 'merge_group') {
+      const pr = await verifiedQueuePR(event);
+      release = isReleasePR(pr, process.env.GITHUB_REPOSITORY);
+      if (release) await requireQueuedReleaseHead(pr);
+    } else {
+      release = approvedReleaseEvent(
+        event,
+        process.env.GITHUB_REPOSITORY,
+        process.env.GITHUB_ACTOR,
+      );
+    }
     const selected = selectChecks(paths, release);
     for (const [key, value] of Object.entries(selected))
       appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);

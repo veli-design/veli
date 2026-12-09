@@ -83,6 +83,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       next: ${{ steps.select.outputs.next }}
       blocks: ${{ steps.select.outputs.blocks }}
@@ -255,6 +256,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
