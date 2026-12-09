@@ -1610,6 +1610,10 @@ test.describe('server render with a phone user agent', () => {
   test('initialMobile on a composed FilterBarRoot reaches its parts', async ({ page }) => {
     await page.goto('/filters/composition');
     await expect(page.locator('[data-filter-search]')).toHaveAttribute('data-expanded', 'true');
+    const search = page.getByRole('searchbox');
+    await expect(search).toBeVisible();
+    // The expanded flag alone does not guarantee a usable input in a custom layout.
+    expect((await search.boundingBox())!.width).toBeGreaterThanOrEqual(200);
   });
 });
 

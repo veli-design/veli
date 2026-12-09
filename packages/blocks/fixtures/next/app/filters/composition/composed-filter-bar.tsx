@@ -27,7 +27,7 @@ export function ComposedFilterBar({ initialMobile }: { initialMobile: boolean })
     >
       <FilterBarToolbar>
         <FilterBarCategories labels={filterBarMessages} />
-        <FilterBarActions>
+        <FilterBarActions className="max-[600px]:w-full max-[600px]:justify-end">
           <FilterBarSearch
             label={filterBarMessages.search}
             closeLabel={filterBarMessages.closeSearch}
