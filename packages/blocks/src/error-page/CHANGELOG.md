@@ -1,3 +1,9 @@
+## 0.9.1
+
+### Fixed
+
+- Load the error artwork implementation only when an error page renders. Preserve the responsive artwork space during loading and keep recovery content accessible if the artwork cannot load.
+
 ## 0.9.0
 
 ### Changed

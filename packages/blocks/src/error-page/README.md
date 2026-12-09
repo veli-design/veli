@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.9.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.9.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -40,7 +40,7 @@ Optional `primaryAction`, `secondaryAction` and `report.action` use the same dis
 
 `animation="auto"` is the default. The intro plays once, then the artwork stays still. Activate the artwork with a pointer, Enter or Space to cycle its five styles; each chosen style stays still until the next activation. Fine pointers also influence nearby dots. Reduced motion skips the intro and settles style changes immediately; turning reduced motion off does not replay the intro. `animation="static"` renders the first style without interactive controls.
 
-Animation suspends for hidden tabs and offscreen artwork. Each instance releases its observers, listeners and animation frames on unmount or kind changes. Offline artwork is bundled with the component; other datasets load only when their state is displayed. Failed data loading or unavailable canvas leaves the heading and recovery content usable, without inactive artwork controls. This is not an offline cache or service worker.
+Animation suspends for hidden tabs and offscreen artwork. Each instance releases its observers, listeners and animation frames on unmount or kind changes. The artwork implementation and its offline dataset load only when an error page renders; other datasets load only for their displayed state. The responsive artwork area remains reserved while loading or if the implementation, data or canvas is unavailable. In those cases the heading and recovery content remain usable, without inactive artwork controls. Offline artwork is included with the deferred implementation, not an additional data chunk; if that implementation has not been cached, a cold offline error can display without artwork. This is not an offline cache or service worker.
 
 The canvas resolves these optional CSS variables on its own element, falling back to Veli tokens in the current provider theme:
 

@@ -1,7 +1,7 @@
 {
   "id": "error-page",
   "title": "Error page",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "status": "experimental",
   "description": "Responsive error recovery content with interactive, theme-aware artwork.",
   "files": [
@@ -12,8 +12,10 @@
     "artwork-data/503.ts",
     "artwork-data/offline.ts",
     "error-artwork-engine.ts",
+    "error-artwork-frame.tsx",
     "error-artwork.tsx",
     "error-page.tsx",
+    "lazy-error-artwork.tsx",
     "types.ts"
   ],
   "dependencies": {
