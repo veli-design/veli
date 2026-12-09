@@ -92,6 +92,23 @@ function validateMarkdown(filePath) {
 if (!existsSync(distRoot)) fail('dist does not exist; run the Astro build first');
 validateFontNotices();
 
+// Keep the public accessibility statement discoverable both from the marketing
+// footer and the accessibility foundation. Its scope is the website, not a
+// blanket conformance claim for products that consume the design system.
+const statement = readFileSync(resolve(distRoot, 'accessibility/index.html'), 'utf8');
+if (
+  !statement.includes('Accessibility conformance statement') ||
+  !statement.includes('Full WCAG 2.2 AA conformance has not yet been established') ||
+  !statement.includes('template=accessibility-issue.yml')
+) {
+  fail('Accessibility statement is missing its assessment status or feedback route');
+}
+for (const path of ['index.html', 'docs/foundations/accessibility/index.html']) {
+  if (!readFileSync(resolve(distRoot, path), 'utf8').includes('href="/accessibility/"')) {
+    fail(`${path} is missing its accessibility statement link`);
+  }
+}
+
 const catalogPaths = JSON.parse(readFileSync(resolve(distRoot, 'docs-catalog.json'), 'utf8'));
 const markdownDirectories = [
   ...new Set(
