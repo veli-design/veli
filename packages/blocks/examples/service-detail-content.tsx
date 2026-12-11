@@ -401,7 +401,7 @@ function createServiceDetailContent(
                     ),
                     description: text(
                       'Some application types continue on a provider’s platform. Follow the instructions for your selection.',
-                      'ބައެއް ބާވަތުގެ އެޕްލިކޭޝަންތައް ކުރިއަށްދާނީ ޚިދުމަތްދޭ ފަރާތުގެ ޕްލެޓްފޯމުގައެވެ. ތިޔަ ޚިޔާރުކުރi ބަޔަށް ކަނޑައެޅިފައިވާ އިރުޝާދުތަކަށް ޢަމަލުކުރޭ',
+                      'ބައެއް ބާވަތުގެ އެޕްލިކޭޝަންތައް ކުރިއަށްދާނީ ޚިދުމަތްދޭ ފަރާތުގެ ޕްލެޓްފޯމުގައެވެ. ތިޔަ ޚިޔާރުކުރި ބަޔަށް ކަނޑައެޅިފައިވާ އިރުޝާދުތަކަށް ޢަމަލުކުރޭ',
                     ),
                   },
                 ]

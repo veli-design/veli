@@ -244,9 +244,9 @@ function ShellStory({
     : 'Open the app switcher to fade the main column.';
   const noticeTitle = isDv ? 'ޕްރިވިއު' : 'Preview';
   const noticeMessage = isDv
-    ? 'މިއީ ޝާއިއުނުކުރެވިފައިވާ ކޮންޓެންޓެއް.'
+    ? 'މި ވާޝަން ފެންނާނީ އެޑިޓަރުންނަށް އެކަނި'
     : 'Only editors can see this version';
-  const noticeAction = isDv ? 'ޕްރިވިއުން ނިކުންނާ' : 'Exit preview';
+  const noticeAction = isDv ? 'ޕްރިވިއުން ނުކުންނަ' : 'Exit preview';
   const aboutLabel = isDv ? 'ތަޢާރަފު' : 'About';
   const privacyLabel = isDv ? 'ޕްރައިވަސީ' : 'Privacy';
 
@@ -265,7 +265,7 @@ function ShellStory({
                   title: noticeTitle,
                   message: noticeMessage,
                   previewStatus: 'draft',
-                  statusLabel: isDv ? 'ޑްރާފްޓް' : 'Draft',
+                  statusLabel: isDv ? 'ޑްރާފްޓު' : 'Draft',
                   action: { href: '#', label: noticeAction },
                 },
               ]}
