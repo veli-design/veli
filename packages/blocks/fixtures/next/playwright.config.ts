@@ -7,6 +7,8 @@ export default defineConfig({
     {
       name: 'firefox',
       testMatch: [
+        '**/filter-bar-hydration.spec.ts',
+        '**/filter-bar-breakpoint.spec.ts',
         '**/token-architecture.spec.ts',
         '**/service-detail-parity.spec.ts',
         '**/service-detail-summaries.spec.ts',
@@ -16,6 +18,8 @@ export default defineConfig({
     {
       name: 'webkit',
       testMatch: [
+        '**/filter-bar-hydration.spec.ts',
+        '**/filter-bar-breakpoint.spec.ts',
         '**/token-architecture.spec.ts',
         '**/service-detail-parity.spec.ts',
         '**/service-detail-summaries.spec.ts',

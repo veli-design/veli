@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useSyncExternalStore } from 'react';
+// Keep the inclusive boundary aligned with the layout's [@media(width<=600px)] variants.
 const query = '(max-width: 600px)';
 const subscribe = (notify: () => void) => {
   const media = window.matchMedia(query);

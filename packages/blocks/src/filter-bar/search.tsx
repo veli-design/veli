@@ -16,7 +16,7 @@ export function FilterBarSearch({
   label,
   closeLabel,
   placeholder,
-  className = 'w-64 max-[600px]:w-0 max-[600px]:flex-1',
+  className = 'w-64 [@media(width<=600px)]:w-0 [@media(width<=600px)]:flex-1',
 }: FilterBarSearchProps) {
   const { value, setQuery, isDisabled, setPanelOpen } = useFilterBar();
   const mobile = useFilterBarMobile();
@@ -25,6 +25,15 @@ export function FilterBarSearch({
   const searchRef = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const restoreSearchFocus = useRef(false);
+  const didHydrate = useRef(false);
+  useLayoutEffect(() => {
+    if (didHydrate.current) return;
+    didHydrate.current = true;
+    // React preserves native edits during hydration; adopt them before the first controlled update.
+    const input = searchRef.current;
+    if (input && input.value !== input.defaultValue && input.value !== value.query)
+      setQuery(input.value);
+  }, [setQuery, value.query]);
   useLayoutEffect(() => {
     // Keep a field focused before hydration open when a mobile guess was wrong.
     if (!mobile && document.activeElement === searchRef.current) setSearchOpen(true);
@@ -54,7 +63,7 @@ export function FilterBarSearch({
     <div
       data-filter-search
       data-expanded={searchVisible}
-      className={`relative min-w-0 shrink-0 max-w-full transition-[width] duration-normal ease-out motion-reduce:transition-none ${mobile ? 'w-0 flex-1' : searchVisible ? className : 'w-11'}`}
+      className={`relative min-w-0 shrink-0 max-w-full transition-[width] duration-normal ease-out motion-reduce:transition-none ${mobile ? 'w-64 flex-1 [@media(width<=600px)]:w-0' : searchVisible ? className : 'w-11'}`}
     >
       <span
         inert={searchVisible}

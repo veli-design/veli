@@ -93,15 +93,15 @@ export function FilterBarCompositionExample() {
     >
       <LayoutCategories mobile labels={messages} />
       <FilterBarToolbar className="justify-between">
-        <h2 className="type-body-lg-semibold text-base-strong max-[600px]:hidden">
+        <h2 className="type-body-lg-semibold text-base-strong [@media(width<=600px)]:hidden">
           {content.browse}
         </h2>
-        <FilterBarActions className="max-[600px]:w-full max-[600px]:justify-end">
+        <FilterBarActions className="[@media(width<=600px)]:w-full [@media(width<=600px)]:justify-end">
           <FilterBarSearch
             label={messages.search}
             closeLabel={messages.closeSearch}
             placeholder={content.searchPlaceholder}
-            className="w-72 max-[600px]:w-[calc(100%-3.25rem)]"
+            className="w-72 [@media(width<=600px)]:w-[calc(100%-3.25rem)]"
           />
           <FilterBarPopover>
             <FilterBarTrigger label={content.refinePublications}>{content.refine}</FilterBarTrigger>

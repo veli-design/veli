@@ -107,13 +107,13 @@ export function FilterCheckboxSection({
           aria-describedby={selectedLabel != null && known.length ? countId : undefined}
           isDisabled={isDisabled}
           onPress={toggle}
-          className={`flex max-[600px]:flex-wrap min-h-13 w-full items-center gap-2 rounded-xl px-4 py-2 text-start text-base-strong outline-none transition-colors duration-normal ease-out motion-reduce:transition-none data-[disabled]:cursor-not-allowed data-[disabled]:text-disabled data-[focus-visible]:ring-2 data-[focus-visible]:ring-border-focus forced-colors:outline-solid forced-colors:outline-1 ${known.length ? '' : 'data-[hovered]:bg-menu-hover'}`}
+          className={`flex [@media(width<=600px)]:flex-wrap min-h-13 w-full items-center gap-2 rounded-xl px-4 py-2 text-start text-base-strong outline-none transition-colors duration-normal ease-out motion-reduce:transition-none data-[disabled]:cursor-not-allowed data-[disabled]:text-disabled data-[focus-visible]:ring-2 data-[focus-visible]:ring-border-focus forced-colors:outline-solid forced-colors:outline-1 ${known.length ? '' : 'data-[hovered]:bg-menu-hover'}`}
         >
           <span className="min-w-0 flex-1 type-body-md-medium">{label}</span>
           {selectedLabel != null && known.length ? (
             <span
               id={countId}
-              className="shrink-0 border-s border-base-subtle ps-2 type-body-sm-regular text-base-subtle max-[600px]:order-last max-[600px]:basis-full max-[600px]:border-0 max-[600px]:ps-7"
+              className="shrink-0 border-s border-base-subtle ps-2 type-body-sm-regular text-base-subtle [@media(width<=600px)]:order-last [@media(width<=600px)]:basis-full [@media(width<=600px)]:border-0 [@media(width<=600px)]:ps-7"
             >
               {selectedLabel}
             </span>
@@ -127,7 +127,7 @@ export function FilterCheckboxSection({
         <div
           role="presentation"
           onClick={showSelectAll ? activateCheckboxFromPadding : undefined}
-          className={`flex max-[600px]:flex-wrap min-h-13 ${showSelectAll ? (isDisabled || !enabled.length ? 'cursor-not-allowed' : 'cursor-pointer') : ''} items-center gap-2 rounded-xl px-4 py-2 transition-colors duration-normal ease-out motion-reduce:transition-none ${known.length ? '' : 'has-[input:enabled]:hover:bg-menu-hover'}`}
+          className={`flex [@media(width<=600px)]:flex-wrap min-h-13 ${showSelectAll ? (isDisabled || !enabled.length ? 'cursor-not-allowed' : 'cursor-pointer') : ''} items-center gap-2 rounded-xl px-4 py-2 transition-colors duration-normal ease-out motion-reduce:transition-none ${known.length ? '' : 'has-[input:enabled]:hover:bg-menu-hover'}`}
         >
           <div className="grid min-w-0 flex-1 items-center">
             {showSelectAll ? (
@@ -153,7 +153,7 @@ export function FilterCheckboxSection({
           {selectedLabel != null && known.length ? (
             <span
               id={countId}
-              className="shrink-0 border-s border-base-subtle ps-2 type-body-sm-regular text-base-subtle max-[600px]:order-last max-[600px]:basis-full max-[600px]:border-0 max-[600px]:ps-7"
+              className="shrink-0 border-s border-base-subtle ps-2 type-body-sm-regular text-base-subtle [@media(width<=600px)]:order-last [@media(width<=600px)]:basis-full [@media(width<=600px)]:border-0 [@media(width<=600px)]:ps-7"
             >
               {selectedLabel}
             </span>

@@ -48,10 +48,10 @@ export function FilterBarPopover({ children }: { children: ReactNode }) {
   );
 }
 export function FilterBarTrigger({ label, children }: { label: string; children?: ReactNode }) {
-  const { triggerRef, isDisabled, panelOpen, count } = useFilterBar();
+  const { registerTrigger, isDisabled, panelOpen, count } = useFilterBar();
   const mobile = useFilterBarMobile();
   const buttonProps = {
-    ref: triggerRef,
+    ref: registerTrigger,
     intent: 'secondary' as const,
     appearance: 'transparent' as const,
     size: 'md' as const,

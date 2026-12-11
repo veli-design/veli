@@ -1,5 +1,13 @@
 'use client';
-import { createContext, useContext, useRef, useState, type RefObject } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+  type RefCallback,
+  type RefObject,
+} from 'react';
 import { useVeliLanguage } from '@veli-design/react/provider';
 import type {
   AppliedFilter,
@@ -32,6 +40,7 @@ interface FilterBarController {
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
   triggerRef: RefObject<HTMLButtonElement | null>;
+  registerTrigger: RefCallback<HTMLButtonElement>;
   setSelection: (
     category: FilterCategory,
     selection: true | readonly string[] | null,
@@ -77,6 +86,20 @@ export function FilterBarRoot({
   const value = normalizeFilterValue(categories, inputValue);
   const [panelOpen, setPanelOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const restoreTriggerFocus = useRef(false);
+  const registerTrigger = useCallback((node: HTMLButtonElement | null) => {
+    if (!node)
+      restoreTriggerFocus.current = Boolean(
+        triggerRef.current && triggerRef.current === triggerRef.current.ownerDocument.activeElement,
+      );
+    triggerRef.current = node;
+    if (node && restoreTriggerFocus.current) {
+      restoreTriggerFocus.current = false;
+      // Sheet and Popover replace their children. Transfer only the focused trigger's focus.
+      if (node.ownerDocument.activeElement === node.ownerDocument.body && !node.disabled)
+        node.focus({ preventScroll: true });
+    }
+  }, []);
   const rootRef = useRef<HTMLElement>(null);
   const focusTrigger = () =>
     (
@@ -178,6 +201,7 @@ export function FilterBarRoot({
     panelOpen,
     setPanelOpen,
     triggerRef,
+    registerTrigger,
     focusTrigger,
     setSelection,
     browse,
@@ -205,7 +229,10 @@ export function FilterBarRoot({
 }
 export function FilterBarToolbar({ children, id, className = '' }: FilterLayoutProps) {
   return (
-    <div id={id} className={`flex min-w-0 items-center gap-2 max-[600px]:flex-wrap ${className}`}>
+    <div
+      id={id}
+      className={`flex min-w-0 items-center gap-2 [@media(width<=600px)]:flex-wrap ${className}`}
+    >
       {children}
     </div>
   );

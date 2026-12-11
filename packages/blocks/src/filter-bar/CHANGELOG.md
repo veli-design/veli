@@ -6,6 +6,11 @@
 
 ### Fixed
 
+- Preserve search text entered before hydration and apply it to controlled results, even when focus has moved to another control.
+- Keep keyboard focus on Filters when a viewport correction or resize replaces its Sheet trigger with the Popover trigger, or vice versa.
+
+- Align mobile layout styles with the inclusive 600px breakpoint so the search field remains usable at exactly 600px, including before hydration.
+
 - Keep a focused search field open when the layout switches from mobile to desktop, for example after a wrong phone guess or when a phone-width window is widened, instead of collapsing it to the icon and losing focus.
 
 ## 0.4.0

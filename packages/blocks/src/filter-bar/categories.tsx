@@ -173,7 +173,7 @@ export function FilterBarCategories({
   };
   return (
     <div
-      className={`relative isolate flex min-w-0 flex-1 items-center max-[600px]:-mx-[var(--filter-bar-mobile-gutter,0px)] max-[600px]:w-[calc(100%+2*var(--filter-bar-mobile-gutter,0px))] max-[600px]:flex-none ${className}`}
+      className={`relative isolate flex min-w-0 flex-1 items-center [@media(width<=600px)]:-mx-[var(--filter-bar-mobile-gutter,0px)] [@media(width<=600px)]:w-[calc(100%+2*var(--filter-bar-mobile-gutter,0px))] [@media(width<=600px)]:flex-none ${className}`}
     >
       <div
         aria-hidden={!showPrevious}
@@ -210,7 +210,7 @@ export function FilterBarCategories({
         >
           <div
             ref={trackRef}
-            className="flex w-max items-center gap-2 px-1 max-[600px]:px-[var(--filter-bar-mobile-gutter,var(--veli-spacing-1))]"
+            className="flex w-max items-center gap-2 px-1 [@media(width<=600px)]:px-[var(--filter-bar-mobile-gutter,var(--veli-spacing-1))]"
           >
             <TagButton
               size={mobile ? 'lg' : 'xl'}

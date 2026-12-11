@@ -54,3 +54,4 @@ html[data-veli-view-mode='story'][data-veli-surface='raised'] body {
 
 @source "../../../packages/react";
 @source "../../../packages/blocks/src";
+@source "../../../packages/blocks/examples/filter-bar-composition.tsx";

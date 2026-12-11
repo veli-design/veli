@@ -116,7 +116,7 @@ export function FilterBar({
     >
       <FilterBarToolbar>
         <FilterBarCategories labels={messages} showScrollArrows={showScrollArrows} />
-        <FilterBarActions className="max-[600px]:w-full max-[600px]:justify-end">
+        <FilterBarActions className="[@media(width<=600px)]:w-full [@media(width<=600px)]:justify-end">
           {showSearch ? (
             <FilterBarSearch label={messages.search} closeLabel={messages.closeSearch} />
           ) : null}
