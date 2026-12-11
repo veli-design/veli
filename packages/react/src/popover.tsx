@@ -9,6 +9,7 @@ import {
   PopoverProps as AriaPopoverProps,
   composeRenderProps,
 } from 'react-aria-components';
+import { useFocusVisible } from 'react-aria';
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { twMerge } from 'tailwind-merge';
@@ -89,11 +90,11 @@ function popoverArrowProps(placement: string | null) {
 }
 
 /**
- * Opacity stays on the positioned root so React Aria can wait for entry/exit. Scale and slide live
- * on the surface so they do not fight the overlay position transform.
+ * React Aria only cancels premature transitions on the positioned root. Snap the surface to its
+ * starting pose when placement is ready so its first transition runs toward the open state.
  */
 const popoverRootAnimationClassName = [
-  'group flex min-h-0 flex-col outline-0 transition-opacity duration-normal ease-out',
+  'transition-opacity duration-normal ease-out',
   'data-[entering]:opacity-0 data-[exiting]:opacity-0',
   'data-[exiting]:duration-fast',
 ].join(' ');
@@ -101,6 +102,7 @@ const popoverRootAnimationClassName = [
 const popoverSurfaceMotionClassName = [
   'origin-[var(--trigger-anchor-point)]',
   'transition-[scale,translate] duration-normal ease-out group-data-[exiting]:duration-fast',
+  'group-data-[entering]:transition-none',
   'motion-safe:group-data-[entering]:scale-[0.96] motion-safe:group-data-[exiting]:scale-[0.96]',
   'motion-safe:group-data-[placement=top]:group-data-[entering]:translate-y-2',
   'motion-safe:group-data-[placement=top]:group-data-[exiting]:translate-y-2',
@@ -128,7 +130,7 @@ function popoverArrowOverlapClass(placement: string | null) {
 const popoverVariants = cva(
   // max-h-[inherit] mirrors React Aria's root max-height; percentage max-height is unreliable when
   // the root only has a max-height from available space.
-  `relative flex max-h-[inherit] min-h-0 w-full flex-col overflow-visible rounded-xl bg-clip-padding shadow-lg outline-0 forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText] ${popoverSurfaceMotionClassName}`,
+  'relative flex max-h-[inherit] min-h-0 w-full flex-col overflow-visible rounded-xl bg-clip-padding shadow-lg outline-0 forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]',
   {
     variants: {
       intent: {
@@ -361,6 +363,8 @@ export function Popover({
   const resolvedIntent = intent ?? 'tertiary';
   const offset = showArrow ? 12 : 8;
   const languageConfig = useVeliLanguage();
+  // Keep keyboard and virtual focus in sync with the visible popover.
+  const { isFocusVisible } = useFocusVisible();
 
   return (
     <PopoverIntentContext.Provider value={resolvedIntent}>
@@ -373,10 +377,19 @@ export function Popover({
         }
         {...props}
         className={composeRenderProps(className, (userClassName) =>
-          twMerge(popoverRootAnimationClassName, userClassName),
+          twMerge(
+            'group flex min-h-0 flex-col outline-0',
+            !isFocusVisible && popoverRootAnimationClassName,
+            userClassName,
+          ),
         )}
       >
-        <div className={popoverVariants({ intent })}>
+        <div
+          className={popoverVariants({
+            intent,
+            className: isFocusVisible ? undefined : popoverSurfaceMotionClassName,
+          })}
+        >
           {showArrow && (
             <OverlayArrow>
               {({ placement }) => {

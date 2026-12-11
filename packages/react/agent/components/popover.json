@@ -44,6 +44,7 @@
   ],
   "accessibility": [
     "Wrap panel content in PopoverDialog for dialog behavior and focus management.",
+    "Keyboard opening and dismissal are immediate. With reduced motion, pointer transitions only fade.",
     "Give icon-only triggers an accessible label.",
     "Provide a useful close button label when overriding the localized default."
   ],
