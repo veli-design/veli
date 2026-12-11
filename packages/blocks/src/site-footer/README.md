@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.12.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.12.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -68,7 +68,7 @@ Wrap the application in `VeliProvider` with `language="en"` or `language="dv"`, 
 
 ## Accessibility and responsive behavior
 
-Use a single page-level footer landmark. Preserve link names, keyboard focus indicators, DOM reading order, and the Veli Link integration when adapting the block. From the `sm` breakpoint up, links within each group stay on one compact row, matching the established footer baseline, and the two groups wrap onto separate rows when space runs out. Below `sm`, the start and end links share one centered row with equal gaps and wrap onto further centered rows as needed, still in DOM order and with their group labels; `endSlot` sits on its own centered row below them. Change group wrapping on wider screens only after documenting and approving that accessibility-driven change. Link groups use logical reading order for English/LTR and Dhivehi/RTL. Do not visually reorder links independently of their DOM order.
+Use a single page-level footer landmark. Preserve link names, keyboard focus indicators, DOM reading order, and the Veli Link integration when adapting the block. From the `sm` breakpoint up, links within each group stay on one compact row, matching the established footer baseline, and the two groups wrap onto separate rows when space runs out. Below `sm`, the start and end links share one centered row with equal gaps and wrap onto further centered rows as needed, still in DOM order and with their group labels; `endSlot` sits on its own centered row below them, retains its intrinsic width, and leaves no empty row when its content is hidden with CSS. Change group wrapping on wider screens only after documenting and approving that accessibility-driven change. Link groups use logical reading order for English/LTR and Dhivehi/RTL. Do not visually reorder links independently of their DOM order.
 
 Validate your own labels, fonts, colors, routes, and surrounding page. The automated fixture covers both directions, light/dark modes, narrow screens, long labels, keyboard focus, hydration, and navigation; it is not a certification of downstream accessibility. Manual screen-reader and device testing remains part of adopting an experimental block.
 

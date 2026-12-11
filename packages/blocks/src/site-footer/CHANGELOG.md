@@ -1,3 +1,9 @@
+## 0.12.1
+
+### Fixed
+
+- Preserve the intrinsic size of custom mobile `endSlot` content, including direct icon-only buttons and flex wrappers. Keep the slot row centered and collapse it without an empty gap when its content is hidden with CSS.
+
 ## 0.12.0
 
 ### Changed
