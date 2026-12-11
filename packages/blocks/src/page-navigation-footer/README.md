@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.9.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.10.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -33,13 +33,17 @@ Supply a translated section `label` and optional `identity: { logo?, name, descr
 
 `socialLinks` accepts the same link data plus a decorative React `icon`. Supply a translated `socialLabel` whenever social links exist. Each link’s `label` is its accessible name. No social network, email address or icon is hardcoded into the block. Use bold Phosphor icons to match the examples; other icon libraries remain supported.
 
+`socialEndSlot` accepts optional application-owned React content below the social links, aligned with the same identity/social column. Supply an accessible action or link with its own label, icon and destination, for example a Veli Link. It may also be used without social links, and is omitted entirely when not supplied. The slot follows the social links in keyboard order and inherits the page language and direction. The block does not dictate its content or style. The Storybook and docs previews demonstrate a consumer-owned “Add to favorites” action using a secondary Veli Link and a decorative Phosphor Google logo, with no assigned destination. Consumers supply their own destination or action; for example, Google documents a [deeplink](https://developers.google.com/search/docs/appearance/favorites#deeplink) for an eligible domain or subdomain, not a URL path. Google recommends its JavaScript integration for a seamless return to the page; load and initialize that SDK in the application if appropriate, rather than in the footer block. The preview localizes the label in English and Dhivehi. No Google integration or dependency is included in the downloaded block.
+
+`contentMaxWidth` sets the centered divider and content area’s CSS maximum width. It defaults to `936` (pixels); pass a number or CSS length matching the page content width, or `"none"` to fill the available space. The section itself remains full width with 16px inline gutters and rounded bottom corners matching SiteShell.
+
 `renderLink` follows Veli Link’s renderer contract; forward all supplied props including the ref. Ordinary anchors work without an adapter. `className` customizes the outer section.
 
 ## Responsive behavior and accessibility
 
-The section contains a divider and a centered content area capped at 936px. At tablet/desktop sizes (at least 700px of section content, including a 768px viewport), identity/social content sits beside two navigation columns. Smaller screens stack the same data. Identity text is capped at 361px in EN and 300px on mobile in DV, with natural wrapping for longer names and addresses. Logical alignment and external-link arrows follow LTR/RTL. Labels, addresses and groups wrap without clipping, including enlarged text.
+The section contains a divider and a centered content area capped at 936px by default. At tablet/desktop sizes (at least 700px of actual inner content, including a 768px viewport), identity/social content sits beside two navigation columns. The larger desktop spacing applies at 936px of inner content. Narrow custom widths therefore retain their appropriate stacked or tablet layout even inside a wide page. Smaller screens stack the same data. Identity text is capped at 361px in EN and 300px on mobile in DV, with natural wrapping for longer names and addresses. Logical alignment and external-link arrows follow LTR/RTL. Labels, addresses and groups wrap without clipping, including enlarged text.
 
-DOM order follows the localized reference: identity, social links, navigation in EN; identity, navigation, social links in DV. Each language retains its DOM order across breakpoints, so keyboard order never changes with the layout. The section uses a translated accessible name and separately named navigation landmarks. It deliberately does not create a page-level `contentinfo` landmark, so it can coexist with the utility footer.
+DOM order follows the localized reference: identity, social links and optional social end slot, navigation in EN; identity, navigation, social links and optional social end slot in DV. Each language retains its DOM order across breakpoints, so keyboard order never changes with the layout. The section uses a translated accessible name and separately named navigation landmarks. It deliberately does not create a page-level `contentinfo` landmark, so it can coexist with the utility footer.
 
 Do not substitute breakpoint-specific organization data or hide links on small screens. Applications can omit optional address, logo, social links, or groups independently. The entire block is omitted when no content is supplied.
 

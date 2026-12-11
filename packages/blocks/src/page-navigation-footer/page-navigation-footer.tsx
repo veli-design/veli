@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import { Link, type LinkProps } from '@veli-design/react/link';
 import { Button } from '@veli-design/react/button';
@@ -35,6 +35,10 @@ export type PageNavigationFooterProps = {
   socialLinks?: readonly PageNavigationFooterSocialLink[];
   /** Required when socialLinks are supplied; translate this group name too. */
   socialLabel?: string;
+  /** Optional application-owned content below the social links, in the same column. */
+  socialEndSlot?: ReactNode;
+  /** Maximum width of the divider and content; use `none` for the available width. Defaults to 936px. */
+  contentMaxWidth?: CSSProperties['maxWidth'];
   renderLink?: LinkProps['render'];
   className?: string;
 };
@@ -46,6 +50,8 @@ export function PageNavigationFooter({
   externalLinks = [],
   socialLinks = [],
   socialLabel,
+  socialEndSlot,
+  contentMaxWidth = 936,
   renderLink,
   className = '',
 }: PageNavigationFooterProps) {
@@ -65,15 +71,17 @@ export function PageNavigationFooter({
       external: true,
     },
   ].filter((group) => group.links.length > 0);
-  if (!identity && !visibleGroups.length && !socialLinks.length) return null;
+  const hasSocialEndSlot = socialEndSlot != null && typeof socialEndSlot !== 'boolean';
+  if (!identity && !visibleGroups.length && !socialLinks.length && !hasSocialEndSlot) return null;
   const relFor = (link: PageNavigationFooterLink) =>
     link.rel ?? (link.target === '_blank' ? 'noopener noreferrer' : undefined);
+  const socialPlacement = `${dv ? '' : '-mt-6'} @[700px]:col-start-1 @[700px]:row-start-2 @[700px]:mt-0`;
   const social =
     socialLinks.length > 0 ? (
       <ul
         dir="ltr"
         aria-label={socialLabel}
-        className={`flex min-w-0 flex-wrap items-center gap-3 py-2.5 ${dv ? 'justify-end' : '-mt-6'} @[700px]:col-start-1 @[700px]:row-start-2 @[700px]:mt-0`}
+        className={`flex min-w-0 flex-wrap items-center gap-3 py-2.5 ${dv ? 'justify-end' : ''} ${hasSocialEndSlot ? 'w-full' : socialPlacement}`}
       >
         {socialLinks.map((link) => (
           <li key={link.id}>
@@ -95,17 +103,27 @@ export function PageNavigationFooter({
         ))}
       </ul>
     ) : null;
+  const socialArea = hasSocialEndSlot ? (
+    <div className={`flex min-w-0 flex-col items-start gap-3 ${socialPlacement}`}>
+      {social}
+      <div className="min-w-0 max-w-full" data-slot="social-end-slot">
+        {socialEndSlot}
+      </div>
+    </div>
+  ) : (
+    social
+  );
   return (
     <section
       aria-label={label}
       lang={lang}
       dir={direction}
-      className={`veli-page-navigation-footer @container bg-surface-base text-base-default w-full min-w-0 px-4 ${className}`}
+      className={`veli-page-navigation-footer bg-surface-base text-base-default w-full min-w-0 rounded-b-3xl px-4 ${className}`}
     >
-      <div className="mx-auto w-full max-w-[936px]">
+      <div className="@container mx-auto w-full min-w-0" style={{ maxWidth: contentMaxWidth }}>
         <Divider appearance="muted" />
         <div
-          className={`grid min-w-0 grid-cols-1 items-start gap-x-8 ${dv ? 'gap-y-16' : 'gap-y-12'} px-4 pt-20 pb-18 text-start [overflow-wrap:anywhere] @[700px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @[700px]:grid-rows-[min-content_1fr] @[700px]:gap-y-6 @[700px]:px-0 @[700px]:pb-30 @[1100px]:grid-cols-[minmax(0,361px)_minmax(0,1fr)] @[1100px]:gap-x-[117px] @[1100px]:pe-[70px]`}
+          className={`grid min-w-0 grid-cols-1 items-start gap-x-8 ${dv ? 'gap-y-16' : 'gap-y-12'} px-4 pt-20 pb-18 text-start [overflow-wrap:anywhere] @[700px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @[700px]:grid-rows-[min-content_1fr] @[700px]:gap-y-6 @[700px]:px-0 @[700px]:pb-30 @[936px]:grid-cols-[minmax(0,361px)_minmax(0,1fr)] @[936px]:gap-x-[117px] @[936px]:pe-[70px]`}
         >
           {identity && (
             <div className="flex min-w-0 flex-col items-start gap-6 @[700px]:col-start-1 @[700px]:row-start-1">
@@ -136,10 +154,10 @@ export function PageNavigationFooter({
               </div>
             </div>
           )}
-          {!dv && social}
+          {!dv && socialArea}
           {visibleGroups.length > 0 && (
             <div
-              className={`grid min-w-0 grid-cols-1 items-start gap-x-8 gap-y-12 @[700px]:col-start-2 @[700px]:row-span-2 @[700px]:row-start-1 ${visibleGroups.length > 1 ? '@[700px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] @[1100px]:grid-cols-[minmax(0,100px)_minmax(0,1fr)] @[1100px]:gap-x-[92px]' : ''}`}
+              className={`grid min-w-0 grid-cols-1 items-start gap-x-8 gap-y-12 @[700px]:col-start-2 @[700px]:row-span-2 @[700px]:row-start-1 ${visibleGroups.length > 1 ? '@[700px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] @[936px]:grid-cols-[minmax(0,100px)_minmax(0,1fr)] @[936px]:gap-x-[92px]' : ''}`}
             >
               {visibleGroups.map((group) => (
                 <nav key={group.id} aria-label={group.label} className="min-w-0">
@@ -189,7 +207,7 @@ export function PageNavigationFooter({
               ))}
             </div>
           )}
-          {dv && social}
+          {dv && socialArea}
         </div>
       </div>
     </section>
