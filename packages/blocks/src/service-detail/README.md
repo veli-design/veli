@@ -1,11 +1,11 @@
-Experimental `0.14.1` copied-source block for service details, fees, prerequisites,
+Experimental `0.14.2` copied-source block for service details, fees, prerequisites,
 application options and guidelines. The props-based default preserves the existing
 summary/card and guideline sheet. Composable parts let consumers arrange their own
 fields, sections and actions. This block does not migrate either app.
 
 ## Core package baseline
 
-Version 0.14.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.14.2 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -155,6 +155,12 @@ and rendered bodies, or `content.body` for one rendered document without a TOC.
 The host renders/sanitizes Lexical/Tiptap/HTML; no editor, CMS or parser is included.
 Do not repeat a section's supplied title in its body. Rich content uses scoped prose
 styles; adapters must verify their renderer classes in real applications.
+Guideline tables keep whole words and scroll horizontally within the article at any
+width when needed, including fee tables and `ServiceDetailTable`. Overflowing tables
+receive a visible keyboard focus indicator and Left/Right arrow scrolling. Tables
+that fit keep native column sizing and do not gain a tab stop; host-provided
+`tabIndex` is preserved. Supply a localized `<caption>` or accessible table name in
+your renderer so assistive technology can identify each table.
 Section headings have a 16px body gap. Set `headingSpacing: 'compact'` on an
 introductory section to use the designed 12px gap, without matching its text or ID.
 `updatedText` is already formatted/localized. Optional `summary` accepts content,

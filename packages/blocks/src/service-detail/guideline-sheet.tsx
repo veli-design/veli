@@ -126,12 +126,34 @@ function GuidelineContentView({
       '.veli-service-detail-guideline-content',
     );
     if (!content) return;
-    // Safari skips scroll containers in the tab order. Keep native table semantics and
-    // add a tab stop only when the host-authored table itself can scroll sideways.
+    // Keep fitting tables in native table layout so columns still fill the surface.
+    // Measure all tables before enabling local scrolling, including opaque CMS HTML.
+    // Safari also needs an explicit tab stop on overflowing scroll containers.
     const update = () => {
-      for (const table of content.querySelectorAll<HTMLTableElement>('table')) {
+      const tables = Array.from(content.querySelectorAll<HTMLTableElement>('table'));
+      // Do not switch an active scroller back to native layout: WebKit can reset
+      // a pending keyboard scroll when its scroll box is recreated.
+      const constrained = tables.map(
+        (table) =>
+          table.hasAttribute('data-veli-scroll-table') && table.scrollWidth > table.clientWidth + 1,
+      );
+      tables.forEach((table, index) => {
+        if (!constrained[index]) table.removeAttribute('data-veli-scroll-table');
+      });
+      const overflowing = tables.map((table, index) => {
+        if (constrained[index]) return true;
+        const parent = table.parentElement!;
+        const style = getComputedStyle(parent);
+        const available =
+          parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        return table.getBoundingClientRect().width > available + 1;
+      });
+      tables.forEach((table, index) => {
+        if (overflowing[index]) table.setAttribute('data-veli-scroll-table', '');
+      });
+      tables.forEach((table) => {
         const owned = table.hasAttribute('data-veli-scroll-focus');
-        if (!owned && table.hasAttribute('tabindex')) continue;
+        if (!owned && table.hasAttribute('tabindex')) return;
         if (
           ['auto', 'scroll'].includes(getComputedStyle(table).overflowX) &&
           table.scrollWidth > table.clientWidth + 1
@@ -142,7 +164,7 @@ function GuidelineContentView({
           table.removeAttribute('tabindex');
           table.removeAttribute('data-veli-scroll-focus');
         }
-      }
+      });
     };
     update();
     const resize = new ResizeObserver(update);

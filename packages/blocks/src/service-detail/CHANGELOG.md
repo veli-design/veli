@@ -1,3 +1,10 @@
+## 0.14.2
+
+### Fixed
+
+- Keep wide guideline tables, including fee and composed label/value tables, within their article at every width in English and Dhivehi. Overflowing tables scroll locally with the keyboard; fitting tables retain their native column sizing.
+- Keep keyboard scrolling stable while guideline content updates.
+
 ## 0.14.1
 
 ### Fixed

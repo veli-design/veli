@@ -1426,12 +1426,12 @@ table.veli-service-detail-table:lang(dv) {
 .veli-service-detail-guideline-content :is(th, td) {
   overflow-wrap: break-word;
 }
-@media (width < 768px) {
-  .veli-service-detail-guideline-content
-    table:not(.veli-service-detail-fee-table, .veli-service-detail-table) {
-    display: block;
-    overflow-x: auto;
-  }
+/* Constrain only overflowing tables; fitting tables keep native column sizing. */
+.veli-service-detail-guideline-content table[data-veli-scroll-table] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
 }
 .veli-service-detail-guideline-content table[data-veli-scroll-focus]:focus-visible {
   outline: 2px solid var(--veli-color-border-focus);
