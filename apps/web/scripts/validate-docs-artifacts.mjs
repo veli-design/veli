@@ -99,6 +99,9 @@ const statement = readFileSync(resolve(distRoot, 'accessibility/index.html'), 'u
 if (
   !statement.includes('Accessibility conformance statement') ||
   !statement.includes('Full WCAG 2.2 AA conformance has not yet been established') ||
+  !statement.includes('href="mailto:info@mindco.mv"') ||
+  !statement.includes('href="https://www.mindco.mv/contact"') ||
+  !statement.includes('href="tel:+9603335777"') ||
   !statement.includes('template=accessibility-issue.yml')
 ) {
   fail('Accessibility statement is missing its assessment status or feedback route');
