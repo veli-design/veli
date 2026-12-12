@@ -162,7 +162,7 @@ for (const language of ['en', 'dv'] as const) {
       .click();
     await expect(
       preview.getByRole('dialog').getByRole('button', {
-        name: nextLanguage === 'dv' ? 'ޑެލިގޭޝަން ސެޓްއަޕް ކުރައްވާ' : 'Setup Delegation',
+        name: nextLanguage === 'dv' ? 'ޑެލިގޭޝަން ސެޓަޕްކުރޭ' : 'Setup Delegation',
       }),
     ).toBeVisible();
     await expect(

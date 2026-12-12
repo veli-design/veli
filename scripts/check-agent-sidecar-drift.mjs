@@ -4,9 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoDir = fileURLToPath(new URL('..', import.meta.url));
-const baseRef = process.env.GITHUB_BASE_REF
-  ? `origin/${process.env.GITHUB_BASE_REF}`
-  : process.argv[2] || 'origin/main';
+const baseRef =
+  process.env.GITHUB_BASE_SHA ||
+  (process.env.GITHUB_BASE_REF
+    ? `origin/${process.env.GITHUB_BASE_REF}`
+    : process.argv[2] || 'origin/main');
 
 function listChangedFiles() {
   const againstBase = spawnSync(

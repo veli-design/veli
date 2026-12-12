@@ -26,7 +26,7 @@ const copy = {
   dv: {
     label: 'ހުއްދައަށް އެދޭ އެޕްލިކޭޝަންތައް',
     name: 'ނަން',
-    status: 'ޙާލަތު',
+    status: 'ހާލަތު',
     rows: [
       { id: 'tourism', name: 'ފަތުރުވެރިކަމުގެ ލައިސަންސް', status: 'ފާސްކުރެވިފައި' },
       { id: 'fishing', name: 'މަސްވެރިކަން ކުރުމުގެ ހުއްދަ', status: 'ޕެންޑިންގ' },
@@ -201,7 +201,7 @@ const tableDocsText = {
     columns: {
       name: 'ނަން',
       department: 'ޑިޕާޓްމަންޓް',
-      status: 'ޙާލަތު',
+      status: 'ހާލަތު',
     },
     rows: [
       {

@@ -7,9 +7,11 @@ on:
   pull_request:
     branches:
       - main
+  merge_group:
+    types: [checks_requested]
 
 concurrency:
-  group: ci-pr-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -47,6 +49,7 @@ jobs:
         run: pnpm check:agent-sidecar-drift
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_BASE_SHA: ${{ github.event.merge_group.base_sha }}
 
       - name: Check Formatting
         run: pnpm format:check
@@ -69,7 +72,7 @@ jobs:
       - name: Validate block source and versions
         run: corepack pnpm test:blocks && corepack pnpm --filter @tradenetcorp/veli-blocks build
         env:
-          BLOCKS_BASE_REF: ${{ github.event.pull_request.base.sha }}
+          BLOCKS_BASE_REF: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
 
       - name: Test Veli CLI
         run: corepack pnpm test:cli
@@ -79,6 +82,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
+      actions: read
     outputs:
       next: ${{ steps.select.outputs.next }}
       blocks: ${{ steps.select.outputs.blocks }}
@@ -96,8 +101,9 @@ jobs:
       - id: select
         run: node scripts/consumer-ci.mjs changes "$BASE_SHA" "$HEAD_SHA"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
 
   candidate:
     name: Pack exact-SHA consumer candidates
@@ -249,8 +255,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -262,6 +272,7 @@ jobs:
         if: needs.changes.outputs.release == 'true'
         run: node scripts/release-ci.mjs stamp "$RUNNER_TEMP/release-validation.json"
         env:
+          GH_TOKEN: ${{ github.token }}
           CONSUMER_JOBS: ${{ toJSON(needs) }}
       - uses: actions/upload-artifact@v4
         if: needs.changes.outputs.release == 'true'

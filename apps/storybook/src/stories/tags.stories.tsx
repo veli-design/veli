@@ -33,12 +33,12 @@ const englishTagsText = {
 
 const dhivehiTagsText = {
   departments: 'ޑިޕާޓްމަންޓްތައް',
-  chooseDepartments: 'އެއް ޑިޕާޓްމަންޓް ނުވަތަ އެއަށްވުރެ ގިނަ ޑިޕާޓްމަންޓް ޚިޔާރުކުރައްވާ.',
+  chooseDepartments: 'އެއް ޑިޕާޓްމަންޓް ނުވަތަ އެއަށްވުރެ ގިނަ ޑިޕާޓްމަންޓް ޚިޔާރުކުރޭ',
   tourism: 'ފަތުރުވެރިކަން',
   fisheries: 'މަސްވެރިކަން',
   transport: 'ޓްރާންސްޕޯޓް',
   education: 'ތަޢުލީމު',
-  documents: 'ލިޔެކިޔުންތައް',
+  documents: 'ލިޔުންތައް',
   forms: 'ފޯމުތައް',
   relatedGuidance: 'ގުޅޭ އިރުޝާދު',
   resorts: 'ރިސޯޓްތައް',

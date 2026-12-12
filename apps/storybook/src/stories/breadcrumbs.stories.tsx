@@ -106,7 +106,7 @@ const dhivehiBreadcrumbText = {
     permits: 'ހުއްދަތައް',
     fishingPermit: 'މަސްވެރިކަމުގެ ހުއްދަ',
     applications: 'އެޕްލިކޭޝަންތައް',
-    newSubmission: 'އައު ހުށަހެޅުމެއް',
+    newSubmission: 'އާ ހުށަހެޅުން',
     archivedServices: 'އާކައިވްކުރެވިފައިވާ ޚިދުމަތްތައް',
     permitDetails: 'ހުއްދައިގެ ތަފްޞީލު',
   },

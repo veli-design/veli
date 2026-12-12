@@ -84,7 +84,7 @@ export function TooltipRtlDemo() {
         <TooltipTrigger delay={0}>
           <Button intent="secondary">{isDhivehi ? 'ކޮޕީ' : 'Copy'}</Button>
           <Tooltip placement="start">
-            {isDhivehi ? 'ކްލިޕްބޯޑަށް ކޮޕީކުރައްވާ' : 'Copy to clipboard'}
+            {isDhivehi ? 'ކްލިޕްބޯޑަށް ކޮޕީކުރޭ' : 'Copy to clipboard'}
           </Tooltip>
         </TooltipTrigger>
       </VeliProvider>

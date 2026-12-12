@@ -230,7 +230,7 @@ const resizeIndicatorVariants = cva(
 
 const infoTooltipDefaultAriaLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 function clampHeight(value: number, min: number, max?: number) {

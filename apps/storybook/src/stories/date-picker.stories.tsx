@@ -72,9 +72,9 @@ const enDatePickerText = {
 
 const dhivehiDatePickerText = {
   appointmentDate: 'އެޕޮއިންޓްމަންޓް ތާރީޚު',
-  chooseDateFromCalendarPopover: 'ކަލަންޑަރު ޕޮޕްއޯވަރުން ތާރީޚެއް ޚިޔާރުކުރައްވާ.',
-  infoTip: 'ތާރީޚު ލިޔުއްވާ ނުވަތަ ކަލަންޑަރުން ޚިޔާރުކުރައްވާ.',
-  infoTipLabel: 'އިތުރު މަޢުލޫމާތު',
+  chooseDateFromCalendarPopover: 'ކަލަންޑަރުން ތާރީޚެއް އިޚްތިޔާރު ކުރޭ',
+  infoTip: 'ތާރީޚް ލިޔޭ، ނޫނީ ކަލަންޑަރުން ތާރީޚެއް ނަގާ',
+  infoTipLabel: 'އިތުރު މައުލޫމާތު',
   default: 'ޑީފޯލްޓް',
   helperText: 'އެހީތެރިވެދޭ ލިޔުން',
   dateOnly: 'ތާރީޚު އެކަނި',

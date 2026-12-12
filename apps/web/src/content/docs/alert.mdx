@@ -424,7 +424,7 @@ Keep the close button unless the message must stay until it is resolved.
 - In Dhivehi everything mirrors: the icon sits on the right, the close button on the left, and the primary action sits to the right of the secondary action.
 - The title uses Dhivehi body sm medium (MV A Waheed) and the description Dhivehi body sm regular (MV Faseyha).
 - Dhivehi lines are 28 high, so the icon and close button sit in a 28px row to stay aligned with the title.
-- The close button's accessible name is Dhivehi under Dhivehi: އެލާޓް ލައްޕާ.
+- The close button's accessible name is Dhivehi under Dhivehi: އެލާޓް ހުއްޓާލާ.
 - In a Dhivehi alert, isolate names and reference numbers such as PR-20418 so they stay left to right.
 - In code, wrap the alert in VeliProvider with language set to dv. Direction and fonts follow automatically.
 - In Figma, design Dhivehi screens with AlertDv, with buttonDv actions. It has the same appearances, intents, layouts and properties as Alert.
@@ -439,7 +439,7 @@ Example configuration: intent info, appearance light, layout stacked, info icon.
 | :--------------- | :------------------------------------------------- |
 | Title            | ޕާމިޓް ރިވިއު ކުރިއަށްދަނީ                         |
 | Description      | އެޕްލިކޭޝަން ޕްރޮސެސްކުރުމުން އީމެއިލް ލިބޭނެއެވެ. |
-| Primary action   | ޝެޑިއުލް ބައްލަވާ                                  |
+| Primary action   | ޝެޑިއުލް ބަލާ                                      |
 | Secondary action | ކުރިއަށް                                           |
 
 ## Spacing
@@ -785,7 +785,7 @@ Standard `div` attributes, including `id`, `dir`, `lang`, `aria-label`, `aria-de
 - Give every alert a clear title; colour and icons supplement the message.
 - The alert itself is not focusable and never moves focus automatically. Its actions and close button participate in the normal tab order.
 - Icons are hidden from assistive technology. Buttons need accessible names and retain visible keyboard focus.
-- The close button supports Enter and Space. Its default name is “Dismiss alert” in English and “އެލާޓް ލައްޕާ” in Dhivehi; override `aria-label` when needed.
+- The close button supports Enter and Space. Its default name is “Dismiss alert” in English and “އެލާޓް ހުއްޓާލާ” in Dhivehi; override `aria-label` when needed.
 - Include a close button only when dismissal is meaningful. The application owns any necessary focus destination after a focused alert is removed.
 
 ## RTL, language, and motion
@@ -815,7 +815,7 @@ export default function AlertLanguageDemo() {
         <Alert.Description>އެޕްލިކޭޝަން ޕްރޮސެސްކުރުމުން އީމެއިލް ލިބޭނެއެވެ.</Alert.Description>
         <Alert.Actions>
           <Button type="button" size="sm" intent="secondary" appearance="fill">
-            ޝެޑިއުލް ބައްލަވާ
+            ޝެޑިއުލް ބަލާ
           </Button>
           <Button type="button" size="sm" intent="secondary" appearance="ghost">
             ކުރިއަށް
@@ -865,7 +865,7 @@ The alert itself is not focusable and never moves focus. Its actions and close b
 
 ## Close button name
 
-The close button is labelled Dismiss alert in English and އެލާޓް ލައްޕާ in Dhivehi. When several dismissible alerts share a page, name each close button with aria-label, such as Dismiss permit review alert. Never name it X or Close button.
+The close button is labelled Dismiss alert in English and އެލާޓް ހުއްޓާލާ in Dhivehi. When several dismissible alerts share a page, name each close button with aria-label, such as Dismiss permit review alert. Never name it X or Close button.
 
 ## Target size
 

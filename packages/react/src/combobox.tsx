@@ -242,7 +242,7 @@ const emptyStateVariants = cva(
 
 const infoTooltipDefaultAriaLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 export interface ComboBoxItemProps<T extends object = object> extends Omit<

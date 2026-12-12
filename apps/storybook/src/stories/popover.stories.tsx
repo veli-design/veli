@@ -198,7 +198,7 @@ const englishPopoverText = {
 } as const;
 
 const dhivehiPopoverText = {
-  closePopover: 'ޕޮޕްއޯވަރ ބަންދުކުރައްވާ',
+  closePopover: 'ޕޮޕްއޯވަރ ބަންދުކުރޭ',
   teamRequests: 'ޓީމުގެ ރިކުއެސްޓްތައް',
   playground: {
     trigger: 'ޕޮޕްއޯވަރ ހުޅުވާ',

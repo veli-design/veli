@@ -65,8 +65,8 @@ const dhivehiTooltipText = {
   shortHelp: 'މި އެކްޝަނާ ގުޅޭ ކުރު އެހީގެ ލިޔުން.',
   triggerHoverFocus: 'ހޯވަރ ނުވަތަ ފޯކަސް ކުރައްވާ',
   triggerHover: 'މީގެ މައްޗަށް ހޯވަރ ކުރައްވާ',
-  copyAriaLabel: 'ކްލިޕްބޯޑަށް ކޮޕީކުރައްވާ',
-  deleteAriaLabel: 'އައިޓަމް ފޮހެލައްވާ',
+  copyAriaLabel: 'ކްލިޕްބޯޑަށް ކޮޕީކުރޭ',
+  deleteAriaLabel: 'އައިޓަމް ފުހެލާ',
   copy: 'ކޮޕީ',
   delete: 'ފޮހެލާ',
   largeTooltip:
