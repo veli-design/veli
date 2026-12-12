@@ -108,24 +108,18 @@ const tabLabelPaddingClassName: Record<TabsSize, string> = {
   lg: 'px-2',
 };
 
-const tabLabelTypeClassName: Record<
-  TabsSize,
-  { regular: string; medium: string; reserve: string }
-> = {
+const tabLabelTypeClassName: Record<TabsSize, { regular: string; selected: string }> = {
   sm: {
     regular: 'type-body-sm-regular',
-    medium: 'type-body-sm-medium',
-    reserve: 'type-body-sm-medium',
+    selected: '[&:lang(dv)]:type-body-sm-regular [&:not(:lang(dv))]:type-body-sm-medium',
   },
   md: {
     regular: 'type-body-md-regular',
-    medium: 'type-body-md-medium',
-    reserve: 'type-body-md-medium',
+    selected: '[&:lang(dv)]:type-body-md-regular [&:not(:lang(dv))]:type-body-md-medium',
   },
   lg: {
     regular: 'type-body-lg-regular',
-    medium: 'type-body-lg-medium',
-    reserve: 'type-body-lg-medium',
+    selected: '[&:lang(dv)]:type-body-lg-regular [&:not(:lang(dv))]:type-body-lg-medium',
   },
 };
 
@@ -182,14 +176,14 @@ function TabLabel({
 
   return (
     <span className={twMerge(tabLabelGridClassName, tabLabelPaddingClassName[size])}>
-      <span aria-hidden="true" className={twMerge('invisible inline-block', type.reserve)}>
+      <span aria-hidden="true" className={twMerge('invisible inline-block', type.selected)}>
         {children}
       </span>
       <span
         className={twMerge(
           'inline-block',
           webkitDhivehiTextBaselineClassName,
-          isSelected ? `${type.medium} text-base-strong` : type.regular,
+          isSelected ? `${type.selected} text-base-strong` : type.regular,
         )}
       >
         {children}
