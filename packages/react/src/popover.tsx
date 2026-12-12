@@ -94,14 +94,13 @@ function popoverArrowProps(placement: string | null) {
  * starting pose when placement is ready so its first transition runs toward the open state.
  */
 const popoverRootAnimationClassName = [
-  'transition-opacity duration-normal ease-out',
+  'transition-opacity ease-out',
   'data-[entering]:opacity-0 data-[exiting]:opacity-0',
-  'data-[exiting]:duration-fast',
 ].join(' ');
 
 const popoverSurfaceMotionClassName = [
   'origin-[var(--trigger-anchor-point)]',
-  'transition-[scale,translate] duration-normal ease-out group-data-[exiting]:duration-fast',
+  'transition-[scale,translate] ease-out',
   'group-data-[entering]:transition-none',
   'motion-safe:group-data-[entering]:scale-[0.96] motion-safe:group-data-[exiting]:scale-[0.96]',
   'motion-safe:group-data-[placement=top]:group-data-[entering]:translate-y-2',
@@ -363,7 +362,8 @@ export function Popover({
   const resolvedIntent = intent ?? 'tertiary';
   const offset = showArrow ? 12 : 8;
   const languageConfig = useVeliLanguage();
-  // Keep keyboard and virtual focus in sync with the visible popover.
+  // Keyboard and virtual focus use zero-duration transitions. Keep the same transition
+  // properties and exit targets so a modality change cannot cancel a running exit.
   const { isFocusVisible } = useFocusVisible();
 
   return (
@@ -379,7 +379,8 @@ export function Popover({
         className={composeRenderProps(className, (userClassName) =>
           twMerge(
             'group flex min-h-0 flex-col outline-0',
-            !isFocusVisible && popoverRootAnimationClassName,
+            popoverRootAnimationClassName,
+            isFocusVisible ? 'duration-instant' : 'duration-normal data-[exiting]:duration-fast',
             userClassName,
           ),
         )}
@@ -387,7 +388,12 @@ export function Popover({
         <div
           className={popoverVariants({
             intent,
-            className: isFocusVisible ? undefined : popoverSurfaceMotionClassName,
+            className: [
+              popoverSurfaceMotionClassName,
+              isFocusVisible
+                ? 'duration-instant'
+                : 'duration-normal group-data-[exiting]:duration-fast',
+            ].join(' '),
           })}
         >
           {showArrow && (

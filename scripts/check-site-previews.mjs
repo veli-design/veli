@@ -1,4 +1,4 @@
-/* global document, getComputedStyle */
+/* global document, getComputedStyle, KeyboardEvent */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -95,6 +95,38 @@ try {
           await context.close();
         }
       }
+      const page = await browser.newPage({ reducedMotion: 'no-preference' });
+      page.on('pageerror', (error) => report.errors.push(error.message));
+      await page.goto(
+        new URL('/iframe.html?id=components-popover--filter-panel&viewMode=story', storybook).href,
+      );
+      const trigger = page.getByRole('button', { name: 'Open filters' });
+      await trigger.click();
+      await page.waitForFunction(() => {
+        const popover = document.querySelector('[data-trigger="DialogTrigger"][data-placement]');
+        return popover && !popover.hasAttribute('data-entering') && !popover.getAnimations().length;
+      });
+      await page.evaluate(() => {
+        document.addEventListener('transitionrun', function interruptExit(event) {
+          if (
+            event.propertyName !== 'opacity' ||
+            !event.target.matches('[data-trigger="DialogTrigger"][data-exiting]')
+          )
+            return;
+          document.removeEventListener('transitionrun', interruptExit);
+          // Dispatch during the root fade even if CI takes longer than one frame between commands.
+          document.activeElement.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+          );
+          document.body.dataset.popoverExitInterrupted = 'true';
+        });
+      });
+      await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      await page.locator('[data-popover-exit-interrupted]').waitFor();
+      await page.locator('[data-trigger="DialogTrigger"]').waitFor({ state: 'detached' });
+      await trigger.and(page.locator(':focus')).waitFor();
+      await page.close();
+      report.checks.push('popover-dismissal-restores-focus-after-input-switch');
       assert.deepEqual(report.errors, [], 'Browser runtime errors');
     } finally {
       await browser.close();

@@ -145,8 +145,8 @@ test('Popover close button keeps hover and focus treatment on each surface', () 
 });
 
 test('Popover honors reduced motion', () => {
-  assert.match(source, /transition-opacity duration-normal ease-out/);
-  assert.match(source, /transition-\[scale,translate\] duration-normal ease-out/);
+  assert.match(source, /transition-opacity ease-out/);
+  assert.match(source, /transition-\[scale,translate\] ease-out/);
   assert.match(source, /origin-\[var\(--trigger-anchor-point\)\]/);
   assert.match(
     source,
