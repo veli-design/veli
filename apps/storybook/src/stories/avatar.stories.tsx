@@ -47,7 +47,7 @@ const enAvatarText = {
 } as const;
 
 const dhivehiAvatarText = {
-  userAlt: 'ޔޫޒަރ',
+  userAlt: 'ޔޫޒާ',
   agencyAlt: 'އެޖެންސީ',
   initials: 'MJ',
   initialsAlt: 'އެމްޖޭ',

@@ -69,7 +69,7 @@ const enFieldText = {
 const dvFieldText = {
   label: 'ލޭބަލްގެ ލިޔުން',
   description: 'ތަފްޞީލު ލިޔުން',
-  errorMessage: 'މި ފީލްޑަށް ސަމާލުކަމެއް ބޭނުންވެއެވެ.',
+  errorMessage: 'ކުރިއަށް ދިއުމަށް ޕްލޭނެއް ޚިޔާރުކުރޭ',
   optionBasic: 'އޮޕްޝަން އޭ',
   optionPro: 'އޮޕްޝަން ބީ',
   channelsLabel: 'ލޭބަލްގެ ލިޔުން',

@@ -24,6 +24,7 @@ export default function ErrorExample({ initial }: { initial: Record<string, stri
   );
   const [retries, setRetries] = useState(0);
   const [pending, setPending] = useState(initial.variant === 'pending');
+  const [healthy, setHealthy] = useState(initial.view === 'footer');
   const copy = errorPageMessages[language];
   const page = copy.pages[kind];
   const footer = pageNavigationFooterContent(language);
@@ -50,10 +51,20 @@ export default function ErrorExample({ initial }: { initial: Record<string, stri
         <Button onPress={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Fixture theme</Button>
         <Button onPress={() => setKind(kind === '404' ? '500' : '404')}>Fixture kind</Button>
         <Button onPress={() => setPending(!pending)}>Fixture pending</Button>
+        {healthy && (
+          <Button
+            onPress={() => {
+              setKind('offline');
+              setHealthy(false);
+            }}
+          >
+            Fixture offline
+          </Button>
+        )}
         <span data-testid="retry-count">{retries}</span>
       </div>
       <main>
-        {initial.view === 'footer' ? (
+        {healthy ? (
           <h1 className="type-heading-4-medium p-8">Example service</h1>
         ) : initial.variant ? (
           <ErrorPage

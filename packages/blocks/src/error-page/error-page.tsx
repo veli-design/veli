@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { Link } from '@veli-design/react/link';
 import { useVeliLanguage } from '@veli-design/react/provider';
-import { ErrorArtwork } from './error-artwork';
+import { LazyErrorArtwork } from './lazy-error-artwork';
 import type { ErrorPageAction, ErrorPageProps } from './types';
 export type {
   ErrorPageAction,
@@ -96,7 +96,7 @@ export function ErrorPage({
             )}
           </div>
         </div>
-        <ErrorArtwork
+        <LazyErrorArtwork
           key={`${kind}:${animation}`}
           kind={kind}
           animation={animation}

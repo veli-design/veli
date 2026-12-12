@@ -23,10 +23,10 @@ export const defaultPasswordRequirementLabels = {
   },
   dv: {
     minLength: '8+ އަކުރު',
-    lowercase: 'ކުޑަ އަކުރެއް',
-    uppercase: 'ބޮޑު އަކުރެއް',
+    lowercase: 'ކެޕިޓަލް ނޫން އަކުރެއް',
+    uppercase: 'ކެޕިޓަލް އަކުރެއް',
     number: 'ނަންބަރެއް',
-    specialCharacter: 'ޚާއްޞަ ކެރެކްޓަރެއް',
+    specialCharacter: 'ޚާއްސަ ކެރެކްޓަރެއް',
   },
 } as const satisfies Record<'en' | 'dv', Record<PasswordRequirementId, string>>;
 

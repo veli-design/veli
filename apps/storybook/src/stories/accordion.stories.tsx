@@ -50,7 +50,7 @@ const enAccordionText = {
 const dhivehiAccordionText = {
   states: { expanded: 'ހުޅުވިފައި', collapsed: 'ލެއްޕިފައި' },
   headings: {
-    overview: 'ޚުލާޞާ',
+    overview: 'އޯވަވިއު',
     documents: 'ލިޔެކިޔުންތައް',
     history: 'ހިސްޓްރީ',
   },

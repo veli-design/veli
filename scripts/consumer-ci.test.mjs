@@ -183,6 +183,8 @@ test('change detection uses merge base and retains deleted and renamed dependenc
     const output = resolve(directory, 'outputs');
     const eventPath = resolve(directory, 'event.json');
     writeFileSync(eventPath, JSON.stringify({ pull_request: { user: { login: 'contributor' } } }));
+    // The fixture models a PR even when this suite runs on a merge-group candidate.
+    env.GITHUB_EVENT_NAME = 'pull_request';
     env.GITHUB_EVENT_PATH = eventPath;
     const run = () =>
       JSON.parse(

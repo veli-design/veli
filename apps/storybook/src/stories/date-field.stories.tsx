@@ -69,9 +69,9 @@ const enDateFieldText = {
 const dhivehiDateFieldText = {
   label: 'ލޭބަލް',
   helperText: 'އެހީތެރިވެދޭ ލިޔުން',
-  errorMessage: 'ސައްޙަ ޚިދުމަތު ތާރީޚެއް ލިޔުއްވާ.',
-  infoTip: 'މި ފީލްޑަށް ބޭނުންވާ އެޕޮއިންޓްމަންޓް ތާރީޚު ބަލާ ލިޔުއްވާ.',
-  infoTipLabel: 'އިތުރު މަޢުލޫމާތު',
+  errorMessage: 'ސައްހަ، ޚިދުމަތުގެ ތާރީޚެއް ލިޔޭ',
+  infoTip: 'އެޕޮއިންޓްމަންޓަށް އެދޭ ތާރީޚު މި ގޮޅީގައި ލިޔޭ',
+  infoTipLabel: 'އިތުރު މައުލޫމާތު',
   default: 'އާދައިގެ',
   invalid: 'ސައްޙަނޫން',
   disabled: 'ބޭނުންނުކުރެވޭ',

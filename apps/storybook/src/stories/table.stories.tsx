@@ -131,7 +131,7 @@ const tableText = {
     columns: {
       name: 'ނަން',
       department: 'ޑިޕާޓްމަންޓް',
-      status: 'ޙާލަތު',
+      status: 'ހާލަތު',
       updated: 'އަޕްޑޭޓްކުރެވިފައި',
     },
     rows: [

@@ -52,7 +52,7 @@ export function ErrorPagePreview({ kind = '404', ...overrides }: Partial<ErrorPa
       />
       {retried && (
         <p role="status" className="type-body-sm-regular px-4 text-center">
-          {language === 'dv' ? 'އަލުން މަސައްކަތް ކުރައްވަނީ.' : 'Retry requested.'}
+          {language === 'dv' ? 'އަލުން މަސައްކަތްކުރަން އެދެވިފައި' : 'Retry requested.'}
         </p>
       )}
     </>

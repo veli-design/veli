@@ -8,7 +8,7 @@ const alertCopy = {
   dv: {
     title: 'ޕާމިޓް ރިވިއު ކުރިއަށްދަނީ',
     description: 'އެޕްލިކޭޝަން ޕްރޮސެސްކުރުމުން އީމެއިލް ލިބޭނެއެވެ.',
-    primary: 'ޝެޑިއުލް ބައްލަވާ',
+    primary: 'ޝެޑިއުލް ބަލާ',
     secondary: 'ކުރިއަށް',
   },
 };
@@ -163,7 +163,7 @@ const accordionItems = {
   dv: [
     {
       id: 'overview',
-      label: 'ޚުލާޞާ',
+      label: 'އޯވަވިއު',
       content:
         'ބަދަލެއް ގެނައުމުގެ ކުރިން، ހުއްދައިގެ ސްޓޭޓަސް، ހުށަހެޅި ތާރީޚު، އަދި މައްސަލަ ހަވާލުކުރެވިފައިވާ ރިވިއުވަރ ޗެކްކުރައްވާ.',
     },
@@ -243,7 +243,7 @@ function comboBoxLanguage(language) {
     ? {
         label: 'ތަން',
         placeholder: 'ތަނެއް ހޯދާ',
-        description: 'ބޭނުން ވާ އައިޓަމެއް ސާރޗު ކުރައްވާ',
+        description: 'ލިސްޓު ކުޑަކުރުމަށް ޓައިޕްކުރަން ފަށާ',
         locations: { male: 'މާލެ', hulhumale: 'ހުޅުމާލެ', fuvahmulah: 'ފުވައްމުލައް ސިޓީ' },
       }
     : {
@@ -296,7 +296,7 @@ import { Table, type Selection } from '@veli-design/react/table';
 ${providerImport}`,
     `<VeliProvider language="${language}">
   <Table aria-label="${dv ? 'ހުއްދައަށް އެދޭ އެޕްލިކޭޝަންތައް' : 'Permit applications'}" selectionMode="multiple" selectedKeys={selectedKeys} onSelectionChange={setSelectedKeys} disabledKeys={['business']}>
-    <Table.Header><Table.Column isRowHeader>${dv ? 'ނަން' : 'Name'}</Table.Column><Table.Column>${dv ? 'ޙާލަތު' : 'Status'}</Table.Column></Table.Header>
+    <Table.Header><Table.Column isRowHeader>${dv ? 'ނަން' : 'Name'}</Table.Column><Table.Column>${dv ? 'ހާލަތު' : 'Status'}</Table.Column></Table.Header>
     <Table.Body items={rows}>
       {item => <Table.Row id={item.id}><Table.Cell>{item.name}</Table.Cell><Table.Cell>{item.status}</Table.Cell></Table.Row>}
     </Table.Body>

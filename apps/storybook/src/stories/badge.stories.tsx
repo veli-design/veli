@@ -66,10 +66,10 @@ const enBadgeText = {
 
 const dhivehiBadgeText = {
   children: 'ލޭބަލް',
-  approved: 'ފާސްކޮށްފައި',
-  rejected: 'ބާތިލްކޮށްފައި',
-  pending: 'މަޑުކުރެވިފައި',
-  statusAriaLabel: 'ހާލަތު',
+  approved: 'އެޕްރޫވްވެފައި',
+  rejected: 'ބާތިލުވެފައި',
+  pending: 'ނުނިމޭ',
+  statusAriaLabel: 'ސްޓޭޓަސް',
   notificationAriaLabel: '5 ނޯޓިފިކޭޝަން',
   onlineStatusLabel: 'އޮންލައިން',
   awayStatusLabel: 'އެވޭ',
