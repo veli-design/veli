@@ -1,43 +1,32 @@
 import { test, expect, type Page } from '@playwright/test';
 import { waitForMotion } from './wait-for-motion';
 
-type StoryFinishedPayload = { status: 'success' | 'error'; storyId: string };
 type StorybookWindow = Window & {
-  __STORYBOOK_ADDONS_CHANNEL__?: {
-    on: (event: string, cb: (payload: StoryFinishedPayload) => void) => void;
-  };
-  __veliStoryFinished?: Promise<StoryFinishedPayload>;
+  __STORYBOOK_PREVIEW__?: { currentRender?: { phase: string } };
+  __veliCheckInitialAccountPanelMount?: () => boolean;
 };
 
-/** Storybook still ends in phase `finished` after a failed play — use storyFinished.status. */
-async function listenForStoryFinished(page: Page) {
+async function observeAccountPanelMount(page: Page) {
   await page.addInitScript(() => {
     const w = window as StorybookWindow;
-    w.__veliStoryFinished = new Promise((resolve) => {
-      const attach = () => {
-        const channel = w.__STORYBOOK_ADDONS_CHANNEL__;
-        if (!channel) return false;
-        channel.on('storyFinished', resolve);
-        return true;
-      };
-      if (attach()) return;
-      const id = window.setInterval(() => {
-        if (attach()) window.clearInterval(id);
-      }, 5);
-    });
-  });
-}
-
-async function storyPlayResult(page: Page) {
-  return page.evaluate(async () => {
-    const pending = (window as StorybookWindow).__veliStoryFinished;
-    if (!pending) throw new Error('storyFinished listener was not installed');
-    return await Promise.race([
-      pending,
-      new Promise<never>((_, reject) => {
-        window.setTimeout(() => reject(new Error('storyFinished timed out')), 120_000);
-      }),
-    ]);
+    let accountPanelMounted = false;
+    const inspect = (records: MutationRecord[]) => {
+      accountPanelMounted ||= records.some((record) =>
+        Array.from(record.addedNodes).some(
+          (node) =>
+            node instanceof Element &&
+            (node.matches('[data-account-profile]') ||
+              node.querySelector('[data-account-profile]')),
+        ),
+      );
+    };
+    const observer = new MutationObserver(inspect);
+    observer.observe(document, { childList: true, subtree: true });
+    w.__veliCheckInitialAccountPanelMount = () => {
+      inspect(observer.takeRecords());
+      observer.disconnect();
+      return accountPanelMounted;
+    };
   });
 }
 
@@ -54,14 +43,14 @@ for (const [story, width, reducedMotion, language = 'en'] of [
   ['desktop', 390, 'no-preference', 'dv'],
   ['mobile', 390, 'no-preference', 'dv'],
 ] as const) {
-  test(`Storybook ${story} ${width}px ${reducedMotion} ${language}: play completes and restores focus`, async ({
+  test(`Storybook ${story} ${width}px ${reducedMotion} ${language}: starts closed and restores focus`, async ({
     page,
   }) => {
     const pageErrors: string[] = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion });
-    await listenForStoryFinished(page);
+    await observeAccountPanelMount(page);
     await page.goto(
       `/storybook/iframe.html?id=blocks-account-panel--${story}&viewMode=story&veli-language=${language}`,
     );
@@ -70,10 +59,56 @@ for (const [story, width, reducedMotion, language = 'en'] of [
       name: language === 'dv' ? 'އެކައުންޓު' : 'Open account panel',
       exact: true,
     });
-    expect((await storyPlayResult(page)).status).toBe('success');
-    expect(pageErrors).toEqual([]);
+    await page.waitForFunction(
+      () => (window as StorybookWindow).__STORYBOOK_PREVIEW__?.currentRender?.phase === 'finished',
+    );
+    expect(
+      await page.evaluate(() =>
+        (window as StorybookWindow).__veliCheckInitialAccountPanelMount?.(),
+      ),
+    ).toBe(false);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    const dialog = page.getByRole('dialog', {
+      name: language === 'dv' ? 'ތިޔަ އެކައުންޓު' : 'Your account',
+    });
+    await expect(dialog).toHaveCount(0);
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await waitForMotion(page);
+
+    if (story === 'desktop') {
+      if (width < 640) {
+        await expect(dialog.getByRole('radiogroup')).toHaveCount(0);
+      } else {
+        const theme = dialog.getByRole('radiogroup');
+        const dark = language === 'dv' ? 'އަނދިރި' : 'Dark';
+        await theme.getByText(dark, { exact: true }).click();
+        await expect(theme.getByRole('radio', { name: dark })).toBeChecked();
+      }
+      const otherAccount = language === 'dv' ? 'އަލީ ޙަސަން' : 'Ali Hassan';
+      await dialog.getByRole('button', { name: otherAccount }).click();
+      await expect(dialog.getByText(otherAccount, { exact: true })).toBeVisible();
+      await dialog
+        .getByRole('button', { name: language === 'dv' ? 'ސައިން އައުޓް' : 'Sign out' })
+        .click();
+      await expect(page.locator('#storybook-root').getByRole('status')).toHaveText(
+        language === 'dv'
+          ? 'ސައިން އައުޓް ކުރުމުގެ ދަންނަވާލުން ލިބިއްޖެ.'
+          : 'Sign-out callback received',
+      );
+    } else {
+      await page.keyboard.press('Tab');
+      await expect
+        .poll(() => dialog.evaluate((node) => node.contains(document.activeElement)))
+        .toBe(true);
+    }
+
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(trigger).toBeFocused();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(dialog).toHaveCount(0);
+    expect(pageErrors).toEqual([]);
   });
 }
 

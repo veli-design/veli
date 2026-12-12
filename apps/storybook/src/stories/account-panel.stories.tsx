@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { SunIcon, MoonIcon, MonitorIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
-import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { AccountPanel, type AccountPanelProps } from '@tradenetcorp/veli-blocks/account-panel';
 import { useVeliLanguage } from '@veli-design/react/provider';
 
@@ -79,10 +78,6 @@ const dhivehiText: Record<string, string> = {
 
 const translate = (text: string, dhivehi: boolean) =>
   dhivehi ? (dhivehiText[text] ?? text) : text;
-
-function playText(canvasElement: HTMLElement, text: string) {
-  return translate(text, canvasElement.querySelector('[lang]')?.getAttribute('lang') === 'dv');
-}
 
 function Playground(args: AccountPanelProps) {
   const { language, lang, direction } = useVeliLanguage();
@@ -213,66 +208,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Desktop: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const page = within(canvasElement.ownerDocument.body);
-    const text = (value: string) => playText(canvasElement, value);
-    // exact: Dhivehi account rows also contain the trigger label substring.
-    const trigger = await canvas.findByRole('button', {
-      name: text(labels.trigger),
-      exact: true,
-    });
-    await userEvent.click(trigger);
-    const dialog = await page.findByRole('dialog', { name: text(labels.dialog) });
-    await waitFor(() => expect(dialog).toBeVisible());
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    const mobile = canvasElement.ownerDocument.defaultView?.matchMedia('(width < 640px)').matches;
-    if (mobile) {
-      await expect(within(dialog).queryByRole('radiogroup')).not.toBeInTheDocument();
-    } else {
-      // Click Dark directly — arrow direction under RTL is flaky across browsers.
-      await userEvent.click(within(dialog).getByRole('radio', { name: text('Dark') }));
-      await expect(within(dialog).getByRole('radio', { name: text('Dark') })).toBeChecked();
-    }
-    await userEvent.click(
-      within(dialog).getByRole('button', { name: new RegExp(text('Ali Hassan')) }),
-    );
-    await waitFor(() => expect(within(dialog).getByText(text('Ali Hassan'))).toBeVisible());
-    await userEvent.click(within(dialog).getByRole('button', { name: text('Sign out') }));
-    await expect(canvas.getByRole('status')).toHaveTextContent(text('Sign-out callback received'));
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(trigger).toHaveAttribute('aria-expanded', 'false');
-      expect(trigger).toHaveFocus();
-    });
-  },
-};
+export const Desktop: Story = {};
 export const Mobile: Story = {
   parameters: { viewport: { defaultViewport: 'mobile1' } },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const page = within(canvasElement.ownerDocument.body);
-    const trigger = await canvas.findByRole('button', {
-      name: playText(canvasElement, labels.trigger),
-      exact: true,
-    });
-    await userEvent.click(trigger);
-    const dialog = await page.findByRole('dialog', {
-      name: playText(canvasElement, labels.dialog),
-    });
-    const sheetBackdrop = canvasElement.ownerDocument.querySelector('.veli-sheet-backdrop');
-    if (sheetBackdrop) {
-      await waitFor(() => expect(sheetBackdrop).not.toHaveAttribute('data-entering'));
-    }
-    await userEvent.keyboard('{Tab}');
-    await expect(dialog.contains(canvasElement.ownerDocument.activeElement)).toBe(true);
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(trigger).toHaveAttribute('aria-expanded', 'false');
-      expect(trigger).toHaveFocus();
-    });
-  },
 };
 export const OneAdditionalAccount: Story = { args: { accountGroups: [groups[0]] } };
 export const NoAdditionalAccounts: Story = { args: { accountGroups: [] } };
