@@ -16,6 +16,7 @@ export default defineConfig({
     {
       name: 'webkit',
       testMatch: [
+        '**/footer-slots.spec.ts',
         '**/token-architecture.spec.ts',
         '**/service-detail-parity.spec.ts',
         '**/service-detail-summaries.spec.ts',

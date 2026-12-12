@@ -1,3 +1,15 @@
+## 0.12.1
+
+### Fixed
+
+- Preserve the intrinsic size of custom mobile `endSlot` content, including direct icon-only buttons and flex wrappers. Keep the slot row centered and collapse it without an empty gap when its content is hidden with CSS.
+
+## 0.12.0
+
+### Changed
+
+- Center the footer links on one wrapping row below the `sm` breakpoint, with equal gaps between all links, instead of splitting them into unbalanced left- and right-aligned rows. `endSlot` moves to its own centered row below the links. Layouts from `sm` up are unchanged.
+
 ## 0.11.0
 
 ### Changed
