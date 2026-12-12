@@ -91,13 +91,13 @@ export const filterBarMessages: FilterBarMessages = {
 /** Dhivehi sample copy for consumer integration; replace with approved application wording. */
 export const filterBarMessagesDv: FilterBarMessages = {
   label: 'ލިޔުންތަކުގެ ފިލްޓަރުތައް',
-  all: 'ހުރިހާ',
+  all: 'ހުރިހައި',
   filters: 'ފިލްޓަރުތައް',
   closeFilters: 'ފިލްޓަރުތައް ބަންދުކުރޭ',
   done: 'ނިމުނީ',
   showResults: 'ނަތީޖާ ދައްކާ',
   search: 'ހޯދާ',
-  closeSearch: 'ހޯދުން ބަންދުކުރޭ',
+  closeSearch: 'ހޯދުން ހުއްޓާލާ',
   previousCategories: 'ކުރީގެ ބައިތައް',
   nextCategories: 'ދެން އޮތް ބައިތައް',
   clearAll: 'ހުރިހާ އެއްޗެއް ފޮހެލާ',
@@ -112,7 +112,7 @@ export const filterBarMessagesDv: FilterBarMessages = {
 };
 
 const dhivehiCategoryLabels: Record<string, string> = {
-  announcements: 'އިޢުލާނުތައް',
+  announcements: 'އިއުލާނުތައް',
   reports: 'ރިޕޯޓުތައް',
   'market-prices': 'ބާޒާރު އަގުތައް',
   resources: 'ރިސޯސްތައް',
@@ -124,12 +124,12 @@ const dhivehiOptionLabels: Record<string, string> = {
   a2: 'އޭ ޓޫ ޝީޓުތައް',
   tenders: 'ބީލަންތައް',
   training: 'ތަމްރީނު ޕްރޮގްރާމުތައް',
-  scholarships: 'ސްކޮލަޝިޕުތައް',
-  jobs: 'ވަޒީފާގެ އިޢުލާނުތައް',
+  scholarships: 'ސްކޯލާޝިޕުތައް',
+  jobs: 'ވަޒީފާގެ އިއުލާން',
   annual: 'އަހަރީ ރިޕޯޓުތައް',
   financial: 'މާލީ ރިޕޯޓުތައް',
   agm: 'އޭޖީއެމް އަދި އީޖީއެމް',
-  financials: 'މާލީ މަޢުލޫމާތު',
+  financials: 'މާލީ ކަންކަން',
   fuel: 'ތެޔޮ',
 };
 export const filterBarCategoriesDv: readonly FilterCategory[] = filterBarCategories.map(
@@ -150,22 +150,22 @@ export function getFilterBarExampleContent(language: string) {
     categories: dv ? filterBarCategoriesDv : filterBarCategories,
     messages: dv ? filterBarMessagesDv : filterBarMessages,
     showing: (total: number) =>
-      dv ? `ޖުމްލަ ${total} ގެ ތެރެއިން 9 ދައްކަމުން` : `Showing 9 of ${total}`,
+      dv ? `ޖުމްލަ ${total} ގެ ތެރެއިން 9 އެބަ ފެނޭ` : `Showing 9 of ${total}`,
     noPublications: dv ? 'ލިޔުންތަކެއް ނެތް' : 'No publications',
-    date: dv ? 'ޝާއިޢުކުރި ތާރީޚު' : 'Publication date',
+    date: dv ? 'ޝާއިރުކުރި ތާރީޚު' : 'Publication date',
     chooseDate: dv ? 'ތާރީޚެއް އިޚްތިޔާރުކުރޭ' : 'Choose publication date',
     searchPlaceholder: dv ? 'ހޯދާ…' : 'Search…',
     archived: dv ? 'އާކައިވްކުރެވިފައި' : 'Archived',
-    restricted: dv ? 'ހައްދުކުރެވިފައިވާ ރިޕޯޓުތައް' : 'Restricted reports',
+    restricted: dv ? 'ސިއްރުކުރެވިފައިވާ ރިޕޯޓްތައް' : 'Restricted reports',
     chosen: (count: number) => (dv ? `${count} އިޚްތިޔާރުކުރެވިފައި` : `${count} chosen`),
     more: (first: string, count: number) =>
       dv ? `${first}، އަދި ${count} އެހެން` : `${first} +${count}`,
-    topics: dv ? 'މައުޟޫޢުތައް' : 'Topics',
+    topics: dv ? 'މައުލޫތައް' : 'Topics',
     news: dv ? 'ޚަބަރު' : 'News',
     publications: dv ? 'ލިޔުންތައް' : 'Publications',
-    selectedTopics: dv ? 'އިޚްތިޔާރުކުރެވުނު މައުޟޫޢުތައް' : 'Selected topics',
+    selectedTopics: dv ? 'އިޚުތިޔާރުކުރެވުން މައުލޫތައް' : 'Selected topics',
     none: dv ? 'އެއްޗެއް ނެތް' : 'None',
-    browse: dv ? 'ލިޔުންތައް ބައްލަވާ' : 'Browse publications',
+    browse: dv ? 'ޝާއިއުކޮށްފައިވާ ލިޔުންތައް ބަލާލަން' : 'Browse publications',
     searchPublications: dv ? 'ލިޔުންތައް ހޯދާ' : 'Search publications',
     refine: dv ? 'ފިލްޓަރުކުރޭ' : 'Refine',
     refinePublications: dv ? 'ލިޔުންތައް ފިލްޓަރުކުރޭ' : 'Refine publications',
@@ -177,7 +177,7 @@ export function getFilterBarExampleContent(language: string) {
     reset: dv ? 'ފިލްޓަރުތައް ފޮހެލާ' : 'Reset filters',
     showResults: (count: number) => (dv ? `ނަތީޖާ ދައްކާ (${count})` : `Show results (${count})`),
     resultsHint: dv
-      ? 'ގުޅޭ ނަތީޖާތައް އެޕްލިކޭޝަނުން މިތަނުގައި ދައްކާނެއެވެ.'
+      ? 'ގުޅޭ ނަތީޖާތައް އެޕްލިކޭޝަނުން މިތަނުގައި ދައްކާނެ'
       : 'Your application supplies matching results here.',
   };
 }

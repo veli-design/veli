@@ -50,7 +50,7 @@ function ExampleSheet({
             <Divider className="mb-2" />
             {footer ?? (
               <Button slot="close">
-                {language === 'dv' ? 'އެޕްލިކޭޝަންތަކަށް އަނބުރާ ދާ' : 'Done'}
+                {language === 'dv' ? 'އެޕްލިކޭޝަންތަކަށް އަނބުރާ ދޭ' : 'Done'}
               </Button>
             )}
           </Sheet.Footer>
@@ -111,7 +111,7 @@ export function SheetPlacementDemo() {
       }
     >
       <ExampleSheet
-        title={isDhivehi ? 'އެޕްލިކޭޝަންގެ މަޢުލޫމާތު' : 'Application details'}
+        title={isDhivehi ? 'އެޕްލިކޭޝަންގެ މައުލޫމާތު' : 'Application details'}
         triggerLabel={isDhivehi ? 'އެޕްލިކޭޝަން ބަލާ' : 'View details'}
         language={isDhivehi ? 'dv' : 'en'}
         position={position}

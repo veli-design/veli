@@ -148,7 +148,7 @@ test('platform trigger exposes its visible name and filled inactive info icon in
       );
       await expect(trigger).toHaveAccessibleName(name);
       await expect(trigger).toHaveAccessibleDescription(
-        language === 'en' ? 'How to apply' : 'ހުށަހެޅޭނެ ގޮތް',
+        language === 'en' ? 'How to apply' : 'ހުށަހަޅާނެ ގޮތް',
       );
       const icon = trigger.locator(':scope > svg');
       await expect(icon).toHaveCSS('width', '16px');

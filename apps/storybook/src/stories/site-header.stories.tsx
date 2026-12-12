@@ -76,30 +76,29 @@ const labelsEn: SiteHeaderLabels = {
 
 /** Dhivehi shell copy aligned with gov.mv `shell/dv.ts`. */
 const labelsDv: SiteHeaderLabels = {
-  openAppSwitcher: 'އެޕް މެނޫ ހުޅުއްވާ',
-  closeAppSwitcher: 'އެޕް މެނޫ ބަންދުކުރައްވާ',
-  browse: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބައްލަވާލައްވާ',
-  introPrefix:
-    'އިތުރު ތަފްޞީލު ހޯއްދެވުމަށް ކޮންމެ އެޕަކަށްވެސް ވަދެވަޑައިގަންނަވާ، ނުވަތަ އެޕެއް ހޯއްދެވުމަށް ސާޗް ބޭނުންކުރައްވާ.',
-  introEmphasis: 'ހޯމް ޕޭޖަށް އެނބުރި ވަޑައިގަތުމަށް ގަވް.އެމްވީ ޚިޔާރުކުރައްވާ.',
-  appsBlurb: 'ސަރުކާރުގެ ޙިއްޞާކުރެވޭ ޚިދުމަތްތައް، ހުރިހާ އެއްޗެއް gov.mv ގެ ދަށުން.',
-  sitesBlurb: 'މިނިސްޓްރީތަކާއި އޭޖެންސީތައް، ހުރިހާ އެއްޗެއް gov.mv ގައި.',
-  apps: 'އެޕްތައް',
+  openAppSwitcher: 'އެޕު މެނޫ ހުޅުވާ',
+  closeAppSwitcher: 'އެޕު މެނޫ ބަންދުކުރޭ',
+  browse: 'ސަރުކާރުގެ ޚިދުމަތްތަކާއި ސައިޓްތައް ބަލަން',
+  introPrefix: 'އިތުރު ތަފުސީލު ބަލަން އެޕަކަށް ވަދޭ.ނުވަތަ އެޕެއް ހޯދަން ސާޗުކުރޭ',
+  introEmphasis: 'މައި ސަފުހާއަށް ދާން  Gov.mv އަށް ފިތާލާ',
+  appsBlurb: 'ސަރުކާރުގެ ޚިދުމަތްތައް އެއް ފުރާޅެއްގެ ދަށުން.',
+  sitesBlurb: 'gov.mv ގައިވާ ސަރުކާރުގެ ވުޒާރާތަކާއި އިދާރާތައް.',
+  apps: 'އެޕުތައް',
   sites: 'ސައިޓުތައް',
   youAreHere: 'މިހާރު މި އެޕްގައި',
   scrollToViewMore: 'އިތުރަށް ބެލުމަށް ސްކްރޯލް ކުރައްވާ',
-  searchAppsAndSites: 'އެޕް އަދި ސައިޓްތައް ހޯއްދަވާ',
-  search: 'ހޯއްދަވާ',
+  searchAppsAndSites: 'އެޕުތަކާއި ސައިޓްތައް ހޯދަން',
+  search: 'ހޯދަން',
   filter: 'ފިލްޓަރ',
   showAll: 'ހުރިހާ',
-  appsOnly: 'އެޕްތައް އެކަނި',
+  appsOnly: 'އެޕުތައް އެކަނި',
   sitesOnly: 'ސައިޓުތައް އެކަނި',
   showingApps: (count) => ({ lead: 'ހުރިހާ އެޕެއް: ', countLabel: `${count} ނަތީޖާ` }),
   showingSites: (count) => ({ lead: 'ހުރިހާ ސައިޓެއް: ', countLabel: `${count} ނަތީޖާ` }),
   searchSummary: (query, appCount, siteCount) => {
     const parts: string[] = [];
-    if (appCount > 0) parts.push(`${appCount} އެޕް`);
-    if (siteCount > 0) parts.push(`${siteCount} ސައިޓް`);
+    if (appCount > 0) parts.push(`${appCount} އެޕު`);
+    if (siteCount > 0) parts.push(`${siteCount} ސައިޓު`);
     return {
       countLabel: `${appCount + siteCount} ނަތީޖާ`,
       rest: ` “${query}” އަށް: ${parts.join(' އަދި ')}`,
@@ -113,19 +112,21 @@ const labelsDv: SiteHeaderLabels = {
   label: 'މިއީ ދިވެހި ސަރުކާރުގެ ރަސްމީ ވެބްސައިޓެއް',
   howToIdentify: 'ރަސްމީ ސައިޓެއްކަން ދެނެގަންނާނީ',
   officialLinksTitle: 'ރަސްމީ ވެބްސައިޓްތަކުގެ ލިންކު .gov.mv އިން ނިމޭނެ',
-  officialLinksDescription: 'ސަރުކާރުގެ އިދާރާތަކުން .gov.mv ވެބްސައިޓްތަކުން މުއާމަލާތްކުރާނެ.',
-  secureWebsitesTitle: 'ސަލާމަތް ވެބްސައިޓްތަކުގައި HTTPS ބޭނުންކުރާނެ',
-  secureWebsitesDescription: 'އިތުރު އިހުތިޔާތަކަށް ތާޅު ނުވަތަ https:// ހުރިތޯ ބައްލަވާ.',
+  officialLinksDescription:
+    'ސަރުކާރުގެ އިދާރާތަކުން މުޢާމަލާތުކުރަނީ .gov.mv ވެބްސައިޓްތައް މެދުވެރިކޮށް',
+  secureWebsitesTitle: 'ރައްކާތެރި ވެބްސައިޓްތަކުގައި HTTPS ބޭނުންކުރާނެ',
+  secureWebsitesDescription:
+    'ރައްކާތެރިކަމުގެ ފިޔަވަޅެއްގެ ގޮތުން، ތަޅެއްގެ ނިޝާން ނުވަތަ https:// ފެންނަން ހުރިތޯ ބަލާ',
   languageLabel: 'ބަސް',
-  languageChange: 'ބަސް ބަދަލުކުރައްވާ',
-  themeLabel: 'ތީމް',
+  languageChange: 'ބަސް ބަދަލުކުރޭ',
+  themeLabel: 'ތީމު',
   themeLight: 'އަލި',
   themeDark: 'އަނދިރި',
   themeAuto: 'އޮޓޯ',
-  menuOpen: 'މެނޫ ހުޅުއްވާ',
-  menuClose: 'މެނޫ ބަންދުކުރައްވާ',
-  siteMenu: 'ސައިޓް މެނޫ',
-  primaryNav: 'މައި',
+  menuOpen: 'މެނޫ ހުޅުވާ',
+  menuClose: 'މެނޫ ބަންދުކުރޭ',
+  siteMenu: 'ސައިޓު މެނޫ',
+  primaryNav: 'އަސާސީ',
   skipToMain: 'މައި ކޮންޓެންޓަށް ދިއުމަށް',
 };
 
@@ -934,22 +935,23 @@ const signedInNotifications: NotificationItem[] = [
 
 const signedInNotificationLabelsDv = {
   title: 'ނޯޓިފިކޭޝަންތައް',
-  options: 'އިޚްތިޔާރުތައް',
-  close: 'ބަންދުކުރައްވާ',
-  markAllRead: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލައްވާ',
-  markingAllRead: 'ކިޔާލެވިފައި ކަމަށް ބަދަލުކުރަނީ…',
+  options: 'ނޮޓިފިކޭޝަން އިޚްތިޔާރުތައް',
+  close: 'ބަންދުކުރޭ',
+  markAllRead: 'ހުރިހައި ނޮޓިފިކޭޝާންތައް ކިޔާލާ',
+  markingAllRead: 'ކިޔުނުކަމަށް ފާހަގަލާ',
   showAll: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް',
   showUnread: 'ނުކިޔާ ނޯޓިފިކޭޝަންތައް',
   unread: 'ނުކިޔާ',
   loading: 'ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
   pending: 'ނޯޓިފިކޭޝަން ބަދަލުކުރަނީ…',
   emptyTitle: 'އަދި ނޯޓިފިކޭޝަނެއް ނެތް.',
-  emptyDescription: 'ޚިދުމަތްތަކުގެ އައު މަޢުލޫމާތު މިތާ ފެންނާނެ.',
+  emptyDescription:
+    'ކަންކަން ގާތުން ބައްލަވައި، އެންމެ ފަހުގެ މައުލޫމާތުތަކާއި އެލާޓްތައް ވަގުތުން ހޯއްދެވުމަށް އަޅުގަނޑުމެންގެ ޚިދުމަތްތައް ބޭނުންކުރޭ',
   emptyUnreadTitle: 'ނުކިޔާ ނޯޓިފިކޭޝަނެއް ނެތް.',
-  emptyUnreadDescription: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
+  emptyUnreadDescription: 'ހުރިހައި ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
   replayEmptyAnimation: 'އެނިމޭޝަން އަލުން ދައްކާ',
-  retry: 'އަލުން ބައްލަވާ',
-  loadMore: 'އިތުރަށް ބައްލަވާ',
+  retry: 'އަލުން ބަލާ',
+  loadMore: 'އިތުރަށް ބަލާ',
   loadingMore: 'އިތުރު ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
 };
 
@@ -1020,12 +1022,12 @@ function SignedInAccount({
         secondaryTextLang: 'en',
         secondaryTextDir: 'ltr',
         avatar: { initials: 'AN' },
-        badge: text('Primary User', 'މައި ޔޫޒަރު'),
+        badge: text('Primary User', 'މައި ޔޫޒަރ'),
       }}
       labels={{
         trigger: text('Open account panel', 'އެކައުންޓު'),
         dialog: text('Your account', 'ތިޔަ އެކައުންޓު'),
-        close: text('Close', 'ބަންދުކުރައްވާ'),
+        close: text('Close', 'ބަންދުކުރޭ'),
         otherAccounts: text('Other accounts', 'އެހެން އެކައުންޓުތައް'),
         loading: text('Loading accounts…', 'އެކައުންޓުތައް ލޯޑުވަނީ…'),
         pending: text('Working…', 'ބަދަލުކުރަނީ…'),
@@ -1035,7 +1037,7 @@ function SignedInAccount({
         onPress: () => setAccountOpen(false),
       }}
       appearance={{
-        label: text('Switch Theme', 'ތީމް ބަދަލުކުރައްވާ'),
+        label: text('Switch Theme', 'ތީމު ބަދަލުކުރޭ'),
         value: colorScheme,
         options: [
           {
@@ -1146,7 +1148,7 @@ function HeaderStory({
   const navAbout = isDv ? 'އަޅުގަނޑުމެންނާ ބެހޭ' : 'About';
   const navContact = isDv ? 'ގުޅުއްވުމަށް' : 'Contact';
   const signIn = isDv ? 'ސައިންއިން' : 'Sign In';
-  const searchLabel = isDv ? 'ހޯއްދަވާ' : 'Search';
+  const searchLabel = isDv ? 'ހޯދަން' : 'Search';
   const searchPlaceholder = isDv ? 'ގަވް.އެމްވީ ހޯއްދަވާ' : 'Search gov.mv';
   const searchSuggestionsLabel = isDv ? 'ލަފާދޭ ޚިދުމަތްތައް' : 'Suggestions';
   const serviceSuggestionsEn = [

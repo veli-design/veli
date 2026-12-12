@@ -31,20 +31,20 @@ const paginationText = {
     ),
   },
   dv: {
-    label: 'ޕޭޖިނޭޝަން',
+    label: 'ސަފުހާ ބަދަލުކުރުން',
     first: 'ފުރަތަމަ',
     previous: 'ފަހަތަށް',
     next: 'ކުރިއަށް',
-    last: 'ފަހުގެ',
-    pagePrefix: 'ޞަފްޙާ',
+    last: 'އެންމެ ފަސް',
+    pagePrefix: 'ސަފުހާ',
     pageSeparator: '/',
-    pageLabel: (page: number) => `ޞަފްޙާ ${page}`,
-    ellipsisLabel: 'ފޮރުވިފައިވާ ޞަފްޙާތައް ދައްކާ',
-    ellipsisMenuLabel: 'ފޮރުވިފައިވާ ޞަފްޙާތައް',
+    pageLabel: (page: number) => `ސަފުހާ ${page}`,
+    ellipsisLabel: 'ފޮރުވިފައިވާ ސަފުހާތައް ދައްކާ',
+    ellipsisMenuLabel: 'ފޮރުވިފައިވާ ސަފުހާތައް',
     loadMore: 'އިތުރަށް ދައްކާ',
     viewed: (loaded: React.ReactNode, total: React.ReactNode) => (
       <>
-        {total} ތަކެތިން {loaded} ތަކެތި ބަލާފައި
+        ޖުމްލަ {total} އައިޓަމްގެ ތެރެއިން {loaded} އައިޓަމް ބެލިއްޖެ
       </>
     ),
   },

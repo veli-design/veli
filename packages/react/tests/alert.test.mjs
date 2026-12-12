@@ -101,7 +101,7 @@ test('the close Button has a localized name and never submits a form', () => {
   assert.doesNotMatch(highContrast, /data-\[hovered\]:text-base-strong/);
   const dv = renderToStaticMarkup(h(VeliProvider, { language: 'dv' }, h(Alert, {}, content)));
   assert.match(dv, /lang="dv" dir="rtl"/);
-  assert.match(dv, /aria-label="އެލާޓް ލައްޕާ"/);
+  assert.match(dv, /aria-label="އެލާޓް ހުއްޓާލާ"/);
   assert.match(
     render({}, h(Alert.CloseButton, { 'aria-label': 'Close maintenance notice' })),
     /aria-label="Close maintenance notice"/,

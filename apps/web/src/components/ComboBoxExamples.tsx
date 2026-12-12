@@ -51,7 +51,7 @@ export function ComboBoxRtlDemo() {
     ? {
         label: 'ތަން',
         placeholder: 'ތަނެއް ހޯދާ',
-        description: 'ބޭނުން ވާ އައިޓަމެއް ސާރޗު ކުރައްވާ',
+        description: 'ލިސްޓު ކުޑަކުރުމަށް ޓައިޕްކުރަން ފަށާ',
         locations: { male: 'މާލެ', hulhumale: 'ހުޅުމާލެ', fuvahmulah: 'ފުވައްމުލައް ސިޓީ' },
       }
     : {

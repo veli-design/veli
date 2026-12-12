@@ -197,7 +197,7 @@ const inputElementVariants = cva(
 
 const infoTooltipDefaultAriaLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 const ltrValueInputTypes = new Set(['email', 'password', 'tel', 'url']);

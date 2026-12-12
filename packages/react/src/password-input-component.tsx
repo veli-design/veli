@@ -434,7 +434,7 @@ const visibilityToggleDefaultAriaLabels = {
 
 const passwordPlaceholderDefaults = {
   en: 'Enter Password',
-  dv: 'ޕާސްވޯޑް ލިޔުއްވާ',
+  dv: 'ޕާސްވޯޑް ލިޔޭ',
 } as const;
 
 function focusInputFromShell(event: React.MouseEvent<HTMLElement>, isDisabled: boolean) {

@@ -176,7 +176,7 @@ function SideNavStory({
     },
     {
       id: 'restricted',
-      label: isDv ? 'މަޖުބޫރު ސަރވިސްސް' : 'Restricted services',
+      label: isDv ? 'ހާމަކުރުން ހިފެހެއްޓިފައިވާ ޚިދުމަތް' : 'Restricted services',
       icon: <LockIcon weight="bold" />,
       href: '#restricted',
     },

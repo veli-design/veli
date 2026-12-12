@@ -76,7 +76,7 @@ test('empty guidelines use the existing unavailable state and empty summaries ha
       await expect(page.locator('.veli-service-detail-root')).toContainText(
         language === 'en'
           ? 'Service guideline is not available yet.'
-          : 'ޚިދުމަތުގެ ގައިޑްލައިން އަދި ލިބެން ނެތް.',
+          : 'ޚިދުމަތުގެ ގައިޑްލައިން އަދި ލިބޭކަށް ނެތް.',
       );
     }
     await page
