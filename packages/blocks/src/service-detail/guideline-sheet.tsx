@@ -44,6 +44,8 @@ export type ServiceDetailGuidelineProps = {
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Section `id` to scroll to whenever the sheet opens; unknown ids open at the top. */
+  initialSection?: string;
   dialogClassName?: string;
   overlayClassName?: string;
 };
@@ -54,6 +56,7 @@ export function GuidelineSheet({
   isOpen,
   defaultOpen = false,
   onOpenChange,
+  initialSection,
   dialogClassName,
   overlayClassName,
 }: ServiceDetailGuidelineProps) {
@@ -81,7 +84,11 @@ export function GuidelineSheet({
         <span className="veli-service-detail-body-text">{labels.guidelineIntroduction}</span>
       </AriaButton>
       <DialogSurface sheet dialogClassName={dialogClassName} overlayClassName={overlayClassName}>
-        <GuidelineContentView guideline={guideline} labels={labels} />
+        <GuidelineContentView
+          guideline={guideline}
+          labels={labels}
+          initialSection={initialSection}
+        />
       </DialogSurface>
     </DialogTrigger>
   );
@@ -90,9 +97,11 @@ export function GuidelineSheet({
 function GuidelineContentView({
   guideline,
   labels,
+  initialSection,
 }: {
   guideline: ServiceGuideline;
   labels: ServiceDetailGuidelineLabels;
+  initialSection?: string;
 }) {
   const id = useId();
   const language = useVeliLanguage();
@@ -112,6 +121,82 @@ function GuidelineContentView({
     mobile.addEventListener('change', closeOnDesktop);
     return () => mobile.removeEventListener('change', closeOnDesktop);
   }, []);
+  useEffect(() => {
+    const content = scrollRef.current?.querySelector<HTMLElement>(
+      '.veli-service-detail-guideline-content',
+    );
+    if (!content) return;
+    // Keep fitting tables in native table layout so columns still fill the surface.
+    // Measure all tables before enabling local scrolling, including opaque CMS HTML.
+    // Safari also needs an explicit tab stop on overflowing scroll containers.
+    const update = () => {
+      const tables = Array.from(content.querySelectorAll<HTMLTableElement>('table'));
+      // Do not switch an active scroller back to native layout: WebKit can reset
+      // a pending keyboard scroll when its scroll box is recreated.
+      const constrained = tables.map(
+        (table) =>
+          table.hasAttribute('data-veli-scroll-table') && table.scrollWidth > table.clientWidth + 1,
+      );
+      tables.forEach((table, index) => {
+        if (!constrained[index]) table.removeAttribute('data-veli-scroll-table');
+      });
+      const overflowing = tables.map((table, index) => {
+        if (constrained[index]) return true;
+        const parent = table.parentElement!;
+        const style = getComputedStyle(parent);
+        const available =
+          parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        return table.getBoundingClientRect().width > available + 1;
+      });
+      tables.forEach((table, index) => {
+        if (overflowing[index]) table.setAttribute('data-veli-scroll-table', '');
+      });
+      tables.forEach((table) => {
+        const owned = table.hasAttribute('data-veli-scroll-focus');
+        if (!owned && table.hasAttribute('tabindex')) return;
+        if (
+          ['auto', 'scroll'].includes(getComputedStyle(table).overflowX) &&
+          table.scrollWidth > table.clientWidth + 1
+        ) {
+          table.tabIndex = 0;
+          table.setAttribute('data-veli-scroll-focus', '');
+        } else if (owned) {
+          table.removeAttribute('tabindex');
+          table.removeAttribute('data-veli-scroll-focus');
+        }
+      });
+    };
+    update();
+    const resize = new ResizeObserver(update);
+    resize.observe(content);
+    const mutation = new MutationObserver(update);
+    mutation.observe(content, { childList: true, subtree: true, characterData: true });
+    void document.fonts.ready.then(() => {
+      if (content.isConnected) update();
+    });
+    return () => {
+      resize.disconnect();
+      mutation.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    if (!initialSection) return;
+    const domId = `${id}-${initialSection}`;
+    // Wait for the sheet layout so the section offset is final.
+    const frame = requestAnimationFrame(() => {
+      const target = Array.from(
+        scrollRef.current?.querySelectorAll<HTMLElement>('.veli-service-detail-guideline-block') ??
+          [],
+      ).find((node) => node.id === domId);
+      if (!target) return;
+      if (target.hasAttribute('data-guideline-section')) {
+        tocSelection.current = true;
+        setActiveSection(domId);
+      }
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [id, initialSection]);
   const sections =
     guideline.content.sections
       ?.filter((section) => hasDisplayContent(section.body))
@@ -220,6 +305,23 @@ function GuidelineContentView({
           onTouchStart={resumeTracking}
           onPointerDown={resumeTracking}
           onKeyDown={(event) => {
+            const table = event.target;
+            // WebKit does not consistently scroll a focused table with arrow keys.
+            // Handle only unmodified horizontal navigation on the table itself,
+            // leaving links, form controls and host-owned focus behavior alone.
+            if (
+              table instanceof HTMLTableElement &&
+              table.hasAttribute('data-veli-scroll-focus') &&
+              !event.defaultPrevented &&
+              !event.altKey &&
+              !event.ctrlKey &&
+              !event.metaKey &&
+              !event.shiftKey &&
+              (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+            ) {
+              event.preventDefault();
+              table.scrollBy({ left: event.key === 'ArrowLeft' ? -40 : 40, behavior: 'instant' });
+            }
             if (
               ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)
             )

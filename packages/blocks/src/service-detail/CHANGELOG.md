@@ -1,3 +1,36 @@
+## 0.14.2
+
+### Fixed
+
+- Keep wide guideline tables, including fee and composed label/value tables, within their article at every width in English and Dhivehi. Overflowing tables scroll locally with the keyboard; fitting tables retain their native column sizing.
+- Keep keyboard scrolling stable while guideline content updates.
+
+## 0.14.1
+
+### Fixed
+
+- Make horizontally overflowing guideline tables keyboard-focusable only when needed, with a visible focus indicator and horizontal arrow-key scrolling in WebKit. Preserve host-provided table tab stops.
+
+## 0.14.0
+
+### Added
+
+- Accept an array of paragraphs as an applying step `description`; a string still renders one paragraph.
+- Add an optional `action: { label, onPress }` to fee and time breakdown rows, shown as a small text button after the value, such as "Details" for a fee that varies.
+- Add `guidelineSection` to `ServiceDetail` and `initialSection` to `ServiceDetailGuideline` to open the guideline scrolled to a section, with its contents link marked as current.
+
+### Fixed
+
+- Keep a summary value next to "Show fees" on one line of text, without wide gaps between its words in Dhivehi.
+- Keep a comma after an English amount in Dhivehi text on the Dhivehi side of the amount, for example in "MVR 250, ތަފާތުވާނެ".
+- Line up summary values in the same row when only some of them have a breakdown, and keep a wrapped "Show fees" closer to its value. Focus rings stay clear of the label above.
+- Show a circled number for every applying step, including the fifth and later steps.
+- Keep the applying dialog title and close button visible while only its content scrolls.
+- Wrap a long platform name in the "Apply on" button without breaking "Apply on" mid-word.
+- Announce that the "Apply on" button opens a dialog.
+- Apply the `veli-service-detail-fee-table` design at every width, so host-authored fee tables in a guideline match the phone layout on desktop instead of showing as a plain bordered grid.
+- Keep whole words in guideline table cells on narrow screens instead of breaking them mid-word when columns are squeezed. Below 768px, a guideline table wider than the sheet scrolls sideways instead of being cut off.
+
 ## 0.13.0
 
 ### Changed

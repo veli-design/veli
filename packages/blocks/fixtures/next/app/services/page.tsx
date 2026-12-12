@@ -10,6 +10,8 @@ import {
   serviceDetailContent,
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
+  serviceDetailLongApplyingContent,
+  serviceDetailVariableFeeContent,
 } from '../../service-detail-content';
 
 export default function ServicesFixture() {
@@ -25,12 +27,17 @@ export default function ServicesFixture() {
   const [missing, setMissing] = useState(false);
   const [typography, setTypography] = useState(false);
   const [simpleManual, setSimpleManual] = useState(false);
+  const [longApplying, setLongApplying] = useState(false);
   const [serviceCount, setServiceCount] = useState('default');
   const [guidelineState, setGuidelineState] = useState('supplied');
   const [metadataSet, setMetadataSet] = useState('default');
+  const [variableFee, setVariableFee] = useState(false);
+  const [guidelineSection, setGuidelineSection] = useState<string | null>(null);
   const content = figmaReference
     ? serviceDetailFigmaContent()
-    : serviceDetailContent(language, mode);
+    : variableFee
+      ? serviceDetailVariableFeeContent(language, setGuidelineSection)
+      : serviceDetailContent(language, mode);
   const metadata =
     metadataSet === 'fees only'
       ? { fees: content.metadata?.fees }
@@ -42,7 +49,12 @@ export default function ServicesFixture() {
               processingTime: content.metadata?.processingTime,
               eligibility: content.metadata?.eligibility,
             }
-          : content.metadata;
+          : metadataSet === 'mixed-script fees'
+            ? {
+                ...content.metadata,
+                feeSummary: language === 'dv' ? 'MVR 250, ތަފާތުވާނެ' : 'MVR 250, varies',
+              }
+            : content.metadata;
   const longName =
     language === 'dv'
       ? 'ވިޔަފާރީގެ ރަޖިސްޓްރޭޝަން މަޢުލޫމާތު ބަދަލުކުރުން '.repeat(5)
@@ -134,6 +146,8 @@ export default function ServicesFixture() {
         <button onClick={() => setMissing(!missing)}>Missing data</button>
         <button onClick={() => setTypography(!typography)}>Typography fixture</button>
         <button onClick={() => setSimpleManual(!simpleManual)}>Simple manual forms</button>
+        <button onClick={() => setLongApplying(!longApplying)}>Long applying content</button>
+        <button onClick={() => setVariableFee(!variableFee)}>Variable fee</button>
         <div data-testid="outside-guideline-typography" dir={language === 'dv' ? 'rtl' : 'ltr'}>
           <h2>Outside heading</h2>
           <ul>
@@ -162,9 +176,11 @@ export default function ServicesFixture() {
         <label>
           Metadata{' '}
           <select value={metadataSet} onChange={(event) => setMetadataSet(event.target.value)}>
-            {['default', 'fees only', 'processing only', 'without fees'].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
+            {['default', 'fees only', 'processing only', 'without fees', 'mixed-script fees'].map(
+              (value) => (
+                <option key={value}>{value}</option>
+              ),
+            )}
           </select>
         </label>
         <label>
@@ -209,6 +225,13 @@ export default function ServicesFixture() {
         <ServiceDetail
           summaryOptions={breakdowns ? serviceDetailSummaryOptions(language) : undefined}
           {...content}
+          {...(variableFee
+            ? {
+                isGuidelineOpen: guidelineSection !== null,
+                guidelineSection: guidelineSection || undefined,
+                onGuidelineOpenChange: (open: boolean) => setGuidelineSection(open ? '' : null),
+              }
+            : {})}
           metadata={missing ? {} : metadata}
           services={
             missing
@@ -239,6 +262,7 @@ export default function ServicesFixture() {
               : {
                   platform: content.apply.platform,
                   information: content.apply.information,
+                  ...(longApplying ? serviceDetailLongApplyingContent(language) : {}),
                   notice: content.apply.notice,
                   mode,
                   action: {

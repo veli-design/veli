@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { DocsPreviewFrame, docsPreviewParameters } from './docs-preview';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import {
   ServiceDetail,
   ServiceDetailTable,
@@ -12,6 +12,8 @@ import {
   serviceDetailContent,
   serviceDetailSummaryOptions,
   serviceDetailFigmaContent,
+  serviceDetailLongApplyingContent,
+  serviceDetailVariableFeeContent,
 } from '@tradenetcorp/veli-blocks/examples/service-detail-content';
 import { ServiceDetailComposition } from '@tradenetcorp/veli-blocks/examples/service-detail-composition';
 import { useVeliLanguage } from '@veli-design/react/provider';
@@ -139,6 +141,30 @@ export const MissingData: Story = {
   render: (args) => <ServicePreview {...args} missing />,
 };
 
+export const LongApplyingContent: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A long platform name, five steps and steps with several paragraphs. Open the dialog from the "Apply on" button; only the steps scroll, so the title and close button stay visible. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: () => {
+    const { language } = useVeliLanguage();
+    const content = serviceDetailContent(language, 'online');
+    return (
+      <ServicePreview apply={{ ...content.apply, ...serviceDetailLongApplyingContent(language) }} />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', {
+      name: /Ministry of Economic Development|އިޤްތިޞާދީ ތަރައްޤީ/,
+    });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+  },
+};
+
 export const SupplementaryServiceSummaries: Story = {
   render: () => {
     const { language } = useVeliLanguage();
@@ -162,6 +188,47 @@ export const ServiceChanges: Story = {
       <ServicePreview summaryOptions={serviceDetailSummaryOptions('dv')} />
     ) : (
       <ServiceDetail {...serviceDetailFigmaContent()} />
+    );
+  },
+};
+
+export const VariableFeeDetails: Story = {
+  name: 'Variable fee details',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A “Varies” fee row with a Details action. The host opens the guideline with `guidelineSection` set to the matching supplementary section. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: () => {
+    const { language } = useVeliLanguage();
+    const [section, setSection] = useState<string | null>(null);
+    return (
+      <ServiceDetail
+        {...serviceDetailVariableFeeContent(language, setSection)}
+        isGuidelineOpen={section !== null}
+        guidelineSection={section || undefined}
+        onGuidelineOpenChange={(open) => setSection(open ? '' : null)}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: /Show fees|ފީތައް ބައްލަވާ/ }));
+    await userEvent.click(
+      await canvas.findByRole('button', {
+        name: /^(Details|ތަފްޞީލު) (Change directors|ޑިރެކްޓަރުން ބަދަލުކުރުން)$/,
+      }),
+    );
+    const sheet = within(canvasElement.ownerDocument.body).getByRole('dialog');
+    await waitFor(() =>
+      expect(
+        within(sheet).getAllByRole('link', {
+          name: /Change directors|ޑިރެކްޓަރުން ބަދަލުކުރުން/,
+        })[0],
+      ).toHaveAttribute('aria-current', 'location'),
     );
   },
 };
@@ -230,6 +297,97 @@ export const Table: Story = {
           }))}
         />
       </div>
+    );
+  },
+};
+
+export const GuidelineTables: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Host-authored guideline tables: a fee table using the `veli-service-detail-fee-table` class, which keeps its design at every width, and a text table whose cells keep whole words on narrow screens. Review at desktop and 360px widths. Dhivehi copy is illustrative, pending translation review.',
+      },
+    },
+  },
+  render: (args) => {
+    const { language } = useVeliLanguage();
+    const t = (en: string, dv: string) => (language === 'dv' ? dv : en);
+    const fees = [
+      ['register', t('Register a New Company', 'އާ ކުންފުންޏެއް ރަޖިސްޓްރީކުރުން'), '2,000'],
+      ['directors', t('Change Directors', 'ޑިރެކްޓަރުން ބަދަލުކުރުން'), '100'],
+      ['name', t('Change Company Name', 'ކުންފުނީގެ ނަން ބަދަލުކުރުން'), '100'],
+    ];
+    const documents = [
+      [
+        t('Premises', 'ތަން'),
+        t(
+          'Tenancy agreement or proof of ownership for the business premises, signed by every party.',
+          'ވިޔަފާރި ކުރާ ތަނުގެ ކުއްޔަށް ދިނުމުގެ އެއްބަސްވުން ނުވަތަ މިލްކުވާ ކަމުގެ ލިޔުން.',
+        ),
+        t('Certified', 'ތަސްދީޤުކުރެވިފައި'),
+      ],
+      [
+        t('Shareholders', 'ހިއްސާދާރުން'),
+        t(
+          'Identification for each shareholder and the authorised signatory.',
+          'ކޮންމެ ހިއްސާދާރެއްގެ އަދި ހުއްދަ ލިބިފައިވާ ފަރާތުގެ ކާޑު.',
+        ),
+        t('Original', 'އަސްލު'),
+      ],
+    ];
+    return (
+      <ServicePreview
+        {...args}
+        defaultGuidelineOpen
+        guideline={{
+          title: t('Business registration guideline', 'ވިޔަފާރި ރަޖިސްޓްރީކުރުމުގެ ގައިޑްލައިން'),
+          content: {
+            sections: [
+              {
+                id: 'fees',
+                title: t('Service fees', 'ޚިދުމަތުގެ ފީ'),
+                body: (
+                  <table className="veli-service-detail-fee-table">
+                    <tbody>
+                      {fees.map(([id, label, amount]) => (
+                        <tr key={id}>
+                          <th scope="row">{label}</th>
+                          <td>{t(`MVR ${amount}`, `${amount} ރުފިޔާ`)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ),
+              },
+              {
+                id: 'documents',
+                title: t('Documents to prepare', 'ތައްޔާރުކުރަންވާ ލިޔެކިޔުންތައް'),
+                body: (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('Requirement', 'ޝަރުތު')}</th>
+                        <th scope="col">{t('Details', 'ތަފްސީލު')}</th>
+                        <th scope="col">{t('Copy', 'ކޮޕީ')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {documents.map((cells) => (
+                        <tr key={cells[0]}>
+                          {cells.map((cell) => (
+                            <td key={cell}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ),
+              },
+            ],
+          },
+        }}
+      />
     );
   },
 };

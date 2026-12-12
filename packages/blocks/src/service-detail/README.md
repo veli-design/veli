@@ -1,11 +1,11 @@
-Experimental `0.13.0` copied-source block for service details, fees, prerequisites,
+Experimental `0.14.2` copied-source block for service details, fees, prerequisites,
 application options and guidelines. The props-based default preserves the existing
 summary/card and guideline sheet. Composable parts let consumers arrange their own
 fields, sections and actions. This block does not migrate either app.
 
 ## Core package baseline
 
-Version 0.13.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.14.2 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -73,20 +73,20 @@ responsive grid and typography, not a `<main>` landmark. There is no service-mod
 context or implicit action handling. Tailwind source scanning must include the
 copied files, as with other Veli blocks; new layout utilities use Veli's tokens.
 
-| Part                                     | Props and content                                                                                                                                                                                                    |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ServiceDetailRoot`, `ServiceDetailCard` | `children`, `id?`, `className?`.                                                                                                                                                                                     |
-| `ServiceDetailHeader`                    | `title`, inline `description?` and `provider?`, `headingLevel?`; children add badges/status or other content.                                                                                                        |
-| `ServiceDetailSummary`                   | Accessible `label`, optional `variant` (`default` or `compact`); children render SummaryItems, including maps and fragments.                                                                                         |
-| `ServiceDetailExpandableList`            | `items: { id, label }[]`, optional `visibleCount` (default 3), `moreLabel(count)`, `lessLabel`, optional `id` and `className`.                                                                                       |
-| `ServiceDetailTable`                     | Accessible `label`, `items: { id, label, value }[]`, optional `id` and `className`; empty items render nothing.                                                                                                      |
-| `ServiceDetailSummaryItem`               | `label`, decorative `icon?`, `information?: { label, content }`, `span?: 'single' \| 'full'`, `startRow?`; children supply the value.                                                                                |
-| `ServiceDetailContent`                   | `children`, `id?`, `className?`; one shared raised surface for sections, actions, notices and downloads.                                                                                                             |
-| `ServiceDetailActions`                   | Accessible `label`, children for branding and actions. Place inside Content.                                                                                                                                         |
-| `ServiceDetailSection`                   | `title`, `headingLevel?`, children. Place inside Content; no separate background or rounding.                                                                                                                        |
-| `ServiceDetailDownload`                  | `title`, inline `metadata?`, `headingLevel?`, `hideTitle?` (false); children supply actions and optional guidelines.                                                                                                 |
-| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `dialogClassName?`, `overlayClassName?`.                                                                            |
-| `ServiceDetailApplyingInformation`       | `title`, non-interactive inline `trigger`, `closeLabel`, arbitrary dialog children, `dialogClassName?`, `overlayClassName?`. The part provides the trigger button, information icon, named dialog and close control. |
+| Part                                     | Props and content                                                                                                                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ServiceDetailRoot`, `ServiceDetailCard` | `children`, `id?`, `className?`.                                                                                                                                                                                                         |
+| `ServiceDetailHeader`                    | `title`, inline `description?` and `provider?`, `headingLevel?`; children add badges/status or other content.                                                                                                                            |
+| `ServiceDetailSummary`                   | Accessible `label`, optional `variant` (`default` or `compact`); children render SummaryItems, including maps and fragments.                                                                                                             |
+| `ServiceDetailExpandableList`            | `items: { id, label }[]`, optional `visibleCount` (default 3), `moreLabel(count)`, `lessLabel`, optional `id` and `className`.                                                                                                           |
+| `ServiceDetailTable`                     | Accessible `label`, `items: { id, label, value }[]`, optional `id` and `className`; empty items render nothing.                                                                                                                          |
+| `ServiceDetailSummaryItem`               | `label`, decorative `icon?`, `information?: { label, content }`, `span?: 'single' \| 'full'`, `startRow?`; children supply the value.                                                                                                    |
+| `ServiceDetailContent`                   | `children`, `id?`, `className?`; one shared raised surface for sections, actions, notices and downloads.                                                                                                                                 |
+| `ServiceDetailActions`                   | Accessible `label`, children for branding and actions. Place inside Content.                                                                                                                                                             |
+| `ServiceDetailSection`                   | `title`, `headingLevel?`, children. Place inside Content; no separate background or rounding.                                                                                                                                            |
+| `ServiceDetailDownload`                  | `title`, inline `metadata?`, `headingLevel?`, `hideTitle?` (false); children supply actions and optional guidelines.                                                                                                                     |
+| `ServiceDetailGuideline`                 | `guideline`, `labels: ServiceDetailGuidelineLabels`, `isOpen?`, `defaultOpen?`, `onOpenChange?`, `initialSection?`, `dialogClassName?`, `overlayClassName?`.                                                                             |
+| `ServiceDetailApplyingInformation`       | `title`, non-interactive inline `trigger`, `closeLabel`, arbitrary dialog children, `dialogClassName?`, `overlayClassName?`. The part provides the trigger button, information icon, named dialog, close control and scrollable content. |
 
 Layout parts also accept `id` and `className`. Optional information content remains
 non-interactive for tooltip compatibility. Custom summary children may contain
@@ -135,6 +135,9 @@ such as an external-platform arrow. `target`, `rel` and `renderLink` are caller 
 tracking capability, workflow promises or storage is inferred from the mode.
 Platform branding is a caller-owned React node. `information` supplies the exact
 applying dialog title and ordered steps; `notice` supplies approved alert copy.
+A step `description` is a string or an array of strings, one paragraph each. Every
+step gets a circled number, and only the dialog content scrolls, so its title and
+close button stay visible.
 The platform trigger takes its accessible name from its visible apply/platform
 label; `information.title` supplies the additional accessible description.
 
@@ -152,6 +155,12 @@ and rendered bodies, or `content.body` for one rendered document without a TOC.
 The host renders/sanitizes Lexical/Tiptap/HTML; no editor, CMS or parser is included.
 Do not repeat a section's supplied title in its body. Rich content uses scoped prose
 styles; adapters must verify their renderer classes in real applications.
+Guideline tables keep whole words and scroll horizontally within the article at any
+width when needed, including fee tables and `ServiceDetailTable`. Overflowing tables
+receive a visible keyboard focus indicator and Left/Right arrow scrolling. Tables
+that fit keep native column sizing and do not gain a tab stop; host-provided
+`tabIndex` is preserved. Supply a localized `<caption>` or accessible table name in
+your renderer so assistive technology can identify each table.
 Section headings have a 16px body gap. Set `headingSpacing: 'compact'` on an
 introductory section to use the designed 12px gap, without matching its text or ID.
 `updatedText` is already formatted/localized. Optional `summary` accepts content,
@@ -258,6 +267,48 @@ Figma 9224:74489 for visual review. It does not assert parity for the surroundin
 page, mobile, or Dhivehi, for which this reference supplies no matching design.
 The collapsed fee action reads “Show fees” per the confirmed product decision,
 correcting the reference's inconsistent “Hide fees” label in collapsed states.
+
+### Breakdown row actions and guideline sections
+
+A fee or time breakdown row accepts an optional `action: { label, onPress }`. It
+renders a small text button after the value, for example "Details" beside a
+"Varies" fee whose rules are in the guideline. Its accessible name is the action
+label followed by the row label, so each row's action is distinct. The block only
+calls `onPress`; the host decides what it opens.
+
+Set `guidelineSection` to a section `id` to open the guideline scrolled to that
+section, with its TOC link marked as current. The sheet scrolls each time it opens,
+and again if the ID changes while open; unknown IDs open at the top. Composed pages
+pass the same ID as `initialSection` to `ServiceDetailGuideline`. Focus still
+moves to the sheet as usual and returns to the pressed action on close.
+
+```tsx
+const [section, setSection] = useState<string | null>(null);
+
+<ServiceDetail
+  {...content}
+  metadata={{
+    ...content.metadata,
+    fees: fees.map((fee) =>
+      fee.varies
+        ? {
+            ...fee,
+            action: {
+              label: labels.feeDetails,
+              onPress: () => setSection(`supplementary-${fee.id}`),
+            },
+          }
+        : fee,
+    ),
+  }}
+  isGuidelineOpen={section !== null}
+  guidelineSection={section || undefined}
+  onGuidelineOpenChange={(open) => setSection(open ? '' : null)}
+/>;
+```
+
+See `serviceDetailVariableFeeContent` in the shared examples and the Storybook
+**Variable fee details** story.
 
 ### Guideline summary state
 

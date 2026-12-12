@@ -1,6 +1,7 @@
 'use client';
 
 import { useId } from 'react';
+import { Button as AriaButton } from 'react-aria-components';
 import { Button } from '@veli-design/react/button';
 import { Link } from '@veli-design/react/link';
 import { Alert, AlertDescription, AlertTitle } from '@veli-design/react/alert';
@@ -134,13 +135,24 @@ function SummaryDetails({
   details: readonly ServiceSummaryDetail[];
   label: string;
 }) {
+  const id = useId();
   return (
     <dl className="veli-service-detail-breakdown" aria-label={label}>
-      {details.map((detail) => (
+      {details.map((detail, index) => (
         <div key={detail.id} className="veli-service-detail-fee-row">
-          <dt>{detail.label}</dt>
+          <dt id={detail.action ? `${id}-${index}-label` : undefined}>{detail.label}</dt>
           <dd>
             <DisplayText text={detail.value} />
+            {detail.action && (
+              <AriaButton
+                id={`${id}-${index}-action`}
+                className="veli-service-detail-inline-action veli-service-detail-fee-action"
+                aria-labelledby={`${id}-${index}-action ${id}-${index}-label`}
+                onPress={detail.action.onPress}
+              >
+                {detail.action.label}
+              </AriaButton>
+            )}
           </dd>
         </div>
       ))}
@@ -176,6 +188,7 @@ export function ServiceDetail({
   isGuidelineOpen,
   defaultGuidelineOpen,
   onGuidelineOpenChange,
+  guidelineSection,
   className,
   dialogClassName,
   overlayClassName,
@@ -343,6 +356,7 @@ export function ServiceDetail({
                 isOpen={isGuidelineOpen}
                 defaultOpen={defaultGuidelineOpen}
                 onOpenChange={onGuidelineOpenChange}
+                initialSection={guidelineSection}
                 {...portalClasses}
               />
             ) : (
