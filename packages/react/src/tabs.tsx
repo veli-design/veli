@@ -644,12 +644,13 @@ export function Tabs({
     const easing = styles.getPropertyValue('--veli-ease-in-out').trim();
     if (!duration || !easing || !previous.width || !next.width) return;
 
-    const offset =
+    const offsetX =
       styles.direction === 'rtl' ? previous.right - next.right : previous.left - next.left;
+    const offsetY = previous.top - next.top;
     indicatorAnimation.current = indicator.animate(
       [
-        { translate: `${offset}px`, width: `${previous.width}px` },
-        { translate: '0px', width: `${next.width}px` },
+        { translate: `${offsetX}px ${offsetY}px`, width: `${previous.width}px` },
+        { translate: '0px 0px', width: `${next.width}px` },
       ],
       { duration, easing, fill: 'backwards' },
     );
