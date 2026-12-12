@@ -43,7 +43,7 @@ const calendarButtonLabels = {
 
 const infoTooltipLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 const calendarButtonClassName =

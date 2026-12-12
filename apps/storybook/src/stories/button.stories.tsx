@@ -27,10 +27,10 @@ const buttonText = {
   },
   dv: {
     label: 'ކުރިއަށް',
-    add: 'އެއްކުރޭ',
+    add: 'އައިޓަމް އިތުރުކުރޭ',
     disabled: 'ބޭނުންނުކުރެވޭ',
     loading: 'ލޯޑުވަނީ',
-    pending: 'އިންތިޒާރުކުރަނީ',
+    pending: 'ނުނިމޭ',
   },
 } as const;
 

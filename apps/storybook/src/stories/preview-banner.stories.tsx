@@ -23,11 +23,11 @@ function BannerStory({
   const isDv = providerLanguage === 'dv';
   const title = isDv ? 'ޕްރިވިއު' : 'Preview';
   const draftMessage = isDv
-    ? 'މިއީ ޝާއިއުނުކުރެވިފައިވާ ކޮންޓެންޓެއް.'
+    ? 'މި ވާޝަން ފެންނާނީ އެޑިޓަރުންނަށް އެކަނި'
     : 'Only editors can see this version';
   const publishedMessage = 'This is the live version';
-  const statusLabel = status === 'published' ? 'Published' : isDv ? 'ޑްރާފްޓް' : 'Draft';
-  const action = isDv ? 'ޕްރިވިއުން ނިކުންނާ' : 'Exit preview';
+  const statusLabel = status === 'published' ? 'Published' : isDv ? 'ޑްރާފްޓު' : 'Draft';
+  const action = isDv ? 'ޕްރިވިއުން ނުކުންނަ' : 'Exit preview';
   const body = 'Floating preview banner with a scroll spacer so content stays above the banner.';
 
   return (

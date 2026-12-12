@@ -128,7 +128,7 @@ for (const language of ['en', 'dv']) {
     const footer = page.locator('.veli-page-navigation-footer');
     await expect(footer).toHaveAttribute(
       'aria-label',
-      language === 'dv' ? 'ސަފުޙާގެ ލިންކުތައް' : 'Page navigation',
+      language === 'dv' ? 'ސަފުހާގެ ލިންކުތައް' : 'Page navigation',
     );
     await expect(footer.getByRole('navigation')).toHaveCount(2);
     await expect(

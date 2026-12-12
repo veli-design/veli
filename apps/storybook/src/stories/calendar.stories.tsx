@@ -27,7 +27,7 @@ const appointmentUnavailable = (date: DateValue) =>
   disabledRanges.some(([start, end]) => date.compare(start) >= 0 && date.compare(end) <= 0);
 
 const dhivehiDateText = {
-  pickDateWithinAllowedWindow: 'ހުއްދަކުރެވިފައިވާ މުއްދަތުގެ ތެރެއިން ތާރީޚެއް ޚިޔާރުކުރައްވާ.',
+  pickDateWithinAllowedWindow: 'ހުއްދަ އޮތް މުއްދަތުގެ ތެރެއިން ތާރީޚެއް ޚިޔާރުކުރޭ',
 };
 
 const calendarText = {

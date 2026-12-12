@@ -4,20 +4,20 @@ import { FacebookLogoIcon, XLogoIcon, EnvelopeSimpleIcon, LinkIcon } from '@phos
 export function pageNavigationFooterContent(language: 'en' | 'dv') {
   const dv = language === 'dv';
   return {
-    label: dv ? 'ސަފުޙާގެ ލިންކުތައް' : 'Page navigation',
+    label: dv ? 'ސަފުހާގެ ލިންކުތައް' : 'Page navigation',
     identity: {
       name: dv
-        ? 'މިނިސްޓްރީ އޮފް ފިނޭންސް އެންޑް ޕަބްލިކް އެންޓަޕްރައިސަސް'
+        ? 'މާލީކަންކަމާއި ސަރުކާރު ކުންފުނިތަކާ ބެހޭ ވުޒާރާ'
         : 'Ministry of Finance and Public Enterprises',
       description: dv
-        ? 'މިނިސްޓްރީ އޮފް ފިނޭންސް އެންޑް ޕަބްލިކް އެންޓަޕްރައިސަސް\nއަމީނީ މަގު، ބްލޮކް 379، މާލެ،\nދިވެހިރާއްޖެ'
+        ? 'މާލީކަންކަމާއި ސަރުކާރު ކުންފުނިތަކާ ބެހޭ ވުޒާރާ\nއަމީނީ މަގު، ބްލޮކް 379، މާލެ،\nދިވެހިރާއްޖެ'
         : 'Ministry of Finance and Public Enterprises\nAmeenee Magu, Block 379, Male’,\nRepublic of Maldives',
     },
     internalLinks: [
-      { id: 'about', label: dv ? 'ތަޢާރަފް' : 'About', href: '/about' },
+      { id: 'about', label: dv ? 'ތައާރަފު' : 'About', href: '/about' },
       { id: 'media', label: dv ? 'މީޑިއާ' : 'Media', href: '/about#media' },
       { id: 'services', label: dv ? 'ޚިދުމަތްތައް' : 'Services', href: '/about#services' },
-      { id: 'contact', label: dv ? 'ގުޅުއްވާ' : 'Contact', href: '/about#contact' },
+      { id: 'contact', label: dv ? 'ގުޅަން' : 'Contact', href: '/about#contact' },
     ],
     externalLinks: [
       {
@@ -37,21 +37,21 @@ export function pageNavigationFooterContent(language: 'en' | 'dv') {
       },
       {
         id: 'finance',
-        label: dv ? 'ޢާންމު މާލިއްޔަތު' : 'Public Finance',
+        label: dv ? 'ދައުލަތުގެ މާލިއްޔަތު' : 'Public Finance',
         href: 'https://www.finance.gov.mv/',
       },
       {
         id: 'budget',
-        label: dv ? 'ޤައުމީ ބަޖެޓް' : 'National Budget',
+        label: dv ? 'ގައުމީ ބަޖެޓް' : 'National Budget',
         href: 'https://www.finance.gov.mv/',
       },
       {
         id: 'public-procurement',
-        label: dv ? 'ސަރުކާރުގެ ހޯދުންތައް' : 'Public Procurement',
+        label: dv ? 'ދައުލަތުގެ ޕްރޮކިއުމެންޓް' : 'Public Procurement',
         href: 'https://www.finance.gov.mv/',
       },
     ],
-    socialLabel: dv ? 'ގުޅުއްވާ' : 'Social and contact links',
+    socialLabel: dv ? 'ގުޅަން' : 'Social and contact links',
     socialLinks: [
       {
         id: 'facebook',

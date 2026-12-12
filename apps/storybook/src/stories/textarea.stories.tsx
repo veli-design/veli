@@ -55,7 +55,7 @@ const dhivehiFormText = {
   core: {
     label: 'ލޭބަލް',
     optional: 'އިޚްތިޔާރީ',
-    placeholder: 'ލިޔުއްވާ',
+    placeholder: 'ލިޔޭ',
     helperText: 'އެހީތެރިވެދޭ ލިޔުން',
     default: 'އާދައިގެ',
     invalid: 'ސައްޙަނޫން',
@@ -64,9 +64,9 @@ const dhivehiFormText = {
     required: 'ފުރިހަމަކުރަންޖެހޭ',
   },
   textarea: {
-    infoTip: 'މި ފީލްޑަށް ބޭނުންވާ މަޢުލޫމާތު ބަލާ ލިޔުއްވާ.',
-    infoTipLabel: 'އިތުރު މަޢުލޫމާތު',
-    errorMessage: 'މި ފީލްޑަށް ސަމާލުކަމެއް ބޭނުންވެއެވެ.',
+    infoTip: 'ބޭނުންވާ އިތުރު މައުލޫމާތު މި ފީލްޑަށް ހުށަހަޅާ',
+    infoTipLabel: 'އިތުރު މައުލޫމާތު',
+    errorMessage: 'މި ބަޔަށް ސަމާލުކަން ބޭނުން',
   },
 } as const;
 
