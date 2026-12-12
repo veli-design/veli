@@ -82,6 +82,8 @@ export interface FilterBarProps {
   /** Maximum collapsed applied-chip rows on mobile. Defaults to 2; 0 hides chips and their disclosure on mobile. */
   mobileMaxRows?: number;
   isDisabled?: boolean;
+  /** Phone layout for the server render and hydration, e.g. guessed from the user agent. Defaults to false. */
+  initialMobile?: boolean;
   className?: string;
 }
 

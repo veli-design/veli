@@ -45,7 +45,7 @@ const publications = [
 ];
 
 /** Replace this local predicate with your API/URL adapter; keep fetching out of the block. */
-export function ApplicationFilterBar() {
+export function ApplicationFilterBar({ initialMobile }: { initialMobile?: boolean }) {
   const [value, setValue] = useState<FilterBarValue>({
     categoryId: null,
     selections: {},
@@ -79,6 +79,7 @@ export function ApplicationFilterBar() {
         messages={filterBarMessages}
         value={value}
         onValueChange={setValue}
+        initialMobile={initialMobile}
         panelStart={
           <DatePicker
             appearance="outline"

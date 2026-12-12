@@ -1,10 +1,10 @@
-Experimental `0.4.0` copied-source block for category browsing, grouped checkbox
+Experimental `0.5.1` copied-source block for category browsing, grouped checkbox
 selections, search and applied-filter summaries. Use the ready-made layout or
 compose its public parts around application-owned controls.
 
 ## Core package baseline
 
-Version 0.4.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the manifest
+Version 0.5.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the manifest
 requirements before adding the source; mobile overlays use the released
 composable Sheet. The tested dependency versions are listed below the guide.
 
@@ -130,6 +130,7 @@ pagination and URL persistence belong to the application.
 | `showScrollArrows` | `boolean`, `true`                           | Enable arrows at overflowing category edges on mobile and desktop. |
 | `mobileMaxRows`    | `number`, `2`                               | Collapsed mobile chip rows; `0` hides chips and their disclosure.  |
 | `isDisabled`       | `boolean`, `false`                          | Disable filter editing.                                            |
+| `initialMobile`    | `boolean`, `false`                          | Phone layout for the server render, e.g. guessed from user agent.  |
 | `className`        | `string`                                    | Layout on the block-owned root.                                    |
 
 `categoryId: null` means All. `selections` maps category IDs to child ID arrays or
@@ -167,6 +168,13 @@ FilterBarRoot
 
 `FilterBarPanel` adapts to a Sheet at 600px and below. Keep its header, body and
 footer parts to retain the responsive scrolling and dismissal behavior.
+
+The layout switches at 600px after hydration. The server cannot measure the
+screen, so it renders the desktop layout unless you pass `initialMobile`. Pass a
+guess from the request, for example `/Mobi/i.test(userAgent)`, so phones
+get the mobile layout from the first paint. A wrong guess is corrected after
+hydration.
+
 `FilterCheckboxSection` and `FilterCheckbox` also work independently of Root.
 
 ### Supported parts
@@ -175,7 +183,7 @@ All parts import from the copied `filter-bar` entry. Composition follows DOM ord
 
 | Part                                                       | Contract                                                                                                                                                                                                                                                                                                    |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FilterBarRoot`                                            | Controlled `categories`, `value`, `onValueChange`; accessible `label`; optional `filters`, `chipSummary`, `isDisabled`, children and layout `className`/`id`.                                                                                                                                               |
+| `FilterBarRoot`                                            | Controlled `categories`, `value`, `onValueChange`; accessible `label`; optional `filters`, `chipSummary`, `isDisabled`, `initialMobile`, children and layout `className`/`id`.                                                                                                                              |
 | `useFilterBar`                                             | Shared normalized value, categories, applied `items`, `count`, selection/browse/query/clear actions, panel state and focus helper. Must be inside Root.                                                                                                                                                     |
 | `FilterBarToolbar`, `FilterBarActions`, `FilterBarSummary` | Children and block-owned layout `className`/`id`.                                                                                                                                                                                                                                                           |
 | `FilterBarCategories`                                      | Rail labels (`all`, `previousCategories`, `nextCategories`, `chooseLabels`) and layout `className`. Optional `showScrollArrows` boolean controls overflow arrows (default `true`). Includes maintained TagDropdown/Menu and overlaid overflow arrows/fades; edge controls never resize the scroll viewport. |
