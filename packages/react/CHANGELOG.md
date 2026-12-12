@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.22.1
+
+_Released 2026-12-12._
+
+### Fixed
+
+- Smooth the popover entrance by starting the fade, scale, and slide together, and make keyboard opening and dismissal immediate.
+- Finish closing the popover and restore focus when keyboard input interrupts a pointer dismissal.
+- Refine Dhivehi default labels, calendar names, upload messages, pagination labels, and input guidance.
+
 ## 0.22.0
 
 _Released 2026-11-30._
