@@ -20,6 +20,7 @@ export default defineConfig({
       testMatch: [
         '**/filter-bar-hydration.spec.ts',
         '**/filter-bar-breakpoint.spec.ts',
+        '**/footer-slots.spec.ts',
         '**/token-architecture.spec.ts',
         '**/service-detail-parity.spec.ts',
         '**/service-detail-summaries.spec.ts',
