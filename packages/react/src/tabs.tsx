@@ -7,7 +7,6 @@ import {
   TabList as AriaTabList,
   TabPanel as AriaTabPanel,
   Tabs as AriaTabs,
-  SelectionIndicator,
   TabListStateContext,
   RouterProvider,
   type TabProps as AriaTabProps,
@@ -88,10 +87,10 @@ export interface TabsProps extends Omit<AriaTabsProps, 'children' | 'className'>
   panelClassName?: string;
 }
 
-// Pin with start-0 so the underline flushes the trigger padding box (including
-// narrow/scroll layouts). RAC SharedElement animates translate/width between tabs.
+// Pin the resting underline to its tab so it follows layout during hydration.
 const tabSelectionIndicatorClassName =
-  'absolute -bottom-1 start-0 h-0.5 w-full bg-tabs-border-active motion-safe:transition-[translate,width] motion-safe:duration-normal motion-safe:ease-in-out motion-reduce:transition-none';
+  'pointer-events-none absolute -bottom-1 start-0 h-0.5 w-full bg-tabs-border-active';
+const tabSelectionIndicatorSelector = '[data-tabs-selection-indicator]';
 
 const tabBaseClassName =
   'relative mb-0.5 inline-flex cursor-pointer items-center rounded-lg whitespace-nowrap text-base-default antialiased outline-none motion-safe:transition-colors motion-safe:duration-normal motion-safe:ease-in-out motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-base';
@@ -237,7 +236,7 @@ function measureTabBarIndicatorPosition(
   };
 }
 
-/** Underline for the overflow More trigger (not a RAC Tab, so no SelectionIndicator). */
+/** Underline for the overflow More trigger. */
 function useOverflowIndicatorPosition({
   containerRef,
   overflowTriggerRef,
@@ -528,7 +527,11 @@ function TabItem({
             {item.label}
           </TabLabel>
           {item.trailing ? <TabSlot placement="trailing">{item.trailing}</TabSlot> : null}
-          <SelectionIndicator className={tabSelectionIndicatorClassName} />
+          <span
+            aria-hidden="true"
+            data-tabs-selection-indicator=""
+            className={twMerge(tabSelectionIndicatorClassName, !state.isSelected && 'invisible')}
+          />
         </>
       )}
     </AriaTab>
@@ -594,6 +597,8 @@ export function Tabs({
   const tabElementsRef = useLazyRef(() => new Map<string | number, HTMLElement>());
   const overflowTriggerRef = React.useRef<HTMLElement | null>(null);
   const [indicatorVersion, setIndicatorVersion] = React.useState(0);
+  const previousSelectedKey = React.useRef(currentSelectedKey);
+  const indicatorAnimation = React.useRef<Animation | null>(null);
 
   const handleTabElementChange = React.useCallback(
     (id: string | number, element: HTMLElement | null) => {
@@ -611,6 +616,45 @@ export function Tabs({
     overflowTriggerRef.current = element;
     setIndicatorVersion((version) => version + 1);
   }, []);
+
+  React.useLayoutEffect(() => {
+    const previousKey = previousSelectedKey.current;
+    previousSelectedKey.current = currentSelectedKey;
+    if (previousKey === currentSelectedKey) return;
+
+    const getIndicator = (key: typeof currentSelectedKey) =>
+      key == null
+        ? undefined
+        : tabElementsRef.current
+            .get(key)
+            ?.querySelector<HTMLElement>(tabSelectionIndicatorSelector);
+
+    // Measure before cancelling so a new selection can continue an in-flight slide.
+    const previous = getIndicator(previousKey)?.getBoundingClientRect();
+    indicatorAnimation.current?.cancel();
+    indicatorAnimation.current = null;
+    const indicator = getIndicator(currentSelectedKey);
+    if (!previous || !indicator || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const next = indicator.getBoundingClientRect();
+    const styles = getComputedStyle(indicator);
+    const duration = Number.parseFloat(styles.getPropertyValue('--veli-duration-normal'));
+    const easing = styles.getPropertyValue('--veli-ease-in-out').trim();
+    if (!duration || !easing || !previous.width || !next.width) return;
+
+    const offsetX =
+      styles.direction === 'rtl' ? previous.right - next.right : previous.left - next.left;
+    const offsetY = previous.top - next.top;
+    indicatorAnimation.current = indicator.animate(
+      [
+        { translate: `${offsetX}px ${offsetY}px`, width: `${previous.width}px` },
+        { translate: '0px 0px', width: `${next.width}px` },
+      ],
+      { duration, easing, fill: 'backwards' },
+    );
+  }, [currentSelectedKey, tabElementsRef]);
 
   React.useEffect(() => {
     if (currentSelectedKey == null) {
