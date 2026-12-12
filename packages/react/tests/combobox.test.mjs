@@ -88,7 +88,7 @@ test('ComboBox locale overrides update field direction and localized marker inde
   );
   assert.match(inherited, /lang="dv-MV" dir="rtl"/);
   assert.match(inherited, /އިޚްތިޔާރީ/);
-  assert.match(inherited, /aria-label="އިތުރު މަޢުލޫމާތު"/);
+  assert.match(inherited, /aria-label="އިތުރު މައުލޫމާތު"/);
   const dv = liveMarkup(
     render({ lang: 'dv', isOptional: true }, (node) => h(VeliProvider, { language: 'en' }, node)),
   );

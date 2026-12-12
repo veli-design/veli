@@ -62,7 +62,7 @@ for (const language of ['en', 'dv']) {
         true,
       );
       const customAction = first.getByRole('button', {
-        name: language === 'dv' ? 'އޮންލައިން ހުށަހަޅާ' : 'Apply online',
+        name: language === 'dv' ? 'އޮންލައިންކޮށް ހުށަހެޅުން' : 'Apply online',
         exact: true,
       });
       await customAction.click();

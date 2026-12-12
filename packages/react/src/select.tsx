@@ -294,7 +294,7 @@ const selectSectionHeaderVariants = cva('px-4 py-2 type-body-sm-medium text-base
 
 const infoTooltipDefaultAriaLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 function CheckIcon() {

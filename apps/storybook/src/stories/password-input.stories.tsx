@@ -63,10 +63,10 @@ const dhivehiFormText = {
     required: 'ފުރިހަމަކުރަންޖެހޭ',
   },
   password: {
-    placeholder: 'ޕާސްވޯޑް ލިޔުއްވާ',
-    infoTip: 'މި ފީލްޑަށް ބޭނުންވާ މަޢުލޫމާތު ބަލާ ލިޔުއްވާ.',
+    placeholder: 'ޕާސްވޯޑް ލިޔޭ',
+    infoTip: 'ބޭނުންވާ އިތުރު މައުލޫމާތު މި ފީލްޑަށް ހުށަހަޅާ',
     infoTipLabel: 'އިތުރު މަޢުލޫމާތު',
-    errorMessage: 'މި ފީލްޑަށް ސަމާލުކަމެއް ބޭނުންވެއެވެ.',
+    errorMessage: 'މި ބަޔަށް ސަމާލުކަން ބޭނުން',
     passwordMatch: 'ޕާސްވޯޑް ދިމާވޭ',
     passwordMismatch: 'ޕާސްވޯޑް ދިމާނުވޭ',
     newPassword: 'އާ ޕާސްވޯޑް',
@@ -106,10 +106,10 @@ type PasswordLanguage = keyof typeof localizedPasswordText;
 
 const dhivehiPasswordRequirements = {
   minLength: '8+ އަކުރު',
-  lowercase: 'ކުޑަ އަކުރެއް',
-  uppercase: 'ބޮޑު އަކުރެއް',
+  lowercase: 'ކެޕިޓަލް ނޫން އަކުރެއް',
+  uppercase: 'ކެޕިޓަލް އަކުރެއް',
   number: 'ނަންބަރެއް',
-  specialCharacter: 'ޚާއްޞަ ކެރެކްޓަރެއް',
+  specialCharacter: 'ޚާއްސަ ކެރެކްޓަރެއް',
 } as const satisfies Record<PasswordRequirementId, string>;
 
 const localizedPasswordRequirements = {

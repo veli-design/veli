@@ -336,7 +336,7 @@ Use read only, not disabled, for prefilled dates people can't change here. Date 
 - Under dv the segments read mm, dd, yyyy from the right, with English placeholders. Date picker differs: it forces its segments left to right with lang=en, so they read dd / mm / yyyy from the left. Date fields should read day, month, year in both languages, so use three Inputs for typed dates in Dhivehi forms until this is fixed. The segment names stay in English in both components.
 - The label, Optional (އިޚްތިޔާރީ), description and error read from the right in the Dhivehi text styles. The field keeps its English height, but the label row grows with the taller lines: in Storybook it is 36 high at sm and md and 40 at lg, against 28, 28 and 32 in English (the label line is 28 or 32, plus 8 below). See Missing or unverified.
 - Digits stay Latin. Left and Right arrows are mirrored, so Left always moves to the segment on the left.
-- Segment names, Empty and the placeholders stay in English. The info button name switches to Dhivehi on its own (More information, އިތުރު މަޢުލޫމާތު); override it with infoTooltipAriaLabel.
+- Segment names, Empty and the placeholders stay in English. The info button name switches to Dhivehi on its own (More information, އިތުރު މައުލޫމާތު); override it with infoTooltipAriaLabel.
 - In Figma, design Dhivehi screens with dateFieldDv.
 
 Example configuration: a Dhivehi date field is not recommended for typed dates, so show the English field and, beside it, the three Inputs pattern. No Dhivehi label copy for a date field exists yet; see Missing or unverified.
