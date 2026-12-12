@@ -1,10 +1,10 @@
-Experimental `0.5.0` copied-source block for category browsing, grouped checkbox
+Experimental `0.5.1` copied-source block for category browsing, grouped checkbox
 selections, search and applied-filter summaries. Use the ready-made layout or
 compose its public parts around application-owned controls.
 
 ## Core package baseline
 
-Version 0.5.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the manifest
+Version 0.5.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the manifest
 requirements before adding the source; mobile overlays use the released
 composable Sheet. The tested dependency versions are listed below the guide.
 

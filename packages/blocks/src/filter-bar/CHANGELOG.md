@@ -1,3 +1,11 @@
+## 0.5.1
+
+### Fixed
+
+- Preserve search text entered before hydration and apply it to controlled results, even when focus has moved to another control.
+- Keep keyboard focus on Filters when a viewport correction or resize replaces its Sheet trigger with the Popover trigger, or vice versa.
+- Align mobile layout styles with the inclusive 600px breakpoint so the search field remains usable at exactly 600px, including before hydration.
+
 ## 0.5.0
 
 ### Added
@@ -5,11 +13,6 @@
 - Add `initialMobile` to `FilterBar` and `FilterBarRoot` so the server can render the phone layout, for example from a user-agent guess. Phones then get the mobile search field and Filters button from the first paint instead of the desktop icons. It defaults to `false`, so existing layouts are unchanged; a wrong guess is corrected after hydration.
 
 ### Fixed
-
-- Preserve search text entered before hydration and apply it to controlled results, even when focus has moved to another control.
-- Keep keyboard focus on Filters when a viewport correction or resize replaces its Sheet trigger with the Popover trigger, or vice versa.
-
-- Align mobile layout styles with the inclusive 600px breakpoint so the search field remains usable at exactly 600px, including before hydration.
 
 - Keep a focused search field open when the layout switches from mobile to desktop, for example after a wrong phone guess or when a phone-width window is widened, instead of collapsing it to the icon and losing focus.
 
