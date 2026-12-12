@@ -79,10 +79,22 @@ test('Tabs honors reduced motion and logical selection indicator placement', () 
     source,
     /motion-safe:transition-colors motion-safe:duration-normal motion-safe:ease-in-out motion-reduce:transition-none/,
   );
-  assert.match(source, /SelectionIndicator/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
   assert.match(source, /absolute -bottom-1 start-0 h-0\.5 w-full/);
   assert.doesNotMatch(source, /inset-inline-start-0/);
   assert.match(source, /TabsOverflowIndicator/);
+});
+
+test('Tabs renders the underline under a later preselected tab in the server markup', () => {
+  for (const props of [{ selectedKey: 'services' }, { defaultSelectedKey: 'services' }]) {
+    const html = render(props);
+    const underlines = [...html.matchAll(/<span[^>]*data-tabs-selection-indicator=""[^>]*>/g)];
+
+    assert.equal(underlines.length, 3);
+    assert.match(underlines[0][0], /\binvisible\b/);
+    assert.doesNotMatch(underlines[1][0], /\binvisible\b/);
+    assert.match(underlines[2][0], /\binvisible\b/);
+  }
 });
 
 test('Tabs renders tablist semantics and a single tabIndex=0', () => {
