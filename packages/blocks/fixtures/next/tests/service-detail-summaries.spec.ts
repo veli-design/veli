@@ -264,7 +264,7 @@ for (const language of ['en', 'dv']) {
       await page.getByRole('button', { name: 'Fixture language', exact: true }).click();
     await page.getByRole('button', { name: 'Variable fee', exact: true }).click();
     await page
-      .getByRole('button', { name: language === 'dv' ? 'ފީތައް ބައްލަވާ' : 'Show fees' })
+      .getByRole('button', { name: language === 'dv' ? 'ފީތައް ބަލަން' : 'Show fees' })
       .click();
     const title = language === 'dv' ? 'ޑިރެކްޓަރުން ބަދަލުކުރުން' : 'Change directors';
     const details = page.locator('.veli-service-detail-fee-action');
@@ -302,7 +302,7 @@ for (const language of ['en', 'dv']) {
     await expect(details).toBeFocused();
     await page
       .getByRole('button', {
-        name: language === 'dv' ? 'ގައިޑްލައިން ކިޔުއްވާ' : 'Read the guideline',
+        name: language === 'dv' ? 'ގައިޑްލައިން ކިޔާލާ' : 'Read the guideline',
       })
       .click();
     await expect(region).toHaveJSProperty('scrollTop', 0);

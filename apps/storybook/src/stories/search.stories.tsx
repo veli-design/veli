@@ -10,7 +10,7 @@ const dhivehiSearchText = {
   label: 'ހޯދާ',
   placeholder: 'ހޯދާ',
   helperText: 'އެހީތެރިވެދޭ ލިޔުން',
-  errorMessage: 'މި ފީލްޑަށް ސަމާލުކަމެއް ބޭނުންވެއެވެ.',
+  errorMessage: 'މި ބަޔަށް ސަމާލުކަން ބޭނުން',
   disabledValue: 'ބޭނުންނުކުރެވޭ',
   lockedValue: 'ލޮކްޑް ވެލިއު',
   default: 'އާދައިގެ',

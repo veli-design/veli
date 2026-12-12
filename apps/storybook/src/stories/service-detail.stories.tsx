@@ -51,11 +51,14 @@ function ServicePreview({
                 mode: 'online' as const,
                 action: {
                   id: 'unavailable',
-                  label: language === 'dv' ? 'ހުށަނުހެޅޭނެ' : 'Application unavailable',
+                  label:
+                    language === 'dv'
+                      ? 'އެޕްލިކޭޝަން ބޭނުމެއް ނުކުރެވޭ'
+                      : 'Application unavailable',
                   isDisabled: true as const,
                   disabledReason:
                     language === 'dv'
-                      ? 'ހުށަހެޅުމުގެ މަޢުލޫމާތު އަދި ލިބެން ނެތް.'
+                      ? 'އެޕްލިކޭޝަންގެ މައުލޫމާތުއަދި ލިބޭކަށް ނެތް'
                       : 'Application information is not available yet.',
                 },
               },
@@ -105,7 +108,7 @@ export const Mixed: Story = {
 export const FeesShown: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const fees = canvas.getByRole('button', { name: /Show fees|ފީތައް ބައްލަވާ/ });
+    const fees = canvas.getByRole('button', { name: /Show fees|ފީތައް ބަލަން/ });
     await userEvent.click(fees);
     await expect(fees).toHaveAttribute('aria-expanded', 'true');
   },
@@ -120,7 +123,7 @@ export const ServicesExpanded: Story = {
 export const FeesAndServicesExpanded: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const fees = canvas.getByRole('button', { name: /Show fees|ފީތައް ބައްލަވާ/ });
+    const fees = canvas.getByRole('button', { name: /Show fees|ފީތައް ބަލަން/ });
     await userEvent.click(fees);
     await userEvent.click(canvas.getByRole('button', { name: /^\+6 / }));
     await expect(fees).toHaveAttribute('aria-expanded', 'true');
@@ -246,7 +249,7 @@ export const CustomComposition: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: /Apply online|އޮންލައިން ހުށަހަޅާ/, exact: true }),
+      canvas.getByRole('button', { name: /Apply online|އޮންލައިންކޮށް ހުށަހެޅުން/, exact: true }),
     );
     await expect(canvas.getByRole('status')).toHaveTextContent(
       /Application selected|އެދުން ހުށަހެޅުން ހޮވިއްޖެ/,
@@ -283,7 +286,7 @@ export const Table: Story = {
         style={{ width: 'min(696px, calc(100vw - 32px))', display: 'block', padding: 0 }}
       >
         <ServiceDetailTable
-          label={language === 'dv' ? 'އެޕްލިކޭޝަނުގެ ބާވަތުން ފީ' : 'Fees by application type'}
+          label={language === 'dv' ? 'އެޕްލިކޭޝަންގެ ބާވަތުން ނެގޭ ފީ' : 'Fees by application type'}
           items={rows.map(([id, en, dv], index) => ({
             id,
             label: language === 'dv' ? dv : en,

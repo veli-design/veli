@@ -372,8 +372,8 @@ Use read only, not disabled, for prefilled dates people can't change here. Code 
 - Set language dv on VeliProvider. The label row, helper text and calendar mirror. The calendar icon moves to the left and the month arrows swap.
 - The segments keep Latin digits. Under dv the date picker forces its segments left to right with lang=en, so they read dd / mm / yyyy from the left. Date field does not: under dv its segments read mm, dd, yyyy from the right. The two components differ, and both differ from the guidelines; see Missing or unverified. The segment names stay in English in both.
 - The label, Optional and helper use the Dhivehi body and caption regular styles. The field keeps its English height, but the label row grows: in Storybook it is 36 high at sm and md and 40 at lg, against 28, 28 and 32 in English (the label line is 28 or 32, plus 8 below). See Missing or unverified.
-- The calendar shows Dhivehi month and weekday names, such as ނޮވެމްބަރު and އާދީއްތަ.
-- Under dv the calendar button is named ކަލަންޑަރު ހުޅުވާ, the info button އިތުރު މަޢުލޫމާތު, the Today button މިއަދު, the month buttons ކުރީ މަސް and ދެން އޮތް މަސް, and the year button އަހަރު.
+- The calendar shows Dhivehi month and weekday names, such as ނޮވެންބަރު and އާދީއްތަ.
+- Under dv the calendar button is named ކަލަންޑަރު ހުޅުވާ, the info button އިތުރު މައުލޫމާތު, the Today button މިއަދު, the month buttons ކުރީ މަސް and ދެން އޮތް މަސް, and the year button އަހަރު.
 - In Figma, use DatepickerDv for Dhivehi mock-ups. It has the same 54 variants as Datepicker.
 - Format dates shown around the field with en-GB and the Indian/Maldives time zone, so they read 21 October 2026 with 24-hour time. Take Dhivehi month names from the language files.
 
@@ -385,10 +385,10 @@ The Dhivehi example in the Figma page uses the label ބައްދަލުވުމުގ�
 
 Example configuration: size md, isOptional, defaultValue 2026-10-15.
 
-| Prop        | English                                      | Dhivehi                                             |
-| :---------- | :------------------------------------------- | :-------------------------------------------------- |
-| label       | Appointment date                             | ބައްދަލުވުމުގެ ތާރީޚު                               |
-| infoTooltip | Type a date or choose one from the calendar. | ތާރީޚު ލިޔުއްވާ ނުވަތަ ކަލަންޑަރުން ޚިޔާރުކުރައްވާ. |
+| Prop        | English                                      | Dhivehi                                      |
+| :---------- | :------------------------------------------- | :------------------------------------------- |
+| label       | Appointment date                             | ބައްދަލުވުމުގެ ތާރީޚު                        |
+| infoTooltip | Type a date or choose one from the calendar. | ތާރީޚް ލިޔޭ، ނޫނީ ކަލަންޑަރުން ތާރީޚެއް ނަގާ |
 
 ## Spacing
 

@@ -24,7 +24,7 @@ function LoadingShowcase() {
             isPending
             loadingIndicator={<Spinner variant="button" size="sm" aria-hidden="true" />}
           >
-            {language === 'dv' ? 'ރައްކާކުރަނީ' : 'Save changes'}
+            {language === 'dv' ? 'ބަދަލާއެކު ސޭވްކުރޭ' : 'Save changes'}
           </Button>
         </div>
       </section>

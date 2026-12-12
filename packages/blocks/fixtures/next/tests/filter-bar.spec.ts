@@ -20,7 +20,7 @@ async function openStory(page: Page, story = 'default', language = 'en') {
     `/storybook/iframe.html?id=blocks-filter-bar--${target.story}&viewMode=story&veli-language=${language}&args=${encodeURIComponent(target.args)}`,
   );
   await expect(
-    page.getByRole('button', { name: language === 'dv' ? 'ހުރިހާ' : 'All', exact: true }),
+    page.getByRole('button', { name: language === 'dv' ? 'ހުރިހައި' : 'All', exact: true }),
   ).toBeVisible();
 }
 
@@ -293,7 +293,7 @@ test('disabled options cannot be changed and narrow RTL remains within the viewp
   await page.getByRole('button', { name: 'ފިލްޓަރުތައް', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'ފިލްޓަރުތައް', exact: true });
   await expect(
-    dialog.getByRole('checkbox', { name: 'ހައްދުކުރެވިފައިވާ ރިޕޯޓުތައް', exact: true }),
+    dialog.getByRole('checkbox', { name: 'ސިއްރުކުރެވިފައިވާ ރިޕޯޓްތައް', exact: true }),
   ).toBeDisabled();
   await expect(
     dialog.getByRole('checkbox', { name: 'އާކައިވްކުރެވިފައި', exact: true }),
@@ -512,7 +512,7 @@ for (const language of ['en', 'dv']) {
       await expect(search).toBeVisible();
       await expect(search).not.toBeFocused();
       await expect(
-        page.getByRole('button', { name: dv ? 'ހޯދުން ބަންދުކުރޭ' : 'Close search', exact: true }),
+        page.getByRole('button', { name: dv ? 'ހޯދުން ހުއްޓާލާ' : 'Close search', exact: true }),
       ).toHaveCount(0);
       await page.evaluate(() => document.fonts.ready);
       const filter = page.getByRole('button', {
@@ -527,7 +527,7 @@ for (const language of ['en', 'dv']) {
         exact: true,
       });
       const all = await page
-        .getByRole('button', { name: dv ? 'ހުރިހާ' : 'All', exact: true })
+        .getByRole('button', { name: dv ? 'ހުރިހައި' : 'All', exact: true })
         .boundingBox();
       const input = await search.boundingBox();
       const action = await filter.boundingBox();
@@ -657,7 +657,7 @@ test('Dhivehi example supplies localized search placeholder and filter/date labe
   await page.goto(
     '/storybook/iframe.html?id=blocks-filter-bar--default&viewMode=story&veli-language=dv',
   );
-  await expect(page.getByRole('button', { name: 'ހުރިހާ', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'ހުރިހައި', exact: true })).toBeVisible();
   const search = page.getByRole('searchbox', { name: 'ހޯދާ', exact: true });
   await search.click();
   await expect(search).toHaveAttribute('placeholder', 'ހޯދާ');
@@ -666,7 +666,7 @@ test('Dhivehi example supplies localized search placeholder and filter/date labe
   await page.getByRole('button', { name: 'ފިލްޓަރުތައް', exact: true }).click();
   const panel = page.getByRole('dialog', { name: 'ފިލްޓަރުތައް', exact: true });
   await expect(panel.getByRole('heading', { name: 'ފިލްޓަރުތައް', exact: true })).toBeVisible();
-  await expect(panel.getByRole('group', { name: 'ޝާއިޢުކުރި ތާރީޚު', exact: true })).toBeVisible();
+  await expect(panel.getByRole('group', { name: 'ޝާއިރުކުރި ތާރީޚު', exact: true })).toBeVisible();
   await expect(panel.getByRole('button', { name: /^ތާރީޚެއް އިޚްތިޔާރުކުރޭ/ })).toBeVisible();
   await waitForMotion(page);
   await page.screenshot({ path: '/tmp/veli-filter-dhivehi-panel.png' });
@@ -898,7 +898,7 @@ for (const language of ['en', 'dv']) {
     await openStory(page, 'default', language);
     const rail = page.locator('div.overflow-x-auto');
     const all = page.getByRole('button', {
-      name: language === 'dv' ? 'ހުރިހާ' : 'All',
+      name: language === 'dv' ? 'ހުރިހައި' : 'All',
       exact: true,
     });
     const before = await rail.boundingBox();
@@ -1122,11 +1122,11 @@ for (const story of [
       await expect(page.getByRole('checkbox', { name: 'News', exact: true })).toHaveCount(0);
       return;
     }
-    await expect(page.getByRole('button', { name: 'ހުރިހާ', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'ހުރިހައި', exact: true })).toBeVisible();
     const panelName = story === 'custom-composition' ? 'ލިޔުންތައް ފިލްޓަރުކުރޭ' : 'ފިލްޓަރުތައް';
     await page.getByRole('button', { name: panelName, exact: true }).click();
     const panel = page.getByRole('dialog', { name: panelName, exact: true });
-    await expect(panel.getByRole('checkbox', { name: 'އިޢުލާނުތައް', exact: true })).toBeVisible();
+    await expect(panel.getByRole('checkbox', { name: 'އިއުލާނުތައް', exact: true })).toBeVisible();
     await expect(panel.getByRole('checkbox', { name: 'Announcements', exact: true })).toHaveCount(
       0,
     );
@@ -1148,7 +1148,7 @@ for (const language of ['en', 'dv']) {
       name: dv ? 'ފިލްޓަރުތައް' : 'Filters',
       exact: true,
     });
-    const categoryName = dv ? 'އިޢުލާނުތައް' : 'Announcements';
+    const categoryName = dv ? 'އިއުލާނުތައް' : 'Announcements';
     const optionName = dv ? 'އޭ ޓޫ ޝީޓުތައް' : 'A2 Sheets';
     await page.getByRole('button', { name: categoryName, exact: true }).click();
     await expect(page.locator('.veli-sheet')).toBeVisible();
@@ -1344,7 +1344,7 @@ for (const language of ['en', 'dv']) {
       expect(bounds?.x).toBe(0);
       expect(bounds?.width).toBe(390);
       const all = await page
-        .getByRole('button', { name: language === 'dv' ? 'ހުރިހާ' : 'All', exact: true })
+        .getByRole('button', { name: language === 'dv' ? 'ހުރިހައި' : 'All', exact: true })
         .boundingBox();
       expect(language === 'dv' ? 390 - (all!.x + all!.width) : all!.x).toBe(16);
       const start = page.locator('[data-filter-fade="start"]');

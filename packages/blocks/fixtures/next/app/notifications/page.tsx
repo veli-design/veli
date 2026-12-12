@@ -182,8 +182,8 @@ export default function NotificationsPage() {
                 language === 'dv'
                   ? {
                       title: 'ނޯޓިފިކޭޝަންތައް',
-                      options: 'އިޚްތިޔާރުތައް',
-                      close: 'ބަންދުކުރައްވާ',
+                      options: 'ނޮޓިފިކޭޝަން އިޚްތިޔާރުތައް',
+                      close: 'ބަންދުކުރޭ',
                       markAllRead: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި',
                       markingAllRead: 'ބަދަލުކުރަނީ…',
                       showAll: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް',
@@ -195,9 +195,9 @@ export default function NotificationsPage() {
                       emptyDescription: 'އައު މަޢުލޫމާތު މިތާ ފެންނާނެ.',
                       emptyUnreadTitle: 'ނުކިޔާ ނޯޓިފިކޭޝަނެއް ނެތް.',
                       replayEmptyAnimation: 'އެނިމޭޝަން އަލުން ދައްކާ',
-                      emptyUnreadDescription: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
-                      retry: 'އަލުން ބައްލަވާ',
-                      loadMore: 'އިތުރަށް ބައްލަވާ',
+                      emptyUnreadDescription: 'ހުރިހައި ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
+                      retry: 'އަލުން ބަލާ',
+                      loadMore: 'އިތުރަށް ބަލާ',
                       loadingMore: 'ލޯޑުވަނީ…',
                     }
                   : undefined

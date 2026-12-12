@@ -39,7 +39,7 @@ const dividerText = {
     or: 'ނުވަތަ',
     permitInformation: 'ހުއްދައިގެ މަޢުލޫމާތު',
     showMore: 'އިތުރު މަޢުލޫމާތު ދައްކާ',
-    showLess: 'މަޢުލޫމާތު ކުޑަކުރައްވާ',
+    showLess: 'މައުލޫމާތު މަދުކޮށްލާ',
     additionalInformation: 'މި ބައިގެ އިތުރު މަޢުލޫމާތު މިހާރު ލިބިފައިވޭ.',
     hiddenInformation: 'އިތުރު މަޢުލޫމާތު ކިޔުމަށް އެކްސްޕެންޑް ކުރައްވާ.',
     dividerDescription:
