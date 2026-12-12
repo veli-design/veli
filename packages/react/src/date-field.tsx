@@ -43,7 +43,7 @@ const errorIconVariants = cva('relative z-[1] flex shrink-0 items-center justify
 
 const infoTooltipDefaultAriaLabels = {
   en: 'More information',
-  dv: 'އިތުރު މަޢުލޫމާތު',
+  dv: 'އިތުރު މައުލޫމާތު',
 } as const;
 
 function focusDateSegmentFromShell(event: React.MouseEvent<HTMLElement>, isDisabled: boolean) {

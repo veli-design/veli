@@ -105,22 +105,23 @@ const notificationDemoItems: NotificationItem[] = [
 
 const dhivehiLabels = {
   title: 'ނޯޓިފިކޭޝަންތައް',
-  options: 'އިޚްތިޔާރުތައް',
-  close: 'ބަންދުކުރައްވާ',
-  markAllRead: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލައްވާ',
-  markingAllRead: 'ކިޔާލެވިފައި ކަމަށް ބަދަލުކުރަނީ…',
+  options: 'ނޮޓިފިކޭޝަން އިޚްތިޔާރުތައް',
+  close: 'ބަންދުކުރޭ',
+  markAllRead: 'ހުރިހައި ނޮޓިފިކޭޝާންތައް ކިޔާލާ',
+  markingAllRead: 'ކިޔުނުކަމަށް ފާހަގަލާ',
   showAll: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް',
   showUnread: 'ނުކިޔާ ނޯޓިފިކޭޝަންތައް',
   unread: 'ނުކިޔާ',
   loading: 'ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
   pending: 'ނޯޓިފިކޭޝަން ބަދަލުކުރަނީ…',
   emptyTitle: 'އަދި ނޯޓިފިކޭޝަނެއް ނެތް.',
-  emptyDescription: 'ޚިދުމަތްތަކުގެ އައު މަޢުލޫމާތު މިތާ ފެންނާނެ.',
+  emptyDescription:
+    'ކަންކަން ގާތުން ބައްލަވައި، އެންމެ ފަހުގެ މައުލޫމާތުތަކާއި އެލާޓްތައް ވަގުތުން ހޯއްދެވުމަށް އަޅުގަނޑުމެންގެ ޚިދުމަތްތައް ބޭނުންކުރޭ',
   emptyUnreadTitle: 'ނުކިޔާ ނޯޓިފިކޭޝަނެއް ނެތް.',
-  emptyUnreadDescription: 'ހުރިހާ ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
+  emptyUnreadDescription: 'ހުރިހައި ނޯޓިފިކޭޝަންތައް ކިޔާލެވިފައި.',
   replayEmptyAnimation: 'އެނިމޭޝަން އަލުން ދައްކާ',
-  retry: 'އަލުން ބައްލަވާ',
-  loadMore: 'އިތުރަށް ބައްލަވާ',
+  retry: 'އަލުން ބަލާ',
+  loadMore: 'އިތުރަށް ބަލާ',
   loadingMore: 'އިތުރު ނޯޓިފިކޭޝަންތައް ލޯޑުވަނީ…',
 } satisfies Required<NonNullable<NotificationTrayProps['labels']>>;
 
@@ -210,7 +211,7 @@ function usePreviewProps(
     labels: isDhivehi ? { ...dhivehiLabels, ...args.labels } : args.labels,
     error:
       isDhivehi && args.error === 'Notifications could not be loaded.'
-        ? 'ނޯޓިފިކޭޝަންތައް ލޯޑު ނުކުރެވުނު.'
+        ? 'ނޯޓިފިކޭޝަންތައް ލޯޑެއް ނުކުރެވުނު.'
         : args.error,
     onFilterChange: (filter) => {
       updateArgs({ filter });

@@ -232,7 +232,7 @@ Truncate only non-essential text, and only when the full text is shown elsewhere
 
 ### Built-in strings and Dhivehi
 
-Combobox has three built-in strings in English and Dhivehi: Optional, which you cannot reword; the info button name More information (އިތުރު މަޢުލޫމާތު), which you set with infoTooltipAriaLabel so it names the topic, such as More information about service centres; and the empty message No matches found. (ނަތީޖާއެއް ނުފެނުނު.), which you replace with emptyState. The button name Show suggestions, the list name Suggestions, the option count and selection announcements and the hidden Dismiss buttons have no prop and stay in English on Dhivehi pages.
+Combobox has three built-in strings in English and Dhivehi: Optional, which you cannot reword; the info button name More information (އިތުރު މައުލޫމާތު), which you set with infoTooltipAriaLabel so it names the topic, such as More information about service centres; and the empty message No matches found. (ނަތީޖާއެއް ނުފެނުނު.), which you replace with emptyState. The button name Show suggestions, the list name Suggestions, the option count and selection announcements and the hidden Dismiss buttons have no prop and stay in English on Dhivehi pages.
 
 Write Dhivehi labels natively rather than transliterating, and keep them as short as the English.
 
@@ -367,7 +367,7 @@ Example configuration: size md, sections Popular and Regional.
 | :------------- | :--------------------------------------------------------------- | :---------------------------------------------------------------- |
 | label          | Location                                                         | ތަން                                                              |
 | placeholder    | Search location                                                  | ތަނެއް ހޯދާ                                                       |
-| description    | Start typing to narrow the list                                  | ބޭނުން ވާ އައިޓަމެއް ސާރޗު ކުރައްވާ                               |
+| description    | Start typing to narrow the list                                  | ލިސްޓު ކުޑަކުރުމަށް ޓައިޕްކުރަން ފަށާ                             |
 | Section titles | Popular, Regional                                                | މަޝްހޫރު، ރީޖަނަލް                                                |
 | Options        | Malé, Hulhumalé, Addu City, Fuvahmulah City, Kulhudhuffushi City | މާލެ، ހުޅުމާލެ، އައްޑޫ ސިޓީ، ފުވައްމުލައް ސިޓީ، ކުޅުދުއްފުށި ސިޓީ |
 
@@ -701,7 +701,7 @@ export default function ComboBoxLanguageDemo() {
       label="ތަން"
       isOptional
       placeholder="ތަނެއް ހޯދާ"
-      description="ބޭނުން ވާ އައިޓަމެއް ސާރޗު ކުރައްވާ"
+      description="ލިސްޓު ކުޑަކުރުމަށް ޓައިޕްކުރަން ފަށާ"
     >
       <ComboBoxItem id="male">މާލެ</ComboBoxItem>
       <ComboBoxItem id="hulhumale">ހުޅުމާލެ</ComboBoxItem>

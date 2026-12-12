@@ -121,7 +121,7 @@ const menuText = {
     editDetails: 'ތަފްސީލު އެޑިޓްކުރޭ',
     updateLabels: 'ލޭބަލް އަދި ފެންނަގޮތް އަޕްޑޭޓްކުރޭ.',
     createLocalCopy: 'އޮފްލައިން މަސައްކަތަށް ލޯކަލް ކޮޕީއެއް ހަދާ.',
-    permanentAction: 'މި އެކްޝަން ދާއިމީއެވެ.',
+    permanentAction: 'މިއީ ދާއިމީ ނިންމުމެއް',
     openMenu: 'މެނޫ ހުޅުވާ',
     file: 'ފައިލް',
     rename: 'ނަން ބަދަލުކުރޭ',

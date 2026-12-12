@@ -31,10 +31,10 @@ const dhivehiCheckboxText = {
   on: 'އޮން',
   indeterminate: 'އިންޑިޓަރމިނޭޓް',
   labelText: 'ލޭބަލްގެ ލިޔުން',
-  channels: 'އެންގުމުގެ ވަސީލަތްތައް',
+  channels: 'ނޮޓިފިކޭޝަން ޗެނަލްތައް',
   email: 'އީމެއިލް',
-  sms: 'އެސް އެމް އެސް',
-  push: 'ޕުޝް އެންގުން',
+  sms: 'އެސްއެމްއެސް',
+  push: 'ފޮނުވައިދޭ ނޯޓިފިކޭޝަންތައް',
 } as const;
 
 const dhivehiValidationText = {

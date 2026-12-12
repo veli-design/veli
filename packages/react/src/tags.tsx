@@ -252,7 +252,7 @@ const localizedTagText = {
     removeTag: '{tag} އުނިކުރޭ',
     removeGenericTag: 'ޓެގް އުނިކުރޭ',
     linkDestination: 'ލިންކް: {href}',
-    chooseSublabels: '{tag} ގެ އިތުރު ލޭބަލްތައް ޚިޔާރުކުރައްވާ',
+    chooseSublabels: '{tag} ގެ އިތުރު ލޭބަލްތައް ޚިޔާރުކުރޭ',
   },
 } as const;
 

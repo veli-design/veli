@@ -205,7 +205,7 @@ export function AlertCloseButton({ 'aria-label': ariaLabel, className }: AlertCl
       iconOnly
       highContrast={appearance === 'highContrast'}
       data-slot="alert-close"
-      aria-label={ariaLabel ?? (language === 'dv' ? 'އެލާޓް ލައްޕާ' : 'Dismiss alert')}
+      aria-label={ariaLabel ?? (language === 'dv' ? 'އެލާޓް ހުއްޓާލާ' : 'Dismiss alert')}
       className={twMerge(
         'absolute end-2 shrink-0',
         layout === 'compact' ? 'top-1/2 -translate-y-1/2' : 'top-2 [&:lang(dv)]:top-3',
