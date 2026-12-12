@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { test, expect, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { warnAccessibilityViolations } from './accessibility.mjs';
@@ -45,6 +47,127 @@ for (const width of [320, 768, 1512])
         expect(errors).toEqual([]);
       });
     }
+
+// Use distinctive implementation/data literals rather than unstable hashed chunk names.
+function artworkChunks() {
+  const root = join(process.cwd(), '.next/static/chunks');
+  const engine = new Set<string>();
+  const data = new Set<string>();
+  for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+    if (!file.endsWith('.js')) continue;
+    const source = readFileSync(join(root, file), 'utf8');
+    if (source.includes('--veli-error-ink')) engine.add(basename(file));
+    if (/\btide:\[/.test(source) && /\bdepths:\[/.test(source)) data.add(basename(file));
+  }
+  expect(engine.size).toBeGreaterThan(0);
+  expect(data.size).toBeGreaterThan(0);
+  return { engine, data };
+}
+
+test('healthy route importing ErrorPage does not fetch engine or artwork data', async ({
+  page,
+}) => {
+  const { engine, data } = artworkChunks();
+  const requested = new Set<string>();
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/_next/static/chunks/')) requested.add(basename(url.pathname));
+  });
+  await page.goto('/errors?view=footer');
+  await expect(page.getByRole('heading', { name: 'Example service' })).toBeVisible();
+  await page.getByRole('button', { name: 'Fixture theme' }).click();
+  await page.waitForLoadState('networkidle');
+  expect([...requested].filter((name) => engine.has(name) || data.has(name))).toEqual([]);
+  await page.goto('/errors?kind=404&animation=static&footer=none');
+  await expect(page.locator('.veli-error-artwork')).toHaveAttribute('data-ready', 'true');
+  expect([...requested].some((name) => engine.has(name))).toBe(true);
+  expect([...requested].some((name) => data.has(name) && !engine.has(name))).toBe(true);
+});
+
+for (const width of [320, 1512]) {
+  test(`${width}px: deferred engine preserves artwork layout and recovery`, async ({
+    page,
+  }, info) => {
+    const { engine } = artworkChunks();
+    await page.setViewportSize({ width, height: 850 });
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let intercepted = false;
+    await page.route(
+      (url) =>
+        url.pathname.startsWith('/_next/static/chunks/') && engine.has(basename(url.pathname)),
+      async (route) => {
+        intercepted = true;
+        await pending;
+        await route.continue();
+      },
+    );
+    try {
+      await page.goto('/errors?kind=404&lang=dv&theme=dark&animation=static&footer=none', {
+        waitUntil: 'commit',
+      });
+      const art = page.locator('.veli-error-artwork');
+      await expect(
+        page.getByRole('heading', { name: errorPageMessages.dv.pages['404'].title }),
+      ).toBeVisible();
+      await expect(art).toHaveAttribute('data-ready', 'false');
+      await expect.poll(() => intercepted).toBe(true);
+      const before = await art.boundingBox();
+      expect(before!.height).toBeGreaterThan(0);
+      await page.screenshot({ path: info.outputPath('loading.png'), fullPage: true });
+      release();
+      await expect(art).toHaveAttribute('data-ready', 'true');
+      const after = await art.boundingBox();
+      expect(after!.height).toBeCloseTo(before!.height, 0);
+      expect(after!.y).toBeCloseTo(before!.y, 0);
+      await page.screenshot({ path: info.outputPath('loaded.png'), fullPage: true });
+    } finally {
+      release();
+    }
+  });
+}
+
+test('engine chunk failure leaves recovery and layout usable', async ({ page }) => {
+  const { engine } = artworkChunks();
+  await page.route(
+    (url) => url.pathname.startsWith('/_next/static/chunks/') && engine.has(basename(url.pathname)),
+    (route) => route.abort(),
+  );
+  await page.goto('/errors?kind=404&footer=none');
+  await expect(page.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible();
+  const art = page.locator('.veli-error-artwork');
+  await expect(art).toHaveAttribute('data-ready', 'false');
+  await expect(art.getByRole('button')).toHaveCount(0);
+  await expect(art).toBeVisible();
+  await page.locator('.veli-error-page').getByRole('link', { name: 'Search', exact: true }).click();
+  await expect(page).toHaveURL(/about#search/);
+});
+
+test('cold offline error after a healthy page keeps the retry callback usable', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/errors?view=footer&footer=none');
+  await expect(page.getByRole('heading', { name: 'Example service' })).toBeVisible();
+  await context.setOffline(true);
+  try {
+    await page.getByRole('button', { name: 'Fixture offline' }).click();
+    await expect(page.getByRole('heading', { name: 'You’re offline', exact: true })).toBeVisible();
+    const art = page.locator('.veli-error-artwork');
+    await expect(art).toHaveAttribute('data-ready', 'false');
+    await expect(art.getByRole('button')).toHaveCount(0);
+    await expect(art).toBeVisible();
+    await page
+      .locator('.veli-error-page')
+      .getByRole('link', { name: 'Try again', exact: true })
+      .click();
+    await expect(page.getByTestId('retry-count')).toHaveText('1');
+  } finally {
+    await context.setOffline(false);
+  }
+});
 
 test('recovery callback, pending state, omitted actions and real Next navigation', async ({
   page,
