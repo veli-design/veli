@@ -1,3 +1,20 @@
+## 0.10.1
+
+### Fixed
+
+- Prevent intrinsic width keywords such as `fit-content` from collapsing the Page navigation footer. Use an explicit width cap or `none`.
+
+## 0.10.0
+
+### Added
+
+- Configure the inner footer width through `contentMaxWidth`, including uncapped content with `none`. The existing 936px default remains.
+- Supply optional application-owned action or content below the social links through `socialEndSlot`. Existing footers remain unchanged when it is omitted.
+
+### Fixed
+
+- Round the footer’s bottom corners to match the site shell. Responsive columns now follow the actual inner content width rather than the outer section.
+
 ## 0.9.0
 
 ### Changed
