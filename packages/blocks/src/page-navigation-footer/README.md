@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.10.0 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.10.1 targets Veli React 0.22.x and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -35,7 +35,7 @@ Supply a translated section `label` and optional `identity: { logo?, name, descr
 
 `socialEndSlot` accepts optional application-owned React content below the social links, aligned with the same identity/social column. Supply an accessible action or link with its own label, icon and destination, for example a Veli Link. It may also be used without social links, and is omitted entirely when not supplied. The slot follows the social links in keyboard order and inherits the page language and direction. The block does not dictate its content or style. The Storybook and docs previews demonstrate a consumer-owned “Add to favorites” action using a secondary Veli Link and a decorative Phosphor Google logo, with no assigned destination. Consumers supply their own destination or action; for example, Google documents a [deeplink](https://developers.google.com/search/docs/appearance/favorites#deeplink) for an eligible domain or subdomain, not a URL path. Google recommends its JavaScript integration for a seamless return to the page; load and initialize that SDK in the application if appropriate, rather than in the footer block. The preview localizes the label in English and Dhivehi. No Google integration or dependency is included in the downloaded block.
 
-`contentMaxWidth` sets the centered divider and content area’s CSS maximum width. It defaults to `936` (pixels); pass a number or CSS length matching the page content width, or `"none"` to fill the available space. The section itself remains full width with 16px inline gutters and rounded bottom corners matching SiteShell.
+`contentMaxWidth` sets the centered divider and content area’s CSS maximum width. It defaults to `936` (pixels); pass a pixel number, a CSS cap (for example `"60rem"`, `"85%"`, or `"var(--page-content-width)"` resolving to a length or percentage), or `"none"` to fill the available space. Intrinsic keywords such as `fit-content` are not supported; invalid caps fall back to the available width. The section itself remains full width with 16px inline gutters and rounded bottom corners matching SiteShell.
 
 `renderLink` follows Veli Link’s renderer contract; forward all supplied props including the ref. Ordinary anchors work without an adapter. `className` customizes the outer section.
 

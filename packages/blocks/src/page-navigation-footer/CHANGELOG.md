@@ -1,3 +1,9 @@
+## 0.10.1
+
+### Fixed
+
+- Prevent intrinsic width keywords such as `fit-content` from collapsing the Page navigation footer. Use an explicit width cap or `none`.
+
 ## 0.10.0
 
 ### Added

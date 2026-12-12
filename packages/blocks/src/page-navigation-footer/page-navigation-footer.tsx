@@ -20,6 +20,12 @@ export type PageNavigationFooterSocialLink = PageNavigationFooterLink & {
   /** Decorative content; the link's accessible name comes from label. */
   icon: ReactNode;
 };
+type ContentMaxWidth =
+  | number
+  | 'none'
+  | `${number}${'px' | 'rem' | 'em' | '%' | 'ch' | 'vw' | 'vi' | 'cqw' | 'cqi'}`
+  | `${'var' | 'calc' | 'min' | 'max' | 'clamp'}(${string})`;
+
 export type PageNavigationFooterProps = {
   label: string;
   identity?: {
@@ -38,7 +44,7 @@ export type PageNavigationFooterProps = {
   /** Optional application-owned content below the social links, in the same column. */
   socialEndSlot?: ReactNode;
   /** Maximum width of the divider and content; use `none` for the available width. Defaults to 936px. */
-  contentMaxWidth?: CSSProperties['maxWidth'];
+  contentMaxWidth?: ContentMaxWidth;
   renderLink?: LinkProps['render'];
   className?: string;
 };
@@ -56,6 +62,12 @@ export function PageNavigationFooter({
   className = '',
 }: PageNavigationFooterProps) {
   const { language, lang, direction } = useVeliLanguage();
+  const widthCap =
+    typeof contentMaxWidth === 'number'
+      ? `${contentMaxWidth}px`
+      : contentMaxWidth === 'none'
+        ? '100%'
+        : contentMaxWidth;
   const dv = language === 'dv';
   const visibleGroups = [
     {
@@ -120,7 +132,11 @@ export function PageNavigationFooter({
       dir={direction}
       className={`veli-page-navigation-footer bg-surface-base text-base-default w-full min-w-0 rounded-b-3xl px-4 ${className}`}
     >
-      <div className="@container mx-auto w-full min-w-0" style={{ maxWidth: contentMaxWidth }}>
+      {/* A length/percentage cap keeps intrinsic sizing keywords from collapsing this query container. */}
+      <div
+        className="@container mx-auto w-full min-w-0 max-w-[min(100%,var(--veli-footer-width-cap))]"
+        style={{ '--veli-footer-width-cap': widthCap } as CSSProperties}
+      >
         <Divider appearance="muted" />
         <div
           className={`grid min-w-0 grid-cols-1 items-start gap-x-8 ${dv ? 'gap-y-16' : 'gap-y-12'} px-4 pt-20 pb-18 text-start [overflow-wrap:anywhere] @[700px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @[700px]:grid-rows-[min-content_1fr] @[700px]:gap-y-6 @[700px]:px-0 @[700px]:pb-30 @[936px]:grid-cols-[minmax(0,361px)_minmax(0,1fr)] @[936px]:gap-x-[117px] @[936px]:pe-[70px]`}

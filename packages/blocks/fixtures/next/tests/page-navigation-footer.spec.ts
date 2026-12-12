@@ -200,9 +200,12 @@ for (const language of ['en', 'dv']) {
         },
         { storyId, width },
       );
-      await expect(inner).toHaveCSS('max-width', typeof width === 'number' ? `${width}px` : width);
+      await expect(inner).toHaveCSS(
+        '--veli-footer-width-cap',
+        typeof width === 'number' ? `${width}px` : width === 'none' ? '100%' : width,
+      );
     };
-    for (const width of [1200, 936, 800, 640, 'none']) {
+    for (const width of [1200, 936, 800, 640, '40rem', '80%', 'none']) {
       await updateWidth(width);
       const geometry = await footer.evaluate((node) => {
         const content = node.firstElementChild!;
@@ -222,8 +225,9 @@ for (const language of ['en', 'dv']) {
       });
       expect(Math.abs(geometry.width - geometry.articleWidth)).toBeLessThan(1);
       expect(Math.abs(geometry.x - geometry.articleX)).toBeLessThan(1);
-      expect(geometry.columns).toBe(width === 640 ? 1 : 2);
-      expect(Math.abs(geometry.navRows[0] - geometry.navRows[1]) < 1).toBe(width !== 640);
+      const isStacked = geometry.width < 700;
+      expect(geometry.columns).toBe(isStacked ? 1 : 2);
+      expect(Math.abs(geometry.navRows[0] - geometry.navRows[1]) < 1).toBe(!isStacked);
       expect(geometry.radius).not.toBe('0px');
       expect(geometry.radius).toBe(geometry.mainRadius);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -240,6 +244,43 @@ for (const language of ['en', 'dv']) {
     await page.screenshot({ path: info.outputPath('ministry-mobile.png'), fullPage: true });
   });
 }
+
+test('Storybook footer keeps its default width and rejects intrinsic caps without collapsing', async ({
+  page,
+}) => {
+  const storyId = 'blocks-page-navigation-footer--default';
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page.goto(`/storybook/iframe.html?id=${storyId}&viewMode=story`);
+  const footer = page.locator('.veli-page-navigation-footer');
+  const inner = footer.locator(':scope > div');
+  await expect(inner).toHaveCSS('width', '936px');
+
+  for (const cap of ['fit-content', 'var(--test-intrinsic-cap)']) {
+    await page.evaluate(
+      ({ storyId, cap }) => {
+        document.documentElement.style.setProperty('--test-intrinsic-cap', 'fit-content');
+        const channel = (
+          window as Window & {
+            __STORYBOOK_ADDONS_CHANNEL__?: { emit: (event: string, payload: unknown) => void };
+          }
+        ).__STORYBOOK_ADDONS_CHANNEL__;
+        if (!channel) throw new Error('Storybook preview channel was not available');
+        channel.emit('updateStoryArgs', { storyId, updatedArgs: { contentMaxWidth: cap } });
+      },
+      { storyId, cap },
+    );
+    await expect
+      .poll(() => inner.evaluate((node) => node.style.getPropertyValue('--veli-footer-width-cap')))
+      .toBe(cap);
+    await expect(inner).toHaveCSS('max-width', 'none');
+    const availableWidth = await footer.evaluate((node) => {
+      const { paddingLeft, paddingRight } = getComputedStyle(node);
+      return node.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    });
+    await expect(inner).toHaveCSS('width', `${availableWidth}px`);
+    await expect(footer.getByRole('navigation')).toHaveCount(2);
+  }
+});
 
 for (const language of ['en', 'dv']) {
   test(`Storybook social end slot ${language}: separate action beneath social links`, async ({
