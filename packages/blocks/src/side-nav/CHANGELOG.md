@@ -1,3 +1,9 @@
+## 0.7.1
+
+### Changed
+
+- Refresh the tested Veli React baseline to 0.22.1. Copied source and supported dependency ranges are unchanged.
+
 ## 0.7.0
 
 ### Changed

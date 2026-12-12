@@ -1,3 +1,9 @@
+## 0.16.2
+
+### Changed
+
+- Refresh the tested Veli React baseline to 0.22.1. That version fixes desktop Popover dismissal and focus restoration. Copied source and supported dependency ranges are unchanged.
+
 ## 0.16.1
 
 ### Fixed
