@@ -123,7 +123,7 @@ export const fieldHeaderRequiredIndicatorVariants = cva('type-caption-regular te
   },
 });
 
-export const fieldHeaderActionVariants = cva('shrink-0 type-body-sm-medium', {
+export const fieldHeaderActionVariants = cva('shrink-0 type-body-sm-medium rtl:translate-y-[4px]', {
   variants: {
     isDisabled: {
       true: 'text-disabled',

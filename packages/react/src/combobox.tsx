@@ -32,6 +32,7 @@ import {
   defaultFieldUnderlineRest,
   defaultFieldUnderlineShell,
   FieldMessage,
+  fieldHeaderActionVariants,
   fieldHelperTone,
   getFieldOptionalLabel,
   hasRenderableMessage,
@@ -54,18 +55,6 @@ import { Tooltip, TooltipTrigger } from './tooltip.js';
 type Key = string | number;
 
 const comboboxRootVariants = cva('flex w-full flex-col font-sans antialiased');
-
-const actionVariants = cva('shrink-0 type-body-sm-medium', {
-  variants: {
-    isDisabled: {
-      true: 'text-disabled',
-      false: 'text-links',
-    },
-  },
-  defaultVariants: {
-    isDisabled: false,
-  },
-});
 
 const comboboxOutlineFocusVisibleHide = `${outlineFieldStrokeFocusVisibleHide.input} has-[button[data-focus-visible]]:shadow-none has-[button[data-focus-visible]]:hover:shadow-none`;
 
@@ -532,7 +521,7 @@ export function ComboBox<T extends object, K extends Key = Key>({
                     ) : null}
                   </div>
                   {action ? (
-                    <div className={actionVariants({ isDisabled })}>
+                    <div className={fieldHeaderActionVariants({ isDisabled })}>
                       <ButtonContext.Provider value={accessoryButtonContext}>
                         {action}
                       </ButtonContext.Provider>
