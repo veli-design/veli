@@ -108,18 +108,25 @@ const tabLabelPaddingClassName: Record<TabsSize, string> = {
   lg: 'px-2',
 };
 
-const tabLabelTypeClassName: Record<TabsSize, { regular: string; selected: string }> = {
+// MV A Waheed's glyphs sit higher than MV Faseyha's at the tab label sizes.
+const tabLabelTypeClassName: Record<
+  TabsSize,
+  { regular: string; medium: string; dhivehiMediumBaseline: string }
+> = {
   sm: {
     regular: 'type-body-sm-regular',
-    selected: '[&:lang(dv)]:type-body-sm-regular [&:not(:lang(dv))]:type-body-sm-medium',
+    medium: 'type-body-sm-medium',
+    dhivehiMediumBaseline: '[&:lang(dv)]:translate-y-0.5',
   },
   md: {
     regular: 'type-body-md-regular',
-    selected: '[&:lang(dv)]:type-body-md-regular [&:not(:lang(dv))]:type-body-md-medium',
+    medium: 'type-body-md-medium',
+    dhivehiMediumBaseline: '[&:lang(dv)]:translate-y-0.5',
   },
   lg: {
     regular: 'type-body-lg-regular',
-    selected: '[&:lang(dv)]:type-body-lg-regular [&:not(:lang(dv))]:type-body-lg-medium',
+    medium: 'type-body-lg-medium',
+    dhivehiMediumBaseline: '[&:lang(dv)]:translate-y-0.75',
   },
 };
 
@@ -176,14 +183,19 @@ function TabLabel({
 
   return (
     <span className={twMerge(tabLabelGridClassName, tabLabelPaddingClassName[size])}>
-      <span aria-hidden="true" className={twMerge('invisible inline-block', type.selected)}>
+      {/* The regular face can be wider than medium. Measure both in the same grid cell. */}
+      <span
+        aria-hidden="true"
+        className={twMerge('invisible inline-block', isSelected ? type.regular : type.medium)}
+      >
         {children}
       </span>
       <span
         className={twMerge(
           'inline-block',
-          webkitDhivehiTextBaselineClassName,
-          isSelected ? `${type.selected} text-base-strong` : type.regular,
+          isSelected
+            ? `${type.medium} text-base-strong ${type.dhivehiMediumBaseline}`
+            : `${type.regular} ${webkitDhivehiTextBaselineClassName}`,
         )}
       >
         {children}
