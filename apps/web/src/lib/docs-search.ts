@@ -1,5 +1,5 @@
 import type { DocsSearchSource } from './remark-docs-search';
-import { docAreas, pageHref } from './doc-areas.mjs';
+import { docAreas, frameworksGuidePath, pageHref } from './doc-areas.mjs';
 
 export type DocsSearchCategory = (typeof docAreas)[number]['title'] | 'Overview';
 
@@ -217,6 +217,21 @@ export async function buildDocsSearchIndex(): Promise<DocsSearchItem[]> {
         hrefForSlug: () => '/docs/',
       })
     ).map((item) => (item.kind === 'page' ? { ...item, id: 'documentation:overview' } : item)),
+  );
+
+  const frameworks = await getEntry('guides', 'frameworks');
+  if (!frameworks) throw new Error('[docs-search] Frameworks guide is missing');
+  items.push(
+    ...(await buildCollectionSearchItems({
+      renderEntry: (entry) => render(entry),
+      category: 'Overview',
+      idPrefix: 'overview',
+      basePath: '/docs/',
+      entries: [frameworks],
+      orderedSlugs: ['frameworks'],
+      orderOffset: -80,
+      hrefForSlug: () => frameworksGuidePath,
+    })),
   );
 
   const { news, newsMarkdown } = await import('./whats-new');

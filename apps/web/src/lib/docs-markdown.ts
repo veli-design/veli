@@ -1,7 +1,14 @@
 import { news, newsMarkdown } from './whats-new';
 import { blockPages } from './blocks';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
-import { docArea, docAreas, pageHref, pageId, pageMarkdownPath } from './doc-areas.mjs';
+import {
+  docArea,
+  docAreas,
+  frameworksGuidePath,
+  pageHref,
+  pageId,
+  pageMarkdownPath,
+} from './doc-areas.mjs';
 import {
   componentGroups,
   docsOverview,
@@ -169,6 +176,10 @@ export async function getDocsCatalog(): Promise<DocsCatalogPage[]> {
   if (!getStarted?.data.description?.trim()) {
     throw new Error('[docs-markdown] Get Started guide is missing');
   }
+  const frameworks = await getEntry('guides', 'frameworks');
+  if (!frameworks?.data.description?.trim()) {
+    throw new Error('[docs-markdown] Frameworks guide is missing');
+  }
 
   const componentGroupBySlug = new Map(
     componentGroups.flatMap((group) =>
@@ -185,6 +196,16 @@ export async function getDocsCatalog(): Promise<DocsCatalogPage[]> {
       htmlPath: '/docs/',
       markdownPath: '/docs/index.md',
       source: { kind: 'entry', entry: getStarted },
+    },
+    {
+      id: 'frameworks',
+      section: 'overview',
+      label: frameworks.data.title,
+      title: frameworks.data.title,
+      description: frameworks.data.description.trim(),
+      htmlPath: frameworksGuidePath,
+      markdownPath: frameworksGuidePath + 'index.md',
+      source: { kind: 'entry', entry: frameworks },
     },
     {
       id: 'whats-new',
@@ -356,7 +377,7 @@ export function buildLlmsTxt(pages: readonly DocsCatalogPage[], origin?: URL) {
     '## Start here',
     '',
     ...pages
-      .filter((page) => ['documentation', 'whats-new', 'patterns'].includes(page.id))
+      .filter((page) => ['documentation', 'frameworks', 'whats-new', 'patterns'].includes(page.id))
       .map((page) =>
         markdownListItem(page.label, artifactUrl(page.markdownPath, origin), page.description),
       ),
