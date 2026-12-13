@@ -1,7 +1,7 @@
 {
   "id": "notification-tray",
   "title": "Notification tray",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "status": "experimental",
   "description": "Responsive notification tray with app-owned data, filtering and actions.",
   "files": [
@@ -24,7 +24,7 @@
     "tailwindcss": "^4.3.2"
   },
   "testedDependencies": {
-    "@veli-design/react": "0.22.0",
+    "@veli-design/react": "0.22.1",
     "@veli-design/tokens": "0.11.2",
     "react": "19.2.6",
     "react-dom": "19.2.6",
