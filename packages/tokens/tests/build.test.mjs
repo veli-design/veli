@@ -33,7 +33,8 @@ test('every source token is represented or explicitly excluded, including hybrid
   assert.equal(canonical.color.border.base.default.$type, 'color');
   assert.equal(canonical.color.border.base.subtle.$value, '{color.neutral.alpha.300}');
   assert.equal(canonical.shadow['focus-ring'].$type, 'shadow');
-  assert.equal(canonical.radius.field.$value.value, 10);
+  assert.equal(canonical.radius.field.$value.value, 4);
+  assert.equal(canonical.radius['field-outline'].$value.value, 12);
   assert.equal(canonical['font-weight']['dhivehi-regular'].$value, '{font-weight.regular}');
   assert.equal(
     canonical['font-weight']['dhivehi-regular'].$extensions['org.veli'].figmaStyleName,
@@ -56,6 +57,20 @@ test('button subtle fills alias alpha brand steps', () => {
         `color.button.${intent}.subtle.${state} dark`,
       );
     }
+  }
+});
+test('outline field colors keep their neutral alpha aliases in both modes', () => {
+  const steps = { 'bg-default': 100, 'stroke-default': 400, 'bg-hover': 200, 'stroke-hover': 500 };
+  for (const [name, step] of Object.entries(steps)) {
+    const token = canonical.color['text-input'].outline[name];
+    const alias = `{color.neutral.alpha.${step}}`;
+    assert.equal(token.$value, alias);
+    assert.equal(token.$extensions.mode.Dark, alias);
+    assert.ok(
+      files['tailwind-theme.css'].includes(
+        `--color-text-input-outline-${name}: var(--veli-color-text-input-outline-${name});`,
+      ),
+    );
   }
 });
 test('DTCG exports contain standard types, typed motion, canonical paths and both modes', async () => {
@@ -92,13 +107,24 @@ test('DTCG exports contain standard types, typed motion, canonical paths and bot
 });
 test('authored OKLCH survives exactly in canonical CSS, with Light/Dark parity', () => {
   const css = files['tokens.css'];
-  assert.ok(css.includes('--veli-color-blue-800: oklch(52.76% 0.2064 255.65);'));
-  assert.ok(css.includes('--veli-color-blue-800: oklch(61.18% 0.1814 248.4);'));
+  assert.ok(css.includes('--veli-color-blue-800: oklch(53.39% 0.2012 258.4);'));
+  assert.ok(css.includes('--veli-color-blue-800: oklch(61.58% 0.1773 250.63);'));
   assert.ok(css.includes('.dark {'));
   assert.ok(css.includes(':root:not(.dark)'));
   assert.ok(!css.includes('color(display-p3'));
   assert.ok(!css.includes('--color-'));
   assert.ok(css.includes('--veli-tracking-tight: -0.025em;'));
+});
+test('normalization validates refreshed OKLCH against its recorded source hex', () => {
+  const source = structuredClone(raw);
+  const slate = source.color.primitives.slate['100'];
+  assert.equal(slate.$value, '#fcfcfc');
+  assert.ok(files['tokens.css'].includes('--veli-color-slate-100: oklch(98.51% 0 0);'));
+  delete slate.$extensions['org.veli'].authoredColorHex;
+  assert.throws(
+    () => normalize(source, motion),
+    /color\.primitives\.slate\.100 Light: authored OKLCH disagrees/,
+  );
 });
 test('normalization rejects missing, malformed and inconsistent chromatic descriptions', () => {
   const input = (description) => ({
@@ -214,6 +240,8 @@ test('Tailwind compilation resolves aliases and uses literal query thresholds', 
     'ease-linear',
     'rounded',
     'rounded-md',
+    'rounded-field',
+    'rounded-field-outline',
     'p-0.5',
     'md:flex',
     '@sm:flex',
@@ -227,6 +255,8 @@ test('Tailwind compilation resolves aliases and uses literal query thresholds', 
     '.duration-fast',
     '.ease-linear',
     '.rounded-md',
+    '.rounded-field',
+    '.rounded-field-outline',
     '.max-w-sm',
     '.p-0\\.5',
   ])
@@ -236,6 +266,11 @@ test('Tailwind compilation resolves aliases and uses literal query thresholds', 
   assert.ok(!result.includes('width >= var('));
   assert.ok(result.includes('var(--veli-color-bg-surface-base)'));
   assert.ok(result.includes('var(--veli-radius-default)'));
+  assert.match(result, /\.rounded-field\s*{\s*border-radius: var\(--veli-radius-field\);/);
+  assert.match(
+    result,
+    /\.rounded-field-outline\s*{\s*border-radius: var\(--veli-radius-field-outline\);/,
+  );
 });
 test('cycles and invalid dimensions fail validated builds', async () => {
   await assert.rejects(
@@ -259,8 +294,13 @@ test('every canonical variable reference resolves, including fractional spacing'
     for (const [, reference] of files[file].matchAll(/var\((--veli-[\w-]+)/g))
       assert.ok(declared.has(reference), `Dangling reference: ${reference}`);
   assert.match(css, /--veli-spacing-0-5: 2px;/);
-  assert.match(css, /--veli-radius-field: 10px;/);
+  assert.match(css, /--veli-radius-field: 4px;/);
+  assert.match(css, /--veli-radius-field-outline: 12px;/);
   assert.match(files['tailwind-theme.css'], /--radius-field: var\(--veli-radius-field\);/);
+  assert.match(
+    files['tailwind-theme.css'],
+    /--radius-field-outline: var\(--veli-radius-field-outline\);/,
+  );
   assert.match(files['tailwind-theme.css'], /--spacing-0_5: var\(--veli-spacing-0-5\);/);
 });
 
