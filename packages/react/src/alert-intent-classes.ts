@@ -47,3 +47,10 @@ export const alertIntentClasses = {
   AlertIntent,
   Record<'light' | 'highContrast' | 'icon' | 'foreground' | 'description', string>
 >;
+
+export const alertGhostForegroundClasses: Partial<Record<AlertIntent, string>> = {
+  cautious:
+    'text-alert-high-contrast-cautious-foreground data-[disabled]:text-alert-high-contrast-cautious-foreground',
+  warning:
+    'text-alert-high-contrast-warning-foreground data-[disabled]:text-alert-high-contrast-warning-foreground',
+};

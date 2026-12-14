@@ -59,17 +59,23 @@ test('button subtle fills alias alpha brand steps', () => {
     }
   }
 });
-test('outline field colors keep their neutral alpha aliases in both modes', () => {
-  const steps = { 'bg-default': 100, 'stroke-default': 400, 'bg-hover': 200, 'stroke-hover': 500 };
-  for (const [name, step] of Object.entries(steps)) {
-    const token = canonical.color['text-input'].outline[name];
-    const alias = `{color.neutral.alpha.${step}}`;
-    assert.equal(token.$value, alias);
-    assert.equal(token.$extensions.mode.Dark, alias);
+test('field fills and outline strokes keep their neutral alpha aliases in both modes', () => {
+  const field = canonical.color['text-input'];
+  const steps = [
+    [field, 'bg-default', 200, 300, ''],
+    [field, 'bg-hover', 300, 400, ''],
+    [field.outline, 'bg-default', 100, 100, 'outline-'],
+    [field.outline, 'stroke-default', 400, 400, 'outline-'],
+    [field.outline, 'bg-hover', 200, 200, 'outline-'],
+    [field.outline, 'stroke-hover', 500, 500, 'outline-'],
+  ];
+  for (const [tokens, name, light, dark, prefix] of steps) {
+    const token = tokens[name];
+    const color = `text-input-${prefix}${name}`;
+    assert.equal(token.$value, `{color.neutral.alpha.${light}}`, color);
+    assert.equal(token.$extensions.mode.Dark, `{color.neutral.alpha.${dark}}`, color);
     assert.ok(
-      files['tailwind-theme.css'].includes(
-        `--color-text-input-outline-${name}: var(--veli-color-text-input-outline-${name});`,
-      ),
+      files['tailwind-theme.css'].includes(`--color-${color}: var(--veli-color-${color});`),
     );
   }
 });
@@ -115,16 +121,12 @@ test('authored OKLCH survives exactly in canonical CSS, with Light/Dark parity',
   assert.ok(!css.includes('--color-'));
   assert.ok(css.includes('--veli-tracking-tight: -0.025em;'));
 });
-test('normalization validates refreshed OKLCH against its recorded source hex', () => {
-  const source = structuredClone(raw);
-  const slate = source.color.primitives.slate['100'];
-  assert.equal(slate.$value, '#fcfcfc');
-  assert.ok(files['tokens.css'].includes('--veli-color-slate-100: oklch(98.51% 0 0);'));
-  delete slate.$extensions['org.veli'].authoredColorHex;
-  assert.throws(
-    () => normalize(source, motion),
-    /color\.primitives\.slate\.100 Light: authored OKLCH disagrees/,
-  );
+test('refreshed palette hex values are the source for their authored OKLCH', () => {
+  const { sage, teal, yellow } = raw.color.primitives;
+  assert.deepEqual(sage['100'].$extensions.mode, { Light: '#f9faf9', Dark: '#0e0e0e' });
+  assert.equal(teal['800'].$value, '#0b767f');
+  assert.equal(yellow.alpha['100'].$value, '#e6c00514');
+  assert.match(files['tokens.css'], /--veli-color-sage-100: oklch\(98\.41% 0\.0017 145\.56\);/);
 });
 test('normalization rejects missing, malformed and inconsistent chromatic descriptions', () => {
   const input = (description) => ({

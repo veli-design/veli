@@ -31,7 +31,7 @@ test('Toast renders subtle and emphasis with Alert surfaces', () => {
     const subtle = render({ intent, appearance: 'subtle', description: 'Details' });
     assert.match(subtle, new RegExp(`bg-alert-light-${intent}-bg`));
     assert.match(subtle, new RegExp(`text-alert-light-${intent}-icon`));
-    assert.match(subtle, /border border-base-subtle/);
+    assert.doesNotMatch(subtle, /border border-base-subtle/);
     assert.match(subtle, /rounded-3xl/);
     assert.match(subtle, /type-body-sm-semibold/);
     assert.match(subtle, /text-base-emphasis/);
@@ -47,7 +47,13 @@ test('Toast renders subtle and emphasis with Alert surfaces', () => {
     assert.match(emphasis, new RegExp(`text-alert-high-contrast-${intent}-description`));
     assert.match(emphasis, /rounded-3xl/);
     assert.match(emphasis, /data-slot="toast-icon"/);
-    assert.match(emphasis, /button-onhighcontrast-secondary-transparent-foreground/);
+    const close = emphasis.match(/<button[^>]*aria-label="Close notification"[^>]*>/)?.[0] ?? '';
+    if (intent === 'cautious' || intent === 'warning') {
+      assert.match(close, new RegExp(`text-alert-high-contrast-${intent}-foreground`));
+      assert.doesNotMatch(close, /text-button-onhighcontrast-secondary-transparent-foreground/);
+    } else {
+      assert.match(close, /text-button-onhighcontrast-secondary-transparent-foreground/);
+    }
     assert.doesNotMatch(
       emphasis,
       /border border-base-subtle|text-base-muted|border-status-|bg-status-|toast-interactive|data-\[hovered\]:text-base-strong/,
@@ -131,6 +137,24 @@ test('emphasis opts secondary actions and close into Button highContrast styles'
   assert.match(html, /bg-button-onhighcontrast-secondary-transparent(?!-)/);
   assert.match(html, /bg-button-accent/);
   assert.doesNotMatch(html, /toast-interactive|text-icon-base-inverted/);
+});
+
+test('emphasis warning keeps secondary ghost actions legible and preserves filled action colors', () => {
+  const html = render({
+    appearance: 'emphasis',
+    intent: 'warning',
+    actions: [
+      { label: 'Later', appearance: 'ghost' },
+      { label: 'Details', appearance: 'transparent' },
+      { label: 'Undo' },
+    ],
+  });
+  const buttons = html.match(/<button\b[^>]*>.*?<\/button>/g) ?? [];
+  for (const label of ['Later', 'Details']) {
+    const button = buttons.find((markup) => markup.includes(`>${label}<`)) ?? '';
+    assert.match(button, /text-alert-high-contrast-warning-foreground/);
+  }
+  assert.match(html, /text-button-onhighcontrast-secondary-fill-foreground/);
 });
 
 test('progress is decorative and only rendered for timed toasts', () => {

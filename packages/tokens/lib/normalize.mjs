@@ -99,7 +99,7 @@ function lineHeightValues(line, size, label) {
     throw new Error(`${label}: expected a finite line height`);
   return { ratio, pixels: height };
 }
-function structuredColor(value, description, mode, label, { requireAuthored = true, sourceHex }) {
+function structuredColor(value, description, mode, label, requireAuthored = true) {
   if (alias(value)) return value;
   const pattern = new RegExp(`OKLCH\\s+${mode}\\s*:\\s*(oklch\\([^)]*\\))`, 'i');
   const authored = description?.match(pattern)?.[1];
@@ -118,14 +118,12 @@ function structuredColor(value, description, mode, label, { requireAuthored = tr
       color.alpha > 1
     )
       throw new Error(`${label} ${mode}: invalid authored OKLCH`);
-    const source = sourceHex === undefined ? fallback : new Color(sourceHex);
-    const sourceRgb = source.to('srgb').coords;
     const rgb = color.to('srgb').coords.map((v) => Math.min(1, Math.max(0, v)));
     if (
-      rgb.some((v, i) => Math.abs(v - sourceRgb[i]) > 2 / 255) ||
-      Math.abs(color.alpha - source.alpha) > 1 / 255
+      rgb.some((v, i) => Math.abs(v - fallback.to('srgb').coords[i]) > 2 / 255) ||
+      Math.abs(color.alpha - fallback.alpha) > 1 / 255
     )
-      throw new Error(`${label} ${mode}: authored OKLCH disagrees with its source color`);
+      throw new Error(`${label} ${mode}: authored OKLCH disagrees with Figma fallback`);
   } else {
     const rgb = fallback.to('srgb').coords;
     if (requireAuthored && Math.max(...rgb) - Math.min(...rgb) > 1e-8)
@@ -209,12 +207,8 @@ export function normalize(figma, motion) {
       )
     )
       throw new Error(`Unclassified source token: ${id}`);
-    const {
-      mode: modes = {},
-      [META]: authoredMetadata,
-      ...extensions
-    } = original.$extensions ?? {};
-    const metadata = { source: id, ...extensions, ...authoredMetadata };
+    const metadata = { source: id, ...original.$extensions };
+    delete metadata.mode;
     const token = {
       $type: original.$type,
       $value: original.$value,
@@ -232,25 +226,25 @@ export function normalize(figma, motion) {
       continue;
     }
     if (token.$type === 'color') {
-      // A description refresh can come from a newer Figma export than the stored hex values.
-      const sourceHex = authoredMetadata?.authoredColorHex;
-      token.$value = structuredColor(original.$value, original.$description, 'Light', id, {
-        requireAuthored: !id.startsWith('Color-styles.'),
-        sourceHex: sourceHex?.Light,
-      });
+      token.$value = structuredColor(
+        original.$value,
+        original.$description,
+        'Light',
+        id,
+        !id.startsWith('Color-styles.'),
+      );
       metadata.authoredColors = Object.fromEntries(
         [
           ...(original.$description?.matchAll(/OKLCH\s+(light|dark)\s*:\s*(oklch\([^)]*\))/gi) ??
             []),
         ].map((match) => [match[1].toLowerCase(), match[2]]),
       );
+      const modes = original.$extensions?.mode ?? {};
       if (Object.keys(modes).some((key) => !['Light', 'Dark'].includes(key)))
         throw new Error(`${id}: unsupported color mode`);
       if (modes.Dark !== undefined)
         token.$extensions.mode = {
-          Dark: structuredColor(modes.Dark, original.$description, 'Dark', id, {
-            sourceHex: sourceHex?.Dark,
-          }),
+          Dark: structuredColor(modes.Dark, original.$description, 'Dark', id),
         };
     } else if (id.startsWith('font-weight.')) {
       token.$type = 'fontWeight';

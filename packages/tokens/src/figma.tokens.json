@@ -140,17 +140,12 @@
       "slate": {
         "100": {
           "$type": "color",
-          "$value": "#fcfcfc",
+          "$value": "#fafafa",
           "$description": "OKLCH light: oklch(98.51% 0 0)\nOKLCH dark: oklch(15.98% 0.0086 274.31)",
           "$extensions": {
             "mode": {
-              "Light": "#fcfcfc",
+              "Light": "#fafafa",
               "Dark": "#0c0d11"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fafafa"
-              }
             }
           }
         },
@@ -278,17 +273,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#b4b4b40a",
+            "$value": "#9191910a",
             "$description": "OKLCH light: oklch(65.67% 0 0 / 0.04)\nOKLCH dark: oklch(72.52% 0 0 / 0.02)",
             "$extensions": {
               "mode": {
-                "Light": "#b4b4b40a",
+                "Light": "#9191910a",
                 "Dark": "#a6a6a605"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#9191910a"
-                }
               }
             }
           },
@@ -398,12 +388,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#000107de",
-                "Dark": "#fcfdffe6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#fcfdffe5"
-                }
+                "Dark": "#fcfdffe5"
               }
             }
           },
@@ -691,17 +676,12 @@
       "stone": {
         "100": {
           "$type": "color",
-          "$value": "#fcfcfb",
+          "$value": "#fafaf9",
           "$description": "OKLCH light: oklch(98.48% 0.0013 106.42)\nOKLCH dark: oklch(16.68% 0.0081 107.24)",
           "$extensions": {
             "mode": {
-              "Light": "#fcfcfb",
+              "Light": "#fafaf9",
               "Dark": "#0f0f0b"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fafaf9"
-              }
             }
           }
         },
@@ -829,17 +809,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#b4b49b0a",
+            "$value": "#8282690a",
             "$description": "OKLCH light: oklch(59.96% 0.0364 107.45 / 0.04)\nOKLCH dark: oklch(89.75% 0 0 / 0.02)",
             "$extensions": {
               "mode": {
-                "Light": "#b4b49b0a",
+                "Light": "#8282690a",
                 "Dark": "#dddddd05"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#8282690a"
-                }
               }
             }
           },
@@ -949,12 +924,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#050300e0",
-                "Dark": "#fefdfbe6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#fefdfbe5"
-                }
+                "Dark": "#fefdfbe5"
               }
             }
           },
@@ -974,144 +944,122 @@
       "sage": {
         "100": {
           "$type": "color",
-          "$value": "#fbfcfb",
+          "$value": "#f9faf9",
           "$description": "OKLCH light: oklch(98.41% 0.0017 145.56)\nOKLCH dark: oklch(16.38% 0 0)",
           "$extensions": {
             "mode": {
-              "Light": "#fbfcfb",
-              "Dark": "#0e0e0d"
+              "Light": "#f9faf9",
+              "Dark": "#0e0e0e"
             }
           }
         },
         "200": {
           "$type": "color",
-          "$value": "#f4f6f3",
+          "$value": "#f4f6f4",
           "$description": "OKLCH light: oklch(97.11% 0.0034 145.55)\nOKLCH dark: oklch(19.98% 0.002 106.58)",
           "$extensions": {
             "mode": {
-              "Light": "#f4f6f3",
-              "Dark": "#161614"
+              "Light": "#f4f6f4",
+              "Dark": "#161615"
             }
           }
         },
         "300": {
           "$type": "color",
-          "$value": "#eceee9",
+          "$value": "#eceeea",
           "$description": "OKLCH light: oklch(94.65% 0.0057 128.53)\nOKLCH dark: oklch(22.93% 0.0024 145.5)",
           "$extensions": {
             "mode": {
-              "Light": "#eceee9",
-              "Dark": "#1c1d1b"
+              "Light": "#eceeea",
+              "Dark": "#1c1d1c"
             }
           }
         },
         "400": {
           "$type": "color",
-          "$value": "#e0e2dd",
+          "$value": "#e0e2de",
           "$description": "OKLCH light: oklch(91.01% 0.0058 128.53)\nOKLCH dark: oklch(26.72% 0.0023 145.51)",
           "$extensions": {
             "mode": {
-              "Light": "#e0e2dd",
-              "Dark": "#252624"
+              "Light": "#e0e2de",
+              "Dark": "#252625"
             }
           }
         },
         "500": {
           "$type": "color",
-          "$value": "#b9bcb6",
+          "$value": "#b9bcb7",
           "$description": "OKLCH light: oklch(79.14% 0.0077 132.43)\nOKLCH dark: oklch(37.36% 0.0036 128.57)",
           "$extensions": {
             "mode": {
-              "Light": "#b9bcb6",
-              "Dark": "#3f413d"
+              "Light": "#b9bcb7",
+              "Dark": "#40413f"
             }
           }
         },
         "600": {
           "$type": "color",
-          "$value": "#9a9d96",
+          "$value": "#9b9d98",
           "$description": "OKLCH light: oklch(69.29% 0.0075 124.5)\nOKLCH dark: oklch(45.55% 0.002 145.54)",
           "$extensions": {
             "mode": {
-              "Light": "#9a9d96",
-              "Dark": "#555853"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#9b9d98",
-                "Dark": "#565756"
-              }
+              "Light": "#9b9d98",
+              "Dark": "#565756"
             }
           }
         },
         "700": {
           "$type": "color",
-          "$value": "#8b8d87",
+          "$value": "#8b8d89",
           "$description": "OKLCH light: oklch(64.05% 0.0063 128.57)\nOKLCH dark: oklch(49.97% 0 0)",
           "$extensions": {
             "mode": {
-              "Light": "#8b8d87",
-              "Dark": "#626460"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#8b8d89",
-                "Dark": "#636363"
-              }
+              "Light": "#8b8d89",
+              "Dark": "#636363"
             }
           }
         },
         "800": {
           "$type": "color",
-          "$value": "#696b66",
+          "$value": "#6a6b68",
           "$description": "OKLCH light: oklch(52.59% 0.0048 121.64)\nOKLCH dark: oklch(61.52% 0.0032 128.52)",
           "$extensions": {
             "mode": {
-              "Light": "#696b66",
-              "Dark": "#83867f"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Dark": "#848583"
-              }
+              "Light": "#6a6b68",
+              "Dark": "#848583"
             }
           }
         },
         "900": {
           "$type": "color",
-          "$value": "#50514d",
+          "$value": "#50514e",
           "$description": "OKLCH light: oklch(43.3% 0.005 121.68)\nOKLCH dark: oklch(71.7% 0.0044 121.59)",
           "$extensions": {
             "mode": {
-              "Light": "#50514d",
-              "Dark": "#a2a59e"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Dark": "#a3a4a1"
-              }
+              "Light": "#50514e",
+              "Dark": "#a3a4a1"
             }
           }
         },
         "1000": {
           "$type": "color",
-          "$value": "#353633",
+          "$value": "#353634",
           "$description": "OKLCH light: oklch(33.12% 0.0037 128.59)\nOKLCH dark: oklch(83.97% 0.0047 134.85)",
           "$extensions": {
             "mode": {
-              "Light": "#353633",
-              "Dark": "#c8cbc6"
+              "Light": "#353634",
+              "Dark": "#c9cbc8"
             }
           }
         },
         "1100": {
           "$type": "color",
-          "$value": "#212320",
+          "$value": "#212321",
           "$description": "OKLCH light: oklch(25.33% 0.0047 145.43)\nOKLCH dark: oklch(92.45% 0.0062 137.77)",
           "$extensions": {
             "mode": {
-              "Light": "#212320",
-              "Dark": "#e4e7e2"
+              "Light": "#212321",
+              "Dark": "#e4e7e3"
             }
           }
         },
@@ -1129,182 +1077,122 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#9bb49b0a",
+            "$value": "#6982690a",
             "$description": "OKLCH light: oklch(57.96% 0.0475 144.93 / 0.04)\nOKLCH dark: oklch(64.89% 0.0019 145.55 / 0.02)",
             "$extensions": {
               "mode": {
-                "Light": "#9bb49b0a",
-                "Dark": "#8e908e05"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#6982690a"
-                }
+                "Light": "#6982690a",
+                "Dark": "#8e8f8e05"
               }
             }
           },
           "200": {
             "$type": "color",
-            "$value": "#234b0f0d",
+            "$value": "#234b230d",
             "$description": "OKLCH light: oklch(37.25% 0.08 143.76 / 0.05)\nOKLCH dark: oklch(64.89% 0.0019 145.55 / 0.04)",
             "$extensions": {
               "mode": {
-                "Light": "#234b0f0d",
-                "Dark": "#8e908e0a"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#234b230d"
-                }
+                "Light": "#234b230d",
+                "Dark": "#8e8f8e0a"
               }
             }
           },
           "300": {
             "$type": "color",
-            "$value": "#2c420b17",
+            "$value": "#2c421617",
             "$description": "OKLCH light: oklch(34.95% 0.0734 131.54 / 0.09)\nOKLCH dark: oklch(27.44% 0.0034 164.81 / 0.38)",
             "$extensions": {
               "mode": {
-                "Light": "#2c420b17",
-                "Dark": "#26282661"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#2c421617"
-                }
+                "Light": "#2c421617",
+                "Dark": "#26282761"
               }
             }
           },
           "400": {
             "$type": "color",
-            "$value": "#11200021",
+            "$value": "#11200821",
             "$description": "OKLCH light: oklch(22.29% 0.0474 135.16 / 0.13)\nOKLCH dark: oklch(36.45% 0.0044 174.23 / 0.39)",
             "$extensions": {
               "mode": {
-                "Light": "#11200021",
-                "Dark": "#3c3f3d63"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#11200821"
-                }
+                "Light": "#11200821",
+                "Dark": "#3c3f3e63"
               }
             }
           },
           "500": {
             "$type": "color",
-            "$value": "#0e18034a",
+            "$value": "#0e18064a",
             "$description": "OKLCH light: oklch(19.35% 0.0373 132.34 / 0.29)\nOKLCH dark: oklch(60.06% 0.0051 134.87 / 0.40)",
             "$extensions": {
               "mode": {
-                "Light": "#0e18034a",
-                "Dark": "#7d827b66"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#0e18064a",
-                  "Dark": "#7f817e66"
-                }
+                "Light": "#0e18064a",
+                "Dark": "#7f817e66"
               }
             }
           },
           "600": {
             "$type": "color",
-            "$value": "#09100069",
+            "$value": "#0b100569",
             "$description": "OKLCH light: oklch(16.35% 0.0248 127.38 / 0.41)\nOKLCH dark: oklch(77.04% 0.0036 174.45 / 0.41)",
             "$extensions": {
               "mode": {
-                "Light": "#09100069",
-                "Dark": "#b0b7ae69"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#0b100569",
-                  "Dark": "#b2b5b469"
-                }
+                "Light": "#0b100569",
+                "Dark": "#b2b5b469"
               }
             }
           },
           "700": {
             "$type": "color",
-            "$value": "#080c0078",
+            "$value": "#080c0478",
             "$description": "OKLCH light: oklch(14.63% 0.0206 127.68 / 0.47)\nOKLCH dark: oklch(84.89% 0.0027 286.34 / 0.42)",
             "$extensions": {
               "mode": {
-                "Light": "#080c0078",
-                "Dark": "#cbd0c96b"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#080c0478",
-                  "Dark": "#cdcdcf6b"
-                }
+                "Light": "#080c0478",
+                "Dark": "#cdcdcf6b"
               }
             }
           },
           "800": {
             "$type": "color",
-            "$value": "#05080099",
+            "$value": "#07080399",
             "$description": "OKLCH light: oklch(13.02% 0.0153 116.05 / 0.60)\nOKLCH dark: oklch(99.17% 0.0045 134.85 / 0.48)",
             "$extensions": {
               "mode": {
-                "Light": "#05080099",
-                "Dark": "#f9fff37a"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#07080399",
-                  "Dark": "#fbfdfa7a"
-                }
+                "Light": "#07080399",
+                "Dark": "#fbfdfa7a"
               }
             }
           },
           "900": {
             "$type": "color",
-            "$value": "#050601b3",
+            "$value": "#050602b2",
             "$description": "OKLCH light: oklch(11.77% 0.0152 118 / 0.698)\nOKLCH dark: oklch(99.74% 0.0056 128.52 / 0.61)",
             "$extensions": {
               "mode": {
-                "Light": "#050601b3",
-                "Dark": "#fcfff69c"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#050602b2",
-                  "Dark": "#fdfffb9c"
-                }
+                "Light": "#050602b2",
+                "Dark": "#fdfffb9c"
               }
             }
           },
           "1000": {
             "$type": "color",
-            "$value": "#030400cc",
+            "$value": "#030401cc",
             "$description": "OKLCH light: oklch(10.17% 0.0158 121.14 / 0.80)\nOKLCH dark: oklch(99.37% 0.0061 137.77 / 0.78)",
             "$extensions": {
               "mode": {
-                "Light": "#030400cc",
-                "Dark": "#fafef8c7"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#fbfefac7"
-                }
+                "Light": "#030401cc",
+                "Dark": "#fbfefac7"
               }
             }
           },
           "1100": {
             "$type": "color",
-            "$value": "#000200de",
+            "$value": "#000201de",
             "$description": "OKLCH light: oklch(7.5% 0.0157 165.38 / 0.87)\nOKLCH dark: oklch(99.37% 0.0061 137.77 / 0.898)",
             "$extensions": {
               "mode": {
-                "Light": "#000200de",
-                "Dark": "#fbfef9e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#fbfefae5"
-                }
+                "Light": "#000201de",
+                "Dark": "#fbfefae5"
               }
             }
           },
@@ -1324,17 +1212,12 @@
       "blue": {
         "100": {
           "$type": "color",
-          "$value": "#f8fdff",
+          "$value": "#f6fbfd",
           "$description": "OKLCH light: oklch(98.49% 0.0059 223.45)\nOKLCH dark: oklch(16.44% 0.064 259.1)",
           "$extensions": {
             "mode": {
-              "Light": "#f8fdff",
+              "Light": "#f6fbfd",
               "Dark": "#000c29"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#f6fbfd"
-              }
             }
           }
         },
@@ -1462,17 +1345,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#50cdff0a",
+            "$value": "#1e9bcd0a",
             "$description": "OKLCH light: oklch(64.86% 0.1248 231.68 / 0.04)\nOKLCH dark: oklch(17.01% 0.0723 260.73 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#50cdff0a",
+                "Light": "#1e9bcd0a",
                 "Dark": "#000c2ede"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#1e9bcd0a"
-                }
               }
             }
           },
@@ -1505,12 +1383,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#00b0fb47",
-                "Dark": "#00236de6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#00236de5"
-                }
+                "Dark": "#00236de5"
               }
             }
           },
@@ -1607,11 +1480,11 @@
       "emerald": {
         "100": {
           "$type": "color",
-          "$value": "#eefff5",
+          "$value": "#edfef4",
           "$description": "OKLCH light: oklch(98.18% 0.0221 160.25)\nOKLCH dark: oklch(16.08% 0.0363 160.11)",
           "$extensions": {
             "mode": {
-              "Light": "#eefff5",
+              "Light": "#edfef4",
               "Dark": "#001208"
             }
           }
@@ -1740,17 +1613,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#0cff7012",
+            "$value": "#00f16212",
             "$description": "OKLCH light: oklch(83.55% 0.2426 147.88 / 0.07)\nOKLCH dark: oklch(16.46% 0.0381 158.65 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#0cff7012",
+                "Light": "#00f16212",
                 "Dark": "#001308de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#00f16212"
-                }
               }
             }
           },
@@ -1783,12 +1651,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#01dc625e",
-                "Dark": "#00301be6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#00301be5"
-                }
+                "Dark": "#00301be5"
               }
             }
           },
@@ -1885,17 +1748,12 @@
       "lime": {
         "100": {
           "$type": "color",
-          "$value": "#f8ffe8",
+          "$value": "#f6fde6",
           "$description": "OKLCH light: oklch(98.27% 0.031 120.76)\nOKLCH dark: oklch(16.18% 0.0391 121.67)",
           "$extensions": {
             "mode": {
-              "Light": "#f8ffe8",
+              "Light": "#f6fde6",
               "Dark": "#0b1000"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#f6fde6"
-              }
             }
           }
         },
@@ -2023,17 +1881,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#b1ff0017",
+            "$value": "#a5eb051a",
             "$description": "OKLCH light: oklch(86.08% 0.225 128.21 / 0.102)\nOKLCH dark: oklch(16.52% 0.0407 123.32 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#b1ff0017",
+                "Light": "#a5eb051a",
                 "Dark": "#0b1100de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#a5eb051a"
-                }
               }
             }
           },
@@ -2066,12 +1919,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#88c5005c",
-                "Dark": "#232d00e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#232d00e5"
-                }
+                "Dark": "#232d00e5"
               }
             }
           },
@@ -2168,11 +2016,11 @@
       "green": {
         "100": {
           "$type": "color",
-          "$value": "#f0ffef",
+          "$value": "#effeee",
           "$description": "OKLCH light: oklch(98.16% 0.0263 143.61)\nOKLCH dark: oklch(15.82% 0.0469 135.87)",
           "$extensions": {
             "mode": {
-              "Light": "#f0ffef",
+              "Light": "#effeee",
               "Dark": "#041100"
             }
           }
@@ -2301,17 +2149,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#05ff000f",
+            "$value": "#1af10c12",
             "$description": "OKLCH light: oklch(83.16% 0.2793 142.3 / 0.07)\nOKLCH dark: oklch(16.1% 0.0497 137.94 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#05ff000f",
+                "Light": "#1af10c12",
                 "Dark": "#031200de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#1af10c12"
-                }
               }
             }
           },
@@ -2344,12 +2187,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#3df10080",
-                "Dark": "#123000e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#123000e5"
-                }
+                "Dark": "#123000e5"
               }
             }
           },
@@ -2446,17 +2284,12 @@
       "yellow": {
         "100": {
           "$type": "color",
-          "$value": "#fffced",
+          "$value": "#fdfaeb",
           "$description": "OKLCH light: oklch(98.34% 0.0199 97.52)\nOKLCH dark: oklch(16.7% 0.0344 82.46)",
           "$extensions": {
             "mode": {
-              "Light": "#fffced",
+              "Light": "#fdfaeb",
               "Dark": "#160d00"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fdfaeb"
-              }
             }
           }
         },
@@ -2584,17 +2417,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#ffd40012",
+            "$value": "#e6c00514",
             "$description": "OKLCH light: oklch(81.68% 0.1669 94.43 / 0.08)\nOKLCH dark: oklch(17.3% 0.0358 80.65 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#ffd40012",
+                "Light": "#e6c00514",
                 "Dark": "#180e00de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#e6c00514"
-                }
               }
             }
           },
@@ -2627,12 +2455,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#f3b7006e",
-                "Dark": "#382600e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#382600e5"
-                }
+                "Dark": "#382600e5"
               }
             }
           },
@@ -2729,17 +2552,12 @@
       "orange": {
         "100": {
           "$type": "color",
-          "$value": "#fffbf8",
+          "$value": "#fdf9f6",
           "$description": "OKLCH light: oklch(98.44% 0.0059 59.65)\nOKLCH dark: oklch(17.22% 0.0399 61.2)",
           "$extensions": {
             "mode": {
-              "Light": "#fffbf8",
+              "Light": "#fdf9f6",
               "Dark": "#1c0b00"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fdf9f6"
-              }
             }
           }
         },
@@ -2867,17 +2685,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#ff9b500a",
+            "$value": "#cd691e0a",
             "$description": "OKLCH light: oklch(62.73% 0.1502 51.55 / 0.04)\nOKLCH dark: oklch(17.79% 0.0434 56.23 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#ff9b500a",
+                "Light": "#cd691e0a",
                 "Dark": "#1f0b00de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#cd691e0a"
-                }
               }
             }
           },
@@ -2910,12 +2723,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#fb5e003b",
-                "Dark": "#422000e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#422000e5"
-                }
+                "Dark": "#422000e5"
               }
             }
           },
@@ -3012,17 +2820,12 @@
       "red": {
         "100": {
           "$type": "color",
-          "$value": "#fffbfb",
+          "$value": "#fdf9f9",
           "$description": "OKLCH light: oklch(98.52% 0.0043 17.23)\nOKLCH dark: oklch(17.38% 0.0713 29.23)",
           "$extensions": {
             "mode": {
-              "Light": "#fffbfb",
+              "Light": "#fdf9f9",
               "Dark": "#280000"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fdf9f9"
-              }
             }
           }
         },
@@ -3150,17 +2953,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#ff9b9b0a",
+            "$value": "#cd69690a",
             "$description": "OKLCH light: oklch(63.75% 0.127 21.26 / 0.04)\nOKLCH dark: oklch(18.66% 0.0766 29.23 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#ff9b9b0a",
+                "Light": "#cd69690a",
                 "Dark": "#2d0000de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#cd69690a"
-                }
               }
             }
           },
@@ -3193,12 +2991,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#ff020026",
-                "Dark": "#5c0000e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#5c0000e5"
-                }
+                "Dark": "#5c0000e5"
               }
             }
           },
@@ -3295,17 +3088,12 @@
       "teal": {
         "100": {
           "$type": "color",
-          "$value": "#f9fdfc",
+          "$value": "#f7fbfa",
           "$description": "OKLCH light: oklch(98.48% 0.0044 179.74)\nOKLCH dark: oklch(16.68% 0.0188 208.39)",
           "$extensions": {
             "mode": {
-              "Light": "#f9fdfc",
+              "Light": "#f7fbfa",
               "Dark": "#051113"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#f7fbfa"
-              }
             }
           }
         },
@@ -3377,17 +3165,12 @@
         },
         "800": {
           "$type": "color",
-          "$value": "#19767e",
+          "$value": "#0b767f",
           "$description": "OKLCH light: oklch(51.7% 0.0859 204.39)\nOKLCH dark: oklch(60.52% 0.091 199.81)",
           "$extensions": {
             "mode": {
-              "Light": "#19767e",
+              "Light": "#0b767f",
               "Dark": "#2b9297"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#0b767f"
-              }
             }
           }
         },
@@ -3438,17 +3221,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#69cdb40a",
+            "$value": "#379b820a",
             "$description": "OKLCH light: oklch(62.46% 0.1 173.25 / 0.04)\nOKLCH dark: oklch(20.37% 0.0354 211.21 / 0.44)",
             "$extensions": {
               "mode": {
-                "Light": "#69cdb40a",
+                "Light": "#379b820a",
                 "Dark": "#001b2070"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#379b820a"
-                }
               }
             }
           },
@@ -3520,17 +3298,12 @@
           },
           "800": {
             "$type": "color",
-            "$value": "#006770e6",
+            "$value": "#006771e5",
             "$description": "OKLCH light: oklch(46.93% 0.0804 206.44 / 0.898)\nOKLCH dark: oklch(88.79% 0.1377 200.14 / 0.58)",
             "$extensions": {
               "mode": {
-                "Light": "#006770e6",
+                "Light": "#006771e5",
                 "Dark": "#44f5fe94"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#006771e5"
-                }
               }
             }
           },
@@ -3541,12 +3314,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#00505cf2",
-                "Dark": "#58fcffb3"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#58fcffb2"
-                }
+                "Dark": "#58fcffb2"
               }
             }
           },
@@ -3588,17 +3356,12 @@
       "indigo": {
         "100": {
           "$type": "color",
-          "$value": "#fcfbff",
+          "$value": "#faf9fd",
           "$description": "OKLCH light: oklch(98.4% 0.0054 297.73)\nOKLCH dark: oklch(18.21% 0.0933 281.38)",
           "$extensions": {
             "mode": {
-              "Light": "#fcfbff",
+              "Light": "#faf9fd",
               "Dark": "#0f0539"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#faf9fd"
-              }
             }
           }
         },
@@ -3726,17 +3489,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#b49bff0a",
+            "$value": "#8269cd0a",
             "$description": "OKLCH light: oklch(59.08% 0.1489 292.78 / 0.04)\nOKLCH dark: oklch(26.72% 0.1704 273.18 / 0.44)",
             "$extensions": {
               "mode": {
-                "Light": "#b49bff0a",
+                "Light": "#8269cd0a",
                 "Dark": "#17007670"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#8269cd0a"
-                }
               }
             }
           },
@@ -3866,17 +3624,12 @@
       "magenta": {
         "100": {
           "$type": "color",
-          "$value": "#fffaff",
+          "$value": "#fdf8fd",
           "$description": "OKLCH light: oklch(98.44% 0.0084 325.64)\nOKLCH dark: oklch(17.26% 0.0803 325.92)",
           "$extensions": {
             "mode": {
-              "Light": "#fffaff",
+              "Light": "#fdf8fd",
               "Dark": "#200022"
-            },
-            "org.veli": {
-              "authoredColorHex": {
-                "Light": "#fdf8fd"
-              }
             }
           }
         },
@@ -4004,17 +3757,12 @@
         "alpha": {
           "100": {
             "$type": "color",
-            "$value": "#ff82ff0a",
+            "$value": "#cd50cd0a",
             "$description": "OKLCH light: oklch(64.13% 0.2136 327.71 / 0.04)\nOKLCH dark: oklch(18.23% 0.0852 324.96 / 0.87)",
             "$extensions": {
               "mode": {
-                "Light": "#ff82ff0a",
+                "Light": "#cd50cd0a",
                 "Dark": "#230026de"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Light": "#cd50cd0a"
-                }
               }
             }
           },
@@ -4047,12 +3795,7 @@
             "$extensions": {
               "mode": {
                 "Light": "#ff00ff2b",
-                "Dark": "#4e0152e6"
-              },
-              "org.veli": {
-                "authoredColorHex": {
-                  "Dark": "#4e0152e5"
-                }
+                "Dark": "#4e0152e5"
               }
             }
           },
@@ -9215,23 +8958,23 @@
         },
         "bg-default": {
           "$type": "color",
-          "$value": "{color.brand.neutral.100}",
+          "$value": "{color.brand.neutral.alpha.200}",
           "$description": "",
           "$extensions": {
             "mode": {
-              "Light": "{color.brand.neutral.100}",
-              "Dark": "{color.brand.neutral.300}"
+              "Light": "{color.brand.neutral.alpha.200}",
+              "Dark": "{color.brand.neutral.alpha.300}"
             }
           }
         },
         "bg-hover": {
           "$type": "color",
-          "$value": "{color.brand.neutral.200}",
+          "$value": "{color.brand.neutral.alpha.300}",
           "$description": "",
           "$extensions": {
             "mode": {
-              "Light": "{color.brand.neutral.200}",
-              "Dark": "{color.brand.neutral.400}"
+              "Light": "{color.brand.neutral.alpha.300}",
+              "Dark": "{color.brand.neutral.alpha.400}"
             }
           }
         },
@@ -10616,33 +10359,33 @@
           "cautious": {
             "bg": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.800}",
+              "$value": "{color.primitives.yellow.500}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.800}",
+                  "Light": "{color.primitives.yellow.500}",
                   "Dark": "{color.primitives.yellow.1000}"
                 }
               }
             },
             "foreground": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.100}",
+              "$value": "{color.primitives.yellow.1200}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.100}",
+                  "Light": "{color.primitives.yellow.1200}",
                   "Dark": "{color.primitives.yellow.100}"
                 }
               }
             },
             "description": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.200}",
+              "$value": "{color.primitives.yellow.1100}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.200}",
+                  "Light": "{color.primitives.yellow.1100}",
                   "Dark": "{color.primitives.yellow.200}"
                 }
               }
@@ -10651,33 +10394,33 @@
           "warning": {
             "bg": {
               "$type": "color",
-              "$value": "{color.primitives.orange.800}",
+              "$value": "{color.primitives.orange.600}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.800}",
-                  "Dark": "{color.primitives.orange.1000}"
+                  "Light": "{color.primitives.orange.600}",
+                  "Dark": "{color.primitives.orange.900}"
                 }
               }
             },
             "foreground": {
               "$type": "color",
-              "$value": "{color.primitives.orange.100}",
+              "$value": "{color.primitives.orange.1200}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.100}",
+                  "Light": "{color.primitives.orange.1200}",
                   "Dark": "{color.primitives.orange.100}"
                 }
               }
             },
             "description": {
               "$type": "color",
-              "$value": "{color.primitives.orange.200}",
+              "$value": "{color.primitives.orange.1100}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.200}",
+                  "Light": "{color.primitives.orange.1100}",
                   "Dark": "{color.primitives.orange.200}"
                 }
               }
