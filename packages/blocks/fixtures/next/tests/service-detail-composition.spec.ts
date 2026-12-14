@@ -67,7 +67,9 @@ for (const language of ['en', 'dv']) {
       });
       await customAction.click();
       await expect(first.locator('header [role="status"]')).toContainText(
-        language === 'dv' ? 'އެދުން ހުށަހެޅުން ހޮވިއްޖެ' : 'Application selected',
+        language === 'dv'
+          ? 'އެޕްލިކޭޝަން ވަނީ ހޮވިފައި — ހަމައެކަނި ޕްރިވިއު'
+          : 'Application selected',
       );
       const audit = await new AxeBuilder({ page })
         .include('#first')
