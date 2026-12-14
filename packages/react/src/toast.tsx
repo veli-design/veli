@@ -26,11 +26,7 @@ import {
 } from '@phosphor-icons/react';
 import { Button } from './button.js';
 import { useVeliLanguage } from './provider.js';
-import {
-  alertGhostForegroundClasses,
-  alertIntentClasses,
-  type AlertIntent,
-} from './alert-intent-classes.js';
+import { alertIntentClasses, type AlertIntent } from './alert-intent-classes.js';
 
 export type ToastAppearance = 'subtle' | 'emphasis';
 export type ToastIntent = AlertIntent;
@@ -357,6 +353,7 @@ export function Toast<T>({
           className={(state) =>
             twMerge(
               toastVariants(),
+              contentAppearance === 'subtle' && 'border border-base-subtle',
               colors[surface],
               typeof className === 'function' ? className(state) : className,
             )
@@ -436,7 +433,6 @@ export interface ToastActionsProps<T> {
 export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
   const content = toast.content as VeliToastContent;
   const toastAppearance = React.useContext(ToastAppearanceContext);
-  const toastIntent = React.useContext(ToastIntentContext);
   const state = React.useContext(AriaToastStateContext);
 
   if (!content.actions?.length) {
@@ -455,8 +451,6 @@ export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
     <div className={twMerge(toastActionsVariants(), className)}>
       {content.actions.map((action, index) => {
         const actionAppearance = action.appearance ?? 'fill';
-        const actionIntent = action.intent ?? 'secondary';
-        const highContrast = toastAppearance === 'emphasis';
 
         return (
           <Button
@@ -466,16 +460,9 @@ export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
                 : `action:${index}`
             }
             size="xs"
-            intent={actionIntent}
+            intent={action.intent ?? 'secondary'}
             appearance={actionAppearance}
-            highContrast={highContrast}
-            className={
-              highContrast &&
-              actionIntent === 'secondary' &&
-              (actionAppearance === 'ghost' || actionAppearance === 'transparent')
-                ? alertGhostForegroundClasses[toastIntent]
-                : undefined
-            }
+            highContrast={toastAppearance === 'emphasis'}
             onPress={() => {
               action.onPress?.();
               if (action.dismissOnPress !== false) {
@@ -581,7 +568,6 @@ export function ToastTimeoutProgress<T>({ toast, className }: ToastTimeoutProgre
 
 export function ToastCloseButton({ 'aria-label': ariaLabel, className }: ToastCloseButtonProps) {
   const appearance = React.useContext(ToastAppearanceContext);
-  const intent = React.useContext(ToastIntentContext);
   const languageConfig = useVeliLanguage();
   const resolvedAriaLabel =
     ariaLabel ??
@@ -598,11 +584,7 @@ export function ToastCloseButton({ 'aria-label': ariaLabel, className }: ToastCl
         iconOnly
         highContrast={appearance === 'emphasis'}
         aria-label={resolvedAriaLabel}
-        className={twMerge(
-          'absolute -end-2 -top-2 max-w-none [&:lang(dv)]:-top-1',
-          appearance === 'emphasis' && alertGhostForegroundClasses[intent],
-          className,
-        )}
+        className={twMerge('absolute -end-2 -top-2 max-w-none [&:lang(dv)]:-top-1', className)}
       >
         <XIcon aria-hidden="true" size={16} />
       </Button>

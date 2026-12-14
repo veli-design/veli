@@ -6,11 +6,7 @@ import { cva } from 'class-variance-authority';
 import { twMerge } from 'tailwind-merge';
 import { Button, type ButtonProps } from './button.js';
 import { useVeliLanguage } from './provider-shared.js';
-import {
-  alertGhostForegroundClasses,
-  alertIntentClasses,
-  type AlertIntent,
-} from './alert-intent-classes.js';
+import { alertIntentClasses, type AlertIntent } from './alert-intent-classes.js';
 
 export type { AlertIntent };
 export type AlertAppearance = 'light' | 'highContrast';
@@ -20,6 +16,7 @@ const alertVariants = cva(
   'relative flex w-full gap-3 rounded-3xl font-sans antialiased text-start [&:has(>[data-slot=alert-body]>[data-slot=alert-close])>[data-slot=alert-body]]:pe-8',
   {
     variants: {
+      appearance: { light: 'border border-base-subtle', highContrast: '' },
       layout: {
         default: 'items-start p-4',
         stacked: 'items-start p-4',
@@ -100,7 +97,7 @@ export function Alert({
         {...props}
         role={role ?? live}
         data-slot="alert"
-        className={twMerge(alertVariants({ layout }), colors[appearance], className)}
+        className={twMerge(alertVariants({ appearance, layout }), colors[appearance], className)}
       >
         {leadingIcon ? (
           <span
@@ -168,40 +165,26 @@ export interface AlertActionsProps {
 
 // High-contrast Alerts opt direct Veli Buttons into Button's highContrast styles.
 // Other controls keep their own colour, event handlers, and application semantics.
-function withHighContrastActions(
-  children: React.ReactNode,
-  ghostForeground?: string,
-): React.ReactNode {
+function withHighContrastActions(children: React.ReactNode): React.ReactNode {
   return React.Children.map(children, (child) => {
     if (!React.isValidElement(child)) return child;
     if (child.type === React.Fragment) {
       const fragment = child as React.ReactElement<{ children?: React.ReactNode }>;
       return React.cloneElement(fragment, {
-        children: withHighContrastActions(fragment.props.children, ghostForeground),
+        children: withHighContrastActions(fragment.props.children),
       });
     }
     if (child.type !== Button) return child;
     const button = child as React.ReactElement<ButtonProps>;
-    const actionForeground =
-      button.props.intent === 'secondary' && button.props.appearance === 'ghost'
-        ? ghostForeground
-        : undefined;
-    if (button.props.highContrast && !actionForeground) return child;
-    return React.cloneElement(button, {
-      highContrast: true,
-      className: actionForeground
-        ? twMerge(actionForeground, button.props.className)
-        : button.props.className,
-    });
+    if (button.props.highContrast) return child;
+    return React.cloneElement(button, { highContrast: true });
   });
 }
 export function AlertActions({ children, className }: AlertActionsProps) {
-  const { appearance, intent, layout } = React.useContext(AlertContext);
+  const { appearance, layout } = React.useContext(AlertContext);
   return (
     <div data-slot="alert-actions" className={twMerge(alertActionsVariants({ layout }), className)}>
-      {appearance === 'highContrast'
-        ? withHighContrastActions(children, alertGhostForegroundClasses[intent])
-        : children}
+      {appearance === 'highContrast' ? withHighContrastActions(children) : children}
     </div>
   );
 }
@@ -211,7 +194,7 @@ export interface AlertCloseButtonProps {
   className?: string;
 }
 export function AlertCloseButton({ 'aria-label': ariaLabel, className }: AlertCloseButtonProps) {
-  const { appearance, intent, layout, dismiss } = React.useContext(AlertContext);
+  const { appearance, layout, dismiss } = React.useContext(AlertContext);
   const { language } = useVeliLanguage();
   return (
     <Button
@@ -226,9 +209,7 @@ export function AlertCloseButton({ 'aria-label': ariaLabel, className }: AlertCl
       className={twMerge(
         'absolute end-2 shrink-0',
         layout === 'compact' ? 'top-1/2 -translate-y-1/2' : 'top-2 [&:lang(dv)]:top-3',
-        appearance === 'light'
-          ? 'data-[hovered]:text-base-strong data-[pressed]:text-base-strong'
-          : alertGhostForegroundClasses[intent],
+        appearance === 'light' && 'data-[hovered]:text-base-strong data-[pressed]:text-base-strong',
         className,
       )}
       onPress={() => dismiss?.()}

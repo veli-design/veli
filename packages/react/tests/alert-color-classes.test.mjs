@@ -24,20 +24,14 @@ const intents = {
 };
 
 test('all 30 Alert aliases match the revised Figma Light/Dark bindings', () => {
-  const highContrastOverrides = {
-    neutral: { bg: [1100, 1200] },
-    cautious: { bg: [500, 1000], foreground: [1200, 100], description: [1100, 200] },
-    warning: { bg: [600, 900], foreground: [1200, 100], description: [1100, 200] },
-  };
   let count = 0;
   for (const [intent, hue] of Object.entries(intents)) {
     for (const [appearance, expected] of Object.entries({
       light: { bg: [300, 300], icon: [800, 800] },
       highContrast: {
-        bg: [800, 1000],
+        bg: intent === 'neutral' ? [1100, 1200] : [800, 1000],
         foreground: [100, 100],
         description: [200, 200],
-        ...highContrastOverrides[intent],
       },
     })) {
       for (const [slot, [light, dark]] of Object.entries(expected)) {

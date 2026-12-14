@@ -44,7 +44,6 @@ test('Alert defaults to a persistent neutral light message and forwards native a
   ])
     assert.ok(html.includes(attribute), attribute);
   assert.match(slotClasses(html, 'alert'), /bg-alert-light-neutral-bg/);
-  assert.doesNotMatch(slotClasses(html, 'alert'), /\bborder\b/);
   assert.match(slotClasses(html, 'alert-title'), /text-base-emphasis/);
   assert.match(slotClasses(html, 'alert-description'), /text-base-strong/);
   assert.doesNotMatch(html, /data-slot="alert-icon"|<button|tabindex/);
@@ -149,29 +148,6 @@ test('highContrast opts direct Veli Buttons into Button highContrast styles with
   assert.match(close, /button-onhighcontrast-secondary-transparent-foreground/);
   assert.doesNotMatch(close, /text-alert-/);
   assert.match(html, /<a href="\/track" class="text-primary">/);
-});
-
-test('high-contrast caution and warning use the intent foreground on ghost actions and close', () => {
-  for (const intent of ['cautious', 'warning']) {
-    const html = render({ appearance: 'highContrast', intent }, [
-      h(
-        Alert.Actions,
-        { key: 'actions' },
-        h(Button, { intent: 'secondary', appearance: 'ghost', 'data-test': 'ghost' }, 'Later'),
-        h(Button, { intent: 'secondary', appearance: 'fill', 'data-test': 'fill' }, 'Track'),
-      ),
-      h(Alert.CloseButton, { key: 'close' }),
-    ]);
-    for (const attribute of ['data-test="ghost"', 'data-slot="alert-close"']) {
-      const button = html.match(new RegExp(`<button[^>]*${attribute}[^>]*>`))?.[0] ?? '';
-      assert.match(button, new RegExp(`text-alert-high-contrast-${intent}-foreground`));
-      assert.doesNotMatch(button, /text-button-onhighcontrast-secondary-transparent-foreground/);
-    }
-    assert.match(
-      html.match(/<button[^>]*data-test="fill"[^>]*>/)?.[0] ?? '',
-      /button-onhighcontrast-secondary-fill-foreground/,
-    );
-  }
 });
 
 test('compact renders every supplied child; consumers own content composition', () => {

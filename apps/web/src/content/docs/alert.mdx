@@ -70,7 +70,7 @@ An alert shows a message about the page or task in front of people, such as a st
 
 1. **Container**
 
-   The alert surface has a 24 radius and 16 padding. Screen readers treat it as a status message by default, or as an urgent alert when live is set to alert. In code it is Alert.
+   The alert surface, with the background, a border on light alerts, 24 radius and 16 padding. Screen readers treat it as a status message by default, or as an urgent alert when live is set to alert. In code it is Alert.
 
 2. **Leading icon**
 
@@ -294,8 +294,8 @@ Choose the intent by what the message means, not by colour. Neutral and info are
   caption="Appearance light, the default, and appearance highContrast."
 />
 
-- Use **light** for most messages, inline with the page content. It has a tinted background and neutral text.
-- Use **highContrast** sparingly, for an urgent message about the whole page that must be noticed, placed at the top of the page. It pairs a solid background with an intent-specific foreground.
+- Use **light** for most messages, inline with the page content. It has a tinted background with a subtle border and neutral text.
+- Use **highContrast** sparingly, for an urgent message about the whole page that must not be missed, placed at the top of the page. It has a solid background with light text.
 - Show at most one high contrast alert in a view. Use the light appearance for the other alerts in the view.
 - On high contrast alerts, actions are secondary buttons with the high contrast treatment. Never put a primary button on the coloured surface.
 - highContrast is visual emphasis only. It does not respond to the operating system contrast settings and does not replace forced colours support.
@@ -495,7 +495,7 @@ The close button lines up with the title, and its hover area reaches into the pa
 
 ## Colour modes
 
-Alerts follow the Light and Dark mode of the page. The light appearance uses a darker tint in Dark mode. In the light theme, high-contrast cautious and warning alerts use bright fills with dark text. In the dark theme, those intents use yellow/1000 and orange/900 with light text.
+Alerts follow the Light and Dark mode of the page; no extra work is needed. Appearance is independent of the page theme. Light alerts become a dark tint. High contrast alerts move from the 800 step to the 1000 step in Dark mode, which is bright there, so the text turns dark and the high contrast buttons flip with it.
 
 <DocsFigure
   src="/images/docs/alert/alert-modes-1.webp"
@@ -524,23 +524,22 @@ Alerts follow the Light and Dark mode of the page. The light appearance uses a d
 
 Component token names leave out the `components/alert/` prefix.
 
-| Intent   | Light: background, icon                                                | High contrast: background                                               | High contrast: foreground, description                                  |
-| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                                                      |
-| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                                                      |
-| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200                                                |
-| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark)   | yellow/1200 and yellow/1100 in Light, yellow/100 and yellow/200 in Dark |
-| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/600 in Light, orange/900 in Dark)     | orange/1200 and orange/1100 in Light, orange/100 and orange/200 in Dark |
-| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                                                        |
+| Intent   | Light: background, icon                                                | High contrast: background                                               | High contrast: foreground, description |
+| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :------------------------------------- |
+| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                     |
+| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                     |
+| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200               |
+| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/800 in Light, yellow/1000 in Dark)   | yellow/100, yellow/200                 |
+| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/800 in Light, orange/1000 in Dark)    | orange/100, orange/200                 |
+| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                       |
 
 | Part        | Light                            | High contrast                                                                  |
 | :---------- | :------------------------------- | :----------------------------------------------------------------------------- |
+| Border      | `border/base/subtle`             | None                                                                           |
 | Title       | `text/base/emphasis`             | `highContrast/{intent}/foreground`                                             |
 | Description | `text/base/strong`               | `highContrast/{intent}/description`                                            |
 | Icon        | `light/{intent}/icon`            | `highContrast/{intent}/foreground`                                             |
 | Actions     | Secondary fill and ghost buttons | Secondary fill and ghost buttons with `button/onHighContrast/secondary` tokens |
-
-High-contrast cautious and warning ghost actions and close icons use `highContrast/{intent}/foreground`.
 
 Map on-colour surfaces to these tokens, never to fixed white or black, and don't override them with raw colours.
 

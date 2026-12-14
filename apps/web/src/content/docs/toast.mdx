@@ -71,7 +71,7 @@ A toast gives brief feedback about something people just did, or about a backgro
 
 1. **Container**
 
-   The toast surface has a tinted or solid background, a 24 radius, 16 padding and a medium shadow. It is at most 384 wide. In code it is Toast.
+   The toast surface, with a tinted or solid background, a 1px border on subtle toasts, 24 radius, 16 padding and a medium shadow, because a toast sits above the page. It is at most 384 wide. In code it is Toast.
 
 2. **Leading icon**
 
@@ -293,8 +293,8 @@ Choose the intent from what happened, not from the colour you want. In code, int
   caption="Subtle, the default, and emphasis."
 />
 
-- Use **subtle**, the default, for most toasts. It uses the same tinted background and neutral text as a light Alert.
-- Use **emphasis** for high-salience feedback such as a failed payment. It uses the solid background and intent-specific foreground of a high-contrast Alert. If every toast is emphasised, none stands out.
+- Use **subtle**, the default, for most toasts. It has a tinted background with a subtle border and neutral text, the same surface as a light Alert.
+- Use **emphasis** for high-salience feedback that people must not miss, such as a failed payment. It has a solid background with light text, the same surface as a high contrast Alert. If every toast is emphasised, none stands out.
 - Use one appearance for toasts that appear together.
 
 ## Placements
@@ -468,7 +468,7 @@ Example configuration: two subtle toasts in the region at bottom-end.
 
 ## Colour modes
 
-Toasts follow the Light and Dark mode of the page. Subtle toasts use a darker tint in Dark mode. In the light theme, emphasis cautious and warning toasts use bright fills with dark text. In the dark theme, those intents use yellow/1000 and orange/900 with light text.
+Toasts follow the Light and Dark mode of the page. Subtle toasts become a dark tint. Emphasis toasts move from the 800 step to the 1000 step in Dark mode, which is bright there, so the text turns dark and the high contrast buttons flip with it.
 
 <DocsFigure
   src="/images/docs/toast/toast-modes-1.png"
@@ -497,24 +497,23 @@ Toasts follow the Light and Dark mode of the page. Subtle toasts use a darker ti
 
 Toast uses the Alert component tokens for each intent and appearance. Names leave out the `components/alert/` prefix.
 
-| Intent   | Subtle: background, icon                                               | Emphasis: background                                                    | Emphasis: foreground, description                                       |
-| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                                                      |
-| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                                                      |
-| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200                                                |
-| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark)   | yellow/1200 and yellow/1100 in Light, yellow/100 and yellow/200 in Dark |
-| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/600 in Light, orange/900 in Dark)     | orange/1200 and orange/1100 in Light, orange/100 and orange/200 in Dark |
-| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                                                        |
+| Intent   | Subtle: background, icon                                               | Emphasis: background                                                    | Emphasis: foreground, description |
+| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :-------------------------------- |
+| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                |
+| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                |
+| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200          |
+| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/800 in Light, yellow/1000 in Dark)   | yellow/100, yellow/200            |
+| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/800 in Light, orange/1000 in Dark)    | orange/100, orange/200            |
+| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                  |
 
 | Part           | Subtle                                   | Emphasis                                                                       |
 | :------------- | :--------------------------------------- | :----------------------------------------------------------------------------- |
+| Border         | `border/base/subtle`                     | None                                                                           |
 | Title          | `text/base/emphasis`                     | `highContrast/{intent}/foreground`                                             |
 | Description    | `text/base/strong`                       | `highContrast/{intent}/description`                                            |
 | Progress track | `components/toast/progress/track/subtle` | `components/toast/progress/track/emphasis`                                     |
 | Actions        | Secondary fill and ghost buttons         | Secondary fill and ghost buttons with `button/onHighContrast/secondary` tokens |
 | Shadow         | Medium                                   | Medium                                                                         |
-
-Emphasis cautious and warning close icons and secondary ghost or transparent actions use `highContrast/{intent}/foreground`.
 
 ## Motion
 
