@@ -8910,25 +8910,71 @@
         }
       },
       "text-input": {
+        "outline": {
+          "bg-default": {
+            "$type": "color",
+            "$value": "{color.brand.neutral.alpha.100}",
+            "$description": "Outline field fill at rest and when filled.",
+            "$extensions": {
+              "mode": {
+                "Light": "{color.brand.neutral.alpha.100}",
+                "Dark": "{color.brand.neutral.alpha.100}"
+              }
+            }
+          },
+          "stroke-default": {
+            "$type": "color",
+            "$value": "{color.brand.neutral.alpha.400}",
+            "$description": "Outline field ring at rest and when filled.",
+            "$extensions": {
+              "mode": {
+                "Light": "{color.brand.neutral.alpha.400}",
+                "Dark": "{color.brand.neutral.alpha.400}"
+              }
+            }
+          },
+          "bg-hover": {
+            "$type": "color",
+            "$value": "{color.brand.neutral.alpha.200}",
+            "$description": "Outline field fill on hover.",
+            "$extensions": {
+              "mode": {
+                "Light": "{color.brand.neutral.alpha.200}",
+                "Dark": "{color.brand.neutral.alpha.200}"
+              }
+            }
+          },
+          "stroke-hover": {
+            "$type": "color",
+            "$value": "{color.brand.neutral.alpha.500}",
+            "$description": "Outline field ring on hover.",
+            "$extensions": {
+              "mode": {
+                "Light": "{color.brand.neutral.alpha.500}",
+                "Dark": "{color.brand.neutral.alpha.500}"
+              }
+            }
+          }
+        },
         "bg-default": {
           "$type": "color",
-          "$value": "{color.brand.neutral.100}",
+          "$value": "{color.brand.neutral.alpha.200}",
           "$description": "",
           "$extensions": {
             "mode": {
-              "Light": "{color.brand.neutral.100}",
-              "Dark": "{color.brand.neutral.300}"
+              "Light": "{color.brand.neutral.alpha.200}",
+              "Dark": "{color.brand.neutral.alpha.300}"
             }
           }
         },
         "bg-hover": {
           "$type": "color",
-          "$value": "{color.brand.neutral.200}",
+          "$value": "{color.brand.neutral.alpha.300}",
           "$description": "",
           "$extensions": {
             "mode": {
-              "Light": "{color.brand.neutral.200}",
-              "Dark": "{color.brand.neutral.400}"
+              "Light": "{color.brand.neutral.alpha.300}",
+              "Dark": "{color.brand.neutral.alpha.400}"
             }
           }
         },
@@ -10842,10 +10888,21 @@
     "field": {
       "$type": "dimension",
       "$value": {
-        "value": 10,
+        "value": 4,
         "unit": "px"
       },
-      "$description": "Corner radius of input fields: Input, TextArea, Search (default variant), Select, Combobox, Datepicker and PasswordInput.",
+      "$description": "Corner radius of fields in the default appearance: Input, TextArea, Search, Select, Combobox, Date picker, Date field and Password input.",
+      "$extensions": {
+        "mode": {}
+      }
+    },
+    "field-outline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Corner radius of fields in the outline appearance.",
       "$extensions": {
         "mode": {}
       }

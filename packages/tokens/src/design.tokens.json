@@ -15448,29 +15448,87 @@
       }
     },
     "text-input": {
+      "outline": {
+        "bg-default": {
+          "$type": "color",
+          "$value": "{color.neutral.alpha.100}",
+          "$description": "Outline field fill at rest and when filled.",
+          "$extensions": {
+            "org.veli": {
+              "source": "color.components.text-input.outline.bg-default",
+              "authoredColors": {}
+            },
+            "mode": {
+              "Dark": "{color.neutral.alpha.100}"
+            }
+          }
+        },
+        "stroke-default": {
+          "$type": "color",
+          "$value": "{color.neutral.alpha.400}",
+          "$description": "Outline field ring at rest and when filled.",
+          "$extensions": {
+            "org.veli": {
+              "source": "color.components.text-input.outline.stroke-default",
+              "authoredColors": {}
+            },
+            "mode": {
+              "Dark": "{color.neutral.alpha.400}"
+            }
+          }
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.alpha.200}",
+          "$description": "Outline field fill on hover.",
+          "$extensions": {
+            "org.veli": {
+              "source": "color.components.text-input.outline.bg-hover",
+              "authoredColors": {}
+            },
+            "mode": {
+              "Dark": "{color.neutral.alpha.200}"
+            }
+          }
+        },
+        "stroke-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.alpha.500}",
+          "$description": "Outline field ring on hover.",
+          "$extensions": {
+            "org.veli": {
+              "source": "color.components.text-input.outline.stroke-hover",
+              "authoredColors": {}
+            },
+            "mode": {
+              "Dark": "{color.neutral.alpha.500}"
+            }
+          }
+        }
+      },
       "bg-default": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
+        "$value": "{color.neutral.alpha.200}",
         "$extensions": {
           "org.veli": {
             "source": "color.components.text-input.bg-default",
             "authoredColors": {}
           },
           "mode": {
-            "Dark": "{color.neutral.300}"
+            "Dark": "{color.neutral.alpha.300}"
           }
         }
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.neutral.200}",
+        "$value": "{color.neutral.alpha.300}",
         "$extensions": {
           "org.veli": {
             "source": "color.components.text-input.bg-hover",
             "authoredColors": {}
           },
           "mode": {
-            "Dark": "{color.neutral.400}"
+            "Dark": "{color.neutral.alpha.400}"
           }
         }
       },
@@ -17766,13 +17824,26 @@
     "field": {
       "$type": "dimension",
       "$value": {
-        "value": 10,
+        "value": 4,
         "unit": "px"
       },
-      "$description": "Corner radius of input fields: Input, TextArea, Search (default variant), Select, Combobox, Datepicker and PasswordInput.",
+      "$description": "Corner radius of fields in the default appearance: Input, TextArea, Search, Select, Combobox, Date picker, Date field and Password input.",
       "$extensions": {
         "org.veli": {
           "source": "radius.field"
+        }
+      }
+    },
+    "field-outline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Corner radius of fields in the outline appearance.",
+      "$extensions": {
+        "org.veli": {
+          "source": "radius.field-outline"
         }
       }
     },
