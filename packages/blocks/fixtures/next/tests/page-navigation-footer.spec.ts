@@ -307,7 +307,7 @@ for (const language of ['en', 'dv']) {
       exact: true,
     });
     const social = footer.getByRole('list', {
-      name: language === 'dv' ? 'ގުޅުއްވާ' : 'Social and contact links',
+      name: language === 'dv' ? 'ގުޅަން' : 'Social and contact links',
       exact: true,
     });
     await expect(action).not.toHaveAttribute('href');

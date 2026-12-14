@@ -742,7 +742,8 @@ test('composed layout connects a replacement date control to chips, counts and c
   await expect(
     panel.getByRole('heading', { name: 'Refine publications', exact: true }),
   ).toBeVisible();
-  expect((await panel.boundingBox())?.width).toBe(512);
+  // The entrance transform scales the rendered box without changing its layout width.
+  await expect(panel).toHaveCSS('width', '512px');
   await panel.getByRole('button', { name: 'Last 7 days', exact: true }).click();
   await expect(panel.getByRole('button', { name: 'Show results (1)', exact: true })).toBeVisible();
   await panel.getByText('Reports', { exact: true }).click();

@@ -51,7 +51,10 @@ test('service details retain EN/DV, themes, four application modes and responsiv
             await expect(
               page
                 .locator(root)
-                .getByRole('button', { name: /Download.*Form|ފޯމު ޑައުންލޯޑް/ })
+                .getByRole('button', {
+                  name: language === 'dv' ? 'ފޯމު ޑައުންލޯޑުކުރަން' : 'Download Form',
+                  exact: true,
+                })
                 .first(),
             ).toBeDisabled();
           await page.screenshot({

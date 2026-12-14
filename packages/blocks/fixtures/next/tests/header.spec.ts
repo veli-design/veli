@@ -744,7 +744,7 @@ test('Dhivehi mode forces Thaana search and never falls back to English names', 
   await expect(search).toHaveValue('ލޮކަރ');
   // Dhivehi counts put digits before the noun: "1 ނަތީޖާ", not "ނަތީޖާ 1".
   await expect(page.getByText(/^1 ނަތީޖާ/).first()).toBeVisible();
-  await expect(page.getByText(/1 އެޕް/).first()).toBeVisible();
+  await expect(page.getByText(/1 އެޕު/).first()).toBeVisible();
 
   await search.fill('ލޮ');
   await expect(page.getByRole('option', { name: 'ލޮކަރ' })).toBeVisible();
