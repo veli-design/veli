@@ -1,31 +1,23 @@
 ---
 import MarketingLayout from '../layouts/marketing-layout.astro';
-import AtollIllustration from '../components/marketing/AtollIllustration.astro';
-import ThaanaPortrait from '../components/marketing/ThaanaPortrait.astro';
-import ThaanaIllustration from '../components/marketing/ThaanaIllustration.astro';
 import { Button } from '@veli-design/react/button';
+import curve from '../assets/marketing/design/curve.svg?raw';
+import letters from '../assets/marketing/design/letters.svg?raw';
+import wordmark from '../assets/marketing/design/wordmark.svg?raw';
+import layerIcons from '../assets/marketing/design/layers.svg?raw';
 import '../styles/design.css';
-const a = '/images/marketing/';
-const forces = [
-  {
-    name: 'reef',
-    title: 'Reef',
-    icon: '9709d.svg',
-    description: 'Light gives the interface depth, guiding the eye to what matters first.',
-  },
-  {
-    name: 'ocean',
-    title: 'Ocean',
-    icon: '8011b.svg',
-    description: 'Texture adds quiet tactility, the way sand grains catch the sun.',
-  },
-  {
-    name: 'wind',
-    title: 'Wind',
-    icon: '87dbe.svg',
-    description: 'Motion carries people forward, like water moving around an island.',
-  },
+
+const art = '/images/marketing/design/';
+const modes = ['Drift', 'Settle', 'Yield', 'Accumulate', 'Disperse', 'Scatter'];
+const forces = ['Reef', 'Ocean', 'Wind'];
+const layers = [
+  ['Veli', 'Foundations'],
+  ['Coral', 'Components'],
+  ['Reef', 'Patterns'],
+  ['Islands', 'Blocks'],
+  ['Atolls', 'Services'],
 ];
+const mobileLetters = ['ކޅބރ ހ', 'ދފމވއކ', 'ޑސޏގ ތ'];
 ---
 
 <MarketingLayout
@@ -34,327 +26,421 @@ const forces = [
   variant="design"
 >
   <div class="design-page">
-    <canvas class="design-hero-field" data-design-field="hero" aria-hidden="true"></canvas>
-    <section class="design-hero" aria-labelledby="design-title">
-      <h1 id="design-title">Designing Veli</h1>
-      <p>How the sand of the Maldives shaped a design system for government services</p>
-    </section>
-    <div class="design-container">
-      <section class="design-section design-shared" aria-labelledby="shared-ground">
-        <div class="design-section-heading">
-          <div>
-            <img src={`${a}bc7ff.svg`} width="46" height="5" alt="" />
-            <h2 id="shared-ground">
-              Built on shared
-              <br />
-              ground
-            </h2>
-          </div>
-          <p>
-            People come to government online to get something done. Too often, every service looks
-            different, works differently, and has to be learned from scratch. Every digital service
-            has its own purpose and audience. But they don’t need their own foundation.
-          </p>
-        </div>
-        <figure class="design-one-system" data-design-one-system>
-          <figcaption>One system</figcaption>
-        </figure>
-      </section>
-      <p class="design-reflection">
-        The challenge wasn't designing another set of screens. It was creating something teams
-        across every ministry could build on without losing their own purpose. Before choosing a
-        single colour or component, we had to decide what kind of system this should be, and what it
-        should be made of.
+    <details class="design-official">
+      <summary>
+        <img src={art + 'flag.png'} width="24" height="16" alt="" />
+        An official website of the Maldives Government
+        <span>
+          Here’s how you know
+          <img src={art + 'caret.svg'} width="14" height="14" alt="" />
+        </span>
+      </summary>
+      <div>
+        <p>
+          <strong>Official website links end with .gov.mv</strong> Government agencies communicate
+          via .gov.mv websites.
+        </p>
+        <p>
+          <strong>Secure websites use HTTPS</strong> Look for a lock or https:// as an added
+          precaution.
+        </p>
+      </div>
+    </details>
+    <header class="marketing-container design-hero" aria-labelledby="design-title">
+      <p class="design-eyebrow" data-intro>
+        Design . The visual language
       </p>
-      <p class="design-interlude">Sand doesn't exist in isolation.</p>
-      <section class="design-section design-forces" aria-labelledby="patient-forces">
-        <div class="design-section-heading">
-          <div>
-            <img src={`${a}5f051.svg`} width="46" height="5" alt="" />
-            <h2 id="patient-forces">
-              Shaped by
-              <br />
-              patient forces
-            </h2>
-          </div>
+      <h1 class="design-h1" id="design-title">
+        <span class="design-word">Inspired</span> <span class="design-word">by</span>{' '}
+        <span class="design-word">nature.</span>
+        <br />
+        <span class="design-word">Shaped</span> <span class="design-word">for</span>{' '}
+        <span class="design-word">the</span>{' '}
+        <span class="sand-word" data-sand-word>
+          <span class="sand-text">digital world.</span>
+        </span>
+      </h1>
+      <canvas class="design-hero-sand" aria-hidden="true"></canvas>
+    </header>
+
+    <section
+      class="marketing-container design-sec shared-ground"
+      data-reveal
+      aria-labelledby="shared-ground-title"
+    >
+      <div class="design-lede" data-reveal-item>
+        <h2 id="shared-ground-title">Built on shared ground</h2>
+        <p>
+          People come to government online to get something done. Too often, every service looks
+          different, works differently, and has to be learned from scratch. Services will always
+          differ in purpose and audience. What they share should be the foundation underneath.
+        </p>
+      </div>
+      <!-- Reserved for the shared-ground video in the v2 handoff. -->
+      <div class="shared-ground-card" data-reveal-item data-video-slot aria-hidden="true"></div>
+    </section>
+
+    <section class="design-sec digital-sand" data-reveal aria-labelledby="digital-sand-title">
+      <canvas class="digital-sand-field" aria-hidden="true"></canvas>
+      <div class="marketing-container digital-sand-inner">
+        <div class="design-lede" data-reveal-item>
+          <h2 id="digital-sand-title">Introducing digital sand</h2>
           <p>
-            People come to government online to get something done. Too often, every service looks
-            different, works differently, and has to be learned from scratch. Every digital service
-            has its own purpose and audience. But they don’t need their own foundation.
+            Digital sand reimagines the natural material through a digital medium, translating its
+            granular qualities into a flexible visual language.
           </p>
         </div>
-        <div class="design-force-grid">
-          {forces.map((force) => (
-            <article
-              class="design-force-card"
-              data-design-field={force.name}
-              data-design-preview-host
+        <div
+          class="digital-sand-modes"
+          role="group"
+          aria-label="How digital sand behaves"
+          data-reveal-item
+        >
+          {modes.map((mode) => (
+            <button
+              type="button"
+              data-mode={mode.toLowerCase()}
+              aria-pressed={mode === 'Drift' ? 'true' : 'false'}
             >
-              <>
-                <canvas aria-hidden="true" />
-                <div
-                  class="design-preview-animation design-preview-force"
-                  data-design-animation={force.name}
-                  aria-hidden="true"
-                />
-                <div class="design-force-icon">
-                  <img src={`${a}${force.icon}`} width="100" height="100" alt="" />
-                </div>
-                <h3>{force.title}</h3>
-                <p>{force.description}</p>
-              </>
-            </article>
+              <span>{mode}</span>
+              <i></i>
+            </button>
           ))}
         </div>
-        <div class="design-responds">
-          <p>A design system responds to</p>
-          <ul>
-            <li>Human behaviour</li>
-            <li>Accessibility</li>
-            <li>Technology</li>
-          </ul>
+      </div>
+    </section>
+    <section class="marketing-container design-sec statement" data-reveal aria-label="Statement">
+      <p class="statement-line">
+        <span class="design-word">Sand</span> <span class="design-word">doesn't</span>{' '}
+        <span class="design-word">exist</span> <span class="design-word">in</span>{' '}
+        <span class="design-word">isolation.</span>
+      </p>
+    </section>
+
+    <section
+      class="marketing-container design-sec forces"
+      data-reveal
+      aria-labelledby="forces-title"
+    >
+      <div class="forces-head" data-reveal-item>
+        <h2 id="forces-title">
+          Shaped by other <br />
+          natural forces
+        </h2>
+        <div class="forces-mini" aria-hidden="true">
+          {forces.map((name) => (
+            <i data-force={name.toLowerCase()}>
+              <img src={art + name.toLowerCase() + '-icon.svg'} alt="" />
+            </i>
+          ))}
+          <img class="forces-mobile-icons" src={art + 'forces-mobile.svg'} alt="" />
         </div>
-      </section>
-      <section class="design-section design-layers" aria-labelledby="sand-to-atoll">
-        <div class="design-section-heading">
-          <div>
-            <img src={`${a}5f051.svg`} width="46" height="5" alt="" />
-            <h2 id="sand-to-atoll">
-              From sand to
-              <br />
-              atoll
-            </h2>
-          </div>
-          <p>
-            Veli is built in layers, the same way the islands are. To form one unified nation. Veli
-            is built in layers, the same way the islands are. To form one unified nation.
-          </p>
+      </div>
+      <div class="forces-cols" data-reveal-item>
+        <p>
+          The Maldives was shaped by the gradual work of natural forces. Individual grains of sand
+          (veli) come together, forming an interconnected ecosystem shaped by the elements around
+          them. Much like a design system, each element has its role, contributing to a larger,
+          unified whole.
+        </p>
+        <p>
+          The reef shapes the environment where islands emerge and sand settles, while ocean tides
+          and currents continually reshape the shoreline. Wind carries and redistributes sand across
+          the islands, transforming the landscape over time.
+        </p>
+      </div>
+      <div class="forces-card" data-reveal-item>
+        <canvas class="forces-field" aria-hidden="true"></canvas>
+        <div class="forces-pill" role="group" aria-label="Natural forces">
+          {forces.map((name) => (
+            <button
+              type="button"
+              class="forces-btn"
+              data-force={name.toLowerCase()}
+              aria-label={name}
+              aria-pressed={name === 'Ocean' ? 'true' : 'false'}
+            >
+              <picture>
+                <source
+                  media="(max-width: 700px)"
+                  srcset={art + name.toLowerCase() + '-mobile.svg'}
+                />
+                <img src={art + name.toLowerCase() + '.svg'} alt="" />
+              </picture>
+            </button>
+          ))}
         </div>
-        <figure class="design-atoll" data-design-preview-host>
-          <div class="design-atoll-canvas">
-            <svg class="design-atoll-sheet" viewBox="0 0 1349 924" aria-hidden="true">
-              <foreignObject width="1349" height="924">
-                <AtollIllustration />
-              </foreignObject>
-            </svg>
-          </div>
-          <figcaption class="sr-only">
-            Veli foundations grow into coral components, reef patterns, island blocks, and atolls of
-            services.
-          </figcaption>
-          <div
-            class="design-preview-animation"
-            data-design-animation="atoll"
-            aria-hidden="true"
-          ></div>
-          <ol class="design-atoll-labels" aria-hidden="true">
-            {[
-              ['Veli', 'Foundations'],
-              ['Coral', 'Components'],
-              ['Reef', 'Patterns'],
-              ['Islands', 'Blocks'],
-              ['Atolls', 'Services'],
-            ].map(([name, layer]) => (
-              <li>
-                <strong>{name}</strong>
-                <span>{layer}</span>
-              </li>
-            ))}
-          </ol>
-        </figure>
-      </section>
-      <section class="design-crystalline" aria-labelledby="crystalline">
-        <img class="design-section-dots" src={`${a}5f051.svg`} width="46" height="5" alt="" />
-        <h2 id="crystalline">
-          Crystalline Sand
-          <br />
-          philosophy
+      </div>
+    </section>
+    <section
+      class="marketing-container design-sec responds"
+      data-reveal
+      aria-labelledby="responds-title"
+    >
+      <p class="responds-cap" id="responds-title" data-reveal-item>
+        A design system responds to
+      </p>
+      <p class="responds-row">
+        <span class="responds-w">Human behaviour</span>
+        <i class="responds-dot" aria-hidden="true"></i>
+        <span class="responds-w">Accessibility</span>
+        <i class="responds-dot" aria-hidden="true"></i>
+        <span class="responds-w">Technology</span>
+      </p>
+    </section>
+
+    <section
+      class="marketing-container design-sec layers"
+      data-reveal
+      aria-labelledby="layers-title"
+    >
+      <div class="layers-text" data-reveal-item>
+        <h2 id="layers-title">
+          How a system <br />
+          takes shape
         </h2>
         <p>
-          The Crystalline Sand philosophy dictates how light, texture and motion function across
-          government networks.
+          Veli is built in layers, the same way the islands are. Each layer grows from the one
+          before, and every one rests on the same ground. Together, they form services that feel
+          like one connected government.
         </p>
-        <div class="design-crystalline-grid">
-          <div class="design-light-art" data-design-scene="light" data-design-preview-host>
-            <img
-              src={`${a}444e0.svg`}
-              width="338"
-              height="301"
-              alt="Light: soft blue, teal, and white illumination"
-            />
-            <div
-              class="design-preview-animation"
-              data-design-animation="light"
-              aria-hidden="true"
-            ></div>
-          </div>
-          <div data-design-scene="texture" data-design-preview-host>
-            <img
-              src={`${a}2894e.svg`}
-              width="385"
-              height="404"
-              alt="Texture: grains of sand flowing through a field"
-            />
-            <div
-              class="design-preview-animation"
-              data-design-animation="texture"
-              aria-hidden="true"
-            ></div>
-          </div>
-          <div data-design-scene="curve" data-design-preview-host>
-            <img
-              src={`${a}c7c33.svg`}
-              width="386"
-              height="404"
-              alt="Motion: a smooth curve with measured control points"
-            />
-            <div
-              class="design-preview-animation"
-              data-design-animation="curve"
-              aria-hidden="true"
-            ></div>
-          </div>
-        </div>
-      </section>
-      <section class="design-section design-movement" aria-labelledby="purposeful-motion">
-        <div class="design-section-heading">
-          <div>
-            <img src={`${a}5f051.svg`} width="46" height="5" alt="" />
-            <h2 id="purposeful-motion">
-              Movement with
-              <br />
-              purpose
-            </h2>
-          </div>
+      </div>
+      <div class="layers-stage">
+        <canvas class="layers-dots" aria-hidden="true"></canvas>
+        <Fragment set:html={layerIcons} />
+        <ol class="layers-list">
+          {layers.map(([title, caption], index) => (
+            <li style={'--index: ' + index}>
+              <svg
+                class="layers-part layers-icon"
+                aria-hidden="true"
+                data-layer={title.toLowerCase()}
+                viewBox="0 0 109 109"
+              >
+                <use href={'#layer-' + title.toLowerCase()} />
+              </svg>
+              <span class="layers-part layers-label" data-layer={title.toLowerCase()}>
+                <strong>{title}</strong>
+                {caption}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <section class="design-sec crystalline" data-reveal aria-labelledby="cr-title">
+      <div class="marketing-container cr-inner">
+        <div class="cr-text" data-reveal-item>
+          <h2 id="cr-title">
+            Crystalline Sand <br />
+            philosophy
+          </h2>
           <p>
-            Motion gives digital experiences a sense of direction. In Veli, every movement has a
-            purpose — guided by clarity and natural transitions. Motion gives digital experiences a
-            sense of direction. In Veli, every movement has a purpose — guided by clarity and
-            natural transitions.
+            The Crystalline Sand philosophy defines the visual language of Veli, translating the
+            distinctive qualities of crystalline sand into a digital context. Light, texture and
+            motion become essential elements in creating depth, dimension and visual expression
+            across government networks.
+          </p>
+          <p>
+            The design system carries these qualities into its visual elements, establishing a
+            consistent approach to how surfaces, forms and movement are represented across digital
+            experiences.
           </p>
         </div>
-        <div class="design-motion-demo" data-design-scene="motion">
-          <div class="design-motion-native">
-            <img
-              class="design-motion-backdrop"
-              src={`${a}33ffa.svg`}
-              width="1665"
-              height="684"
-              alt=""
-            />
-            <div class="design-guide" aria-hidden="true" data-design-preview-host>
-              {[0, 1, 2, 3].map((i) => (
-                <span style={{ '--i': i }} />
-              ))}
-              <div class="design-preview-animation" data-design-animation="guide"></div>
+        <div class="cr-art">
+          <p class="cr-tags" role="group" aria-label="Crystalline Sand qualities">
+            <button type="button" data-layer="light" aria-pressed="true">
+              Light
+            </button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-layer="texture" aria-pressed="false">
+              Texture
+            </button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-layer="motion" aria-pressed="false">
+              Motion
+            </button>
+          </p>
+          <div class="cr-stage" aria-hidden="true">
+            <div class="cr-layer" data-layer="motion">
+              <Fragment set:html={curve} />
             </div>
-            <div class="design-connect" aria-hidden="true" data-design-preview-host>
-              <img src={`${a}12e9b.svg`} width="64" height="64" alt="" />
-              <img src={`${a}d02dc.svg`} width="64" height="64" alt="" />
-              <img src={`${a}f8b0a.svg`} width="64" height="64" alt="" />
-              <div class="design-preview-animation" data-design-animation="connect"></div>
+            <div class="cr-layer" data-layer="texture">
+              <canvas class="cr-texture"></canvas>
             </div>
-            <div class="design-ripple" aria-hidden="true" data-design-preview-host>
-              <img src={`${a}b4bb8.svg`} width="382" height="260" alt="" />
-              <div class="design-preview-animation" data-design-animation="respond"></div>
+            <div class="cr-layer cr-light" data-layer="light">
+              <i style="left:5.48px;top:56.2px;width:360.52px;height:288.7px;background:#16395f"></i>
+              <i style="left:48.7px;top:117.71px;width:274.09px;height:219.25px;background:#008eff"></i>
+              <i style="left:76.79px;top:153.95px;width:217.9px;height:196.63px;background:#2cf0f7"></i>
+              <i style="left:101.56px;top:213.05px;width:168.37px;height:153.44px;background:#f7f8e9"></i>
             </div>
           </div>
         </div>
-        <div class="design-motion-captions">
-          <div>
+      </div>
+    </section>
+    <section class="design-sec movement" data-reveal aria-labelledby="movement-title">
+      <div class="movement-canvas">
+        <i class="movement-grid" aria-hidden="true"></i>
+        <i class="movement-backcard" aria-hidden="true"></i>
+        <h2 class="movement-h" id="movement-title" data-reveal-item>
+          Movement <br />
+          with purpose
+        </h2>
+        <div class="movement-quote" data-reveal-item>
+          <p>
+            Motion gives digital experiences a sense of direction. In Veli, every movement has a
+            purpose — guided by clarity and natural transitions.
+          </p>
+        </div>
+        <div class="movement-item movement-guide">
+          <div class="movement-vis" aria-hidden="true">
+            <i class="movement-pill p1"></i>
+            <i class="movement-pill p2"></i>
+            <i class="movement-pill p3"></i>
+            <i class="movement-pill p4"></i>
+          </div>
+          <div class="movement-copy" data-reveal-item>
             <h3>Guide</h3>
             <p>
-              Like water moving around an island, transitions guide people through an experience.
+              Like a current carrying you to shore, transitions lead people from one step to the
+              next.
             </p>
           </div>
-          <div>
-            <h3>Connect</h3>
-            <p>Like sand shifting with the tide, interfaces respond to people’s actions.</p>
+        </div>
+        <div class="movement-item movement-connect">
+          <div class="movement-vis" aria-hidden="true">
+            <svg viewBox="0 0 423.4 107" width="423.4" height="107">
+              <defs>
+                <radialGradient
+                  id="movement-ring"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  gradientTransform="matrix(-0.0937 1.4063 -2.6186 -0.1746 1.9421 0.1487)"
+                >
+                  <stop offset="0" stop-color="#86ff75" />
+                  <stop offset="1" stop-color="#a3ffe6" />
+                </radialGradient>
+              </defs>
+              <line class="movement-track" x1="63.5" y1="54.5" x2="359.9" y2="54.5" />
+              <line class="movement-fill" x1="63.5" y1="54.5" x2="359.9" y2="54.5" />
+              <circle class="movement-step s1" cx="64.7" cy="53.5" r="32" />
+              <circle class="movement-step s2" cx="211.7" cy="53.5" r="32" />
+              <circle class="movement-step s3" cx="358.7" cy="53.5" r="32" />
+              <circle class="movement-on o2" cx="211.7" cy="53.5" r="32" />
+              <circle class="movement-on o3" cx="358.7" cy="53.5" r="32" />
+            </svg>
           </div>
-          <div>
+          <div class="movement-copy" data-reveal-item>
+            <h3>Connect</h3>
+            <p>
+              Like channels connecting nearby islands, interfaces link related elements to create a
+              continuous experience.
+            </p>
+          </div>
+        </div>
+        <div class="movement-item movement-respond">
+          <div class="movement-vis" aria-hidden="true">
+            <svg viewBox="0 0 299 299" width="299" height="299">
+              <defs>
+                <radialGradient
+                  id="movement-ring2"
+                  cx="0.5"
+                  cy="0.5"
+                  r="0.5"
+                  gradientTransform="matrix(-0.0937 1.4063 -2.6186 -0.1746 1.9421 0.1487)"
+                >
+                  <stop offset="0" stop-color="#86ff75" />
+                  <stop offset="1" stop-color="#a3ffe6" />
+                </radialGradient>
+              </defs>
+              <circle class="movement-ripple r3" cx="149.25" cy="149.25" r="149.25" />
+              <circle class="movement-ripple r2" cx="149.25" cy="149.25" r="94.05" />
+              <circle class="movement-ripple r1" cx="149.25" cy="149.25" r="67.8" />
+              <circle class="movement-dot" cx="149.3" cy="149.3" r="32" />
+            </svg>
+          </div>
+          <div class="movement-copy" data-reveal-item>
             <h3>Respond</h3>
             <p>Like a ripple on still water, every action gets an immediate answer.</p>
           </div>
         </div>
-      </section>
-      <section class="design-section design-rooted" aria-labelledby="rooted-thaana">
-        <div class="design-section-heading">
-          <div>
-            <img src={`${a}5f051.svg`} width="46" height="5" alt="" />
-            <h2 id="rooted-thaana">
-              Rooted in
-              <br />
-              Thaana
-            </h2>
-          </div>
+      </div>
+    </section>
+    <section class="design-sec thaana" data-reveal aria-labelledby="th-title">
+      <div class="th-canvas">
+        <Fragment set:html={letters} />
+        <div class="th-mobile" lang="dv" aria-hidden="true">
+          {mobileLetters.map((row, i) =>
+            Array.from(row).map((letter, j) => (
+              <span
+                class={
+                  letter === ' '
+                    ? undefined
+                    : (i === 0 && j === 0) || (i === 1 && j === 1) || (i === 2 && j === 5)
+                      ? 'th-g'
+                      : 'th-l'
+                }
+                style={'--x: ' + j * 260 + '; --y: ' + i * 150}
+              >
+                {letter}
+              </span>
+            )),
+          )}
+        </div>
+        <h2 class="th-h" id="th-title" data-reveal-item>
+          Rooted in Thaana
+        </h2>
+        <div class="th-card" data-reveal-item>
           <p>
             Language is part of accessibility. A service that only works well in English leaves out
-            many of the people it’s meant to serve, including the many citizens who are more
+            many of the people it's meant to serve, including the many citizens who are more
             comfortable reading Dhivehi. In Veli, Dhivehi is a first language of the system, so
             everyone can use government services in the language they know best.
           </p>
         </div>
-        <div class="design-thaana" data-design-scene="thaana" data-design-preview-host>
-          <p class="sr-only" id="thaana-preview-instructions" hidden>
-            Use arrow keys to explore the letters. Press Enter or Space, or tap a letter, to pin or
-            release its green bloom.
+        <div class="th-meta" data-reveal-item>
+          <p class="th-type">
+            <b>Dhivehi typefaces</b>
+            <span>Veli Design System</span>
           </p>
-          <div class="design-thaana-art" lang="dv" aria-hidden="true">
-            <div class="design-thaana-native">
-              <ThaanaIllustration />
-              <div class="design-preview-animation" data-design-animation="thaana"></div>
-            </div>
-          </div>
-          <ThaanaPortrait />
-          <div class="design-thaana-meta">
-            <p>
-              <strong>Dhivehi typefaces</strong>
-              <br />
-              Veli Design System
-            </p>
-            <p>
-              Regular — MV Faseyha
-              <br />
-              Medium — MV A Waheed
-              <br />
-              Bold — MV Aaamu FK
-            </p>
-            <p>
-              <span lang="dv" dir="rtl">
-                {' '}
-                ތާނަ{' '}
-              </span>
-            </p>
-          </div>
+          <p class="th-wordbox" lang="dv" dir="rtl">
+            <Fragment set:html={wordmark} />
+          </p>
         </div>
-      </section>
-      <section class="design-closing">
-        <div>
-          <p>
+      </div>
+    </section>
+    <section
+      class="marketing-container design-sec closing"
+      data-reveal
+      aria-labelledby="closing-title"
+    >
+      <div class="closing-card">
+        <div class="closing-panel" data-reveal-item>
+          <canvas
+            class="closing-logo"
+            role="img"
+            aria-label="The Veli mark, drawn in sand"
+          ></canvas>
+        </div>
+        <div class="closing-copy">
+          <p class="closing-line" id="closing-title" data-reveal-item>
             A shared language between government teams, designers, developers and the citizens they
             serve — unified, calm, and recognisably Maldivian.
           </p>
-          <Button
-            as="a"
-            href="https://www.figma.com/design/tW1kYAZ4r80k2EUadpotTa/Design-System-Doc-Site"
-            intent="accent"
-            size="xl"
-          >
-            Explore in Figma
-          </Button>
+          <div data-reveal-item>
+            <Button
+              as="a"
+              href="https://www.figma.com/design/tW1kYAZ4r80k2EUadpotTa/Design-System-Doc-Site?node-id=3329-151069"
+              intent="accent"
+              size="xl"
+            >
+              Explore in Figma
+            </Button>
+          </div>
         </div>
-        <figure class="design-closing-art" aria-hidden="true">
-          <img
-            src={`${a}design-closing-stipples.svg`}
-            width="814.335"
-            height="520.951"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 </MarketingLayout>
 <script>
