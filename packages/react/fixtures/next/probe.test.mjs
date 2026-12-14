@@ -396,6 +396,22 @@ test('Sheet descriptions follow DOM order after remounts, memoized moves and ID 
   });
 });
 
+test('Bottom sheets preserve consumer padding and border-box sizing', async () => {
+  await withComposedSheet('en', async (render) => {
+    const dialog = await render(React.createElement(Sheet.Title, null, 'Details'), {
+      size: 'full',
+      className: 'px-6 pb-6',
+    });
+    const surface = dialog.closest('.veli-sheet');
+    expect(surface.classList.contains('px-6')).toBe(true);
+    expect(surface.classList.contains('pb-6')).toBe(true);
+    expect(surface.classList.contains('box-content')).toBe(false);
+    expect(surface.classList.contains('overflow-clip')).toBe(false);
+    expect(surface.style.paddingBottom).toBe('');
+    expect(surface.style.marginBottom).toBe('');
+  });
+});
+
 test('Sheet supports conditional parts and custom body labels', async () => {
   await withComposedSheet('en', async (render) => {
     const content = (footer, bodyLabel) => [
