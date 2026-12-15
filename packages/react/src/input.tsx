@@ -23,6 +23,7 @@ import {
   fieldHeaderLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
+  compactFieldText,
   fieldInputAutofill,
   getFieldOptionalLabel,
   outlineFieldStrokeError,
@@ -179,8 +180,8 @@ const inputElementVariants = cva(
   {
     variants: {
       size: {
-        sm: '-mx-3 -my-2 px-3 py-2 type-body-sm-regular',
-        md: '-mx-4 -my-3 px-4 py-3 type-body-sm-regular',
+        sm: `-mx-3 -my-2 px-3 py-2 ${compactFieldText}`,
+        md: `-mx-4 -my-3 px-4 py-3 ${compactFieldText}`,
         lg: '-mx-4 -my-3.5 px-4 py-3.5 type-body-md-regular',
       },
       isLtrValueInRtl: {

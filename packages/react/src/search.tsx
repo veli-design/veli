@@ -18,6 +18,7 @@ import {
   defaultFieldUnderlineShell,
   FieldMessage,
   fieldHelperTone,
+  compactFieldText,
   fieldInputAutofill,
 } from './field-shared.js';
 import { FieldLabel } from './field.js';
@@ -172,8 +173,8 @@ const inputElementVariants = cva(
   {
     variants: {
       size: {
-        sm: 'type-body-sm-regular',
-        md: 'type-body-sm-regular',
+        sm: compactFieldText,
+        md: compactFieldText,
         lg: 'type-body-md-regular',
       },
       isReadOnly: {

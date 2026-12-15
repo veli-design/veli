@@ -1477,6 +1477,23 @@ for (const language of ['en', 'dv']) {
 }
 
 for (const language of ['en', 'dv']) {
+  test(`${language} resizing with a query keeps focus on Filters`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await openStory(page, 'default', language);
+    const search = page.getByRole('searchbox');
+    const filters = page.getByRole('button', {
+      name: language === 'en' ? 'Filters' : 'ފިލްޓަރުތައް',
+      exact: true,
+    });
+    await search.fill('report');
+    await filters.focus();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(filters).toHaveText('');
+    await waitForMotion(page);
+    await expect(filters).toBeFocused();
+    await expect(search).toHaveValue('report');
+  });
+
   test(`${language} clearing mobile search after desktop resize preserves keyboard focus`, async ({
     page,
   }) => {

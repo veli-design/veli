@@ -24,6 +24,7 @@ export function FilterBarSearch({
   const searchVisible = mobile || searchOpen || Boolean(value.query);
   const searchRef = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const focusOnOpen = useRef(false);
   const restoreSearchFocus = useRef(false);
   const didHydrate = useRef(false);
   useLayoutEffect(() => {
@@ -38,11 +39,15 @@ export function FilterBarSearch({
     // Keep a field focused before hydration open when a mobile guess was wrong.
     if (!mobile && document.activeElement === searchRef.current) setSearchOpen(true);
   }, [mobile]);
+  useLayoutEffect(() => {
+    // A responsive layout change must not steal focus from another control.
+    if (focusOnOpen.current && searchVisible) {
+      focusOnOpen.current = false;
+      searchRef.current?.focus();
+    }
+  }, [searchVisible]);
   useEffect(() => {
-    if (!mobile && searchVisible && searchOpen) {
-      const frame = requestAnimationFrame(() => searchRef.current?.focus());
-      return () => cancelAnimationFrame(frame);
-    } else if (!searchVisible && restoreSearchFocus.current) {
+    if (!searchVisible && restoreSearchFocus.current) {
       // Let inert changes settle before returning focus during collapse.
       const frame = requestAnimationFrame(() => {
         searchTriggerRef.current?.focus();
@@ -50,7 +55,7 @@ export function FilterBarSearch({
       });
       return () => cancelAnimationFrame(frame);
     }
-  }, [mobile, searchVisible, searchOpen]);
+  }, [searchVisible]);
 
   const closeSearch = () => {
     if (value.query) setQuery('');
@@ -80,6 +85,7 @@ export function FilterBarSearch({
           aria-expanded={searchVisible}
           isDisabled={isDisabled}
           onPress={() => {
+            focusOnOpen.current = true;
             setPanelOpen(false);
             setSearchOpen(true);
           }}

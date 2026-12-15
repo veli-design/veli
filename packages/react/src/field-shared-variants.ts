@@ -72,6 +72,10 @@ export const outlineFieldStrokeFocusVisibleHide = {
 export const fieldInputAutofill =
   'autofill:[transition:background-color_0s_600000s] autofill:[-webkit-text-fill-color:var(--veli-color-text-base-strong)] autofill:caret-text-base-strong disabled:autofill:[-webkit-text-fill-color:var(--veli-color-text-disabled)] disabled:autofill:caret-text-disabled [&:-webkit-autofill]:[transition:background-color_0s_600000s] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--veli-color-text-base-strong)] [&:-webkit-autofill]:caret-text-base-strong disabled:[&:-webkit-autofill]:[-webkit-text-fill-color:var(--veli-color-text-disabled)] disabled:[&:-webkit-autofill]:caret-text-disabled';
 
+// Safari can zoom on focus below 16px. Keep the existing line height and Dhivehi type scale.
+export const compactFieldText =
+  'type-body-sm-regular pointer-coarse:[&:not(:lang(dv))]:text-[length:max(16px,var(--veli-typography-en-body-sm-regular-font-size))]';
+
 export const fieldRootVariants = cva('flex w-full flex-col gap-1.5 font-sans antialiased');
 
 export const fieldHeaderLabelVariants = cva('', {
