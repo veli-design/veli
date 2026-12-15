@@ -272,6 +272,9 @@
 main:has(.home-contribution) + .marketing-footer {
   margin-top: 0;
 }
+main:has(.home-contribution) + .marketing-footer .marketing-footer-top {
+  border-top: 0;
+}
 @media (max-width: 1100px) {
   .marketing-container {
     width: calc(100% - 80px);
