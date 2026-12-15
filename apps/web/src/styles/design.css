@@ -1,18 +1,4 @@
-/* Designing Veli v2, PD-1628. The shared header floats from the start on this route. */
-.marketing-page--design .marketing-header {
-  position: fixed;
-  top: 43px;
-  max-width: 1448px;
-  margin-inline: auto;
-  background: color-mix(in srgb, var(--marketing-paper) 72%, transparent);
-}
-.marketing-page--design .marketing-desktop-nav a[aria-current='page'] {
-  background: transparent;
-}
-.marketing-page--design .marketing-footer {
-  margin-top: 96px;
-}
-.marketing-page--design :is(button, a, summary) {
+.design-page :is(button, a) {
   scroll-margin-block: 144px 40px;
 }
 .design-page {
@@ -55,52 +41,6 @@
   --forces-dot: #4a4c48;
   --forces-pill: #232422;
 }
-.design-official {
-  max-width: 1512px;
-  margin-inline: auto;
-  padding: 9px 64px;
-  font: 500 14px/20px var(--veli-font-sans);
-}
-.design-official summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: fit-content;
-  cursor: pointer;
-  list-style: none;
-}
-.design-official summary::-webkit-details-marker {
-  display: none;
-}
-.design-official summary span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: underline;
-  color: var(--veli-color-text-links-default, #19767e);
-}
-:root[data-theme='dark'] .design-official summary span {
-  color: #91d8db;
-}
-.design-official[open] summary span img {
-  transform: rotate(180deg);
-}
-.design-official[open] > div {
-  display: flex;
-  gap: 48px;
-  padding: 110px 0 20px;
-}
-.design-official strong {
-  display: block;
-}
-@media (max-width: 1000px) {
-  .design-official {
-    display: none;
-  }
-  .marketing-page--design .marketing-header {
-    top: 16px;
-  }
-}
 /* shared type */
 .design-lede {
   display: flex;
@@ -136,7 +76,7 @@
 .design-hero {
   position: relative;
   padding-top: clamp(168px, 19.97vw, 302px);
-} /* Figma: the eyebrow at 340 on the 1512 frame */
+}
 .design-eyebrow {
   font-size: 14px;
   line-height: 20px;
@@ -397,7 +337,7 @@
 .forces-mobile-icons {
   display: none;
 }
-:root[data-theme='dark'] :is(.forces-mini img, .design-official img:last-child) {
+:root[data-theme='dark'] .forces-mini img {
   filter: brightness(0) invert(1);
 }
 @media (max-width: 900px) {
