@@ -232,6 +232,22 @@
   }
 }
 
+/* Safari shows the page behind its floating toolbar. Extend only the paint so
+   the sheet keeps its measured size and the caller's padding. */
+.veli-sheet[data-position='bottom']::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 100dvh;
+  background: inherit;
+  pointer-events: none;
+}
+
+/* The scrolling dialog clips the corners without clipping the extension. */
+.veli-sheet[data-position='bottom'] > .veli-sheet-content {
+  border-radius: inherit;
+}
+
 /* Native scroll padding and safe areas are shared by every placement and direction. */
 .veli-sheet-content {
   padding-block-end: max(env(safe-area-inset-bottom), var(--sheet-scroll-padding-y));

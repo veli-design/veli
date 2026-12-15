@@ -37,12 +37,11 @@ import { useVeliColorScheme, useVeliLanguage } from './provider.js';
 import { invariantDev, isDevelopment, normalizeAccessibleText } from './a11y.js';
 
 const sheetVariants = cva(
-  // Clip corners without creating a scroll container that intercepts the native swipe timeline.
-  'veli-sheet max-w-full max-h-[calc(var(--visual-viewport-height)-var(--veli-spacing-8))] overflow-clip bg-modal-bg-solid text-base-default shadow-sm outline-none forced-colors:outline-solid forced-colors:outline-1 forced-colors:-outline-offset-1 forced-colors:outline-[CanvasText]',
+  'veli-sheet max-w-full max-h-[calc(var(--visual-viewport-height)-var(--veli-spacing-8))] bg-modal-bg-solid text-base-default shadow-sm outline-none forced-colors:outline-solid forced-colors:outline-1 forced-colors:-outline-offset-1 forced-colors:outline-[CanvasText]',
   {
     variants: {
       position: {
-        bottom: 'rounded-t-4xl',
+        bottom: 'relative rounded-t-4xl',
         // Keep a dismissal rail: React Aria 1.22 can stall at exactly full viewport width.
         start:
           'h-[var(--visual-viewport-height)] max-h-[var(--visual-viewport-height)] max-w-[calc(100%-var(--veli-spacing-8))] data-[position=left]:rounded-r-4xl data-[position=right]:rounded-l-4xl',
@@ -52,6 +51,8 @@ const sheetVariants = cva(
       height: { content: '', viewport: '' },
     },
     compoundVariants: [
+      // Clip side drawers without creating a scroll container that intercepts swipe gestures.
+      { position: ['start', 'end'], className: 'overflow-clip' },
       {
         position: 'bottom',
         height: 'viewport',

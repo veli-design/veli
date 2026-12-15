@@ -69,8 +69,20 @@ test('Sheet size variants map to width classes', () => {
   assert.match(source, /full: 'w-full'/);
 });
 
+test('Bottom sheets extend the surface background outside the layout box', () => {
+  const css = readFileSync(join(packageDir, 'tailwind.css'), 'utf8');
+  const extension = css.match(/\.veli-sheet\[data-position='bottom'\]::after\s*\{([^}]+)\}/)?.[1];
+  assert.ok(extension);
+  assert.match(extension, /content: ''/);
+  assert.match(extension, /height: 100dvh/);
+  assert.match(extension, /position: absolute/);
+  assert.match(extension, /inset: 100% 0 auto/);
+  assert.match(extension, /background: inherit/);
+  assert.match(extension, /pointer-events: none/);
+});
+
 test('Sheet position variants produce correct rounding', () => {
-  assert.match(source, /bottom: 'rounded-t-4xl'/);
+  assert.match(source, /bottom: 'relative rounded-t-4xl'/);
   assert.match(source, /data-\[position=left\]:rounded-r-4xl/);
   assert.match(source, /data-\[position=right\]:rounded-l-4xl/);
 });
