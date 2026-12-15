@@ -1,5 +1,6 @@
 ---
 import outerRing from '../../assets/marketing/home-benefit-outer-ring.png?url';
+import paintedIcons from '../../assets/marketing/home-benefit-paints.svg?raw';
 import icons from '../../assets/marketing/home-benefit-icons.svg?url';
 
 // Coordinates in the designer's 694 × 486 panel for the light and dark orbits.
@@ -13,6 +14,8 @@ const agencies = [
 ---
 
 <section class="home-benefits" aria-labelledby="bn-title" data-benefits>
+  <!-- WebKit needs symbols that use gradients or masks in the same document as <use>. -->
+  <Fragment set:html={paintedIcons} />
   <h2 class="benefits-title" id="bn-title">
     Built once. Used everywhere.
   </h2>
@@ -103,12 +106,12 @@ const agencies = [
               style="left:575.69px;top:270.91px;width:121.911px;background:var(--ux-skeleton, #dae4dc);opacity:.5"
             ></i>
             <svg class="ux-ic" style="left:406.37px;top:286.15px;width:13.546px;height:13.546px">
-              <use class="day" href={icons + '#office'} />
-              <use class="night" href={icons + '#office-dark'} />
+              <use class="day" href="#office" />
+              <use class="night" href="#office-dark" />
             </svg>
             <svg class="ux-ic" style="left:575.69px;top:286.15px;width:13.546px;height:13.546px">
-              <use class="day" href={icons + '#office'} />
-              <use class="night" href={icons + '#office-dark'} />
+              <use class="day" href="#office" />
+              <use class="night" href="#office-dark" />
             </svg>
             <i
               class="ux-r s"
@@ -341,21 +344,21 @@ const agencies = [
           </span>
           <span class="rg ring-centre" data-morph="home">
             <svg>
-              <use class="day" href={icons + '#ring-centre'} />
-              <use class="night" href={icons + '#ring-centre-dark'} />
+              <use class="day" href="#ring-centre" />
+              <use class="night" href="#ring-centre-dark" />
             </svg>
           </span>
           <span class="rg ring-mid">
             <svg>
-              <use class="day" href={icons + '#ring-mid'} />
-              <use class="night" href={icons + '#ring-mid-dark'} />
+              <use class="day" href="#ring-mid" />
+              <use class="night" href="#ring-mid-dark" />
             </svg>
           </span>
           <svg class="ring-wide">
-            <use href={icons + '#ring-3'} />
+            <use href="#ring-3" />
           </svg>
           <svg class="ring-far">
-            <use href={icons + '#ring-4'} />
+            <use href="#ring-4" />
           </svg>
           <img class="ring-edge" src={outerRing} alt="" width="966" height="966" loading="lazy" />
           {agencies.map(({ icon, x, y, dx, dy, size, delay }) => (
