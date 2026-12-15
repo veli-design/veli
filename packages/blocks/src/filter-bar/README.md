@@ -1,10 +1,10 @@
-Experimental `0.5.2` copied-source block for category browsing, grouped checkbox
+Experimental `0.5.3` copied-source block for category browsing, grouped checkbox
 selections, search and applied-filter summaries. Use the ready-made layout or
 compose its public parts around application-owned controls.
 
 ## Core package baseline
 
-Version 0.5.2 targets Veli React 0.22.x (tested with 0.22.1) and tokens 0.11.x (tested with 0.11.2). Install the manifest
+Version 0.5.3 targets Veli React 0.22.x (tested with 0.22.1) and tokens 0.11.x (tested with 0.11.2). Install the manifest
 requirements before adding the source; mobile overlays use the released
 composable Sheet. The tested dependency versions are listed below the guide.
 
@@ -402,7 +402,8 @@ Mobile category tags with children open their sheet from the whole tag; use All
 or another category to change the browse scope. Checkbox rows remain generously
 spaced. The filter trigger gains a visible label, and search stays open beside it on the second row, below the category rail.
 The mobile search does not autofocus or show a collapse button; clearing its
-query keeps the field visible. Desktop keeps its expandable search.
+query keeps the field visible. Opening search on desktop focuses the field.
+Switching layouts preserves the query and keeps focus on the current control.
 
 The Sheet header and footer remain available while the body scrolls. Safe-area
 padding protects footer actions. `messages.done` labels category dismissal;

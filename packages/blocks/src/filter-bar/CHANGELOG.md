@@ -1,3 +1,9 @@
+## 0.5.3
+
+### Fixed
+
+- Keep focus on the current control when switching layouts with an open search. Opening search with the desktop button still focuses the field.
+
 ## 0.5.2
 
 ### Changed
