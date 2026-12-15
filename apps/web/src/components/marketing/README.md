@@ -1,20 +1,28 @@
 # Marketing motion references
 
-The homepage follows Reesha’s PD-1481 v4 handoff. The hero retains the calibrated PD-1326/PD-1417 motion and v4 scroll behavior. The Made for Maldives card uses the updated v4 drifting Thaana glyph/stipple canvas, with a self-hosted Noto Sans Thaana subset (SIL OFL). Designing Veli retains its separate interactive renderer. The benefits illustrations and Why-we-built-it composition render without a Lottie player.
+The homepage uses the [PD-1630 Home v4 frame](https://www.figma.com/design/tW1kYAZ4r80k2EUadpotTa/Design-System-Doc-Site?node-id=3329-202717)
+and the attached `veli-home-v4.html` prototype. The introduction keeps the
+scroll-driven character reveal agreed in the issue. The Thaana field uses
+the site's registered MV A Waheed face.
+
+Both marketing pages use `marketing-layout.astro`, `MarketingHeader.astro`
+and `MarketingFooter.astro`. Only the homepage waits for the logo to scroll
+out of view. The shared header and footer styles live in `styles/marketing.css`.
 
 - `src/scripts/home-motion-settings.js` holds the designer's final numeric
   overrides. No tuning controls or prototype settings storage ship to users.
 - `src/scripts/home-stipple.js` runs the hero field. Its collision boundary is
   the logo's alpha mask, including the spaces and counters between glyphs.
-- `src/scripts/home-experience.js` coordinates the opening outline/fill sequence,
-  scroll reveals and the contribution scene.
+- `src/scripts/home-experience.js` coordinates the opening logo animation
+  and section reveals.
 - `src/scripts/home-statement-reveal.js` scrubs the headline’s character colour
   and inline icon reveal with scroll; the text and links remain accessible.
 - `src/scripts/home-thaana-field.js` renders the homepage’s drifting glyph and
   grain field only while visible, with a complete still under reduced motion.
 - `src/assets/marketing/home-*.svg` preserves the prototype's hero and government
   wordmark. Explore uses Reesha’s scalable v4 layer illustrations in
-  `public/images/marketing/explore/` with a CSS pulse on the complete icon.
+  `public/images/marketing/explore/` with separate light and dark layers that animate
+  on screen and on hover or focus.
 
 Motion honors the saved site preference and the system reduced-motion setting.
 Reduced motion displays complete artwork immediately. Scenes pause offscreen
@@ -45,5 +53,5 @@ header, footer, theme and reduced-motion controls.
   The homepage still uses `public/animations/design/thaana.svg` as its fallback.
 
 Run `corepack pnpm --filter @tradenetcorp/veli-web exec node scripts/check-design-portraits.mjs http://127.0.0.1:4328`
-against the local preview to check responsive layouts, dark surfaces, keyboard
-controls and changes to motion preferences.
+against the local preview to check the shared navigation and footer, responsive
+layouts, dark surfaces, keyboard controls and motion preferences.

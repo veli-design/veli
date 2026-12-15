@@ -1,6 +1,6 @@
 ---
 /**
- * Reesha’s PD-1481 v4 Why-we-built-it artwork: preserve the 24 service
+ * Reesha’s PD-1630 v4 Why-we-built-it artwork: preserve the 24 service
  * stacks, every original offset/opacity, and the supplied Foundations mark.
  * Native SVG units scale the complete composition across viewport sizes.
  */
@@ -187,9 +187,9 @@ const radius = 3.471;
 <svg
   class="home-why-art"
   data-why-art
-  width="487"
-  height="428"
-  viewBox="35 6 487 428"
+  width="600"
+  height="440"
+  viewBox="0 0 600 440"
   aria-hidden="true"
   focusable="false"
 >
@@ -246,7 +246,10 @@ const radius = 3.471;
                   width={size}
                   height={size}
                   rx={radius}
-                  fill="#9af366"
+                  fill="var(--why-panel)"
+                  stroke="#9af366"
+                  vector-effect="non-scaling-stroke"
+                  stroke-width="3"
                   opacity="0"
                 />
               )}
@@ -257,47 +260,108 @@ const radius = 3.471;
     </g>
     <svg
       class="wb-icon"
-      x="212.4"
-      y="144.06"
-      width="95.906"
-      height="95.889"
+      x="104.97"
+      y="23.66"
+      width="310.715"
+      height="310.648"
       viewBox="0 0 95.9062 95.8891"
       fill="none"
     >
       <defs>
-        <mask id="why-icon-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
-          <rect width="96" height="96" fill="#fff" />
+        <mask id="wb-m1">
+          <rect x="0.008" y="0" width="95.516" height="95.496" rx="20.94" fill="#fff" />
+          <rect x="4.02" y="11.44" width="87.49" height="72.6" rx="23.17" fill="#000" />
+        </mask>
+        <mask id="wb-m2">
+          <rect x="15.452" y="15.404" width="64.64" height="64.684" rx="23.16" fill="#fff" />
+          <rect x="19.58" y="26.783" width="56.384" height="41.914" rx="14.767" fill="#000" />
+        </mask>
+        <mask id="wb-m3">
           <rect
-            class="wb-h"
+            class="wb-cr"
+            x="31.0225"
+            y="30.71"
+            width="33.499"
+            height="34.073"
+            rx="12.697"
+            fill="#fff"
+          />
+          <ellipse class="wb-ce" cx="47.502" cy="47.307" rx="12.678" ry="5.275" fill="#000" />
+        </mask>
+      </defs>
+      <g class="wb-r1">
+        <g mask="url(#wb-m1)">
+          <rect
+            x="0.008"
+            y="0"
+            width="95.516"
+            height="95.496"
+            rx="20.94"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
             x="4.02"
             y="11.44"
             width="87.49"
             height="72.6"
             rx="23.17"
-            fill="#000"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
           />
-        </mask>
-      </defs>
-      <rect
-        class="wb-base"
-        x="0.008"
-        y="0"
-        width="95.516"
-        height="95.496"
-        rx="20.94"
-        fill="#9AF266"
-        mask="url(#why-icon-hole)"
-      />
-      <path
-        class="wb-mid"
-        d="M56.9184 15.404H38.6131C25.8157 15.404 15.4524 25.7665 15.4524 38.5628V56.9168C15.4524 69.7131 25.8157 80.0881 38.6131 80.0881H56.9184C69.7158 80.0881 80.0918 69.7131 80.0918 56.9168V38.5628C80.0918 25.7665 69.7158 15.404 56.9184 15.404ZM75.9639 53.9309C75.9639 62.0856 69.3517 68.6968 61.1965 68.6968H34.3474C26.1921 68.6968 19.5802 62.0856 19.5802 53.9309V41.5612C19.5802 33.3941 26.1921 26.7827 34.3474 26.7827H61.1965C69.3517 26.7827 75.9639 33.3941 75.9639 41.5612V53.9309Z"
-        fill="#9AF266"
-      />
-      <path
-        class="wb-in"
-        d="M51.8118 30.7101H43.7195C36.706 30.7101 31.0225 36.3932 31.0225 43.4061V52.0751C31.0225 59.0879 36.706 64.7833 43.7195 64.7833H51.8118C58.8255 64.7833 64.5215 59.0879 64.5215 52.0751V43.4061C64.5215 36.3932 58.8255 30.7101 51.8118 30.7101ZM47.496 52.5766C40.4951 52.5766 34.8241 50.2183 34.8241 47.3078C34.8241 44.3972 40.4951 42.0261 47.496 42.0261C54.4967 42.0261 60.1803 44.3846 60.1803 47.3078C60.1803 50.2308 54.4967 52.5766 47.496 52.5766Z"
-        fill="#9AF266"
-      />
+        </g>
+      </g>
+      <g class="wb-r2">
+        <g mask="url(#wb-m2)">
+          <rect
+            x="15.452"
+            y="15.404"
+            width="64.64"
+            height="64.684"
+            rx="23.16"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="19.58"
+            y="26.783"
+            width="56.384"
+            height="41.914"
+            rx="14.767"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
+          />
+        </g>
+      </g>
+      <g class="wb-r3">
+        <g mask="url(#wb-m3)">
+          <rect
+            class="wb-cr"
+            x="31.0225"
+            y="30.71"
+            width="33.499"
+            height="34.073"
+            rx="12.697"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
+          />
+          <ellipse
+            class="wb-ce"
+            cx="47.502"
+            cy="47.307"
+            rx="12.678"
+            ry="5.275"
+            stroke="#9AF366"
+            stroke-width="6"
+            vector-effect="non-scaling-stroke"
+          />
+        </g>
+      </g>
     </svg>
   </g>
 </svg>
@@ -306,7 +370,7 @@ const radius = 3.471;
   .home-why-art {
     display: block;
     width: 100%;
-    max-width: 487px;
+    max-width: 600px;
     height: auto;
     --scene-ink: #0f2528;
     --scene-teal: #41cdb0;
@@ -319,7 +383,7 @@ const radius = 3.471;
     visibility: hidden;
     overflow: visible;
   }
-  .wb-icon :is(.wb-h, .wb-mid, .wb-in) {
+  .wb-icon :is(.wb-ce, .wb-r1, .wb-r2) {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -345,7 +409,15 @@ const radius = 3.471;
   if (art) {
     const squares = Array.from(art.querySelectorAll<SVGGElement>('[data-why-square]'));
     const fronts = new Map(squares.filter((s) => s.dataset.front).map((s) => [s.dataset.stack, s]));
-    const end = { x: 212.4, y: 144.06, scale: 95.906 / 34.714 };
+    // Align the gathered square with the centre ring of the supplied symbol.
+    const unit = 310.715 / 95.9062;
+    const side = 109.4;
+    const centre = { x: 47.772, y: 47.7465 };
+    const end = {
+      x: 104.97 + centre.x * unit - side / 2,
+      y: 23.66 + centre.y * unit - side / 2,
+      scale: side / 34.714,
+    };
     const points = squares.map((el) => {
       const lead = fronts.get(el.dataset.stack)!;
       const x = Number(el.dataset.x),
@@ -360,13 +432,15 @@ const radius = 3.471;
         by,
         opacity: Number(el.dataset.opacity),
         overlay: el.querySelector<SVGRectElement>('.gather-overlay'),
-        lag: Math.hypot(bx + 34.714 / 2 - (end.x + 47.95), by + 34.714 / 2 - (end.y + 47.95)) / 260,
+        lag:
+          Math.hypot(bx + 34.714 / 2 - (end.x + side / 2), by + 34.714 / 2 - (end.y + side / 2)) /
+          260,
       };
     });
-    const base = art.querySelector<SVGRectElement>('.wb-base')!;
-    const hole = art.querySelector<SVGRectElement>('.wb-h')!;
-    const mid = art.querySelector<SVGPathElement>('.wb-mid')!;
-    const core = art.querySelector<SVGPathElement>('.wb-in')!;
+    const inner = art.querySelectorAll<SVGRectElement>('.wb-cr');
+    const holes = art.querySelectorAll<SVGEllipseElement>('.wb-ce');
+    const outer = art.querySelector<SVGGElement>('.wb-r1')!;
+    const middle = art.querySelector<SVGGElement>('.wb-r2')!;
     function show(p: number, m: number) {
       art!.toggleAttribute('data-iconic', m > 0);
       if (m === 0) {
@@ -380,26 +454,34 @@ const radius = 3.471;
             'transform',
             `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})`,
           );
-          if (item.overlay) item.overlay.setAttribute('opacity', smooth(0.15, 0.8, t).toFixed(3));
-          else item.el.setAttribute('opacity', (item.opacity * (1 - fold)).toFixed(3));
+          if (item.overlay) {
+            item.overlay.setAttribute('opacity', smooth(0.15, 0.8, t).toFixed(3));
+            item.overlay.setAttribute('rx', mix(3.471, 12 / end.scale, t).toFixed(3));
+          } else item.el.setAttribute('opacity', (item.opacity * (1 - fold)).toFixed(3));
         }
       }
-      const h = ease(smooth(0, 0.6, m)),
-        g = out(smooth(0.25, 0.8, m)),
-        c = out(smooth(0.45, 1, m));
-      base.setAttribute('rx', mix(9.59, 20.94, smooth(0, 0.4, m)).toFixed(2));
-      hole.style.transform = `scale(${h.toFixed(4)})`;
-      mid.style.transform = `scale(${mix(0.3, 1, g).toFixed(4)})`;
-      mid.style.opacity = g.toFixed(3);
-      core.style.transform = `scale(${mix(0.2, 1, c).toFixed(4)})`;
-      core.style.opacity = c.toFixed(3);
+      const a = ease(smooth(0, 0.35, m));
+      const width = mix(side / unit, 33.499, a);
+      const height = mix(side / unit, 34.073, a);
+      inner.forEach((rect) => {
+        rect.setAttribute('x', String(centre.x - width / 2));
+        rect.setAttribute('y', String(centre.y - height / 2));
+        rect.setAttribute('width', String(width));
+        rect.setAttribute('height', String(height));
+        rect.setAttribute('rx', String(mix(12 / unit, 12.697, a)));
+      });
+      holes.forEach((oval) => {
+        oval.style.transform = 'scale(' + out(smooth(0.1, 0.4, m)) + ')';
+      });
+      middle.style.transform = 'scale(' + mix(0.52, 1, out(smooth(0.25, 0.7, m))) + ')';
+      middle.style.opacity = String(smooth(0.25, 0.33, m));
+      outer.style.transform = 'scale(' + mix(0.68, 1, out(smooth(0.5, 1, m))) + ')';
+      outer.style.opacity = String(smooth(0.5, 0.58, m));
     }
-
-    // Exact v4 11.4s loop: gather 0.8–3.6s, open 3.6–5s, hold
-    // until 7.4s, close through 8.6s, then unfold until 10.6s.
+    // Fold the service stacks, open the three outlines, then reverse.
     function draw(t: number) {
-      const p = t < 3.6 ? clamp((t - 0.8) / 2.8) : t < 8.6 ? 1 : 1 - clamp((t - 8.6) / 2);
-      const m = t < 7.4 ? clamp((t - 3.6) / 1.4) : 1 - clamp((t - 7.4) / 1.2);
+      const p = t < 3.6 ? clamp((t - 0.8) / 2.8) : t < 9.4 ? 1 : 1 - clamp((t - 9.4) / 2);
+      const m = t < 8 ? clamp((t - 3.6) / 2) : 1 - clamp((t - 8) / 1.4);
       show(m > 0 ? 1 : p, m);
     }
     let time = 0,
@@ -420,7 +502,7 @@ const radius = 3.471;
     function tick(now: number) {
       frame = 0;
       if (reduced() || document.hidden || !visible) return stop();
-      time = (time + (previous ? Math.min(0.05, (now - previous) / 1000) : 0)) % 11.4;
+      time = (time + (previous ? Math.min(0.05, (now - previous) / 1000) : 0)) % 12.2;
       previous = now;
       draw(time);
       frame = requestAnimationFrame(tick);

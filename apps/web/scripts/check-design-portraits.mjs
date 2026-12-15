@@ -15,6 +15,7 @@ async function checkLayout(page) {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
     const overlaps = (a, b) =>
       a.right > b.left && b.right > a.left && a.top < b.bottom && b.top < a.bottom;
+    if (box('.design-hero').top + window.scrollY !== 0) issues.push('Space above the Design hero');
     if (document.documentElement.scrollWidth > window.innerWidth)
       issues.push('Horizontal overflow');
     for (const item of all(
@@ -70,6 +71,60 @@ async function checkLayout(page) {
   assert.deepEqual(problems, [], JSON.stringify(page.viewportSize()) + ' ' + problems.join(', '));
 }
 
+async function marketingLinks(page) {
+  return page.locator('.marketing-header a, .marketing-footer a').evaluateAll((links) =>
+    links.map((link) => ({
+      href: link.getAttribute('href'),
+      label: link.getAttribute('aria-label') ?? link.textContent.trim(),
+      icon: link.querySelector('img')?.getAttribute('src'),
+    })),
+  );
+}
+
+async function checkHeader(page, mobile) {
+  const header = page.locator('.marketing-header');
+  assert.equal((await header.boundingBox()).y, mobile ? 16 : 32);
+  if (mobile) {
+    const menu = header.locator('summary');
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    await header.locator('.marketing-mobile-menu[open] nav').waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await header.locator('details[open]').count(), 0);
+    assert(await menu.evaluate((el) => el === document.activeElement));
+  } else {
+    assert(await header.locator('.marketing-desktop-nav').isVisible());
+  }
+}
+
+async function enterFromHome(page, mobile) {
+  await page.goto(new URL('/', origin).href);
+  await page.waitForSelector('html[data-home-ready]');
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator('.marketing-home-hero').evaluate((el) => el.offsetTop), 0);
+  assert(
+    await page
+      .locator('.home-tagline')
+      .evaluate(
+        (el) =>
+          el.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(el).lineHeight) + 1,
+      ),
+  );
+  const link = page.locator('.home-thaana-copy a[href="/design/"]');
+  await link.scrollIntoViewIfNeeded();
+  await page.waitForSelector('.marketing-header.is-shown');
+  await checkHeader(page, mobile);
+  const links = await marketingLinks(page);
+  await link.click();
+  await page.waitForURL('**/design/');
+  await checkHeader(page, mobile);
+  assert.deepEqual(await marketingLinks(page), links);
+  assert.equal(
+    await page.locator('.marketing-header [aria-current="page"]').first().getAttribute('href'),
+    '/design/',
+  );
+}
+
 try {
   for (const width of [320, 390, 430, 768, 1024, 1101, 1280, 1361, 1512, 1920]) {
     const page = await browser.newPage({
@@ -78,7 +133,8 @@ try {
       reducedMotion: 'reduce',
     });
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(new URL('/design/', origin).href);
+    if (width === 390 || width === 1512) await enterFromHome(page, width === 390);
+    else await page.goto(new URL('/design/', origin).href);
     await page.waitForSelector('.design-page[data-ready]');
     await page.evaluate(() => document.fonts.ready);
     await checkLayout(page);

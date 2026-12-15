@@ -1,6 +1,15 @@
 ---
 import outerRing from '../../assets/marketing/home-benefit-outer-ring.png?url';
 import icons from '../../assets/marketing/home-benefit-icons.svg?url';
+
+// Coordinates in the designer's 694 × 486 panel for the light and dark orbits.
+const agencies = [
+  { icon: 'health', x: 71.3, y: 67.32, dx: 71.3, dy: 70.2, size: 44.62, delay: 0.5 },
+  { icon: 'island', x: 525, y: 30.59, dx: 525, dy: 33.47, size: 35, delay: 0.66 },
+  { icon: 'idbadge', x: 483.8, y: 207.61, dx: 483.8, dy: 210.49, size: 39.66, delay: 0.42 },
+  { icon: 'education', x: 45.28, y: 281.98, dx: 45.28, dy: 284.86, size: 39.66, delay: 0.58 },
+  { icon: 'transport', x: 310.82, y: 383.5, dx: 317.88, dy: 378.36, size: 39.66, delay: 0.35 },
+];
 ---
 
 <section class="home-benefits" aria-labelledby="bn-title" data-benefits>
@@ -35,7 +44,7 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
             <i class="ux-in" style="left:6.77px;top:98.2px;width:663.737px;height:369.119px"></i>
             <i
               class="ux-r"
-              style="left:27.09px;top:121.91px;width:406.369px;height:54.183px;border-radius:27.091px;background:rgba(244,244,244,.54)"
+              style="left:27.09px;top:121.91px;width:406.369px;height:54.183px;border-radius:27.091px;background:var(--ux-input, rgba(244,244,244,.54))"
             ></i>
             <i
               class="ux-r ux-search"
@@ -43,7 +52,8 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
               style="left:27.09px;top:121.91px;width:406.369px;height:54.183px"
             ></i>
             <svg class="ux-ic" style="left:47.41px;top:138.84px;width:20.318px;height:20.318px">
-              <use href={icons + '#search'} />
+              <use class="day" href={icons + '#search'} />
+              <use class="night" href={icons + '#search-dark'} />
             </svg>
             <i
               class="ux-r ux-caret"
@@ -55,129 +65,134 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
             <span class="ux-t ux-ph ux-typed" style="left:81.27px;top:138.84px"></span>
             <i
               class="ux-r"
-              style="left:27.09px;top:203.19px;width:255.446px;height:37.251px;border-radius:18.625px;background:#f4f4f4"
+              style="left:27.09px;top:203.19px;width:255.446px;height:37.251px;border-radius:18.625px;background:var(--ux-chip, #f4f4f4)"
             ></i>
             <i
               class="ux-r s"
-              style="left:47.41px;top:217.58px;width:40.637px;background:#dae4dc"
+              style="left:47.41px;top:217.58px;width:40.637px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <i
               class="ux-r s"
-              style="left:103.28px;top:217.58px;width:40.637px;background:#dae4dc"
+              style="left:103.28px;top:217.58px;width:40.637px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <i
               class="ux-r s"
-              style="left:159.16px;top:217.58px;width:40.637px;background:#dae4dc"
+              style="left:159.16px;top:217.58px;width:40.637px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <i
               class="ux-r s"
-              style="left:215.04px;top:217.58px;width:40.637px;background:#dae4dc"
+              style="left:215.04px;top:217.58px;width:40.637px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <b class="ux-t ux-sm" style="left:27.09px;top:265.83px">
               Guest House Operating License
             </b>
             <i
               class="ux-r s"
-              style="left:216.73px;top:270.91px;width:149.002px;background:#e4eee7"
+              style="left:216.73px;top:270.91px;width:149.002px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:216.73px;top:289.54px;width:108.365px;background:#e4eee7"
+              style="left:216.73px;top:289.54px;width:108.365px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:406.37px;top:270.91px;width:121.911px;background:#dae4dc;opacity:.5"
+              style="left:406.37px;top:270.91px;width:121.911px;background:var(--ux-skeleton, #dae4dc);opacity:.5"
             ></i>
             <i
               class="ux-r s"
-              style="left:575.69px;top:270.91px;width:121.911px;background:#dae4dc;opacity:.5"
+              style="left:575.69px;top:270.91px;width:121.911px;background:var(--ux-skeleton, #dae4dc);opacity:.5"
             ></i>
             <svg class="ux-ic" style="left:406.37px;top:286.15px;width:13.546px;height:13.546px">
-              <use href={icons + '#office'} />
+              <use class="day" href={icons + '#office'} />
+              <use class="night" href={icons + '#office-dark'} />
             </svg>
             <svg class="ux-ic" style="left:575.69px;top:286.15px;width:13.546px;height:13.546px">
-              <use href={icons + '#office'} />
+              <use class="day" href={icons + '#office'} />
+              <use class="night" href={icons + '#office-dark'} />
             </svg>
             <i
               class="ux-r s"
-              style="left:426.69px;top:288.69px;width:81.274px;background:#ecf1ee;opacity:.5"
+              style="left:426.69px;top:288.69px;width:81.274px;background:var(--ux-ghost, #ecf1ee);opacity:.5"
             ></i>
             <i
               class="ux-r s"
-              style="left:596px;top:288.69px;width:81.274px;background:#ecf1ee;opacity:.5"
+              style="left:596px;top:288.69px;width:81.274px;background:var(--ux-ghost, #ecf1ee);opacity:.5"
             ></i>
             <i
               class="ux-r"
-              style="left:27.09px;top:318.32px;width:594.289px;height:1.693px;border-radius:0;background:rgba(15,37,40,.04)"
+              style="left:27.09px;top:318.32px;width:594.289px;height:1.693px;border-radius:0;background:var(--ux-line, rgba(15,37,40,.04))"
             ></i>
             <i
               class="ux-r s"
-              style="left:27.09px;top:338.64px;width:142.229px;background:#e4eee7"
+              style="left:27.09px;top:338.64px;width:142.229px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:27.09px;top:357.27px;width:94.82px;background:#e4eee7"
+              style="left:27.09px;top:357.27px;width:94.82px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:216.73px;top:338.64px;width:149.002px;background:#e4eee7"
+              style="left:216.73px;top:338.64px;width:149.002px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:216.73px;top:357.27px;width:108.365px;background:#e4eee7"
+              style="left:216.73px;top:357.27px;width:108.365px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:406.37px;top:338.64px;width:121.911px;background:#dae4dc;opacity:.5"
+              style="left:406.37px;top:338.64px;width:121.911px;background:var(--ux-skeleton, #dae4dc);opacity:.5"
             ></i>
             <i
               class="ux-r s"
-              style="left:575.69px;top:338.64px;width:121.911px;background:#dae4dc;opacity:.5"
+              style="left:575.69px;top:338.64px;width:121.911px;background:var(--ux-skeleton, #dae4dc);opacity:.5"
             ></i>
             <svg class="ux-ic" style="left:406.37px;top:353.88px;width:13.546px;height:13.546px">
-              <use href={icons + '#document'} />
+              <use class="day" href={icons + '#document'} />
+              <use class="night" href={icons + '#document-dark'} />
             </svg>
             <svg class="ux-ic" style="left:575.69px;top:353.88px;width:13.546px;height:13.546px">
-              <use href={icons + '#document'} />
+              <use class="day" href={icons + '#document'} />
+              <use class="night" href={icons + '#document-dark'} />
             </svg>
             <i
               class="ux-r s"
-              style="left:426.69px;top:356.42px;width:81.274px;background:#ecf1ee;opacity:.5"
+              style="left:426.69px;top:356.42px;width:81.274px;background:var(--ux-ghost, #ecf1ee);opacity:.5"
             ></i>
             <i
               class="ux-r s"
-              style="left:596px;top:356.42px;width:81.274px;background:#ecf1ee;opacity:.5"
+              style="left:596px;top:356.42px;width:81.274px;background:var(--ux-ghost, #ecf1ee);opacity:.5"
             ></i>
             <i
               class="ux-r"
-              style="left:27.09px;top:386.05px;width:594.289px;height:1.693px;border-radius:0;background:rgba(15,37,40,.04)"
+              style="left:27.09px;top:386.05px;width:594.289px;height:1.693px;border-radius:0;background:var(--ux-line, rgba(15,37,40,.04))"
             ></i>
             <i
               class="ux-r s"
-              style="left:27.09px;top:406.37px;width:142.229px;background:#dae4dc"
+              style="left:27.09px;top:406.37px;width:142.229px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <i
               class="ux-r s"
-              style="left:27.09px;top:424.99px;width:94.82px;background:#dae4dc"
+              style="left:27.09px;top:424.99px;width:94.82px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <i
               class="ux-r s"
-              style="left:216.73px;top:406.37px;width:149.002px;background:#e4eee7"
+              style="left:216.73px;top:406.37px;width:149.002px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:216.73px;top:424.99px;width:108.365px;background:#e4eee7"
+              style="left:216.73px;top:424.99px;width:108.365px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <i
               class="ux-r s"
-              style="left:406.37px;top:406.37px;width:121.911px;background:#dae4dc"
+              style="left:406.37px;top:406.37px;width:121.911px;background:var(--ux-skeleton, #dae4dc)"
             ></i>
             <svg class="ux-ic" style="left:406.37px;top:421.61px;width:13.546px;height:13.546px">
-              <use href={icons + '#status'} />
+              <use class="day" href={icons + '#status'} />
+              <use class="night" href={icons + '#document-dark'} />
             </svg>
             <i
               class="ux-r s"
-              style="left:426.69px;top:424.15px;width:81.274px;background:#e4eee7"
+              style="left:426.69px;top:424.15px;width:81.274px;background:var(--ux-subtle, #e4eee7)"
             ></i>
             <span class="ux-go" style="left:386.47px;top:132.28px">
               <svg width="12" height="12">
@@ -203,7 +218,8 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
           <i class="tk-grid"></i>
           <span class="tk-grp tk-move">
             <svg class="tk-abs" style="left:102.18px;top:149.88px;width:380.231px;height:27.047px">
-              <use href={icons + '#design-heading'} />
+              <use class="day" href={icons + '#design-heading'} />
+              <use class="night" href={icons + '#design-heading-dark'} />
             </svg>
             <i class="tk-sel" style="left:90.05px;top:138.13px;width:402.623px;height:48.384px"></i>
             <i class="tk-hd" style="left:88.32px;top:136.4px"></i>
@@ -287,12 +303,14 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
             style="left:235.66px;top:211.6px;width:767.49px;height:102.332px"
           ></i>
           <svg class="tk-abs" style="left:274.03px;top:243.58px;width:38.375px;height:38.375px">
-            <use href={icons + '#search-large'} />
+            <use class="day" href={icons + '#search-large'} />
+            <use class="night" href={icons + '#search-large-dark'} />
           </svg>
           <i class="tk-caret" style="left:334.79px;top:237.18px"></i>
           <span class="tk-cf" style="left:448.86px;top:293.6px">
             <svg>
-              <use href={icons + '#cursor'} />
+              <use class="day" href={icons + '#cursor'} />
+              <use class="night" href={icons + '#cursor-dark'} />
             </svg>
           </span>
         </div>
@@ -308,87 +326,50 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
           that has already been done.
         </p>
       </div>
-      <div class="bn-vis bn-vis-dark" aria-hidden="true">
-        <div class="bn-art">
-          <span class="rg rg-w" style="--d:1;left:278px;top:174px;width:140px;height:140px">
-            <span class="fi" style="inset:-1.43%">
-              <svg>
-                <use href={icons + '#ring-0'} />
-              </svg>
-            </span>
+      <div class="bn-vis" aria-hidden="true">
+        <div class="bn-art agency-orbits">
+          <span class="rg ring-inner">
+            <svg>
+              <use class="day" href={icons + '#ring-inner'} />
+              <use class="night" href={icons + '#ring-inner-dark'} />
+            </svg>
           </span>
-          <span class="rp" style="left:296.83px;top:192.83px;width:102.332px;height:102.332px">
+          <span class="rp ring-centre">
             <i></i>
             <i></i>
             <i></i>
           </span>
-          <span
-            class="rg"
-            data-morph="home"
-            style="left:296.83px;top:192.83px;width:102.332px;height:102.332px"
-          >
-            <span class="fi" style="inset:0">
-              <svg>
-                <use href={icons + '#ring-1'} />
+          <span class="rg ring-centre" data-morph="home">
+            <svg>
+              <use class="day" href={icons + '#ring-centre'} />
+              <use class="night" href={icons + '#ring-centre-dark'} />
+            </svg>
+          </span>
+          <span class="rg ring-mid">
+            <svg>
+              <use class="day" href={icons + '#ring-mid'} />
+              <use class="night" href={icons + '#ring-mid-dark'} />
+            </svg>
+          </span>
+          <svg class="ring-wide">
+            <use href={icons + '#ring-3'} />
+          </svg>
+          <svg class="ring-far">
+            <use href={icons + '#ring-4'} />
+          </svg>
+          <img class="ring-edge" src={outerRing} alt="" width="966" height="966" loading="lazy" />
+          {agencies.map(({ icon, x, y, dx, dy, size, delay }) => (
+            <span
+              class="ag"
+              style={`--x:${x}px;--y:${y}px;--dx:${dx}px;--dy:${dy}px;--ad:${delay}s`}
+            >
+              <svg width={size} height={size}>
+                <use class="day" href={icons + '#' + icon} />
+                <use class="night" href={icons + '#' + icon + '-dark'} />
               </svg>
             </span>
-          </span>
-          <span class="rg rg-w" style="--d:2;left:198px;top:94px;width:300px;height:300px">
-            <span class="fi" style="inset:-0.5%">
-              <svg>
-                <use href={icons + '#ring-2'} />
-              </svg>
-            </span>
-          </span>
-          <span class="rg rg-w" style="--d:3;left:113px;top:9px;width:470px;height:470px">
-            <span class="fi" style="inset:-0.32%">
-              <svg>
-                <use href={icons + '#ring-3'} />
-              </svg>
-            </span>
-          </span>
-          <span class="rg rg-w" style="--d:4;left:28px;top:-76px;width:640px;height:640px">
-            <span class="fi" style="inset:-0.23%">
-              <svg>
-                <use href={icons + '#ring-4'} />
-              </svg>
-            </span>
-          </span>
-          <span class="rg rg-w" style="--d:5;left:-62px;top:-166px;width:820px;height:820px">
-            <span class="fi" style="inset:0">
-              <img src={outerRing} alt="" />
-            </span>
-          </span>
-
-          <span class="ag" style="--ad:0.5s;left:38.09px;top:137.42px;width:149.821px">
-            <i style="background:#ffd3ff"></i>
-            <svg style="left:24.97px;top:24.97px;width:23.656px;height:23.656px">
-              <use href={icons + '#health'} />
-            </svg>
-            <b>Health</b>
-          </span>
-          <span class="ag" style="--ad:0.62s;left:459.18px;top:61.2px;width:194.504px">
-            <i style="background:#56e9cb"></i>
-            <svg style="left:25.63px;top:26.28px;width:21.027px;height:21.027px">
-              <use href={icons + '#immigration'} />
-            </svg>
-            <b>Immigration</b>
-          </span>
-          <span class="ag" style="--ad:0.35s;left:109.85px;top:338.75px;width:178.734px">
-            <i style="background:#b7e9fe"></i>
-            <svg style="left:25.89px;top:26.29px;width:21.81px;height:21.027px">
-              <use href={icons + '#education'} />
-            </svg>
-            <b>Education</b>
-          </span>
-          <span class="ag" style="--ad:0.56s;left:486.77px;top:311.15px;width:176.105px">
-            <i style="background:#bdfdb4"></i>
-            <svg style="left:26.28px;top:26.29px;width:21.027px;height:21.027px">
-              <use href={icons + '#transport'} />
-            </svg>
-            <b>Transport</b>
-          </span>
-          <svg class="tk-abs" style="left:323px;top:219px;width:50px;height:50px">
+          ))}
+          <svg class="home-symbol">
             <use href={icons + '#home'} />
           </svg>
         </div>
@@ -411,8 +392,8 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     display: flex;
     gap: 64px;
     padding: 56px;
-    border: 1px solid var(--border-muted);
-    border-radius: 72px;
+    border: 1px solid var(--home-card-line);
+    border-radius: 32px;
     background: var(--marketing-paper);
     transform: scale(calc(1 - 0.04 * var(--cover, 0)));
     transform-origin: 50% 0;
@@ -431,9 +412,6 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     line-height: 44px;
     font-weight: 600;
     letter-spacing: -0.32px;
-    color: var(--veli-color-green-900);
-  }
-  :global(:root[data-theme='dark']) .bn-copy h3 {
     color: var(--marketing-ink);
   }
   .bn-copy p {
@@ -449,21 +427,11 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     align-self: stretch;
     overflow: hidden;
     border-radius: 48px;
-    background: #fafafa;
+    background: var(--home-preview);
   }
   /* card 1 sits on a soft green-to-mint glow rising from the bottom centre (Figma radial gradient) */
   .bn-vis-grad {
-    background: radial-gradient(
-      152.9% 152.9% at 52.29% 95.88%,
-      #9af366 0%,
-      #9ff187 25%,
-      #a5efa8 50%,
-      #b0ecea 100%
-    );
-  }
-  /* card 3 sits on a near-black panel so the green rings glow */
-  .bn-vis-dark {
-    background: #262625;
+    background: radial-gradient(152.9% 152.9% at 52.29% 95.88%, #9af366 0%, #b0ecea 100%);
   }
   .bn-art {
     position: absolute;
@@ -535,6 +503,14 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     padding: 10.64px 10.64px;
     border-radius: 24.3px;
     background: rgba(0, 180, 161, 0.16);
+  }
+  :global(:root[data-theme='dark']) .ux {
+    --ux-input: rgba(42, 43, 41, 0.54);
+    --ux-chip: #2a2b29;
+    --ux-skeleton: #3a3d39;
+    --ux-subtle: #313430;
+    --ux-ghost: #2b2d2a;
+    --ux-line: rgba(255, 255, 255, 0.06);
   }
   /* card 2: tokens on a dot grid */
   .tk-grid {
@@ -617,7 +593,7 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     border-radius: 27.091px;
   }
   /* card idles, slow and small, and only while a card is on screen. 1: Register types into the search; 2: the teammates'
-     cursors and their tokens drift, the main cursor drags the heading and toolbar into place; 3: a soft ripple spreads from the home circle */
+       cursors and their tokens drift, the main cursor drags the heading and toolbar into place; 3: a soft ripple spreads from the home circle */
   .ux-typed {
     color: #0f2528;
   }
@@ -695,27 +671,6 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
       opacity: 0;
     }
   }
-  /* each dotted ring swells a touch as the wave passes it, outer rings a beat after inner ones, in step with the ripple */
-  .rg-w {
-    animation: rg-wave 2s ease-out infinite both paused;
-    animation-delay: calc(var(--d) * 0.3s);
-  }
-  @keyframes rg-wave {
-    0%,
-    100% {
-      transform: none;
-      opacity: 1;
-    }
-    18% {
-      transform: scale(1.025);
-      opacity: 0.55;
-    }
-    45% {
-      transform: none;
-      opacity: 1;
-    }
-  }
-  /* the agency pills pop in as the first ripple reaches them, nearest first, each time card 3 settles on the stack */
   .ag {
     opacity: 1;
     transform: none;
@@ -728,8 +683,7 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   .bn-card.play .tk-b,
   .bn-card.play .tk-c,
   .bn-card.play .tk-d,
-  .bn-card.play .rp i,
-  .bn-card.play .rg-w {
+  .bn-card.play .rp i {
     animation-play-state: running;
   }
 
@@ -750,45 +704,122 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
     width: 114.28%;
     height: 112.5%;
   }
-  /* card 3: dotted rings and the agencies around the standard */
-  .rg {
-    display: block;
+  :global(:root[data-theme='dark']) .ux-base {
+    background: #232422;
+    box-shadow:
+      inset 0 0 0 1.693px rgba(255, 255, 255, 0.06),
+      0 3.386px 10.159px rgba(0, 0, 0, 0.16),
+      0 33.864px 67.728px -16.932px rgba(0, 0, 0, 0.28);
+  }
+  :global(:root[data-theme='dark']) .ux-t {
+    color: #f8faf8;
+  }
+  :global(:root[data-theme='dark']) .ux-ph {
+    color: #83867f;
+  }
+  :global(:root[data-theme='dark']) .ux-in {
+    background: linear-gradient(164.15deg, #1a1b19 43.05%, #191a18 53.06%, #161614 87.4%);
+    box-shadow: inset 0 0 0 1.693px rgba(255, 255, 255, 0.06);
+  }
+  :global(:root[data-theme='dark']) .ux-typed {
+    color: #f8faf8;
+  }
+  :global(:root[data-theme='dark']) .tk-grid {
+    background-image: radial-gradient(
+      circle at 1.6px 1.6px,
+      rgba(128, 128, 128, 0.38) 1.6px,
+      transparent 1.7px
+    );
+  }
+  :global(:root[data-theme='dark']) .tk-fill {
+    background: #1a1b19;
+  }
+  :global(:root[data-theme='dark']) .tk-caret {
+    background: #e3e3e3;
+  }
+  /* The orbit artwork and the animated search-to-home transition share the same centre. */
+  .agency-orbits {
+    --ring-top: 244px;
+    --ring-core: 105.992px;
+    --inner-size: 191.914px;
+  }
+  :global(:root[data-theme='dark']) .agency-orbits {
+    --ring-top: 246.88px;
+    --ring-core: 91.076px;
+    --inner-size: 164.906px;
+  }
+  .agency-orbits > :not(.ag) {
+    left: 348px;
+    top: var(--ring-top);
+    translate: -50% -50%;
+    width: var(--diameter);
+    height: var(--diameter);
+    max-width: none;
+  }
+  .ring-inner {
+    --diameter: var(--inner-size);
+  }
+  .ring-inner svg,
+  .ring-mid svg,
+  .ring-centre svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ring-inner svg {
+    scale: 1.0214;
+  }
+  .ring-centre {
+    --diameter: var(--ring-core);
+  }
+  .ring-mid {
+    --diameter: 357.49px;
+  }
+  .ring-wide {
+    --diameter: 557.74px;
+  }
+  .ring-far {
+    --diameter: 757.98px;
+  }
+  .ring-edge {
+    --diameter: 965.88px;
+  }
+  .home-symbol {
+    --diameter: 44.76px;
+    margin-top: -2.4px;
   }
   .ag {
-    height: 76.225px;
-    border-radius: 38.112px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1.314px rgba(15, 37, 40, 0.06);
-    overflow: hidden;
-  }
-  .ag > * {
-    position: absolute;
-  }
-  .ag i {
-    left: 17.09px;
-    top: 17.09px;
-    width: 39.427px;
-    height: 39.427px;
+    left: var(--x);
+    top: var(--y);
+    width: 74.368px;
+    height: 74.368px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
+    background: #def5f3;
   }
-  .ag b {
-    left: 67.03px;
-    top: 26.28px;
-    font-size: 17.085px;
-    line-height: normal;
-    font-weight: 600;
-    color: #0f2528;
-    white-space: nowrap;
+  :global(:root[data-theme='dark']) .ag {
+    left: var(--dx);
+    top: var(--dy);
+    background: #183236;
+  }
+  .night,
+  :global(:root[data-theme='dark']) .day {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .night {
+    display: inline;
   }
 
   .home-benefits {
     position: relative;
     color: var(--marketing-ink);
+    margin-top: var(--home-subsection-gap);
   }
   .benefits-title {
     margin: 0;
-    font-size: clamp(2.125rem, 4vw, 3.5rem);
-    line-height: 1.14;
+    font-size: var(--home-title-size);
+    line-height: var(--home-title-line);
     letter-spacing: -0.025em;
     font-weight: 600;
   }
@@ -805,18 +836,6 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
   }
   .bn-card {
     box-sizing: border-box;
-  }
-  .fi {
-    position: absolute;
-    display: block;
-  }
-  .fi :is(svg, img) {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
   }
   .benefit-flight {
     position: fixed;
@@ -916,12 +935,11 @@ import icons from '../../assets/marketing/home-benefit-icons.svg?url';
       transform: none;
     }
   }
-  :global(:root[data-reduced-motion='true']) :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i, .rg-w) {
+  :global(:root[data-reduced-motion='true']) :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i) {
     animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    :global(:root:not([data-reduced-motion='false']))
-      :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i, .rg-w) {
+    :global(:root:not([data-reduced-motion='false'])) :is(.tk-a, .tk-b, .tk-c, .tk-d, .rp i) {
       animation: none;
     }
   }
