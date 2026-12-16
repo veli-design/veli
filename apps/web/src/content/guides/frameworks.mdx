@@ -76,6 +76,8 @@ Follow the [shared setup](#shared-setup). Use the starter's Tailwind Vite plugin
 
 In `app/root.tsx`, update the root route component to wrap `<Outlet />`. Keep the template's document layout and other exports. Call `useHref` on every render with a router-safe path, then return the original URL for links with a scheme or a leading `//`.
 
+Use root-relative paths such as `/account/settings` for Veli links inside the app. React Router adds its configured basename when it renders the link and when it navigates. Use React Router's `Link` for destinations you want resolved relative to a nested route.
+
 ```tsx
 import { Outlet, useHref, useNavigate } from 'react-router';
 import { VeliProvider } from '@veli-design/react/provider';
@@ -111,24 +113,38 @@ Follow the [shared setup](#shared-setup) and add the CSS imports to the global s
 
 ### Add the provider and connect routing
 
-Add this wrapper in `src/routes/__root.tsx` and wrap the root route's content with it inside the document body. Keep the root route's `HeadContent` and `Scripts` wiring. Pass absolute URLs through and use `publicHref` for app routes so opening a link in a new tab uses the URL after any output rewrite. See the [TanStack URL rewrite guide](https://tanstack.com/router/latest/docs/guide/url-rewrites#the-publichref-property).
+Add this wrapper in `src/routes/__root.tsx` and wrap the root route's content with it inside the document body. Keep the root route's `HeadContent` and `Scripts` wiring. Resolve app links against the current route and give TanStack the pathname, search, and hash separately. A fragment link such as `#details` then keeps the current path and query. Use `publicHref` for the rendered link so opening it in a new tab uses the URL after any output rewrite. See the [TanStack URL rewrite guide](https://tanstack.com/router/latest/docs/guide/url-rewrites#the-publichref-property).
 
 ```tsx
 import type { ReactNode } from 'react';
-import { useRouter } from '@tanstack/react-router';
+import { useRouter, useRouterState } from '@tanstack/react-router';
 import { VeliProvider } from '@veli-design/react/provider';
+
+const absoluteHref = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 function AppProviders({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const currentHref = useRouterState({ select: (state) => state.location.href });
+
+  function routeOptions(href: string) {
+    const url = new URL(href, new URL(currentHref, router.origin));
+    return {
+      to: url.pathname,
+      search: router.options.parseSearch(url.search),
+      hash: url.hash.slice(1),
+    };
+  }
 
   return (
     <VeliProvider
       language="en"
-      navigate={(to) => router.navigate({ to })}
+      navigate={(href) =>
+        router.navigate(
+          absoluteHref.test(href) ? { href, reloadDocument: true } : routeOptions(href),
+        )
+      }
       useHref={(href) =>
-        /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)
-          ? href
-          : router.buildLocation({ to: href }).publicHref
+        absoluteHref.test(href) ? href : router.buildLocation(routeOptions(href)).publicHref
       }
     >
       {children}
