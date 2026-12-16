@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.22.4 targets Veli React 0.22.x (tested with 0.22.1) and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.22.5 targets Veli React 0.22.x (tested with 0.22.1) and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -101,7 +101,7 @@ For signed-in controls, add [account-panel](/blocks/account-panel/) 0.16.1 and [
 
 ## Accessibility and responsive behavior
 
-The initial HTML includes the bar actions. CSS hides them below 640px while the page loads. On short viewports, scroll the mobile menu to reach its links, action card and theme and language controls. Widening an open mobile menu to 1121px closes it, restores scrolling and returns focus to the app switcher if focus was in the menu.
+The initial HTML includes the bar actions. CSS hides them below 640px while the page loads. On short viewports, scroll the mobile menu to reach its links, action card and theme controls. Widening an open mobile menu to 1121px closes it, restores scrolling and returns focus to the app switcher if focus was in the menu.
 
 Keep the skip link as the first tab stop. It shows only while focused, sits at the inline start edge in English/LTR and Dhivehi/RTL, and is inert while the app switcher or mobile menu is open because the main landmark is inert then. Preserve the header landmark, dialog semantics when the app switcher expands, Escape dismissal, and focus return to the logo trigger. Apps and sites are a React Aria listbox in a grid for Show all, Apps only, and Sites only. The card body scrolls. "Scroll to view more" is a button shown only while that body is at the top and more tiles sit below. While it is hidden it is removed from pointer and keyboard access. Arrow keys move the highlight (hover treatment, without a focus ring), Tab into a tile shows the focus ring, and Enter opens the highlighted app or site. Link groups and language controls must keep readable names in English/LTR and Dhivehi/RTL. The official banner shows the target language as a direct switch for the two configured languages. Respect `prefers-reduced-motion` (the scroll control still appears, and its scroll is instant). Desktop navigation is shown from 1121px wide. At 1120px and below, the header uses the mobile menu. Below 640px, `actions` and `barActions` render inside that menu instead of the header bar, so the bar keeps the logo and the menu button. `mobileMenuLeading` renders in that menu's bottom card, after `barActions`, and is omitted from 640px up. From 640px up, `actions` and `barActions` stay in the bar, and the open menu does not repeat them. When a mobile-menu action closes the menu, focus returns to the menu button unless the action moved focus elsewhere. Popup triggers keep the site menu open, except that opening the account or notification sheet closes the menu at the same time and leaves the sheet open; dismissing that sheet returns focus to the menu button. Manual screen-reader and device testing remains part of adopting an experimental block.
 

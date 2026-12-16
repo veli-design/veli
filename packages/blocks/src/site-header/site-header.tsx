@@ -1605,9 +1605,6 @@ export function SiteHeader({
           open={isMobileMenuOpen}
           headerHeight={barHeight}
           selectedTheme={selectedTheme}
-          languages={languages}
-          language={language}
-          onLanguageChange={onLanguageChange}
           prefersReducedMotion={prefersReducedMotion}
           onClose={closeMobileMenu}
           onExitComplete={() => setIsMobileMenuVisible(false)}

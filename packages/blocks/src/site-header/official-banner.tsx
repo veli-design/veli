@@ -14,6 +14,7 @@ import {
   officialBannerHideTransition,
   officialBannerShowTransition,
 } from './motion';
+import { OFFICIAL_BANNER_COLLAPSED_HEIGHT } from './use-header-scroll';
 
 export type OfficialBannerLabels = {
   label: string;
@@ -65,7 +66,7 @@ export function OfficialWebsiteBanner({
     return () => observer.disconnect();
   }, [onDetailsHeightChange]);
 
-  const hiddenOffset = expanded ? '-8px' : '-36px';
+  const hiddenOffset = expanded ? -8 : -OFFICIAL_BANNER_COLLAPSED_HEIGHT;
   const bannerTransition = prefersReducedMotion
     ? { duration: 0.15, ease: EASE_SPEC }
     : hidden
@@ -82,7 +83,7 @@ export function OfficialWebsiteBanner({
           ? { opacity: hidden ? 0 : 1 }
           : {
               opacity: hidden ? 0 : 1,
-              transform: hidden ? `translateY(${hiddenOffset})` : 'translateY(0px)',
+              transform: hidden ? `translateY(${hiddenOffset}px)` : 'translateY(0px)',
             }
       }
       transition={bannerTransition}
@@ -92,13 +93,13 @@ export function OfficialWebsiteBanner({
       inert={hidden || undefined}
       aria-hidden={hidden || undefined}
     >
-      <div className="flex h-9 items-center justify-between px-4 md:px-8">
+      <div className="flex items-center justify-between gap-4 px-4 sm:gap-2 md:px-8">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
           aria-controls={detailsId}
-          className="focus-visible:ring-border-focus flex min-w-0 cursor-pointer items-center gap-2 rounded-md bg-transparent text-start focus-visible:ring-2 focus-visible:outline-none"
+          className="focus-visible:ring-border-focus flex h-11 min-w-0 cursor-pointer items-center gap-2 rounded-md bg-transparent text-start focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
         >
           <span className="flex shrink-0 items-center justify-center p-1">
             <img src={flagSrc} alt="" width={18} height={12} />
@@ -106,8 +107,8 @@ export function OfficialWebsiteBanner({
           <span className="type-caption-medium text-text-base min-w-0 truncate">
             {labels.label}
           </span>
-          <span className="type-caption-medium text-text-links hidden shrink-0 items-center gap-1.5 sm:flex">
-            {labels.howToIdentify}
+          <span className="type-caption-medium text-text-links flex shrink-0 items-center gap-1.5">
+            <span className="hidden sm:inline">{labels.howToIdentify}</span>
             <motion.span
               className="inline-flex"
               animate={{ rotate: expanded ? 180 : 0 }}
@@ -118,13 +119,23 @@ export function OfficialWebsiteBanner({
           </span>
         </button>
 
-        <HeaderLanguageMenu
-          variant="banner"
-          languages={languages}
-          language={language}
-          onLanguageChange={onLanguageChange}
-          labels={labels}
-        />
+        {languages.length >= 2 && (
+          <div className="flex shrink-0 items-center gap-4">
+            <Divider
+              orientation="vertical"
+              appearance="strong"
+              aria-hidden="true"
+              className="h-3 min-h-0 self-center sm:hidden"
+            />
+            <HeaderLanguageMenu
+              variant={languages.length === 2 ? 'banner' : 'icon'}
+              languages={languages}
+              language={language}
+              onLanguageChange={onLanguageChange}
+              labels={labels}
+            />
+          </div>
+        )}
       </div>
 
       <motion.div

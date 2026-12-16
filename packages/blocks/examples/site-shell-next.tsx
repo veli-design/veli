@@ -11,7 +11,7 @@ import {
   type SiteHeaderOverlayState,
   type SiteHeaderSwitcherItem,
 } from '../components/blocks/site-header/site-header';
-import { SiteFooter } from '../components/blocks/site-footer/site-footer';
+import { SiteFooter, SiteFooterLanguageToggle } from '../components/blocks/site-footer/site-footer';
 import { SiteShell } from '../components/blocks/site-shell/site-shell';
 import {
   PreviewBanner,
@@ -344,6 +344,7 @@ export function ApplicationShell({
   const labels = isDv ? labelsDv : labelsEn;
   const apps = isDv ? appsDv : appsEn;
   const sites = isDv ? sitesDv : sitesEn;
+  const targetLanguage = isDv ? languages[0] : languages[1];
   const [overlay, setOverlay] = useState<SiteHeaderOverlayState>({
     switcherOpen: false,
     switcherRendered: false,
@@ -444,6 +445,14 @@ export function ApplicationShell({
           endLabel="Policies"
           startLinks={[{ id: 'about', label: isDv ? 'ތަޢާރަފު' : 'About', href: '/about' }]}
           endLinks={[{ id: 'privacy', label: isDv ? 'ޕްރައިވަސީ' : 'Privacy', href: '/privacy' }]}
+          endSlot={
+            onLanguageChange && (
+              <SiteFooterLanguageToggle
+                targetLanguage={targetLanguage}
+                onLanguageChange={onLanguageChange}
+              />
+            )
+          }
           renderLink={(props) =>
             'href' in props ? <NextLink {...props} href={props.href!} /> : <span {...props} />
           }

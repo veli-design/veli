@@ -6,7 +6,10 @@ import { Button } from '@veli-design/react/button';
 import { VeliProvider } from '@veli-design/react/provider';
 import { ErrorPage, type ErrorPageKind } from '../../components/blocks/error-page/error-page';
 import { PageNavigationFooter } from '../../components/blocks/page-navigation-footer/page-navigation-footer';
-import { SiteFooter } from '../../components/blocks/site-footer/site-footer';
+import {
+  SiteFooter,
+  SiteFooterLanguageToggle,
+} from '../../components/blocks/site-footer/site-footer';
 import { ApplicationErrorPage } from '../../error-page-adapter';
 import { ApplicationPageNavigationFooter } from '../../page-navigation-footer-adapter';
 import { errorPageMessages } from '../../error-page-messages';
@@ -161,6 +164,16 @@ export default function ErrorExample({ initial }: { initial: Record<string, stri
         endLabel="Policies"
         startLinks={[{ id: 'about', label: 'About this service', href: '/about' }]}
         endLinks={[{ id: 'privacy', label: 'Privacy', href: '/privacy' }]}
+        endSlot={
+          <SiteFooterLanguageToggle
+            targetLanguage={
+              language === 'dv'
+                ? { id: 'en', label: 'English' }
+                : { id: 'dv', label: 'ދިވެހި', dir: 'rtl' }
+            }
+            onLanguageChange={(id) => setLanguage(id === 'dv' ? 'dv' : 'en')}
+          />
+        }
       />
     </VeliProvider>
   );

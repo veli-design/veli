@@ -15,12 +15,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ButtonContext, LinkContext, type PressEvent } from 'react-aria-components';
 import { Divider } from '@veli-design/react/divider';
 
-import {
-  HeaderLanguageMenu,
-  ThemeSegmentedControl,
-  type SiteHeaderLanguageOption,
-  type SiteHeaderThemeOption,
-} from './header-controls';
+import { ThemeSegmentedControl, type SiteHeaderThemeOption } from './header-controls';
 import {
   DURATION,
   mobileMenuCloseTransition,
@@ -65,8 +60,6 @@ export function ShellNavLink({
 export type MobileNavLabels = {
   siteMenu: string;
   primaryNav: string;
-  languageLabel: string;
-  languageChange: string;
   themeLabel: string;
   themeLight: string;
   themeDark: string;
@@ -324,9 +317,6 @@ export function MobileNavPanel({
   open,
   headerHeight,
   selectedTheme,
-  languages,
-  language,
-  onLanguageChange,
   prefersReducedMotion,
   onClose,
   onExitComplete,
@@ -346,9 +336,6 @@ export function MobileNavPanel({
   open: boolean;
   headerHeight: number;
   selectedTheme: SiteHeaderThemeOption;
-  languages: SiteHeaderLanguageOption[];
-  language: string;
-  onLanguageChange: (id: string) => void;
   prefersReducedMotion: boolean | null;
   onClose: () => void;
   onExitComplete: () => void;
@@ -474,7 +461,7 @@ export function MobileNavPanel({
               />
 
               <motion.div
-                className="flex shrink-0 items-center justify-between px-6"
+                className="flex shrink-0 items-center px-6"
                 initial={
                   prefersReducedMotion ? false : { opacity: 0, transform: 'translateY(-8px)' }
                 }
@@ -492,14 +479,6 @@ export function MobileNavPanel({
                   iconOnly
                   selectedTheme={selectedTheme}
                   onThemeChange={onThemeChange}
-                  labels={labels}
-                />
-
-                <HeaderLanguageMenu
-                  variant="pill"
-                  languages={languages}
-                  language={language}
-                  onLanguageChange={onLanguageChange}
                   labels={labels}
                 />
               </motion.div>
