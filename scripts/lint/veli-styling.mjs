@@ -107,7 +107,15 @@ function contractComponent(context, opening) {
 const reviewBoundaries = {
   meta: {
     type: 'problem',
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          modalOverlayClassName: { type: 'string' },
+        },
+        additionalProperties: false,
+      },
+    ],
     docs: { description: 'Request review for styling paths not covered by class contracts.' },
     messages: {
       internal:
@@ -115,6 +123,8 @@ const reviewBoundaries = {
       style:
         'Review inline style and CSS variables against the {{component}} contract; prefer supported Veli APIs.',
       icon: 'Review className on an icon-only Button: preserve its defined dimensions. Only outer margins and placement may change.',
+      closePlacement:
+        'Use only breakpoint variants for Modal.CloseButton placement. Do not target internal elements or pseudo-elements.',
     },
   },
   create(context) {
@@ -145,6 +155,27 @@ const reviewBoundaries = {
               !bindingOf(context, value, 'undefined')?.defs.length)
           )
             continue;
+          if (
+            component === 'Modal' &&
+            prop === 'overlayClassName' &&
+            value?.type === 'Literal' &&
+            value.value === context.options[0]?.modalOverlayClassName
+          )
+            continue;
+          if (
+            component === 'ModalCloseButton' &&
+            prop === 'className' &&
+            value?.type === 'Literal' &&
+            typeof value.value === 'string' &&
+            value.value.split(/\s+/).some((token) =>
+              token
+                .split(':')
+                .slice(0, -1)
+                .some((variant) => !/^(?:max-)?(?:sm|md|lg|xl|2xl)$/.test(variant)),
+            )
+          ) {
+            context.report({ node: attr, messageId: 'closePlacement' });
+          }
           const messageId =
             prop === 'style'
               ? 'style'

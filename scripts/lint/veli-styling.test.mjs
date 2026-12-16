@@ -6,7 +6,7 @@ import test from 'node:test';
 import { ESLint, Linter } from 'eslint';
 import { spawnSync } from 'node:child_process';
 import { veliContracts, coreNames } from './veli-contracts.mjs';
-import { compositionExceptions } from './veli-exceptions.mjs';
+import { compositionExceptions, signInOverlayException } from './veli-exceptions.mjs';
 import tseslint from 'typescript-eslint';
 import repositoryConfig from '../../eslint.veli.config.mjs';
 import { veliStyling } from './veli-styling.mjs';
@@ -529,13 +529,14 @@ test('contract table has exactly the reviewed extra-value coverage and no broad 
     'ComboBox',
     'DateField',
     'DatePicker',
+    'ModalCloseButton',
   ]);
   const names = veliContracts.flatMap((entry) => entry.names);
   assert.equal(names.length, 97);
   assert.equal(
     veliContracts.filter((entry) => entry.coverage === 'classes').flatMap((entry) => entry.names)
       .length,
-    87,
+    86,
   );
   assert.equal(new Set(names).size, names.length);
   assert.ok(!names.includes('PageTab'));
@@ -663,6 +664,58 @@ test('repository exceptions are closed, exact-file and Button-only', async () =>
     assert.equal(outside.errorCount, 0);
     assert.ok(outside.warningCount > 0);
   }
+});
+
+test('Modal.CloseButton allows logical placement but not visual or physical overrides', () => {
+  const preamble = "import { Modal, ModalCloseButton as Close } from '@veli-design/react/modal';";
+  assert.deepEqual(
+    messages(
+      '<><Modal.CloseButton className="absolute end-4 top-5 md:top-4" /><Close className="start-2 bottom-2" /></>',
+      preamble,
+    ),
+    [],
+  );
+  for (const cls of [
+    'right-4',
+    'left-4',
+    'bg-red-500',
+    'md:size-13',
+    'z-20',
+    'end-[13px]',
+    'end-(--offset)',
+    '[&>svg]:absolute',
+    '*:end-4',
+    'before:absolute',
+  ]) {
+    assert.ok(messages(`<Modal.CloseButton className="${cls}" />`, preamble).length > 0, cls);
+  }
+  for (const part of ['Modal', 'Modal.Header', 'Modal.Footer']) {
+    assert.ok(messages(`<${part} className="absolute end-4" />`, preamble).length > 0, part);
+  }
+});
+
+test('Sign-in overlay recipe is local and still warns on different overrides', async () => {
+  const eslint = new ESLint({
+    cwd: root,
+    overrideConfigFile: true,
+    overrideConfig: repositoryConfig,
+  });
+  const preamble = "import { Modal } from '@veli-design/react/modal';";
+  const overlay = signInOverlayException.overlayClassName;
+  const fixture = `${preamble}
+<Modal overlayClassName="${overlay}" className="rounded-[40px]" />`;
+  const [local] = await eslint.lintText(fixture, { filePath: signInOverlayException.file });
+  assert.deepEqual(local.messages, []);
+  const [outside] = await eslint.lintText(fixture, { filePath: 'apps/other-modal.tsx' });
+  assert.ok(outside.messages.some((m) => m.ruleId === 'veli/review-styling-boundaries'));
+  assert.ok(outside.messages.some((m) => m.ruleId === 'shadcn/no-restyle'));
+  const [changed] = await eslint.lintText(
+    `${preamble}
+<Modal overlayClassName="${overlay} bg-red-600" className="p-48" />`,
+    { filePath: signInOverlayException.file },
+  );
+  assert.ok(changed.messages.some((m) => m.ruleId === 'veli/review-styling-boundaries'));
+  assert.ok(changed.messages.some((m) => m.ruleId === 'shadcn/no-restyle'));
 });
 
 test('actual CLI verifies diagnostics, severity, shadowing, parse failures and exit status', () => {
