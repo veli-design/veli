@@ -25,6 +25,7 @@ import {
   defaultFieldUnderlineRest,
   defaultFieldUnderlineShell,
   FieldMessage,
+  fieldHeaderActionVariants,
   fieldHeaderInfoTooltipTriggerVariants,
   fieldHelperTone,
   fieldHeaderLabelVariants,
@@ -50,18 +51,6 @@ const outlineTriggerStrokeRest =
 
 const outlineTriggerStrokeError =
   'shadow-[inset_0_0_0_1px_var(--color-text-input-stroke-error)] hover:shadow-[inset_0_0_0_1.5px_var(--color-text-input-stroke-error)]';
-
-const actionVariants = cva('shrink-0 type-body-sm-medium', {
-  variants: {
-    isDisabled: {
-      true: 'text-disabled',
-      false: 'text-links',
-    },
-  },
-  defaultVariants: {
-    isDisabled: false,
-  },
-});
 
 const fieldButtonVariants = cva(
   'relative flex w-full items-center gap-2 rounded-field text-start outline-none transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none',
@@ -472,7 +461,9 @@ export function Select<T extends object, K extends Key = Key>({
                     <span className={inlineSlotVariants({ isDisabled })}>{labelIcon}</span>
                   ) : null}
                 </div>
-                {action ? <div className={actionVariants({ isDisabled })}>{action}</div> : null}
+                {action ? (
+                  <div className={fieldHeaderActionVariants({ isDisabled })}>{action}</div>
+                ) : null}
               </div>
             ) : null}
 

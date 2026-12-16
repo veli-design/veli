@@ -18,6 +18,7 @@ import {
   defaultFieldUnderlineRest,
   defaultFieldUnderlineShell,
   FieldMessage,
+  fieldHeaderActionVariants,
   fieldHeaderInfoTooltipTriggerVariants,
   fieldHelperTone,
   fieldHeaderLabelVariants,
@@ -41,18 +42,6 @@ const inputRootVariants = cva('flex w-full flex-col font-sans antialiased');
 
 type InputAppearance = VariantProps<typeof fieldShellVariants>['appearance'];
 type InputSize = VariantProps<typeof fieldShellVariants>['size'];
-
-const actionVariants = cva('shrink-0 type-body-sm-medium', {
-  variants: {
-    isDisabled: {
-      true: 'text-disabled',
-      false: 'text-links',
-    },
-  },
-  defaultVariants: {
-    isDisabled: false,
-  },
-});
 
 const fieldShellVariants = cva(
   'relative flex w-full items-center gap-2 rounded-field overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[input[data-focus-visible]]:ring-2 has-[input[data-focus-visible]]:ring-border-focus has-[input[data-focus-visible]]:ring-offset-2 has-[input[data-focus-visible]]:ring-offset-bg-surface-raised',
@@ -346,7 +335,9 @@ export function Input({
                     <span className={inlineSlotVariants({ isDisabled })}>{labelIcon}</span>
                   ) : null}
                 </div>
-                {action ? <div className={actionVariants({ isDisabled })}>{action}</div> : null}
+                {action ? (
+                  <div className={fieldHeaderActionVariants({ isDisabled })}>{action}</div>
+                ) : null}
               </div>
             ) : null}
 
