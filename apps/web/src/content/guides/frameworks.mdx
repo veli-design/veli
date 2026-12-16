@@ -74,17 +74,23 @@ Follow the [shared setup](#shared-setup). Use the starter's Tailwind Vite plugin
 
 ### Add the provider and connect routing
 
-In `app/root.tsx`, update the root route component to wrap `<Outlet />`. Keep the template's document layout and other exports.
+In `app/root.tsx`, update the root route component to wrap `<Outlet />`. Keep the template's document layout and other exports. Call `useHref` on every render with a router-safe path, then return the original URL for links with a scheme or a leading `//`.
 
 ```tsx
 import { Outlet, useHref, useNavigate } from 'react-router';
 import { VeliProvider } from '@veli-design/react/provider';
 
+function useVeliHref(href: string) {
+  const isAbsolute = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+  const routerHref = useHref(isAbsolute ? '/' : href);
+  return isAbsolute ? href : routerHref;
+}
+
 export default function App() {
   const navigate = useNavigate();
 
   return (
-    <VeliProvider language="en" navigate={navigate} useHref={useHref}>
+    <VeliProvider language="en" navigate={navigate} useHref={useVeliHref}>
       <Outlet />
     </VeliProvider>
   );
@@ -105,7 +111,7 @@ Follow the [shared setup](#shared-setup) and add the CSS imports to the global s
 
 ### Add the provider and connect routing
 
-Add this wrapper in `src/routes/__root.tsx` and wrap the root route's content with it inside the document body. Keep the root route's `HeadContent` and `Scripts` wiring.
+Add this wrapper in `src/routes/__root.tsx` and wrap the root route's content with it inside the document body. Keep the root route's `HeadContent` and `Scripts` wiring. Pass absolute URLs through and use `publicHref` for app routes so opening a link in a new tab uses the URL after any output rewrite. See the [TanStack URL rewrite guide](https://tanstack.com/router/latest/docs/guide/url-rewrites#the-publichref-property).
 
 ```tsx
 import type { ReactNode } from 'react';
@@ -119,7 +125,11 @@ function AppProviders({ children }: { children: ReactNode }) {
     <VeliProvider
       language="en"
       navigate={(to) => router.navigate({ to })}
-      useHref={(to) => router.buildLocation({ to }).href}
+      useHref={(href) =>
+        /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)
+          ? href
+          : router.buildLocation({ to: href }).publicHref
+      }
     >
       {children}
     </VeliProvider>
@@ -192,4 +202,4 @@ import SaveButton from '../components/SaveButton';
 
 ## Verify your app
 
-Run `npm run dev` and open the local URL. For the React frameworks, render a [Button](/docs/components/button/) inside the provider and check that it uses Veli styles. Activate an internal link in a Veli component such as [Breadcrumbs](/docs/components/breadcrumbs/) and check that navigation stays within the app. In Astro, click **Save** and check that the island changes the label to **Saved**. Toggle your system colour preference and check that the document theme updates.
+Run `npm run dev` and open the local URL. For the React frameworks, render a [Button](/docs/components/button/) inside the provider and check that it uses Veli styles. Activate an internal link in a Veli component such as [Breadcrumbs](/docs/components/breadcrumbs/) and check that navigation stays within the app. Check that an external link keeps its original destination. If your router has a base path or URL rewrites, open an internal link in a new tab and check the browser URL. In Astro, click **Save** and check that the island changes the label to **Saved**. Toggle your system colour preference and check that the document theme updates.
