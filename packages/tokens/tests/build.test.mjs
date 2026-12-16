@@ -113,15 +113,15 @@ test('DTCG exports contain standard types, typed motion, canonical paths and bot
 });
 test('authored OKLCH survives exactly in canonical CSS, with Light/Dark parity', () => {
   const css = files['tokens.css'];
-  assert.ok(css.includes('--veli-color-blue-800: oklch(52.76% 0.2064 255.65);'));
-  assert.ok(css.includes('--veli-color-blue-800: oklch(61.18% 0.1814 248.4);'));
+  assert.ok(css.includes('--veli-color-blue-800: oklch(53.39% 0.2012 258.4);'));
+  assert.ok(css.includes('--veli-color-blue-800: oklch(61.58% 0.1773 250.63);'));
   assert.ok(css.includes('.dark {'));
   assert.ok(css.includes(':root:not(.dark)'));
   assert.ok(!css.includes('color(display-p3'));
   assert.ok(!css.includes('--color-'));
   assert.ok(css.includes('--veli-tracking-tight: -0.025em;'));
 });
-test('launch palette primitives use the Figma hex and OKLCH values for the specified modes', () => {
+test('launch palette primitives use the exported Figma hex and OKLCH values', () => {
   const { sage, teal, yellow } = raw.color.primitives;
   assert.deepEqual(sage['100'].$extensions.mode, { Light: '#f9faf9', Dark: '#0e0e0e' });
   assert.deepEqual(sage.alpha['100'].$extensions.mode, { Light: '#6982690a', Dark: '#8e8f8e05' });
@@ -134,6 +134,10 @@ test('launch palette primitives use the Figma hex and OKLCH values for the speci
       '--veli-color-yellow-alpha-100: oklch(81.68% 0.1669 94.43 / 0.08);',
     ),
   );
+  const darkCss = files['tokens.css'].split('\n.dark {')[1];
+  assert.ok(darkCss.includes('--veli-color-teal-800: oklch(60.52% 0.091 199.81);'));
+  assert.ok(darkCss.includes('--veli-color-teal-100: oklch(16.68% 0.0188 208.39);'));
+  assert.ok(darkCss.includes('--veli-color-yellow-100: oklch(16.7% 0.0344 82.46);'));
 });
 test('normalization rejects missing, malformed and inconsistent chromatic descriptions', () => {
   const input = (description) => ({
@@ -150,6 +154,21 @@ test('normalization rejects missing, malformed and inconsistent chromatic descri
     () => normalize({ alien: { x: { $type: 'number', $value: 1 } } }, {}),
     /Unclassified/,
   );
+});
+test('normalization allows one byte of alpha rounding in exported hex', () => {
+  const input = (alpha) => ({
+    color: {
+      primitives: {
+        black: {
+          $type: 'color',
+          $value: `#000000${alpha}`,
+          $description: 'OKLCH light: oklch(0% 0 0 / 0.898)',
+        },
+      },
+    },
+  });
+  assert.equal(normalize(input('e6'), {}).color.black.$value.alpha, 0.898);
+  assert.throws(() => normalize(input('e7'), {}), /disagrees/);
 });
 test('normalization rejects aliases, collisions and source mutation', () => {
   const bytes = JSON.stringify(raw);

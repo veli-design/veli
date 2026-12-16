@@ -119,9 +119,13 @@ function structuredColor(value, description, mode, label, requireAuthored = true
     )
       throw new Error(`${label} ${mode}: invalid authored OKLCH`);
     const rgb = color.to('srgb').coords.map((v) => Math.min(1, Math.max(0, v)));
+    // Compare alpha at the same 8-bit precision as the exported hex value.
+    const alphaByteDifference = Math.abs(
+      Math.round(color.alpha * 255) - Math.round(fallback.alpha * 255),
+    );
     if (
       rgb.some((v, i) => Math.abs(v - fallback.to('srgb').coords[i]) > 2 / 255) ||
-      Math.abs(color.alpha - fallback.alpha) > 1 / 255
+      alphaByteDifference > 1
     )
       throw new Error(`${label} ${mode}: authored OKLCH disagrees with Figma fallback`);
   } else {
