@@ -1,7 +1,7 @@
 {
   "id": "sign-in",
   "title": "Sign in",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "experimental",
   "description": "Application-owned sign-in content for a page or responsive overlay, with an optional decorative background.",
   "files": ["sign-in.tsx", "sign-in-dialog.tsx"],

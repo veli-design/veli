@@ -1,3 +1,9 @@
+## 0.2.0
+
+### Changed
+
+- Align the sign-in block with the combined React 0.23.0 and Tokens 0.12.0 release candidate. The optional background and application-owned authentication are unchanged.
+
 ## 0.1.0
 
 ### Added
