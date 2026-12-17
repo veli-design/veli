@@ -1,5 +1,7 @@
 export type AlertIntent = 'neutral' | 'info' | 'positive' | 'cautious' | 'warning' | 'danger';
 
+// Vivid aliases keep legacy React on its original palette when only Tokens is upgraded.
+// The fallback keeps newer components readable with older supported Tokens.
 export const alertIntentClasses = {
   neutral: {
     light: 'bg-alert-light-neutral-bg',
@@ -24,17 +26,23 @@ export const alertIntentClasses = {
   },
   cautious: {
     light: 'bg-alert-light-cautious-bg',
-    highContrast: 'bg-alert-high-contrast-cautious-bg',
+    highContrast:
+      'bg-[var(--veli-color-alert-high-contrast-vivid-cautious-bg,var(--veli-color-alert-high-contrast-cautious-bg))]',
     icon: 'text-alert-light-cautious-icon',
-    foreground: 'text-alert-high-contrast-cautious-foreground',
-    description: 'text-alert-high-contrast-cautious-description',
+    foreground:
+      'text-[color:var(--veli-color-alert-high-contrast-vivid-cautious-foreground,var(--veli-color-alert-high-contrast-cautious-foreground))]',
+    description:
+      'text-[color:var(--veli-color-alert-high-contrast-vivid-cautious-description,var(--veli-color-alert-high-contrast-cautious-description))]',
   },
   warning: {
     light: 'bg-alert-light-warning-bg',
-    highContrast: 'bg-alert-high-contrast-warning-bg',
+    highContrast:
+      'bg-[var(--veli-color-alert-high-contrast-vivid-warning-bg,var(--veli-color-alert-high-contrast-warning-bg))]',
     icon: 'text-alert-light-warning-icon',
-    foreground: 'text-alert-high-contrast-warning-foreground',
-    description: 'text-alert-high-contrast-warning-description',
+    foreground:
+      'text-[color:var(--veli-color-alert-high-contrast-vivid-warning-foreground,var(--veli-color-alert-high-contrast-warning-foreground))]',
+    description:
+      'text-[color:var(--veli-color-alert-high-contrast-vivid-warning-description,var(--veli-color-alert-high-contrast-warning-description))]',
   },
   danger: {
     light: 'bg-alert-light-danger-bg',

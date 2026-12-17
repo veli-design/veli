@@ -17209,7 +17209,7 @@
         "cautious": {
           "bg": {
             "$type": "color",
-            "$value": "{color.yellow.500}",
+            "$value": "{color.yellow.800}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.bg",
@@ -17222,7 +17222,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{color.yellow.1200}",
+            "$value": "{color.yellow.100}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.foreground",
@@ -17235,7 +17235,7 @@
           },
           "description": {
             "$type": "color",
-            "$value": "{color.yellow.1100}",
+            "$value": "{color.yellow.200}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.description",
@@ -17250,20 +17250,20 @@
         "warning": {
           "bg": {
             "$type": "color",
-            "$value": "{color.orange.600}",
+            "$value": "{color.orange.800}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.bg",
                 "authoredColors": {}
               },
               "mode": {
-                "Dark": "{color.orange.900}"
+                "Dark": "{color.orange.1000}"
               }
             }
           },
           "foreground": {
             "$type": "color",
-            "$value": "{color.orange.1200}",
+            "$value": "{color.orange.100}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.foreground",
@@ -17276,7 +17276,7 @@
           },
           "description": {
             "$type": "color",
-            "$value": "{color.orange.1100}",
+            "$value": "{color.orange.200}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.description",
@@ -17325,6 +17325,90 @@
               },
               "mode": {
                 "Dark": "{color.red.200}"
+              }
+            }
+          }
+        }
+      },
+      "high-contrast-vivid": {
+        "cautious": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.yellow.500}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.cautious.bg",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.yellow.1000}"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.yellow.1200}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.cautious.foreground",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.yellow.100}"
+              }
+            }
+          },
+          "description": {
+            "$type": "color",
+            "$value": "{color.yellow.1100}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.cautious.description",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.yellow.200}"
+              }
+            }
+          }
+        },
+        "warning": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.orange.600}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.warning.bg",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.orange.900}"
+              }
+            }
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.orange.1200}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.warning.foreground",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.orange.100}"
+              }
+            }
+          },
+          "description": {
+            "$type": "color",
+            "$value": "{color.orange.1100}",
+            "$extensions": {
+              "org.veli": {
+                "source": "color.components.alert.high-contrast-vivid.warning.description",
+                "authoredColors": {}
+              },
+              "mode": {
+                "Dark": "{color.orange.200}"
               }
             }
           }

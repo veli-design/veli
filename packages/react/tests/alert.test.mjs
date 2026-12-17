@@ -168,9 +168,14 @@ test('cautious and warning high-contrast ghost controls use the intent foregroun
       ),
       h(Alert.CloseButton, { key: 'close' }),
     ]);
-    const foreground = new RegExp(`(?:^| )text-alert-high-contrast-${intent}-foreground(?: |$)`);
+    const foreground = `text-[color:var(--veli-color-alert-high-contrast-vivid-${intent}-foreground,var(--veli-color-alert-high-contrast-${intent}-foreground))]`;
     const ghost = html.match(/<button[^>]*data-test="ghost"[^>]*>/)?.[0];
-    assert.match(ghost?.match(/class="([^"]*)"/)?.[1], foreground);
-    assert.match(slotClasses(html, 'alert-close'), foreground);
+    assert.ok(
+      ghost
+        ?.match(/class="([^"]*)"/)?.[1]
+        .split(' ')
+        .includes(foreground),
+    );
+    assert.ok(slotClasses(html, 'alert-close').split(' ').includes(foreground));
   }
 });

@@ -10359,6 +10359,113 @@
           "cautious": {
             "bg": {
               "$type": "color",
+              "$value": "{color.primitives.yellow.800}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.yellow.800}",
+                  "Dark": "{color.primitives.yellow.1000}"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.primitives.yellow.100}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.yellow.100}",
+                  "Dark": "{color.primitives.yellow.100}"
+                }
+              }
+            },
+            "description": {
+              "$type": "color",
+              "$value": "{color.primitives.yellow.200}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.yellow.200}",
+                  "Dark": "{color.primitives.yellow.200}"
+                }
+              }
+            }
+          },
+          "warning": {
+            "bg": {
+              "$type": "color",
+              "$value": "{color.primitives.orange.800}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.orange.800}",
+                  "Dark": "{color.primitives.orange.1000}"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.primitives.orange.100}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.orange.100}",
+                  "Dark": "{color.primitives.orange.100}"
+                }
+              }
+            },
+            "description": {
+              "$type": "color",
+              "$value": "{color.primitives.orange.200}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.orange.200}",
+                  "Dark": "{color.primitives.orange.200}"
+                }
+              }
+            }
+          },
+          "danger": {
+            "bg": {
+              "$type": "color",
+              "$value": "{color.primitives.red.800}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.red.800}",
+                  "Dark": "{color.primitives.red.1000}"
+                }
+              }
+            },
+            "foreground": {
+              "$type": "color",
+              "$value": "{color.primitives.red.100}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.red.100}",
+                  "Dark": "{color.primitives.red.100}"
+                }
+              }
+            },
+            "description": {
+              "$type": "color",
+              "$value": "{color.primitives.red.200}",
+              "$description": "",
+              "$extensions": {
+                "mode": {
+                  "Light": "{color.primitives.red.200}",
+                  "Dark": "{color.primitives.red.200}"
+                }
+              }
+            }
+          }
+        },
+        "high-contrast-vivid": {
+          "cautious": {
+            "bg": {
+              "$type": "color",
               "$value": "{color.primitives.yellow.500}",
               "$description": "",
               "$extensions": {
@@ -10422,41 +10529,6 @@
                 "mode": {
                   "Light": "{color.primitives.orange.1100}",
                   "Dark": "{color.primitives.orange.200}"
-                }
-              }
-            }
-          },
-          "danger": {
-            "bg": {
-              "$type": "color",
-              "$value": "{color.primitives.red.800}",
-              "$description": "",
-              "$extensions": {
-                "mode": {
-                  "Light": "{color.primitives.red.800}",
-                  "Dark": "{color.primitives.red.1000}"
-                }
-              }
-            },
-            "foreground": {
-              "$type": "color",
-              "$value": "{color.primitives.red.100}",
-              "$description": "",
-              "$extensions": {
-                "mode": {
-                  "Light": "{color.primitives.red.100}",
-                  "Dark": "{color.primitives.red.100}"
-                }
-              }
-            },
-            "description": {
-              "$type": "color",
-              "$value": "{color.primitives.red.200}",
-              "$description": "",
-              "$extensions": {
-                "mode": {
-                  "Light": "{color.primitives.red.200}",
-                  "Dark": "{color.primitives.red.200}"
                 }
               }
             }

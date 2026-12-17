@@ -23,11 +23,9 @@ const intents = {
   danger: 'red',
 };
 
-test('all 30 Alert aliases match the revised Figma Light/Dark bindings', () => {
+test('Alert keeps the legacy palette for Tokens-only upgrades and exports the vivid Figma aliases', () => {
   const revised = {
     neutral: { bg: [1100, 1200] },
-    cautious: { bg: [500, 1000], foreground: [1200, 100], description: [1100, 200] },
-    warning: { bg: [600, 900], foreground: [1200, 100], description: [1100, 200] },
   };
   let count = 0;
   for (const [intent, hue] of Object.entries(intents)) {
@@ -59,6 +57,19 @@ test('all 30 Alert aliases match the revised Figma Light/Dark bindings', () => {
     }
   }
   assert.equal(count, 30);
+
+  const vivid = {
+    cautious: { bg: [500, 1000], foreground: [1200, 100], description: [1100, 200] },
+    warning: { bg: [600, 900], foreground: [1200, 100], description: [1100, 200] },
+  };
+  for (const [intent, slots] of Object.entries(vivid)) {
+    for (const [slot, [light, dark]] of Object.entries(slots)) {
+      const token = tokens.color.alert['high-contrast-vivid'][intent][slot];
+      assert.equal(token.$value, `{color.${intents[intent]}.${light}}`);
+      assert.equal(token.$extensions.mode.Dark, `{color.${intents[intent]}.${dark}}`);
+      assert.ok(theme.includes(`--color-alert-high-contrast-vivid-${intent}-${slot}:`));
+    }
+  }
 });
 
 test('the rendered 36 variants only reference generated colour utilities', () => {

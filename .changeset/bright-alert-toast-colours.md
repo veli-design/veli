@@ -6,4 +6,4 @@
 ### Fixed
 
 - Remove the border from light Alerts.
-- Update shared cautious and warning colours and keep Alert ghost actions and Alert and Toast close icons legible against the revised backgrounds.
+- Add vivid cautious and warning aliases for updated Alert and Toast styles while preserving the existing aliases for consumers who upgrade Tokens before React.

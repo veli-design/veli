@@ -42,17 +42,28 @@ test('Toast renders subtle and emphasis with Alert surfaces', () => {
     assert.doesNotMatch(subtle, /text-base-muted|border-status-|bg-status-/);
 
     const emphasis = render({ intent, appearance: 'emphasis', description: 'Details' });
-    assert.match(emphasis, new RegExp(`bg-alert-high-contrast-${intent}-bg`));
-    assert.match(emphasis, new RegExp(`text-alert-high-contrast-${intent}-foreground`));
-    assert.match(emphasis, new RegExp(`text-alert-high-contrast-${intent}-description`));
+    const usesVivid = ['cautious', 'warning'].includes(intent);
+    for (const [slot, prefix] of [
+      ['bg', 'bg'],
+      ['foreground', 'text'],
+      ['description', 'text'],
+    ]) {
+      const alias = `alert-high-contrast-${intent}-${slot}`;
+      const vividAlias = `alert-high-contrast-vivid-${intent}-${slot}`;
+      const type = prefix === 'text' ? 'color:' : '';
+      const utility = usesVivid
+        ? `${prefix}-[${type}var(--veli-color-${vividAlias},var(--veli-color-${alias}))]`
+        : `${prefix}-${alias}`;
+      assert.ok(emphasis.includes(utility), `${intent}/${slot}`);
+    }
     assert.match(emphasis, /rounded-3xl/);
     assert.match(emphasis, /data-slot="toast-icon"/);
     const close = emphasis.match(/<button[^>]*aria-label="Close notification"[^>]*>/)?.[0];
     const closeClasses = close?.match(/class="([^"]*)"/)?.[1];
-    const foreground = ['cautious', 'warning'].includes(intent)
-      ? `text-alert-high-contrast-${intent}-foreground`
+    const foreground = usesVivid
+      ? `text-[color:var(--veli-color-alert-high-contrast-vivid-${intent}-foreground,var(--veli-color-alert-high-contrast-${intent}-foreground))]`
       : 'text-button-onhighcontrast-secondary-transparent-foreground';
-    assert.match(closeClasses, new RegExp(`(?:^| )${foreground}(?: |$)`));
+    assert.ok(closeClasses?.split(' ').includes(foreground));
     assert.doesNotMatch(
       emphasis,
       /border border-base-subtle|text-base-muted|border-status-|bg-status-|toast-interactive|data-\[hovered\]:text-base-strong/,
