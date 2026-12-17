@@ -1,5 +1,5 @@
 import { homeMotionSettings } from './home-motion-settings.js';
-// Adapted from the designer’s veli-home-v2.html prototype in PD-1326, aligned to Reesha’s PD-1481 v4 field.
+// Adapted from the designer’s veli-home-v2.html prototype in PD-1326, aligned to Reesha’s PD-1630 v4 field.
 // Keep the designer’s field parameters here so future motion revisions stay local.
 export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, feather: 260 }) {
   const canvasElement = document.getElementById('field');
@@ -1325,8 +1325,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     } else {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      // Light-mode contrast tuning changes only the drawn radius, not particle positions or count.
-      const dotScale = html.dataset.theme === 'dark' ? 1 : S.dotSizeLight / S.dotSize;
+      const dotScale = dotDiameter() / S.dotSize;
       for (let b = 0; b < 6 * ALEV; b++) {
         const L = bucketLists[b];
         if (!L.length) continue;
@@ -1362,11 +1361,18 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     }
     ctx.setLineDash([]);
   }
-  // The v4 logo and the signature line become same-sized particles as the
-  // page scrolls. Sample the existing local mask once per layout, not per frame.
+  // Sample the logo mask once per layout. Keep the accessible caption intact as its visual text recedes.
   const logo = document.querySelector('.hero-logo');
-  const line = document.querySelector('.home-hero-caption > i');
-  const dustParts = [logo, line].filter(Boolean);
+  const tagline = document.querySelector('[data-tagline]');
+  const caption = tagline.textContent.trim();
+  function untype(progress) {
+    const length = Math.round(caption.length * (1 - progress));
+    if (length !== tagline.textContent.length) tagline.textContent = caption.slice(0, length);
+    tagline.toggleAttribute('data-typing', progress > 0 && progress < 1);
+  }
+  function dotDiameter() {
+    return html.dataset.theme === 'dark' ? S.dotSizeDark : S.dotSizeLight;
+  }
   let dustDirty = true;
   let dust = [];
   let dustShown = false;
@@ -1374,9 +1380,8 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
     logoReleased = false;
     if (!dustShown) return;
     dustShown = false;
-    dustParts.forEach((el) => {
-      el.style.opacity = '';
-    });
+    logo.style.opacity = '';
+    untype(0);
   }
   function sampleLogoDust() {
     if (!logo) return;
@@ -1432,29 +1437,19 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       if (!free || (ring.some(([a, b]) => !inside(x + a * edge, y + b * edge)) && rnd() > 0.6))
         continue;
       grid[gy * gw + gx] = points.length;
-      points.push({ x, y, source: 0 });
+      points.push({ x, y });
     }
-    if (line) {
-      const lr = line.getBoundingClientRect();
-      for (let x = rnd() * spacing; x < lr.width; x += spacing + rnd() * (pitch - spacing) * 1.6)
-        points.push({
-          x: lr.left - rect.left + x,
-          y: lr.top + lr.height / 2 - rect.top + rnd() - 0.5,
-          source: 1,
-        });
-    }
-    dust = points.map(({ x, y, source }) => {
+    dust = points.map(({ x, y }) => {
       const angle = noise3(x * 0.005, y * 0.005, 7.3) * Math.PI * 3 + rnd() * 0.6,
         spread = S.logoDustSpread * (0.5 + 0.5 * rnd());
       return {
         x: rect.left + scrollX + x,
         y: rect.top + scrollY + y,
-        source,
         dx: Math.cos(angle) * spread * 1.5,
         dy: Math.sin(angle) * spread * 0.8 - S.logoDustSpread * 0.15,
-        start: source
-          ? clamp01(0.72 + 0.28 * (0.5 + noise3(x * 0.004, 0, 5.7)) + 0.04 * rnd())
-          : clamp01((0.82 * y) / h + 0.12 * (0.5 + noise3(x * 0.02, y * 0.01, 3.1)) + 0.03 * rnd()),
+        start: clamp01(
+          (0.82 * y) / h + 0.12 * (0.5 + noise3(x * 0.02, y * 0.01, 3.1)) + 0.03 * rnd(),
+        ),
         phase: noise3(x * 0.01, y * 0.01, 9.4) * 4 + rnd() * 0.8,
         seed: rnd(),
         keep: rnd() < S.logoDustKeep,
@@ -1463,7 +1458,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
   }
   const dustAlpha = 8,
     dustColours = 4;
-  const dustBuckets = Array.from({ length: 2 * dustAlpha * dustColours }, () => []);
+  const dustBuckets = Array.from({ length: dustAlpha * dustColours }, () => []);
   let dustPalette = [];
   function updateDustPalette() {
     // CSS custom properties can resolve to OKLCH, so convert the actual
@@ -1478,36 +1473,30 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       const [r, g, b] = colors.getImageData(0, 0, 1, 1).data;
       return `rgb(${r},${g},${b})`;
     }
-    dustPalette = [
-      getComputedStyle(logo).color,
-      line ? getComputedStyle(line).backgroundColor : getComputedStyle(logo).color,
-    ]
-      .map(rgb)
-      .flatMap((col) =>
-        Array.from({ length: dustColours }, (_, i) =>
-          mixHex(col, palette[0], i / (dustColours - 1)),
-        ),
-      );
+    const ink = rgb(getComputedStyle(logo).color);
+    dustPalette = Array.from({ length: dustColours }, (_, i) =>
+      mixHex(ink, palette[0], i / (dustColours - 1)),
+    );
   }
   function renderLogoDust(sy, away, lift) {
-    if (!logo || LOW || sy < 1 || away >= 1) return hideLogoDust();
+    const q = sy / (S.logoDustEnd * H);
+    const start = S.logoDustStart;
+    if (!logo || LOW || q <= start - 0.03 || away >= 1) return hideLogoDust();
     if (dustDirty) sampleLogoDust();
     if (!dust.length) return hideLogoDust();
     if (!dustShown) {
       dustShown = true;
       updateDustPalette();
     }
-    const q = sy / (S.logoDustEnd * H),
-      into = smooth(0, 0.03, q),
-      lag = sy - bgOff;
-    dustParts.forEach((el) => {
-      el.style.opacity = (1 - into).toFixed(3);
-    });
-    logoReleased = q > 0.2;
-    const radius = (html.dataset.theme === 'dark' ? S.dotSize : S.dotSizeLight) / 2;
+    const into = smooth(start - 0.03, start, q);
+    const lag = sy - bgOff;
+    logo.style.opacity = (1 - into).toFixed(3);
+    logoReleased = q > start + 0.17;
+    untype(clamp01((q - start) / 0.4));
+    const radius = dotDiameter() / 2;
     for (const b of dustBuckets) b.length = 0;
     for (const point of dust) {
-      const u = (q - 0.03 - point.start * 0.55) / 0.42,
+      const u = (q - (start - 0.14) - point.start * 0.55) / 0.42,
         t = clamp01(u);
       const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       const f = e + Math.max(0, u - 1) * 1.2;
@@ -1526,7 +1515,7 @@ export function initHomeStipple(reveal = { active: false, r: 0, cx: 0, cy: 0, fe
       point.drawY = y;
       const c = Math.min(dustColours - 1, (smooth(0.05, 0.6, t) * dustColours) | 0);
       const a = Math.min(dustAlpha - 1, (alpha * dustAlpha) | 0);
-      dustBuckets[(point.source * dustColours + c) * dustAlpha + a].push(point);
+      dustBuckets[c * dustAlpha + a].push(point);
     }
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     for (let i = 0; i < dustBuckets.length; i++) {

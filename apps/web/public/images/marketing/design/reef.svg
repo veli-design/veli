@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="81.4237" height="81.4237" viewBox="0 0 81.4237 81.4237" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147229250">
+<rect width="81.4237" height="81.4237" rx="40.7118" fill="url(#paint0_radial_0_8)"/>
+<path id="Vector" d="M21 47.8099L25.0785 46.9102M25.5961 42.8674L25.0354 46.9588M21.844 53.9319C33.5314 48.9407 46.7836 48.9407 58.4709 53.9319M25.5406 47.4877L29.4713 51.0746M58.9329 47.8099L54.8544 46.9102M54.3369 42.8674L54.8975 46.9588M54.3923 47.4877L50.3877 51.1475M40.3022 30.7511V47.7248M46.457 25L40.2838 31.0916L34.1105 25M58.2429 37.4141H51.3118V30.5748M29.2557 30.3803V37.2196H22.3246M29.4343 37.4689L39.7601 47.6579C40.0804 47.9741 40.598 47.9741 40.9183 47.6579L51.1886 37.5297" stroke-width="3.34419" stroke-miterlimit="10" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40.7118 -16.7515) rotate(90) scale(124.01 112.891)">
+<stop offset="0.394333" stop-color="#010101"/>
+<stop offset="0.656201" stop-color="#FC96FD"/>
+<stop offset="0.788386" stop-color="#FFF4E5"/>
+</radialGradient>
+</defs>
+</svg>

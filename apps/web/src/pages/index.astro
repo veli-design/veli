@@ -4,12 +4,9 @@ import HomeThaana from '../components/marketing/HomeThaana.astro';
 import HomeBenefits from '../components/marketing/HomeBenefits.astro';
 import HomeWhyArt from '../components/marketing/HomeWhyArt.astro';
 import StatementCharacters from '../components/marketing/StatementCharacters.astro';
-import designIcon from '../assets/marketing/get-started/design.svg?raw';
-import developIcon from '../assets/marketing/get-started/develop.svg?raw';
 import HomeHeroLogo from '../components/marketing/HomeHeroLogo.astro';
 import HomeExploreIcon from '../components/marketing/HomeExploreIcon.astro';
 import govmv from '../assets/marketing/home-govmv.svg?raw';
-import contributionGlow from '../assets/marketing/home-contribution-glow.svg?url';
 import { Button } from '@veli-design/react/button';
 import '../styles/home-experience.css';
 import '../styles/home-v4.css';
@@ -19,26 +16,22 @@ const explore = [
   {
     title: 'Foundations',
     slug: 'foundations',
-    description:
-      'Colour, type, spacing and motion: the shared tokens behind every service. Start here to keep every screen on brand, readable and accessible.',
+    description: 'Colour, type, spacing and motion: the shared tokens behind every service.',
   },
   {
     title: 'Components',
     slug: 'components',
-    description:
-      'Accessible, bilingual building blocks, from buttons to date pickers. Each comes with matching design and code, plus guidance on when to use it.',
+    description: 'Accessible, bilingual building blocks, from buttons to date pickers.',
   },
   {
     title: 'Patterns',
     slug: 'patterns',
-    description:
-      'Tested ways to ask questions, check answers and handle errors. Follow them to guide people through common tasks like signing in or applying.',
+    description: 'Tested ways to ask questions, check answers and handle errors.',
   },
   {
     title: 'Blocks',
     slug: 'blocks',
-    description:
-      'Ready-made page sections, like start pages, to assemble a service fast. Combine them into full flows without designing each screen.',
+    description: 'Ready-made page sections, like start pages, to assemble a service fast.',
   },
 ] as const;
 ---
@@ -73,13 +66,13 @@ const explore = [
         <HomeHeroLogo />
       </h1>
       <div class="home-hero-caption marketing-container" data-intro>
-        <span>
-          Maldives Government
-          <br />
-          Design System
+        <span class="home-tagline">
+          <span class="sr-only">Maldives Government Design System</span>
+          <span aria-hidden="true" data-tagline>
+            Maldives Government Design System
+          </span>
         </span>
-        <i aria-hidden="true"></i>
-        <a href="#about-veli">
+        <a href="#about-veli" data-scroll-cue>
           Scroll <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -102,12 +95,13 @@ const explore = [
                     src={`/images/marketing/explore/${item.slug}.svg`}
                     alt=""
                     data-intro-icon
-                    width="56"
-                    height="56"
+                    style={`--dark-icon: url(/images/marketing/explore/${item.slug}-dark.svg)`}
+                    width="48"
+                    height="48"
                   />
                   <StatementCharacters
                     text={
-                      (item.slug === 'blocks' ? 'UI Blocks' : item.title.toLowerCase()) +
+                      (item.slug === 'blocks' ? 'UI blocks' : item.title.toLowerCase()) +
                       (i < 2 ? ',' : '')
                     }
                   />
@@ -139,48 +133,34 @@ const explore = [
         </div>
       </section>
     </div>
-    <section class="home-rationale" aria-labelledby="home-why">
-      <div>
-        <h2 id="home-why">Why we built it</h2>
+    <section class="home-rationale marketing-container" data-reveal aria-labelledby="home-why">
+      <div data-reveal-item>
+        <span>Why we built it</span>
+        <h2 id="home-why">Veli creates a more familiar, consistent experience across services.</h2>
         <p>
           Every government service looks and works differently, making people relearn how to
           navigate each one.
         </p>
       </div>
-      <HomeWhyArt />
+      <div class="home-rationale-art" data-reveal-item>
+        <HomeWhyArt />
+      </div>
     </section>
     <div class="marketing-container marketing-home-content">
       <HomeBenefits />
       <section class="marketing-explore" aria-labelledby="explore-title" data-reveal>
-        <div class="marketing-statement" data-reveal-item>
-          <h2 id="explore-title">
-            Everything you need,
-            <br />
-            all in one place
-          </h2>
-        </div>
+        <h2 id="explore-title" data-reveal-item>
+          Everything you need, <br />
+          all in one place
+        </h2>
         <div class="marketing-explore-grid explore">
           {explore.map((item) => (
             <a class="xcol" href={`/docs/${item.slug}/`} data-reveal-item>
               <span class="xi-box">
                 <HomeExploreIcon kind={item.slug} />
               </span>
-              <span class="head">
-                <h3>
-                  {item.title}
-                  <svg class="xc" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-                    <path
-                      d="m7.5 5 5 5-5 5"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </h3>
-                <p>{item.description}</p>
-              </span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </a>
           ))}
         </div>
@@ -212,79 +192,21 @@ const explore = [
         </div>
       </section>
       <HomeThaana />
-      <section class="home-get-started" aria-labelledby="home-start">
-        <h2 id="home-start">Get started</h2>
-        <p>Everything you need to go from your first idea to your next build.</p>
-        <div class="home-start-options">
-          {[
-            {
-              action: 'Design',
-              link: 'Start designing',
-              href: '/design/',
-              icon: designIcon,
-              description:
-                'Explore the foundations, components, and resources to bring your ideas to life. Get the Figma library, learn the principles behind Veli, and follow the guidelines to design services that feel familiar from the first screen.',
-            },
-            {
-              action: 'Develop',
-              link: 'Start developing',
-              href: '/docs/',
-              icon: developIcon,
-              description:
-                'Find the documentation and tools to turn your designs into working experiences. Install the packages, browse every component in Storybook, and use code that is accessible and bilingual out of the box.',
-            },
-          ].map((card) => (
-            <article>
-              <span class="home-start-icon" aria-hidden="true" set:html={card.icon} />
-              <h3>
-                <span>{card.action}</span> with Veli
-              </h3>
-              <p>{card.description}</p>
-              <div>
-                <Button
-                  as="a"
-                  href={card.href}
-                  intent="secondary"
-                  appearance="transparent"
-                  size="md"
-                  className="home-start-link"
-                >
-                  {card.link}
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
     </div>
-    <section class="marketing-contribute" aria-labelledby="contribute-title" data-cta="light">
-      <div class="cta-light-src" aria-hidden="true">
-        <img
-          src={contributionGlow}
-          width="2058"
-          height="1644"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="marketing-contribute-copy">
-        <h2 id="contribute-title">
-          Let’s build it
-          <br />
-          together
-        </h2>
-        <p>
-          Whether you’re a designer, developer, or government team,
-          <br class="marketing-desktop-break" />
-          your contributions can help make public services clearer, more consistent, and accessible
-          to everyone.
-        </p>
-        <div data-cta-item>
+    <section class="home-contribution" aria-labelledby="contribute-title" data-reveal>
+      <div class="marketing-container">
+        <div data-reveal-item>
+          <h2 id="contribute-title">Let’s build it together</h2>
+          <p>
+            Whether you’re a designer, developer, or government team, your contributions can help
+            make public services clearer, more consistent, and accessible to everyone.
+          </p>
+        </div>
+        <div data-reveal-item>
           <Button
             as="a"
             href="https://github.com/veli-design/veli/blob/main/CONTRIBUTING.md"
-            intent="accent"
+            intent="secondary"
             size="xl"
           >
             Contribute to Veli

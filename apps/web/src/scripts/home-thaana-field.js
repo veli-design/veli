@@ -12,7 +12,7 @@ export function initHomeThaanaField(pane) {
     return seed / 4294967296;
   }
   const LETTERS = 'ހށނރބޅކއވމފދތލގސޑޒޓޔޕޖޗ';
-  const FONT = '700 21.9px "Veli Homepage Thaana"';
+  const FONT = '700 21.9px "MV A Waheed"';
   // light: ink letters glowing in Veli green/500, 600 or 700; dark: white letters glowing green
   const INK = { light: [15, 37, 40], dark: [255, 255, 255] };
   const ACC = {
@@ -67,6 +67,8 @@ export function initHomeThaanaField(pane) {
   const size = () => {
     const r = cv.getBoundingClientRect(),
       dpr = Math.min(2, devicePixelRatio || 1);
+    if (w === r.width && h === r.height && cv.width === Math.round(r.width * dpr)) return;
+    pane.removeAttribute('data-ready');
     w = r.width;
     h = r.height;
     cv.width = Math.max(1, Math.round(w * dpr));
