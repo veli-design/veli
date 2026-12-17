@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ArrowRightIcon, IconContext } from '@phosphor-icons/react';
+import { Input } from '@veli-design/react/input';
+import { VeliProvider } from '@veli-design/react/provider';
 
 const packageDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = readFileSync(join(packageDir, 'src', 'input.tsx'), 'utf8');
@@ -80,4 +85,36 @@ test('Input honors reduced motion and keeps LTR value types', () => {
     source,
     /isLtrValueInRtl:\s*inputValueDirection === 'ltr' && languageConfig\.direction === 'rtl'/,
   );
+});
+
+test('Input inherits icon styling in both slots and overrides only size and weight', () => {
+  const outer = {
+    color: 'teal',
+    mirrored: true,
+    className: 'brand-icon',
+    size: 32,
+    weight: 'thin',
+  };
+  for (const size of ['sm', 'md', 'lg']) {
+    const html = renderToStaticMarkup(
+      h(
+        IconContext.Provider,
+        { value: outer },
+        h(
+          VeliProvider,
+          { language: 'en' },
+          h(Input, {
+            label: 'Destination',
+            size,
+            startContent: h(ArrowRightIcon),
+            endContent: h(ArrowRightIcon),
+          }),
+        ),
+      ),
+    );
+    const expected = renderToStaticMarkup(
+      h(ArrowRightIcon, { ...outer, size: size === 'lg' ? 20 : 16, weight: 'bold' }),
+    );
+    assert.deepEqual(html.match(/<svg.*?<\/svg>/gs), [expected, expected]);
+  }
 });

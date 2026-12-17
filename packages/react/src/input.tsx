@@ -280,6 +280,11 @@ export function Input({
   ...props
 }: InputProps) {
   const languageConfig = useVeliLanguage();
+  const parentIconContext = React.useContext(IconContext);
+  const slotIconContext = React.useMemo(
+    () => ({ ...parentIconContext, size: size === 'lg' ? 20 : 16, weight: 'bold' as const }),
+    [parentIconContext, size],
+  );
   const resolvedInfoTooltipAriaLabel =
     infoTooltipAriaLabel ?? infoTooltipDefaultAriaLabels[languageConfig.language];
   const inputValueDirection = getInputValueDirection(type);
@@ -353,7 +358,7 @@ export function Input({
               ) : null}
               {startContent ? (
                 <div className={inlineSlotVariants({ isDisabled })}>
-                  <IconContext.Provider value={{ size: size === 'lg' ? 20 : 16, weight: 'bold' }}>
+                  <IconContext.Provider value={slotIconContext}>
                     {startContent}
                   </IconContext.Provider>
                 </div>
@@ -384,9 +389,7 @@ export function Input({
                 </div>
               ) : endContent ? (
                 <div className={inlineSlotVariants({ isDisabled })}>
-                  <IconContext.Provider value={{ size: size === 'lg' ? 20 : 16, weight: 'bold' }}>
-                    {endContent}
-                  </IconContext.Provider>
+                  <IconContext.Provider value={slotIconContext}>{endContent}</IconContext.Provider>
                 </div>
               ) : null}
               {endAddon ? (
