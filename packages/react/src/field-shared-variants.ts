@@ -78,22 +78,31 @@ export const compactFieldText =
 
 export const fieldRootVariants = cva('flex w-full flex-col gap-1.5 font-sans antialiased');
 
-export const fieldHeaderLabelVariants = cva('', {
-  variants: {
-    size: {
-      sm: 'type-body-sm-regular',
-      md: 'type-body-sm-regular',
-      lg: 'type-body-md-regular',
+const headerTextVariants = (size: Record<'sm' | 'md' | 'lg', string>) =>
+  cva('', {
+    variants: {
+      size,
+      isDisabled: {
+        true: 'text-base-muted',
+        false: 'text-base-default',
+      },
     },
-    isDisabled: {
-      true: 'text-base-muted',
-      false: 'text-base-default',
+    defaultVariants: {
+      size: 'md',
+      isDisabled: false,
     },
-  },
-  defaultVariants: {
-    size: 'md',
-    isDisabled: false,
-  },
+  });
+
+export const fieldLabelVariants = headerTextVariants({
+  sm: 'type-body-sm-medium',
+  md: 'type-body-md-medium',
+  lg: 'type-body-md-medium',
+});
+
+export const fieldHeaderLabelVariants = headerTextVariants({
+  sm: 'type-body-sm-regular',
+  md: 'type-body-sm-regular',
+  lg: 'type-body-md-regular',
 });
 
 export const fieldHeaderSupplementaryVariants = cva('', {

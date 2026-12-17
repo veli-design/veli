@@ -29,7 +29,7 @@ import {
   defaultFieldUnderlineRest,
   defaultFieldUnderlineShell,
   FieldMessage,
-  fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHelperTone,
   fieldHeaderRequiredIndicatorVariants,
   compactFieldText,
@@ -691,9 +691,7 @@ export function PasswordInput({
               <div className="flex w-full items-center gap-2 pb-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {label ? (
-                    <Label className={fieldHeaderLabelVariants({ size, isDisabled })}>
-                      {label}
-                    </Label>
+                    <Label className={fieldLabelVariants({ size, isDisabled })}>{label}</Label>
                   ) : null}
                   {showRequiredIndicator && isRequired ? (
                     <span className={fieldHeaderRequiredIndicatorVariants({ isDisabled })}>*</span>
