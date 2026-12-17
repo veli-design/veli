@@ -60,10 +60,6 @@ const fieldShellVariants = cva(
         true: '',
         false: '',
       },
-      isFilled: {
-        true: '',
-        false: '',
-      },
     },
     compoundVariants: [
       {
@@ -94,22 +90,13 @@ const fieldShellVariants = cva(
         isDisabled: false,
         isInvalid: false,
         isReadOnly: false,
-        isFilled: false,
-        className: `shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-hover)] ${outlineStrokeActive} ${outlineStrokeFocusHide} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed`,
-      },
-      {
-        appearance: 'outline',
-        isDisabled: false,
-        isInvalid: false,
-        isReadOnly: false,
-        isFilled: true,
-        className: `${outlineStrokeActive} ${outlineStrokeFocusHide} bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed`,
+        className: `shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-hover)] ${outlineStrokeActive} ${outlineStrokeFocusHide} bg-text-input-outline-bg-default [&:hover:not(:focus-within)]:bg-text-input-outline-bg-hover focus-within:bg-text-input-bg-pressed`,
       },
       {
         appearance: 'outline',
         isInvalid: true,
         isDisabled: false,
-        className: `shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-error)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-error)] [&:focus-within:not(:has([data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)] ${outlineStrokeFocusHide} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover`,
+        className: `shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-error)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-error)] [&:focus-within:not(:has([data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)] ${outlineStrokeFocusHide} bg-text-input-outline-bg-default`,
       },
     ],
     defaultVariants: {
@@ -118,7 +105,6 @@ const fieldShellVariants = cva(
       isDisabled: false,
       isInvalid: false,
       isReadOnly: false,
-      isFilled: false,
     },
   },
 );
@@ -221,10 +207,7 @@ function getSearchIconSize(size: 'sm' | 'md' | 'lg' | null | undefined) {
 export interface SearchProps
   extends
     Omit<AriaSearchFieldProps, 'children' | 'className' | 'style' | 'spellCheck' | 'type'>,
-    Omit<
-      VariantProps<typeof fieldShellVariants>,
-      'isDisabled' | 'isInvalid' | 'isReadOnly' | 'isFilled'
-    >,
+    Omit<VariantProps<typeof fieldShellVariants>, 'isDisabled' | 'isInvalid' | 'isReadOnly'>,
     RefProp<HTMLInputElement> {
   label?: React.ReactNode;
   showRequiredIndicator?: boolean;
@@ -307,7 +290,6 @@ export function Search({
                 isDisabled,
                 isInvalid,
                 isReadOnly,
-                isFilled: !isEmpty,
               })}
               onMouseDown={(event) => focusInputFromShell(event, isDisabled)}
             >
@@ -343,7 +325,7 @@ export function Search({
                     inputRef.current?.focus();
                   }}
                 >
-                  <XIcon size={iconSize} aria-hidden />
+                  <XIcon size={iconSize} weight="bold" aria-hidden />
                 </AriaButton>
               ) : null}
               {isInvalid ? (
