@@ -375,14 +375,14 @@ Example configuration: size md, isOptional, maxLength 100.
 | Minimum height                | 120                        | 146                        | 173                        |
 | Field padding, top and bottom | 8 (`spacing/2`)            | 12 (`spacing/3`)           | 14                         |
 | Field padding, sides          | 12 (`spacing/3`)           | 16 (`spacing/4`)           | 16 (`spacing/4`)           |
-| Label row to field            | 8                          | 8                          | 8                          |
+| Label row to field in code    | 6                          | 6                          | 6                          |
 | Field to helper text          | 4 (`spacing/1`)            | 4 (`spacing/1`)            | 4 (`spacing/1`)            |
 | Between label row parts       | 8                          | 8                          | 8                          |
 | Counter text to ring          | 6                          | 6                          | 6                          |
 | Resize handle                 | 16 x 16, 4 from the corner | 16 x 16, 4 from the corner | 16 x 16, 4 from the corner |
 
 - Text starts at the top of the field. The field grows when people drag the resize handle, between minHeight and maxHeight.
-- In Dhivehi the field keeps its height; the label row and message row grow with the taller lines.
+- The design shows 8px below the label. The component uses a 6px gap after the last line, even when the label wraps.
 - Set the field width to fill its column.
 
 ## Corner radius
@@ -400,21 +400,21 @@ Example configuration: size md, isOptional, maxLength 100.
 
 Regular styles map to Dhivehi Regular in MV Faseyha.
 
-| Element                | English                                               | Dhivehi                                   | Colour token                                                                         |
-| :--------------------- | :---------------------------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------- |
-| Label, sm and md       | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
-| Label, lg              | Body md regular, Inter Regular 16/24                  | Dhivehi body md regular, MV Faseyha 17/32 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
-| Optional, sm and md    | Caption regular, Inter Regular 12/16                  | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/subtle`                                                                   |
-| Optional, lg           | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/subtle`                                                                   |
-| Required asterisk      | Caption regular, Inter Regular 12/16                  | As English                                | `text/danger/muted`                                                                  |
-| Text, sm and md        | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28 | Value `text/base/strong`; placeholder `text/base/inactive`; disabled `text/disabled` |
-| Text, lg               | Body md regular, Inter Regular 16/24                  | Dhivehi body md regular, MV Faseyha 17/32 | As sm and md                                                                         |
-| Helper text, sm and md | Caption regular, Inter Regular 12/16                  | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/muted`; disabled `text/disabled`                                          |
-| Helper text, lg        | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/muted`; disabled `text/disabled`                                          |
-| Error message          | As helper text at each size                           | As helper text at each size               | `text/danger/muted`                                                                  |
-| Counter                | Body sm regular, Inter Regular 14/20, tabular numbers | As English; the count stays left to right | `text/base/subtle`; disabled `text/disabled`                                         |
+| Element                | English                                               | Dhivehi                                        | Colour token                                                                         |
+| :--------------------- | :---------------------------------------------------- | :--------------------------------------------- | :----------------------------------------------------------------------------------- |
+| Label, sm              | Body sm medium, Inter Medium 14/20                    | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
+| Label, md and lg       | Body md medium, Inter Medium 16/24                    | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
+| Optional, sm and md    | Caption regular, Inter Regular 12/16                  | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`                                                                   |
+| Optional, lg           | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`                                                                   |
+| Required asterisk      | Caption regular, Inter Regular 12/16                  | As English                                     | `text/danger/muted`                                                                  |
+| Text, sm and md        | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28      | Value `text/base/strong`; placeholder `text/base/inactive`; disabled `text/disabled` |
+| Text, lg               | Body md regular, Inter Regular 16/24                  | Dhivehi body md regular, MV Faseyha 17/32      | As sm and md                                                                         |
+| Helper text, sm and md | Caption regular, Inter Regular 12/16                  | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/muted`; disabled `text/disabled`                                          |
+| Helper text, lg        | Body sm regular, Inter Regular 14/20                  | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/muted`; disabled `text/disabled`                                          |
+| Error message          | As helper text at each size                           | As helper text at each size                    | `text/danger/muted`                                                                  |
+| Counter                | Body sm regular, Inter Regular 14/20, tabular numbers | As English; the count stays left to right      | `text/base/subtle`; disabled `text/disabled`                                         |
 
-Dhivehi lines are taller. The label row is 36 high at sm and md and 40 at lg (28 and 32 in English); the field keeps its height. On phones, field text should be at least 16, so the page doesn't zoom when the field gets focus.
+Dhivehi labels use a 28px line height at sm and 32px at md and lg. The field keeps its height. On phones, field text should be at least 16px so the page doesn’t zoom when the field gets focus.
 
 ## Tokens
 

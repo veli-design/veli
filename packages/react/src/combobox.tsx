@@ -43,7 +43,7 @@ import {
   outlineFieldStrokeErrorPressed,
   outlineFieldStrokeFocusVisibleHide,
   fieldHeaderInfoTooltipTriggerVariants,
-  fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
   compactFieldText,
@@ -473,7 +473,7 @@ export function ComboBox<T extends object, K extends Key = Key>({
                     {hasLabel ? (
                       <Label
                         className={twMerge(
-                          fieldHeaderLabelVariants({ size, isDisabled }),
+                          fieldLabelVariants({ size, isDisabled }),
                           'min-w-0 wrap-anywhere',
                         )}
                       >
