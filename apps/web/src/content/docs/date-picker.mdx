@@ -72,7 +72,7 @@ A date picker lets people enter a date by typing it or by choosing it from a cal
 
 1. **Label**
 
-   Names the date people give, and the whole date group for screen readers. Body sm regular at sizes sm and md, body md regular at lg. In code it is label.
+   Names the date people give, and the whole date group for screen readers. Body sm medium at sm and body md medium at md and lg. In code it is label.
 
 2. **Info icon**
 
@@ -371,7 +371,7 @@ Use read only, not disabled, for prefilled dates people can't change here. Code 
 
 - Set language dv on VeliProvider. The label row, helper text and calendar mirror. The calendar icon moves to the left and the month arrows swap.
 - The segments keep Latin digits. Under dv the date picker forces its segments left to right with lang=en, so they read dd / mm / yyyy from the left. Date field does not: under dv its segments read mm, dd, yyyy from the right. The two components differ, and both differ from the guidelines; see Missing or unverified. The segment names stay in English in both.
-- The label, Optional and helper use the Dhivehi body and caption regular styles. The field keeps its English height, but the label row grows: in Storybook it is 36 high at sm and md and 40 at lg, against 28, 28 and 32 in English (the label line is 28 or 32, plus 8 below). See Missing or unverified.
+- The label uses MV A Waheed Bold. Optional and helper text keep their regular styles. Including 8px of bottom padding, a single-line label row measures 28px at sm and 32px at md and lg in English, or 36px at sm and 40px at md and lg in Dhivehi. The row grows when the label wraps.
 - The calendar shows Dhivehi month and weekday names, such as ނޮވެންބަރު and އާދީއްތަ.
 - Under dv the calendar button is named ކަލަންޑަރު ހުޅުވާ, the info button އިތުރު މައުލޫމާތު, the Today button މިއަދު, the month buttons ކުރީ މަސް and ދެން އޮތް މަސް, and the year button އަހަރު.
 - In Figma, use DatepickerDv for Dhivehi mock-ups. It has the same 54 variants as Datepicker.
@@ -431,8 +431,8 @@ The width follows the container. Dhivehi keeps the same field heights.
 
 | Element                          | English                              | Dhivehi                                        | Colour token                                               |
 | :------------------------------- | :----------------------------------- | :--------------------------------------------- | :--------------------------------------------------------- |
-| Label, sm and md                 | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/DEFAULT`                                        |
-| Label, lg                        | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32      | `text/base/DEFAULT`                                        |
+| Label, sm                        | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`                                        |
+| Label, md and lg                 | Body md medium, Inter Medium 16/24   | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`                                        |
 | Optional, sm and md              | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`                                         |
 | Optional, lg                     | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`                                         |
 | Required indicator               | Caption regular, Inter Regular 12/16 | The same style; the asterisk is not translated | `text/danger/muted`                                        |
@@ -444,7 +444,7 @@ The width follows the container. Dhivehi keeps the same field heights.
 | Calendar month and Today         | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed 17/28      | `text/base/strong`                                         |
 | Calendar weekdays                | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/DEFAULT`                                        |
 
-Dhivehi line heights are taller. The label and helper rows grow with them (the label row is 36, 36 and 40 high); the field keeps 36, 44 and 52 high.
+Dhivehi labels and helper text have taller lines. The field itself stays 36, 44 or 52px high.
 
 ## Tokens
 
