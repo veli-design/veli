@@ -2,6 +2,8 @@ import { type DateSegmentRenderProps, type DateValue } from 'react-aria-componen
 import { cva } from 'class-variance-authority';
 import { getDhivehiMonthName } from './calendar-localization.js';
 import {
+  fieldAppearance,
+  outlineFieldBackground,
   defaultFieldUnderlineError,
   defaultFieldUnderlineErrorFocusPressed,
   defaultFieldUnderlineFocusPressed,
@@ -22,13 +24,10 @@ const fieldShellFocusRingClassName =
   'has-[span[data-focus-visible]]:ring-2 has-[span[data-focus-visible]]:ring-border-focus has-[span[data-focus-visible]]:ring-offset-2 has-[span[data-focus-visible]]:ring-offset-bg-surface-raised has-[button[data-focus-visible]]:ring-2 has-[button[data-focus-visible]]:ring-border-focus has-[button[data-focus-visible]]:ring-offset-2 has-[button[data-focus-visible]]:ring-offset-bg-surface-raised';
 
 export const fieldShellVariants = cva(
-  `relative flex w-full items-center gap-1 rounded-field motion-safe:transition-[background-color,box-shadow] motion-safe:duration-normal motion-safe:ease-out motion-reduce:transition-none ${fieldShellFocusRingClassName}`,
+  `relative flex w-full items-center gap-1 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-normal motion-safe:ease-out motion-reduce:transition-none ${fieldShellFocusRingClassName}`,
   {
     variants: {
-      appearance: {
-        default: '',
-        outline: '',
-      },
+      appearance: fieldAppearance,
       size: {
         sm: 'h-9 py-2 px-3',
         md: 'h-11 py-3 px-4',
@@ -94,7 +93,7 @@ export const fieldShellVariants = cva(
         isDisabled: false,
         isInvalid: false,
         isReadOnly: false,
-        className: `${outlineFieldStrokeRest.dateField} ${outlineFieldStrokeFocusVisibleHide.dateField} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed has-[span[data-focus-visible]]:bg-text-input-bg has-[span[data-focus-visible]]:hover:bg-text-input-bg has-[button[data-focus-visible]]:bg-text-input-bg has-[button[data-focus-visible]]:hover:bg-text-input-bg`,
+        className: `${outlineFieldStrokeRest.dateField} ${outlineFieldStrokeFocusVisibleHide.dateField} focus-within:bg-text-input-bg-pressed has-[span[data-focus-visible]]:bg-text-input-bg has-[span[data-focus-visible]]:hover:bg-text-input-bg has-[button[data-focus-visible]]:bg-text-input-bg has-[button[data-focus-visible]]:hover:bg-text-input-bg`,
       },
       {
         appearance: 'outline',
@@ -112,7 +111,7 @@ export const fieldShellVariants = cva(
         appearance: 'outline',
         isInvalid: true,
         isDisabled: false,
-        className: `${outlineFieldStrokeError} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg`,
+        className: `${outlineFieldStrokeError} ${outlineFieldBackground}`,
       },
       {
         appearance: 'outline',

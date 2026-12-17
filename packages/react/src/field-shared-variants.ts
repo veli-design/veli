@@ -26,17 +26,23 @@ export const defaultFieldUnderlineErrorPressed = `after:bg-text-input-stroke-err
 
 export const defaultFieldUnderlineErrorFocusPressed = `focus-within:after:bg-text-input-stroke-error focus-within:hover:after:bg-text-input-stroke-error ${underlineFocusActiveTransform}`;
 
-/**
- * Outline stroke as an inset box-shadow (Figma strokeAlign INSIDE).
- * Rest 1px, hover 1.5px, active/focus-within 2px — outer box never changes.
- * Hide the inner stroke when the keyboard focus ring is shown on the given focus target.
- * Class strings must stay complete literals so Tailwind can detect them.
- */
+// Tokens 0.11 predates the outline aliases. Fall back to their underlying tokens.
+export const fieldAppearance = {
+  default: 'rounded-field',
+  outline: 'rounded-[var(--veli-radius-field-outline,var(--veli-radius-xl))]',
+};
+
+export const outlineFieldBackground =
+  'bg-[var(--veli-color-text-input-outline-bg-default,var(--veli-color-neutral-alpha-100))]';
+
+// Inset strokes preserve the outer dimensions. Each control handles its own focus target.
+export const outlineFieldSurface = `${outlineFieldBackground} [&:hover:not(:focus-within)]:bg-[var(--veli-color-text-input-outline-bg-hover,var(--veli-color-neutral-alpha-200))] shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-default,var(--veli-color-neutral-alpha-400))] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-hover,var(--veli-color-neutral-alpha-500))]`;
+
 export const outlineFieldStrokeError =
-  'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-error)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-error)] focus-within:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)]';
+  'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-error)] focus-within:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)]';
 
 export const outlineFieldStrokeSuccess =
-  'shadow-[inset_0_0_0_1px_var(--veli-color-border-success-emphasis)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-border-success-emphasis)] focus-within:shadow-[inset_0_0_0_2px_var(--veli-color-border-success-emphasis)]';
+  'shadow-[inset_0_0_0_1px_var(--veli-color-border-success-emphasis)] focus-within:shadow-[inset_0_0_0_2px_var(--veli-color-border-success-emphasis)]';
 
 export const outlineFieldStrokePressed =
   'shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)] hover:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]';
@@ -45,12 +51,9 @@ export const outlineFieldStrokeErrorPressed =
   'shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)] hover:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)]';
 
 export const outlineFieldStrokeRest = {
-  input:
-    'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-hover)] [&:focus-within:not(:has(input[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]',
-  textarea:
-    'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-hover)] [&:focus-within:not(:has(textarea[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]',
-  dateField:
-    'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-hover)] [&:focus-within:not(:has(span[data-focus-visible])):not(:has(button[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]',
+  input: `${outlineFieldSurface} [&:focus-within:not(:has(input[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]`,
+  textarea: `${outlineFieldSurface} [&:focus-within:not(:has(textarea[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]`,
+  dateField: `${outlineFieldSurface} [&:focus-within:not(:has(span[data-focus-visible])):not(:has(button[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]`,
 } as const;
 
 export const outlineFieldStrokeFocusVisibleHide = {

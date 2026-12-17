@@ -10,8 +10,10 @@ import {
   TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { InfoIcon, WarningCircleIcon } from '@phosphor-icons/react';
+import { IconContext, InfoIcon, WarningCircleIcon } from '@phosphor-icons/react';
 import {
+  fieldAppearance,
+  outlineFieldBackground,
   defaultFieldUnderlineError,
   defaultFieldUnderlineErrorFocusPressed,
   defaultFieldUnderlineFocusPressed,
@@ -44,13 +46,10 @@ type InputAppearance = VariantProps<typeof fieldShellVariants>['appearance'];
 type InputSize = VariantProps<typeof fieldShellVariants>['size'];
 
 const fieldShellVariants = cva(
-  'relative flex w-full items-center gap-2 rounded-field overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[input[data-focus-visible]]:ring-2 has-[input[data-focus-visible]]:ring-border-focus has-[input[data-focus-visible]]:ring-offset-2 has-[input[data-focus-visible]]:ring-offset-bg-surface-raised',
+  'relative flex w-full items-center gap-2 overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[input[data-focus-visible]]:ring-2 has-[input[data-focus-visible]]:ring-border-focus has-[input[data-focus-visible]]:ring-offset-2 has-[input[data-focus-visible]]:ring-offset-bg-surface-raised',
   {
     variants: {
-      appearance: {
-        default: '',
-        outline: '',
-      },
+      appearance: fieldAppearance,
       size: {
         sm: 'h-9 py-2 px-3',
         md: 'h-11 py-3 px-4',
@@ -95,7 +94,7 @@ const fieldShellVariants = cva(
         isDisabled: false,
         isInvalid: false,
         isReadOnly: false,
-        className: `${outlineFieldStrokeRest.input} ${outlineFieldStrokeFocusVisibleHide.input} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed`,
+        className: `${outlineFieldStrokeRest.input} ${outlineFieldStrokeFocusVisibleHide.input} focus-within:bg-text-input-bg-pressed`,
       },
       {
         appearance: 'outline',
@@ -108,7 +107,7 @@ const fieldShellVariants = cva(
         appearance: 'outline',
         isInvalid: true,
         isDisabled: false,
-        className: `${outlineFieldStrokeError} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg`,
+        className: `${outlineFieldStrokeError} ${outlineFieldBackground}`,
       },
       {
         isDisabled: true,
@@ -353,7 +352,11 @@ export function Input({
                 <div className={insetSlotVariants({ isDisabled })}>{startAddon}</div>
               ) : null}
               {startContent ? (
-                <div className={inlineSlotVariants({ isDisabled })}>{startContent}</div>
+                <div className={inlineSlotVariants({ isDisabled })}>
+                  <IconContext.Provider value={{ size: size === 'lg' ? 20 : 16, weight: 'bold' }}>
+                    {startContent}
+                  </IconContext.Provider>
+                </div>
               ) : null}
               <AriaInput
                 ref={ref}
@@ -380,7 +383,11 @@ export function Input({
                   <WarningCircleIcon size={size === 'lg' ? 20 : 16} weight="fill" />
                 </div>
               ) : endContent ? (
-                <div className={inlineSlotVariants({ isDisabled })}>{endContent}</div>
+                <div className={inlineSlotVariants({ isDisabled })}>
+                  <IconContext.Provider value={{ size: size === 'lg' ? 20 : 16, weight: 'bold' }}>
+                    {endContent}
+                  </IconContext.Provider>
+                </div>
               ) : null}
               {endAddon ? (
                 <div className={insetSlotVariants({ isDisabled })}>{endAddon}</div>
