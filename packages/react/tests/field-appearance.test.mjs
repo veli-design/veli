@@ -42,6 +42,14 @@ for (const [name, Field] of Object.entries({
         ),
       );
     }
+    // A closed Select can still have pointer focus after an option is chosen.
+    const hover = Field === Select ? 'hover:' : '[&amp;:hover:not(:focus-within)]:';
+    assert.ok(outline.includes(` ${hover}bg-[var(--veli-color-text-input-outline-bg-hover,`));
+    assert.ok(
+      outline.includes(
+        ` ${hover}shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-hover,`,
+      ),
+    );
     assert.doesNotMatch(outline, /1\.5px_var/);
     const invalid = render({ appearance: 'outline', isInvalid: true });
     assert.match(invalid, /text-input-outline-bg-default/);

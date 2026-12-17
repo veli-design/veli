@@ -128,7 +128,8 @@ const fieldButtonVariants = cva(
         isInvalid: false,
         isFocusVisible: false,
         isOpen: false,
-        className: `${outlineFieldSurface}`,
+        // Selecting an option restores pointer focus to the closed trigger.
+        className: `${outlineFieldSurface} hover:bg-[var(--veli-color-text-input-outline-bg-hover,var(--veli-color-neutral-alpha-200))] hover:shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-hover,var(--veli-color-neutral-alpha-500))]`,
       },
       {
         appearance: 'outline',
