@@ -22,6 +22,7 @@ export default defineConfig({
         '**/filter-bar-hydration.spec.ts',
         '**/filter-bar-breakpoint.spec.ts',
         '**/footer-slots.spec.ts',
+        '**/sign-in.spec.ts',
         '**/token-architecture.spec.ts',
         '**/service-detail-parity.spec.ts',
         '**/service-detail-summaries.spec.ts',

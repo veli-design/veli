@@ -4,8 +4,8 @@ Apps own outer layout; Veli owns appearance and internal behavior. All styling
 findings are **warnings**. Findings stay visible without blocking existing consumer styling.
 
 The source of truth is `scripts/lint/veli-contracts.mjs`: **97 current components
-and parts**. All have class contracts; Button and nine reviewed complete fields
-also have arbitrary-value and Tailwind v4 variable-shorthand coverage. The 10/87
+and parts**. All have class contracts; Button, Modal.CloseButton, and nine reviewed
+complete fields also have arbitrary-value and Tailwind v4 variable-shorthand coverage. The 11/86
 split describes detection coverage, not blocking severity. Internal styling props,
 inline styles and conservative icon-only review also warn. This changes no React
 Aria or public component APIs.
@@ -61,7 +61,7 @@ The following terms name **explicit class lists**, never the upstream broad
 | Kbd, KbdGroup                                                                             | Margin; preserve key dimensions and group spacing.                                                                                                              | Warn                                                                 |
 | Card, Alert                                                                               | Margin + Fill. Use Card spacing/elevation and Alert intent/appearance/layout APIs.                                                                              | Warn                                                                 |
 | CardContent, ModalContent, PopoverContent                                                 | Content layout + Fill; preserve padding, typography and appearance.                                                                                             | Warn                                                                 |
-| Card/Alert/Modal/Popover titles, descriptions, headers, footers and close controls        | Supported content/behavior APIs; direct styling requires review.                                                                                                | Warn                                                                 |
+| Card/Alert/Modal/Popover titles, descriptions, headers, footers and other close controls  | Supported content/behavior APIs; direct styling requires review.                                                                                                | Warn                                                                 |
 | AlertActions                                                                              | `justify-start`, `justify-center`, `justify-end`, `justify-between`, `flex-wrap`; preserve the action gap.                                                      | Warn                                                                 |
 | Accordion, Tabs                                                                           | Margin + Fill on the whole component; arrange app-owned panel children.                                                                                         | Warn                                                                 |
 | AccordionItem/Header/Panel, TabsOverflow                                                  | Internal trigger, tab and panel styling requires review.                                                                                                        | Warn                                                                 |
@@ -90,7 +90,7 @@ A Veli token does not grant permission to restyle a component. Core Button and
 field bracket arbitrary values receive separate warnings. The core contracts also
 deny Tailwind v4 CSS-variable shorthand such as `mt-(--custom-gap)` and
 `order-(--custom-order)`, which upstream’s arbitrary-value rule misses. For the
-other 87 names,
+other 86 names,
 `no-arbitrary-values` is intentionally not enabled: wildcard margin/content
 allowances can therefore accept arbitrary values. This is not universal token-
 scale validation, and Skeleton dimensions are deliberately flexible.
@@ -128,6 +128,18 @@ including margin-only classes. It cannot prove a dimension change from every
 expression. Core height/size overrides are separately reported as warnings;
 root `w-full`/`min-w-0` on iconOnly still need this review because upstream contracts cannot branch on a prop value.
 
+### Modal close placement
+
+In a standard `Modal.Header`, leave `Modal.CloseButton` in flow so the header
+can reserve space for it as titles wrap. A custom layout may place its own
+`Modal.CloseButton` outside the header with `absolute`, logical horizontal
+insets (`start-*`, `end-*`), and vertical insets (`top-*`, `bottom-*`).
+Responsive variants are allowed. For example, `absolute end-4 top-5 md:top-4`
+mirrors under the dialog's direction without an RTL-specific override.
+Physical horizontal insets, arbitrary values, dimensions, colours, and
+other visual overrides still warn. This does not change the contract for
+the panel, backdrop, header, or footer.
+
 ## Repository-local exceptions
 
 `scripts/lint/veli-exceptions.mjs` records **closed, exact-file Button contract
@@ -157,6 +169,12 @@ remain accepted migration debt owned by the Veli maintainers.
 
 Preserve forced-colors and truncation repairs until their Veli replacements
 are verified. Repository exceptions do not apply to consuming applications.
+
+The experimental PD-1451 sign-in block has a separate repository-only Modal
+exception for its existing desktop inset and mobile sheet geometry. The
+backdrop prop must match its exact literal. No other Modal or close button
+receives a visual exception; use of different geometry or backdrop styling
+needs a separate review.
 
 ## Consumer opt-in
 

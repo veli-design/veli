@@ -209,9 +209,16 @@ export const veliContracts = [
   ),
   contract(
     'modal',
-    ['Modal', 'ModalHeader', 'ModalTitle', 'ModalDescription', 'ModalFooter', 'ModalCloseButton'],
+    ['Modal', 'ModalHeader', 'ModalTitle', 'ModalDescription', 'ModalFooter'],
     [],
     'Use Modal size/behavior/content APIs. Surface, backdrop and scrolling changes require review.',
+  ),
+  contract(
+    'modal',
+    ['ModalCloseButton'],
+    ['absolute', 'start-*', 'end-*', 'top-*', 'bottom-*'],
+    'Use logical insets for custom placement outside Modal.Header. Use supported Button props for appearance and size.',
+    'classes-and-arbitrary-values',
   ),
   contract('popover', ['PopoverHeader', 'PopoverFooter'], [], closed),
   contract(
