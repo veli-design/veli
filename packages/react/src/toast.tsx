@@ -357,7 +357,6 @@ export function Toast<T>({
           className={(state) =>
             twMerge(
               toastVariants(),
-              contentAppearance === 'subtle' && 'border border-base-subtle',
               colors[surface],
               typeof className === 'function' ? className(state) : className,
             )

@@ -28,6 +28,15 @@ A toast gives brief feedback about something people just did, or about a backgro
   storybook="https://storybook.veli.design/?path=/docs/application-saved--docs"
 />
 
+<DocsFigure
+  src="/images/docs/toast/toast-intro-1.webp"
+  darkSrc="/images/docs/toast/toast-intro-1-dark.webp"
+  alt='A white card titled Work permit application, submitted on 21 October 2026, with the reference number WP-2026-04817 and a Copy reference number button. In the bottom corner of the screen, a neutral subtle toast with no border reads "Reference number copied" with a close button.'
+  width="2400"
+  height="896"
+  caption="A toast confirms that the reference number was copied."
+/>
+
 ## When to use
 
 ### Use a toast when
@@ -39,83 +48,43 @@ A toast gives brief feedback about something people just did, or about a backgro
 
 ### Don't use a toast when
 
-- The message belongs with page content or must stay visible. Use Alert.
-- People must decide before they continue. Use Modal with clear actions.
-- A form has validation errors. Use the error summary and field error messages.
+- The message belongs with page content or must stay visible. Use [Alert](/docs/alert/).
+- People must decide before they continue. Use [Modal](/docs/modal/) with clear actions.
+- A form has validation errors. Use the error summary and field error messages in [Field](/docs/field/).
 - People must keep the information, such as a reference number, deadline or amount due. Show it on the page or in an Alert, and use the toast only to confirm the action.
-- The change is already visible, such as a switch turning on. Let the change confirm itself.
-- The message is a tip, reminder or announcement unrelated to what people just did. Put news in an Alert on the relevant page.
-- The message ends a transaction, such as an application or payment. Use a confirmation page with a clear heading.
-
-<DocsFigure
-  src="/images/docs/toast/toast-intro-1.webp"
-  darkSrc="/images/docs/toast/toast-intro-1-dark.webp"
-  alt="A Work permit application card, submitted on 21 October 2026, shows the reference number WP-2026-04817 and a Copy reference number button. In the bottom end corner of the screen, a neutral toast reads Reference number copied, with an info icon and a close button."
-  width="2400"
-  height="896"
-  caption="A toast confirms that the reference number was copied."
-/>
+- The change is already visible, such as a switch turning on, or the message is a tip or announcement unrelated to what people just did. Let the change confirm itself; put news in an Alert on the relevant page.
 
 ## Anatomy
 
 <DocsFigure
-  src="/images/docs/toast/toast-anatomy-1.svg"
-  darkSrc="/images/docs/toast/toast-anatomy-1-dark.svg"
-  alt='A danger toast with eight numbered markers: 1 on the container, 2 on the leading icon, 3 on the title "Upload failed", 4 on the description "The file could not be processed.", 5 on the Try again button, 6 on the View details button, 7 on the close button and 8 on the timeout progress bar along the bottom edge.'
-  width="1200"
-  height="388"
+  src="/images/docs/toast/toast-anatomy-1.webp"
+  darkSrc="/images/docs/toast/toast-anatomy-1-dark.webp"
+  alt='A danger toast in the subtle appearance with eight numbered markers: 1 on the container, 2 on the danger icon, 3 on the title "Upload failed", 4 on the description "The file could not be processed.", 5 on the Try again button, 6 on the View details ghost button, 7 on the close button and 8 on the timeout progress bar along the bottom edge.'
+  width="2400"
+  height="776"
   caption="The parts of a toast. Numbers match the list below."
 />
 
-<DocsAnatomy>
-
-1. **Container**
-
-   The toast surface, with a tinted or solid background, a 1px border on subtle toasts, 24 radius, 16 padding and a medium shadow, because a toast sits above the page. It is at most 384 wide. In code it is Toast.
-
-2. **Leading icon**
-
-   A 20px icon in the Fill weight. Each intent has its own shape, so the intent never depends on colour alone. You can turn it off or swap it. It is decorative, so screen readers skip it. In code it is leadingIcon and showLeadingIcon.
-
-3. **Title**
-
-   Required. It says what happened in up to 6 words, with no full stop, and names the toast for screen readers. In code it is title.
-
-4. **Description**
-
-   Optional. One or two sentences that add to the title and say what to do. In code it is description.
-
-5. **Main action**
-
-   Optional. A secondary fill button, size xs, with a verb-first label. In code it is the first item in actions.
-
-6. **Second action**
-
-   Optional lighter action, a secondary ghost button, size xs. Two actions at most. In code it is the second item in actions.
-
-7. **Close button**
-
-   An icon-only ghost button that closes the toast. Screen readers announce it as Close notification. Keep it on every toast. In code it is showCloseButton.
-
-8. **Timeout progress**
-
-   An optional bar that counts down a timed toast and follows the bottom corners. It is decorative, so it is hidden from screen readers, and it is hidden with reduced motion. In code it is showProgress.
-
-</DocsAnatomy>
-
-On emphasis toasts, the action buttons and the close button use the high contrast treatment.
+1. **Container**: the toast surface, a tinted or solid background with no border, 24 radius, 16 padding and a medium shadow, because a toast sits above the page. Up to 384 wide. In code it is Toast.
+2. **Leading icon**: a 20 icon in the Fill weight. Each intent has its own shape, so the intent never depends on colour alone. Turn it off or swap it. It is decorative, so screen readers skip it.
+3. **Title**: required. Says what happened in up to 6 words, with no full stop. It names the toast for screen readers. In code it is title.
+4. **Description**: optional. One or two sentences that add to the title and say what to do. In code it is description.
+5. **Main action**: optional. A secondary fill button, size xs, with a verb-first label. On emphasis toasts, onHighContrast is on. In code it is actions.
+6. **Second action**: optional lighter action, a secondary ghost button, size xs. Two actions at most. Actions close the toast after they run unless dismissOnPress is false. In code it is actions.
+7. **Close button**: icon-only ghost button that closes the toast. Screen readers announce it as Close notification. Keep it on every toast. In code it is showCloseButton.
+8. **Timeout progress**: optional bar that counts down a timed toast and follows the bottom corners. It is decorative, so it is hidden from screen readers and with reduced motion. In code it is showProgress.
 
 ## Do's and don'ts
 
 <DocsGrid>
 
-<DocsGuideline kind="do" src="/images/docs/toast/toast-do-1.webp" darkSrc="/images/docs/toast/toast-do-1-dark.webp" alt="A positive subtle toast with a check circle icon, titled Payment received, with the description &quot;Paid MVR 250 on 21 October 2026.&quot; and a close button." width="1136" height="448">
+<DocsGuideline kind="do" src="/images/docs/toast/toast-do-1.webp" darkSrc="/images/docs/toast/toast-do-1-dark.webp" alt="A positive subtle toast titled &quot;Payment received&quot; with the description &quot;Paid MVR 250 on 21 October 2026.&quot;" width="1136" height="700">
 
 Choose the intent from what happened: positive for an outcome that matters, such as a payment.
 
 </DocsGuideline>
 
-<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-1.webp" darkSrc="/images/docs/toast/toast-dont-1-dark.webp" alt="A warning subtle toast with a warning triangle icon, titled Draft saved, with no description." width="1136" height="448">
+<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-1.webp" darkSrc="/images/docs/toast/toast-dont-1-dark.webp" alt="A warning subtle toast titled &quot;Draft saved&quot;." width="1136" height="700">
 
 Don't use warning or danger for a routine confirmation. Alarming intents for routine news make real problems easy to miss.
 
@@ -125,13 +94,13 @@ Don't use warning or danger for a routine confirmation. Alarming intents for rou
 
 <DocsGrid>
 
-<DocsGuideline kind="do" src="/images/docs/toast/toast-do-2.webp" darkSrc="/images/docs/toast/toast-do-2-dark.webp" alt="A neutral subtle toast with an info icon, titled Reference number copied, and a close button." width="1136" height="344">
+<DocsGuideline kind="do" src="/images/docs/toast/toast-do-2.webp" darkSrc="/images/docs/toast/toast-do-2-dark.webp" alt="A neutral subtle toast titled &quot;Reference number copied&quot;." width="1136" height="540">
 
 Write a short title that says what happened, with no full stop.
 
 </DocsGuideline>
 
-<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-2.webp" darkSrc="/images/docs/toast/toast-dont-2-dark.webp" alt="A positive subtle toast titled &quot;Success!&quot; with the description &quot;Your application draft has now been saved.&quot;" width="1136" height="344">
+<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-2.webp" darkSrc="/images/docs/toast/toast-dont-2-dark.webp" alt="A positive subtle toast titled &quot;Success!&quot; with the description &quot;Your application draft has now been saved.&quot;" width="1136" height="596">
 
 Don't write vague or exclamatory titles. Success! says nothing about what happened.
 
@@ -141,13 +110,13 @@ Don't write vague or exclamatory titles. Success! says nothing about what happen
 
 <DocsGrid>
 
-<DocsGuideline kind="do" src="/images/docs/toast/toast-do-3.webp" darkSrc="/images/docs/toast/toast-do-3-dark.webp" alt="A danger subtle toast titled Upload failed, with the description &quot;The file could not be processed.&quot; and one action, Try again." width="1136" height="432">
+<DocsGuideline kind="do" src="/images/docs/toast/toast-do-3.webp" darkSrc="/images/docs/toast/toast-do-3-dark.webp" alt="A danger subtle toast titled &quot;Upload failed&quot; with the description &quot;The file could not be processed.&quot; and a Try again button." width="1136" height="684">
 
 Start action labels with a verb, such as Try again, and let the close button close the toast.
 
 </DocsGuideline>
 
-<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-3.webp" darkSrc="/images/docs/toast/toast-dont-3-dark.webp" alt="The same Upload failed toast with two actions, Retry and Dismiss." width="1136" height="432">
+<DocsGuideline kind="dont" src="/images/docs/toast/toast-dont-3.webp" darkSrc="/images/docs/toast/toast-dont-3-dark.webp" alt="The same danger toast with the actions Retry and Dismiss." width="1136" height="684">
 
 Don't use Retry or Dismiss. Use Try again, and leave closing to the close button.
 
@@ -161,140 +130,126 @@ Toasts are read aloud once, so every word counts.
 
 ### Title
 
-Write up to 6 words that say what happened, in the past tense, with no full stop. Put the key words first. No exclamation marks and no praise.
+Up to 6 words that say what happened, in the past tense, with no full stop: Draft saved, Payment not taken. No Success! and no exclamation marks.
 
-| Do                      | Don't                                                                         |
-| :---------------------- | :---------------------------------------------------------------------------- |
-| Draft saved             | Success! (says nothing about what happened)                                   |
-| Payment not taken       | Your application draft has now been saved. (a long sentence with a full stop) |
-| Reference number copied | Done (means nothing without the screen)                                       |
+| Do                      | Don't                                       |
+| :---------------------- | :------------------------------------------ |
+| Draft saved             | Success! (says nothing about what happened) |
+| Reference number copied | Done (makes no sense without the screen)    |
 
 ### Description
 
-Write 1 or 2 sentences that add to the title and say what to do, each ending with a full stop. Don't repeat the title, and never show an error code on its own.
-
-| Do                                                | Don't                                                       |
-| :------------------------------------------------ | :---------------------------------------------------------- |
-| Draft saved. You can come back to it for 30 days. | Draft saved. Your draft has been saved. (repeats the title) |
+One or two sentences that add to the title and say what to do: You can come back to it for 30 days. Don't repeat the title, and never show an error code on its own.
 
 ### Action labels
 
-Give a toast at most 2 actions, each a verb in 1 to 3 words, with the main action first. Never use OK, Dismiss or Retry: the close button closes the toast, and Try again repeats a failed action. Offer Undo for reversible actions, such as Draft deleted.
+At most two, each a verb in 1 to 3 words: Undo, Try again, View application. Never OK, Dismiss or Retry; the close button closes the toast.
 
-| Do               | Don't                                 |
-| :--------------- | :------------------------------------ |
-| Undo             | Retry (use Try again)                 |
-| Try again        | Dismiss (duplicates the close button) |
-| View application | OK                                    |
+| Do               | Don't   |
+| :--------------- | :------ |
+| Try again        | Retry   |
+| Undo             | OK      |
+| View application | Dismiss |
 
 ### Wording by intent
 
-Match the words to the intent. Keep sorry for failures the service caused.
+Success: the thing and what happened, Draft saved. Information: the subject and the date. Warning: the consequence and the date. Danger: what failed and what it means. Keep sorry for failures the service caused.
 
-| Intent   | Pattern                       | Example                                                  |
-| :------- | :---------------------------- | :------------------------------------------------------- |
-| Positive | The thing and what happened   | Draft saved                                              |
-| Info     | The subject and the date      | Service hours change on 1 November 2026                  |
-| Warning  | The consequence and the date  | Permit expires on 21 October 2027                        |
-| Danger   | What failed and what it means | Payment not taken. Your card was not charged. Try again. |
+| Intent   | Example                                                  |
+| :------- | :------------------------------------------------------- |
+| Neutral  | Reference number copied                                  |
+| Info     | Service hours change on 1 November 2026                  |
+| Positive | Payment received                                         |
+| Cautious | Payment pending                                          |
+| Warning  | Your permit expires on 21 October 2027                   |
+| Danger   | Payment not taken. Your card was not charged. Try again. |
 
-| Do                                                       | Don't                                                        |
-| :------------------------------------------------------- | :----------------------------------------------------------- |
-| Payment not taken. Your card was not charged. Try again. | Oops! Something went wrong (vague, playful and no next step) |
+### Stand alone
+
+Put the key words first and make the message make sense without the screen: Reference number copied, not Done.
 
 ### Numbers and dates
 
-Use exact dates and 24-hour times, such as 21 October 2026, 14:30. Write amounts as MVR 250. Show references exactly as issued and on one line. A relative date such as Today always comes with the exact date.
-
-| Do                          | Don't                                                            |
-| :-------------------------- | :--------------------------------------------------------------- |
-| Refund of MVR 250 requested | Appointment moved to tomorrow (relative date with no exact date) |
+Exact dates and 24-hour times: 21 October 2026, 14:30. Amounts as MVR 250. References exactly as issued and on one line. A relative date such as Today always comes with the exact date.
 
 ### Status words
 
-When a toast reports a status, use the standard word and its intent everywhere: Approved and Paid are positive, Pending is cautious and Rejected is danger.
+When a toast reports a status, use the standard word and its intent everywhere: Approved and Paid positive, Pending cautious, Rejected danger.
+
+### Built-in strings
+
+| String            | English            |
+| :---------------- | :----------------- |
+| Close button name | Close notification |
+
+Under Dhivehi, pass a Dhivehi aria-label to ToastRegion so the region name is Dhivehi too.
 
 ### Dhivehi copy
 
-Write Dhivehi copy natively rather than word for word, and keep it as short as the English, because Thaana lines are taller. Keep the built-in close button name. Under Dhivehi, pass a Dhivehi aria-label to ToastRegion so the region name is Dhivehi too.
+Write Dhivehi copy natively rather than word for word, and keep it as short as the English, because Thaana lines are taller.
 
 ## Related components
 
-| Component                                      | When to use it                                                                           |
-| :--------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| [Alert](/docs/components/alert/)               | for messages that belong with page content or must stay visible.                         |
-| [Modal](/docs/components/modal/)               | when people must decide before they can continue.                                        |
-| [Button](/docs/components/button/)             | toast actions use Button intents and appearances. Keep a single primary action at most.  |
-| [Field](/docs/components/field/)               | field error messages and the form error summary handle validation errors, never a toast. |
-| [Loading text](/docs/components/loading-text/) | while an action runs. Use a toast only for the result when it is not visible.            |
-| [Spinner](/docs/components/spinner/)           | while a short action runs, then a toast only for a result people cannot see.             |
-| [VeliProvider](/docs/components/provider/)     | VeliProvider sets the close button name and the direction of the region and every toast. |
+- [Alert](/docs/alert/): for messages that belong with page content or must stay visible.
+- [Modal](/docs/modal/): when people must decide before they can continue.
+- [Button](/docs/button/): toast actions use Button intents and appearances. Keep a single primary action at most.
+- [Field](/docs/field/): field error messages and the form error summary handle validation errors, never a toast.
+- [Loading text](/docs/loading-text/): while an action runs. Use a toast only for the result when it is not visible.
+- [Spinner](/docs/spinner/): while a short action runs, then a toast only for a result people cannot see.
 
 </DocsTab>
 
 <DocsTab id="design">
 
-Visual specification for the toast: intents, appearances, region placements, content options, spacing and the tokens behind them. Toast shares its surfaces and colour pairs with Alert.
+Visual specification for the toast: variants, intents, appearances, placements and the values behind them. Values come from the Figma specs.
+
+## Variants
+
+<DocsFigure
+  src="/images/docs/toast/toast-variants-1.webp"
+  darkSrc="/images/docs/toast/toast-variants-1-dark.webp"
+  alt="Every toast variant in two columns. The left column is the subtle appearance: neutral, info, positive, cautious, warning and danger toasts on pale tinted backgrounds with no border and dark text. The right column is the emphasis appearance: a near-black neutral toast, a blue info toast, a green positive toast and a red danger toast with white text, and a bright yellow cautious toast and an orange warning toast with dark text and a dark close icon."
+  width="1856"
+  height="1552"
+  caption="Columns are appearance, rows are intent. The default is subtle and neutral."
+/>
 
 ## Intents
 
-Choose the intent from what happened, not from the colour you want. In code, intent defaults to neutral.
-
 <DocsFigure
-  src="/images/docs/toast/toast-intents-1.png"
+  src="/images/docs/toast/toast-intents-1.webp"
   darkSrc="/images/docs/toast/toast-intents-1-dark.webp"
-  alt="Two subtle toasts, labelled intent neutral and intent info. Neutral: Reference number copied, with an info icon on a grey surface. Info: Service hours change on 1 November 2026, with a blue info icon on a light blue surface."
+  alt='Six subtle toasts with captions. Neutral, "Reference number copied": routine confirmations of a small action. Info, "Service hours change on 1 November 2026": news that affects people. Positive, "Payment received": an outcome that matters. Cautious, "Payment pending": something is waiting and may need attention. Warning, "Your permit expires on 21 October 2027": a consequence with a date. Danger, "Payment not taken": a failure.'
   width="2400"
-  height="520"
+  height="1704"
+  caption="The six intents in the subtle appearance."
 />
 
-<DocsFigure
-  src="/images/docs/toast/toast-intents-2.png"
-  darkSrc="/images/docs/toast/toast-intents-2-dark.webp"
-  alt="Two subtle toasts, labelled intent positive and intent cautious. Positive: Payment received, with a check circle icon on a light green surface. Cautious: Payment pending, with an exclamation circle icon on a light yellow surface."
-  width="2400"
-  height="520"
-/>
+Choose the intent from what happened, not from the colour you want.
 
-<DocsFigure
-  src="/images/docs/toast/toast-intents-3.png"
-  darkSrc="/images/docs/toast/toast-intents-3-dark.webp"
-  alt='Two subtle toasts, labelled intent warning and intent danger. Warning: Your permit expires on 21 October 2027, with a warning triangle icon on a light orange surface. Danger: Payment not taken, with the description "Your card was not charged. Try again." and a red exclamation icon on a light red surface.'
-  width="2400"
-  height="472"
-  caption="The six intents, each with its default icon, in the subtle appearance."
-/>
-
-| Intent   | Use for                                                                                      | Example                                 |
-| :------- | :------------------------------------------------------------------------------------------- | :-------------------------------------- |
-| neutral  | Routine confirmations of a small action                                                      | Reference number copied                 |
-| info     | News that affects people, with the subject and the date                                      | Service hours change on 1 November 2026 |
-| positive | An outcome that matters, such as a payment or an approval                                    | Payment received                        |
-| cautious | Something is waiting and may need attention, such as a payment that has not gone through yet | Payment pending                         |
-| warning  | A consequence with a date. Say what will happen and when                                     | Your permit expires on 21 October 2027  |
-| danger   | A failure. Say what failed and what it means for the person                                  | Payment not taken                       |
+| Intent   | Use for                                                                                      |
+| :------- | :------------------------------------------------------------------------------------------- |
+| neutral  | Routine confirmations of a small action, such as Reference number copied or Draft saved      |
+| info     | News that affects people, with the subject and the date                                      |
+| positive | An outcome that matters, such as a payment or an approval                                    |
+| cautious | Something is waiting and may need attention, such as a payment that has not gone through yet |
+| warning  | A consequence with a date. Say what will happen and when                                     |
+| danger   | A failure. Say what failed and what it means for the person                                  |
 
 ## Appearances
 
 <DocsFigure
-  src="/images/docs/toast/toast-appearances-1.png"
+  src="/images/docs/toast/toast-appearances-1.webp"
   darkSrc="/images/docs/toast/toast-appearances-1-dark.webp"
-  alt='A subtle info toast titled Draft saved, with the description "You can come back to it for 30 days.", on a light blue tinted background with a subtle border.'
-  width="1168"
-  height="556"
+  alt='Two toasts side by side. On the left, appearance subtle: an info toast on a pale blue background with no border, "Draft saved". On the right, appearance emphasis: a danger toast on a solid red background with white text, "Payment not taken", and a white Try again button.'
+  width="2400"
+  height="780"
+  caption="Appearance subtle and appearance emphasis."
 />
 
-<DocsFigure
-  src="/images/docs/toast/toast-appearances-2.png"
-  darkSrc="/images/docs/toast/toast-appearances-2-dark.webp"
-  alt='An emphasis danger toast titled Payment not taken, with the description "Your card was not charged. Try again." and a white Try again button, on a solid red background with light text.'
-  width="1168"
-  height="556"
-  caption="Subtle, the default, and emphasis."
-/>
-
-- Use **subtle**, the default, for most toasts. It has a tinted background with a subtle border and neutral text, the same surface as a light Alert.
-- Use **emphasis** for high-salience feedback that people must not miss, such as a failed payment. It has a solid background with light text, the same surface as a high contrast Alert. If every toast is emphasised, none stands out.
+- Use **subtle**, the default, for most toasts. It has a tinted background with no border and neutral text.
+- Use **emphasis** for high-salience feedback that people must not miss, such as a failed payment. It has a solid background with high-contrast text: light text on most intents, and dark text on cautious and warning.
+- If every toast is emphasised, none stands out. Keep emphasis for the few toasts that must be seen.
 - Use one appearance for toasts that appear together.
 
 ## Placements
@@ -302,218 +257,189 @@ Choose the intent from what happened, not from the colour you want. In code, int
 <DocsFigure
   src="/images/docs/toast/toast-placements-1.webp"
   darkSrc="/images/docs/toast/toast-placements-1-dark.webp"
-  alt='Two screen frames labelled placement bottom-end and placement bottom-start, each with a neutral toast titled Application saved, "Your draft has been stored securely.", at the bottom end and the bottom start of the screen.'
+  alt='Six screens, each with a subtle toast "Application saved" in a different place: bottom-end, bottom-start, bottom, top-end, top-start and top.'
   width="2400"
-  height="920"
+  height="3268"
+  caption="The six placements of the toast region."
 />
 
-<DocsFigure
-  src="/images/docs/toast/toast-placements-2.webp"
-  darkSrc="/images/docs/toast/toast-placements-2-dark.webp"
-  alt="Two screen frames labelled placement bottom and placement top-end, with the same Application saved toast centred at the bottom and at the top end."
-  width="2400"
-  height="968"
-/>
-
-<DocsFigure
-  src="/images/docs/toast/toast-placements-3.webp"
-  darkSrc="/images/docs/toast/toast-placements-3-dark.webp"
-  alt="Two screen frames labelled placement top-start and placement top, with the same Application saved toast at the top start and centred at the top."
-  width="2400"
-  height="920"
-  caption="The six ToastRegion placements, shown left to right."
-/>
-
-| Placement    | Position                             | Use when                                           |
-| :----------- | :----------------------------------- | :------------------------------------------------- |
-| bottom-end   | Bottom, at the end edge. The default | The page has no sticky footer or bottom navigation |
-| bottom-start | Bottom, at the start edge            |                                                    |
-| bottom       | Centred at the bottom                |                                                    |
-| top-end      | Top, at the end edge                 | The bottom of the screen holds sticky actions      |
-| top-start    | Top, at the start edge               |                                                    |
-| top          | Centred at the top                   | On phones with bottom navigation                   |
+| Placement    | Use                                                                          |
+| :----------- | :--------------------------------------------------------------------------- |
+| bottom-end   | The default. Suits a page with no sticky footer or bottom navigation         |
+| bottom-start | Bottom, at the start edge                                                    |
+| bottom       | Centred at the bottom                                                        |
+| top-end      | Top, at the end edge. Use when the bottom of the screen holds sticky actions |
+| top-start    | Top, at the start edge                                                       |
+| top          | Centred at the top. Suits phones with bottom navigation                      |
 
 - Mount one region near the root of the app and keep it in the same place on every page.
 - Keep toasts clear of the focused field, the main action, bottom navigation, sticky action bars and the on-screen keyboard. On phones, move the region to the top if toasts would cover them.
-- Start and end follow the reading direction, so in Dhivehi bottom-end is bottom left. Use start and end, never left and right.
+- Use start and end, never left and right, so the placement mirrors in Dhivehi. In Dhivehi, bottom-end is bottom left.
 
 ## Content options
 
-Keep the title in every case and turn other parts on or off as the message needs.
-
 <DocsFigure
-  src="/images/docs/toast/toast-options-1.png"
+  src="/images/docs/toast/toast-options-1.webp"
   darkSrc="/images/docs/toast/toast-options-1-dark.webp"
-  alt='Two neutral toasts labelled case title only and case title and description: Draft saved, and Draft saved with "You can come back to it for 30 days."'
+  alt='Eight cases: title only, "Draft saved"; title and description; one action, "Draft deleted" with Undo; two actions, "Upload failed" with Try again and View details; with progress, "Photo uploaded" with a countdown bar; without close button; without icon, "Reference number copied"; and emphasis, a red "Payment not taken" toast.'
   width="2400"
-  height="608"
+  height="2624"
+  caption="Real use cases. Keep the title in every case."
 />
 
-<DocsFigure
-  src="/images/docs/toast/toast-options-2.png"
-  darkSrc="/images/docs/toast/toast-options-2-dark.webp"
-  alt='Two toasts labelled case one action and case two actions: a neutral Draft deleted toast with an Undo button, and a danger Upload failed toast, "The file could not be processed.", with Try again and View details.'
-  width="2400"
-  height="608"
-/>
+| Case                  | Properties          | Use                                                                                                                 |
+| :-------------------- | :------------------ | :------------------------------------------------------------------------------------------------------------------ |
+| Title only            | showDescription off | A routine confirmation that needs no detail                                                                         |
+| Title and description | showDescription on  | The description adds something the title does not, such as how long a draft is kept                                 |
+| One action            | showActions on      | Undo for a reversible action. The toast has no timeout and stays until people close it or move on                   |
+| Two actions           | showAction2 on      | Main action first, lighter action second. Two actions at most, and never Dismiss or OK                              |
+| With progress         | showProgress on     | Show the countdown only when the time left matters to people. It shows only on a timed toast                        |
+| Without close button  | showCloseButton off | Only when the toast has an action or a timeout, so it can still go away. Keep the close button in most cases        |
+| Without icon          | showLeadingIcon off | Fine for a routine confirmation. Keep the icon on status intents, because its shape tells the intent without colour |
+| Emphasis              | appearance emphasis | One failure people must not miss                                                                                    |
 
-<DocsFigure
-  src="/images/docs/toast/toast-options-3.png"
-  darkSrc="/images/docs/toast/toast-options-3-dark.webp"
-  alt="Two toasts labelled case with progress and case without close button: a positive Photo uploaded toast with a green progress bar along the bottom edge, and a neutral Draft deleted toast with Undo and no close button."
-  width="2400"
-  height="608"
-/>
-
-<DocsFigure
-  src="/images/docs/toast/toast-options-4.png"
-  darkSrc="/images/docs/toast/toast-options-4-dark.webp"
-  alt='Two toasts labelled case without icon and case emphasis: a neutral Reference number copied toast with no icon, and an emphasis danger Payment not taken toast, "Your card was not charged. Try again.", with Try again.'
-  width="2400"
-  height="608"
-  caption="Eight content cases, each with a note on when to use it."
-/>
-
-| Case                  | When                                                                                              | Parts               |
-| :-------------------- | :------------------------------------------------------------------------------------------------ | :------------------ |
-| Title only            | A routine confirmation that needs no detail                                                       | No description      |
-| Title and description | The description adds something the title does not, such as how long a draft is kept               | Description         |
-| One action            | Undo for a reversible action. The toast has no timeout and stays until people close it or move on | One action          |
-| Two actions           | Main action first, lighter action second. Never Dismiss or OK                                     | Two actions         |
-| With progress         | Only when the time left matters to people. It shows only on a timed toast                         | showProgress        |
-| Without close button  | Only when the toast has an action or a timeout, so it can still go away                           | showCloseButton off |
-| Without icon          | A routine confirmation. Keep the icon on status intents                                           | showLeadingIcon off |
-| Emphasis              | One failure people must not miss                                                                  | appearance emphasis |
+- Lead with the title. If the title says it all, leave the description off.
+- Use at most two actions. The close button closes the toast, so never add Dismiss or OK.
+- Give toasts with actions, errors and warnings no timeout, so they stay until people close them.
 
 ## Behaviour
 
-- **Timing**: give a toast with no action a timeout of 5000 ms or more, and longer for longer text. Toasts with an action, errors and warnings have no timeout and stay until people close them. In code, omit timeout or set it to 0 to keep a toast open.
+- **Timing**: a toast with no action closes after 5000 ms or more, and longer for longer text. Toasts with an action, errors and warnings have no timeout and stay until people close them. In code it is timeout.
 - **Pause on hover and focus**: the timer pauses while people hover over or focus the toast region, so they have time to read and act.
 - **Actions**: an action closes the toast after it runs, unless dismissOnPress is false. Give actions stable ids when their labels can change.
-- **One queue**: create one toast queue and share it across the app. Set maxVisibleToasts, such as 3; the rest wait in the queue. The default shows every toast. For a bulk action, show one summary toast, such as 5 files removed.
+- **One queue**: create one toast queue and share it across the app. Set maxVisibleToasts, such as 3; the rest wait. For a bulk action, show one summary toast, such as 5 files removed.
 - **Repeated events**: when the same event happens again while its toast is showing, close the earlier toast before adding the new one, so people see one toast per event.
-- **Width**: toasts are at most 384 wide and the region stays inside the screen insets. Text wraps and the toast grows in height.
+- **Motion**: a toast enters from the edge it is placed on. With reduced motion, toasts appear and leave without transitions and the progress bar is hidden.
+- **Colour modes**: toasts follow the Light and Dark mode of the page. No extra work is needed.
+
+## Region and stacking
+
+<DocsFigure
+  src="/images/docs/toast/toast-region-1.webp"
+  darkSrc="/images/docs/toast/toast-region-1-dark.webp"
+  alt='A screen with three subtle toasts stacked in the bottom-end region, "Photo uploaded", "Draft saved" and "Reference number copied", with redlines showing 8 between toasts and 16 from the screen edges.'
+  width="1152"
+  height="952"
+/>
+
+<DocsFigure
+  src="/images/docs/toast/toast-region-2.webp"
+  darkSrc="/images/docs/toast/toast-region-2-dark.webp"
+  alt='A phone screen with a positive subtle toast "Payment received, Paid MVR 250 on 21 October 2026." at the top.'
+  width="1152"
+  height="952"
+  caption="Stacking in the region, and a toast on a phone."
+/>
+
+- ToastRegion holds the queue and places toasts 16 from the screen edges, with 8 between stacked toasts. On a phone, toasts fill the width.
+- Mount one ToastRegion near the root of the app. It holds the shared queue and is the landmark people reach with F6.
+- Toasts are at most 384 wide and the region stays inside the screen insets. The top and bottom placements centre the toasts.
 
 ## Language and direction
 
 <DocsFigure
   src="/images/docs/toast/toast-rtl-1.webp"
   darkSrc="/images/docs/toast/toast-rtl-1-dark.webp"
-  alt='Two stacks of toasts. Left, labelled LTR Toast: a positive toast Application saved, "Your draft has been stored securely.", and a neutral toast File deleted, "The file can still be restored.", with Undo. Right, labelled RTL ToastDv: the same toasts in Dhivehi, mirrored, with the icons on the right, the close buttons on the left and the Dhivehi Undo button at the right.'
+  alt='Two pairs of toasts. On the left, labelled LTR Toast, an English positive toast "Application saved" and a neutral toast "File deleted" with an Undo button. On the right, labelled RTL ToastDv, the same toasts in Dhivehi, mirrored: the icon on the right, the close button on the left.'
   width="2400"
   height="764"
-  caption="Toast and ToastDv. Everything mirrors in Dhivehi."
+  caption="English, left to right, and Dhivehi, right to left."
 />
 
-- In Dhivehi everything mirrors: the icon sits at the right, the close button at the left and the main action on the right. The progress bar empties towards the right.
-- The title uses Dhivehi body sm medium (MV A Waheed) and the description Dhivehi body sm regular (MV Faseyha), 28 high. The icon and close button sit in a 28px row.
+- Use ToastDv for Dhivehi. It has the same appearances, intents and properties as Toast.
+- Everything mirrors: the icon sits at the right, the close button at the left and the main action on the right. The progress bar empties towards the right.
+- Text uses Dhivehi/Body/sm/Medium for the title and Dhivehi/Body/sm/Regular for the description, 28 high; the icon and close sit in a 28 row.
 - Placements use start and end, so bottom-end is bottom left in Dhivehi.
 - Keep reference numbers, dates and amounts left to right inside Dhivehi text, and isolate text from people or systems. In code, wrap them in bdi.
-- The close button name is Dhivehi under Dhivehi: ނޮޓިފިކޭޝަން ބަންދުކުރޭ. The region name stays English unless you pass a Dhivehi aria-label to ToastRegion.
 - In code, wrap the app in VeliProvider with language set to dv. It sets the direction of the region and every toast.
-- In Figma, design Dhivehi screens with ToastDv. It has the same appearances, intents and properties as Toast.
 
 <div className="preview" data-docs-markdown="interactive-example">
   <ToastRtlDemo client:visible />
 </div>
 
-Example configuration: two subtle toasts in the region at bottom-end.
-
-| English                              | Dhivehi                                          |
-| :----------------------------------- | :----------------------------------------------- |
-| Application saved                    | އެޕްލިކޭޝަން ސޭވްކުރެވިއްޖެ                      |
-| Your draft has been stored securely. | ތިޔަ ޑްރާފްޓް ރައްކާތެރިކަމާއެކު ސޭވްކުރެވިއްޖެ. |
-| File deleted                         | ފައިލް ފޮހެލެވިއްޖެ                              |
-| The file can still be restored.      | ފައިލް އަނބުރާ ލިބިގެންދާނެ.                     |
-| Undo                                 | އަންޑޫ                                           |
-
 ## Spacing
 
 <DocsFigure
-  src="/images/docs/toast/toast-spacing-1.svg"
-  darkSrc="/images/docs/toast/toast-spacing-1-dark.svg"
-  alt='Spacing redlines for a toast titled Draft deleted, with the description "You can restore it for 30 days." and the actions Undo and View details: 16 padding all round, 12 from icon to text, 4 from title to description, 16 above the actions, 8 between the actions and 12 from the text to the close button.'
-  width="1200"
-  height="412"
-  caption="All values in pixels at 1x. Pink bands are padding and orange bands are gaps between parts."
+  src="/images/docs/toast/toast-spacing-1.webp"
+  darkSrc="/images/docs/toast/toast-spacing-1-dark.webp"
+  alt="Spacing redlines for a toast with two actions: 16 padding on all sides in pink, and in orange 12 from the icon to the text, 4 from the title to the description, 16 above the actions, 8 between the actions and 12 from the text to the close button."
+  width="2400"
+  height="760"
+  caption="Spacing for a toast with two actions."
 />
 
-| Part        | Padding                  | Gaps                                                                                           | Width                                                                     |
-| :---------- | :----------------------- | :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
-| Toast       | 16 all round             | Icon to text 12, title to description 4, above actions 16, between actions 8, text to close 12 | At most 384. Actions wrap to a new row when they don't fit                |
-| ToastDv     | 16 all round             | As Toast. The icon and close sit in 28 rows                                                    | At most 384, mirrored                                                     |
-| ToastRegion | 16 from the screen edges | 8 between stacked toasts                                                                       | Toast width plus padding. The top and bottom placements centre the toasts |
+| Part        | Padding                                | Gaps                                                                                                                                                                                            | Width                                                                                  |
+| :---------- | :------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| Toast       | 16 all round (`spacing/4`)             | Icon to text 12 (`spacing/3`), title to description 4 (`spacing/1`), above actions 16 (4 plus 12, `spacing/1` and `spacing/3`), between actions 8 (`spacing/2`), text to close 12 (`spacing/3`) | 384 in the set and at most 384 in code. Actions wrap to a new row when they do not fit |
+| ToastDv     | 16 all round (`spacing/4`)             | As Toast. The icon and close sit in 28 rows to match the Dhivehi line                                                                                                                           | 384, mirrored                                                                          |
+| ToastRegion | 16 from the screen edges (`spacing/4`) | 8 between stacked toasts (`spacing/2`)                                                                                                                                                          | Toast width plus padding. The top and bottom placements centre the toasts              |
 
-- The close button is a 36px ghost button inside a 20px slot. It lines up with the title, and its hover area reaches into the padding.
+- The close button is a 36 ghost button inside a 20 slot. It lines up with the title, and its hover area reaches into the padding.
+- Text wraps and the toast grows in height. Keep titles short so most toasts stay on one or two lines.
 - The timeout progress bar is 4 high on the bottom edge and follows the 24 radius.
-- On a phone, toasts fill the width.
+
+## Corner radius
 
 <DocsFigure
-  src="/images/docs/toast/toast-region-1.svg"
-  darkSrc="/images/docs/toast/toast-region-1-dark.svg"
-  alt='Two screen frames. Left, labelled placement bottom-end: three stacked toasts, Photo uploaded, Draft saved and Reference number copied, marked 8 apart and 16 from the screen edges. Right, labelled placement top: a positive Payment received toast, "Paid MVR 250 on 21 October 2026.", at the top of the screen.'
-  width="1200"
-  height="508"
-  caption="The region stacks toasts 8 apart, 16 from the screen edges."
-/>
-
-<DocsFigure
-  src="/images/docs/toast/toast-radius-1.svg"
-  darkSrc="/images/docs/toast/toast-radius-1-dark.svg"
-  alt='Two toasts labelled appearance subtle and appearance emphasis: a subtle info Draft saved toast, "You can come back to it for 30 days.", and an emphasis danger Payment not taken toast, "Your card was not charged. Try again.", each with its corner marked 24.'
-  width="1200"
-  height="338"
-  caption="Both appearances use a 24 corner radius (radius/3xl), the same as Alert."
-/>
-
-## Colour modes
-
-Toasts follow the Light and Dark mode of the page. Subtle toasts become a dark tint. Emphasis toasts move from the 800 step to the 1000 step in Dark mode, which is bright there, so the text turns dark and the high contrast buttons flip with it.
-
-<DocsFigure
-  src="/images/docs/toast/toast-modes-1.png"
-  alt="Light mode: a subtle info Draft saved toast on light blue, an emphasis info toast Service hours change on 1 November 2026 on solid blue, and an emphasis danger Payment not taken toast on solid red with a white Try again button."
+  src="/images/docs/toast/toast-radius-1.webp"
+  darkSrc="/images/docs/toast/toast-radius-1-dark.webp"
+  alt='A subtle info toast "Draft saved" with a 24 radius marker.'
   width="1152"
-  height="660"
+  height="612"
 />
 
 <DocsFigure
-  src="/images/docs/toast/toast-modes-1-dark.webp"
-  alt="Dark mode: the same three toasts. Draft saved on a dark blue tint, Service hours change on 1 November 2026 on light blue with dark text, and Payment not taken on light red with dark text and a dark Try again button."
+  src="/images/docs/toast/toast-radius-2.webp"
+  darkSrc="/images/docs/toast/toast-radius-2-dark.webp"
+  alt='An emphasis danger toast "Payment not taken" with a 24 radius marker and a progress bar along the bottom edge.'
   width="1152"
-  height="660"
-  caption="The same toasts in Light mode and in Dark mode."
+  height="612"
+  caption="Both appearances use the same radius."
 />
+
+Every toast uses 24 (`radius/3xl`), the same as Alert. The timeout progress bar follows the bottom corners.
 
 ## Typography
 
-| Element       | English                                 | Dhivehi                                   | Colour token                                                               |
-| :------------ | :-------------------------------------- | :---------------------------------------- | :------------------------------------------------------------------------- |
-| Title         | Body sm semibold, Inter Semi Bold 14/20 | Dhivehi body sm medium, MV A Waheed 17/28 | Subtle: `text/base/emphasis`. Emphasis: `highContrast/{intent}/foreground` |
-| Description   | Body sm regular, Inter Regular 14/20    | Dhivehi body sm regular, MV Faseyha 16/28 | Subtle: `text/base/strong`. Emphasis: `highContrast/{intent}/description`  |
-| Action labels | Caption medium (button xs)              | Dhivehi caption medium (buttonDv xs)      | From the button. Emphasis: the onHighContrast foreground tokens            |
+Semibold and Medium map to Dhivehi Medium (MV A Waheed); Regular maps to Dhivehi Regular (MV Faseyha).
+
+| Element       | English                                      | Dhivehi                                           | Colour token                                                                                                                                    |
+| :------------ | :------------------------------------------- | :------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title         | Type/Body/sm/Semibold, Inter Semi Bold 14/20 | Dhivehi/Body/sm/Medium, MV A Waheed Bold 17/28    | Subtle: `text/base/emphasis`. Emphasis: `highContrast/{intent}/foreground`                                                                      |
+| Description   | Type/Body/sm/Regular, Inter Regular 14/20    | Dhivehi/Body/sm/Regular, MV Faseyha Regular 16/28 | Subtle: `text/base/strong`. Emphasis: `highContrast/{intent}/description`                                                                       |
+| Action labels | Type/Caption/Medium (button xs)              | Dhivehi/Caption/Medium (buttonDv xs)              | From the button. Emphasis: the onHighContrast foreground tokens. On cautious and warning the close icon uses `highContrast/{intent}/foreground` |
 
 ## Tokens
 
-Toast uses the Alert component tokens for each intent and appearance. Names leave out the `components/alert/` prefix.
+Toast uses the Alert component tokens for each intent and appearance. Names omit the `components/alert/` prefix. Dark mode values only differ where shown.
 
-| Intent   | Subtle: background, icon                                               | Emphasis: background                                                    | Emphasis: foreground, description |
-| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :-------------------------------- |
-| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                |
-| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                |
-| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200          |
-| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/800 in Light, yellow/1000 in Dark)   | yellow/100, yellow/200            |
-| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/800 in Light, orange/1000 in Dark)    | orange/100, orange/200            |
-| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                  |
+| Intent   | Subtle: background, icon and progress                                  | Emphasis: background                                                    | Emphasis: icon, title, close and progress; description            |
+| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                                                |
+| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                                                |
+| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200                                          |
+| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark)   | yellow/1200, yellow/1100 in Light; yellow/100, yellow/200 in Dark |
+| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/600 in Light, orange/900 in Dark)     | orange/1200, orange/1100 in Light; orange/100, orange/200 in Dark |
+| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                                                  |
 
-| Part           | Subtle                                   | Emphasis                                                                       |
-| :------------- | :--------------------------------------- | :----------------------------------------------------------------------------- |
-| Border         | `border/base/subtle`                     | None                                                                           |
-| Title          | `text/base/emphasis`                     | `highContrast/{intent}/foreground`                                             |
-| Description    | `text/base/strong`                       | `highContrast/{intent}/description`                                            |
-| Progress track | `components/toast/progress/track/subtle` | `components/toast/progress/track/emphasis`                                     |
-| Actions        | Secondary fill and ghost buttons         | Secondary fill and ghost buttons with `button/onHighContrast/secondary` tokens |
-| Shadow         | Medium                                   | Medium                                                                         |
+| Part              | Tokens                                                                                                                                                                                                                             |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Border, subtle    | None                                                                                                                                                                                                                               |
+| Text, subtle      | Title `text/base/emphasis`, description `text/base/strong`. Progress track `toast/progress/track/subtle`                                                                                                                           |
+| Actions, subtle   | Secondary fill and ghost buttons                                                                                                                                                                                                   |
+| Actions, emphasis | Secondary fill and ghost buttons with onHighContrast on (`button/onHighContrast/secondary` tokens). Progress track `toast/progress/track/emphasis`. On cautious and warning the close icon uses `highContrast/{intent}/foreground` |
+
+## Colour modes
+
+<DocsFigure
+  src="/images/docs/toast/toast-colour-modes-1.webp"
+  alt='The same three toasts in Light and Dark mode: a subtle info toast "Draft saved", an emphasis info toast "Service hours change on 1 November 2026" and an emphasis danger toast "Payment not taken" with a Try again button. In Dark mode the subtle toast is a dark blue tint and the emphasis toasts are bright with dark text.'
+  width="2400"
+  height="724"
+  caption="Light mode and Dark mode."
+/>
+
+Subtle toasts become a dark tint in Dark mode; the primitives switch to their dark values, and the semantic text tokens switch too. Most emphasis toasts move from the 800 step in Light to the 1000 step in Dark, which is bright there, so the text turns dark and the onHighContrast buttons flip with it. Cautious and warning are bright in both modes (yellow/500 and orange/600 in Light, yellow/1000 and orange/900 in Dark), so their text, icon and close icon stay dark.
 
 ## Motion
 
@@ -559,7 +485,7 @@ queue.add(
 
 ## Appearances
 
-`subtle` uses the same light surface as Alert, and `emphasis` uses Alert's high-contrast surface. The default is `subtle`. Choose an intent to match the message: `neutral`, `info`, `positive`, `cautious`, `warning`, or `danger`. On `emphasis`, secondary actions and the close control use Button `highContrast` (onHighContrast) styles.
+`subtle` uses the same light surface as Alert, and `emphasis` uses Alert's high-contrast surface. The default is `subtle`. Choose an intent to match the message: `neutral`, `info`, `positive`, `cautious`, `warning`, or `danger`. On `emphasis`, secondary actions and the close control use Button `highContrast` (onHighContrast) styles. For cautious and warning, the close icon uses the toast intent foreground; the action styling is unchanged.
 
 Each toast shows a leading icon for its intent. Pass `leadingIcon` to replace that icon, or set `showLeadingIcon` to `false` to hide it.
 
@@ -710,7 +636,7 @@ These parts render the queued content, actions, and countdown inside a `Toast`.
 | `aria-label` | `string` | Localized string | Accessible close-button name.    |
 | `className`  | `string` | -                | Additional close-button classes. |
 
-The close control is an icon-only ghost Button. On `emphasis` toasts it sets `highContrast` so the control uses onHighContrast secondary styles. The parts expose only the props listed above. They do not inherit the underlying React Aria content/button props, native attributes, `children`, `style`, or refs as public props.
+The close control is an icon-only ghost Button. On `emphasis` toasts it sets `highContrast` so the control uses onHighContrast secondary styles. The cautious and warning close icons use `highContrast/{intent}/foreground`. The parts expose only the props listed above. They do not inherit the underlying React Aria content/button props, native attributes, `children`, `style`, or refs as public props.
 
 ### createToastQueue
 
@@ -751,49 +677,49 @@ Options for `queue.add(content, options)`:
 
 <DocsTab id="accessibility">
 
-How the toast works with screen readers, keyboards and timing, and what you still need to do.
+Toasts are announced and must give people time and control.
 
-## Screen readers
+## Announced, not focused
 
-- Each toast is a non-modal alert dialog named by its title and described by its description. Its content is announced when it appears, and focus stays where it was.
-- Keep the title and description short and put the key words first. The message is read once and not repeated.
-- The toast region is a landmark named with the number of notifications, such as 1 notification., so people can find it in the landmark list.
-- The leading icon and the timeout progress bar are decorative and hidden from screen readers.
-- Never put information people need to complete or understand a task only in a toast.
+Each toast is announced when it appears and focus stays where it was. Its title names it and its description describes it, so keep both short.
 
-## Keyboard
+## Keyboard and focus
 
-| Key            | Action                                                           |
-| :------------- | :--------------------------------------------------------------- |
-| F6             | Moves focus to the toast region from anywhere in the app         |
-| Shift + F6     | Moves focus to the toast region, going backwards through regions |
-| Tab            | Moves through each toast's actions and close button              |
-| Enter or Space | Activates the focused action or close button                     |
+| Key              | Action                                                   |
+| :--------------- | :------------------------------------------------------- |
+| F6 or Shift + F6 | Moves focus to the toast region from anywhere in the app |
+| Tab              | Moves through each toast's actions and close button      |
+| Enter or Space   | Activates the focused action or closes the toast         |
 
-## Focus
+A toast must never cover the focused element. Place the region clear of the main action, sticky bars and the keyboard.
 
-- A toast never takes focus when it appears.
-- A toast must never cover the focused element. Place the region clear of the main action, sticky bars and the keyboard.
-- A focused toast and the focused region show the Veli focus ring. Buttons inside show their own focus ring.
+## Enough time
 
-## Timing
-
-Keep an auto-dismissing toast on screen for at least 5 seconds, and longer for longer text. Toasts with actions, errors or warnings have no timeout. The timer pauses while people hover over or focus the region, so they have time to read and act.
+Keep an auto-dismissing toast on screen for at least 5 seconds. Toasts with actions, errors or warnings have no timeout. The timer pauses on hover and focus.
 
 ## Target size
 
-The close button is 36 and the actions are 28 high, so both have hit areas of at least 24 x 24.
+The close button and actions have hit areas of at least 24 by 24: the close button is 36 and actions are 28 high.
+
+## Colour alone
+
+The title states the outcome, so the intent never depends on colour. Each status intent also has its own icon shape.
 
 ## Contrast
 
-The title states the outcome, so the intent never depends on colour. Each status intent also has its own icon shape. Use the toast tokens as they are, and use the high contrast button treatment on emphasis toasts.
+The measurements below cover the title, leading icon, close icon and description on emphasis cautious and warning toasts. They do not cover action text or keyboard focus indicators. In Light mode, avoid optional ghost actions on these two intents: their text measures 1.85:1 on cautious and 2.63:1 on warning, below the 4.5:1 WCAG AA threshold for normal text. Use the filled action instead.
 
-## Reduced motion
+| Toast                 | Mode  | Title, icon and close | Description        |
+| :-------------------- | :---- | :-------------------- | :----------------- |
+| Cautious, yellow/500  | Light | yellow/1200, 9.8:1    | yellow/1100, 8.3:1 |
+| Warning, orange/600   | Light | orange/1200, 6.9:1    | orange/1100, 5.8:1 |
+| Cautious, yellow/1000 | Dark  | yellow/100, 11.8:1    | yellow/200, 11.0:1 |
+| Warning, orange/900   | Dark  | orange/100, 7.7:1     | orange/200, 7.3:1  |
 
-With reduced motion, toasts appear and leave without transitions and the progress bar is hidden. Nothing extra is needed from you unless you pass a custom wrapUpdate to the queue: it then controls its own motion and must respect the same preference.
+The subtle appearance has no border. Its tinted background is about 1.1:1 against the page, and the medium shadow lifts it off the page. That is fine because the icon and title carry the meaning, and the close button and actions have their own contrast.
 
 ## Right to left
 
-Set the language with VeliProvider (language dv). It sets the direction, the Dhivehi fonts and the Dhivehi close button name. Pass a Dhivehi aria-label to ToastRegion so the region name is Dhivehi too, and pass Dhivehi titles, descriptions and action labels yourself.
+Use ToastDv for Dhivehi interfaces, inside VeliProvider with language dv. The close button name must be Dhivehi: pass a Dhivehi aria-label to ToastRegion, or the region name stays English.
 
 </DocsTab>

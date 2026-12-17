@@ -31,7 +31,7 @@ test('Toast renders subtle and emphasis with Alert surfaces', () => {
     const subtle = render({ intent, appearance: 'subtle', description: 'Details' });
     assert.match(subtle, new RegExp(`bg-alert-light-${intent}-bg`));
     assert.match(subtle, new RegExp(`text-alert-light-${intent}-icon`));
-    assert.match(subtle, /border border-base-subtle/);
+    assert.doesNotMatch(subtle, /border border-base-subtle/);
     assert.match(subtle, /rounded-3xl/);
     assert.match(subtle, /type-body-sm-semibold/);
     assert.match(subtle, /text-base-emphasis/);
