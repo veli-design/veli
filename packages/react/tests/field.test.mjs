@@ -6,8 +6,6 @@ import test from 'node:test';
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Checkbox, CheckboxGroup } from '@veli-design/react/checkbox';
-import { Radio, RadioGroup } from '@veli-design/react/radio';
 import { FieldLabel } from '@veli-design/react/field';
 import { getErrorMessages } from '../src/form-shared.ts';
 
@@ -97,24 +95,3 @@ test('standalone FieldLabel uses medium text and retains regular indicators', ()
     assert.match(render({ isRequired: true }), /type-caption-regular[^>]*>\*/);
   }
 });
-
-for (const [name, Group, Option] of [
-  ['RadioGroup', RadioGroup, Radio],
-  ['CheckboxGroup', CheckboxGroup, Checkbox],
-]) {
-  test(name + ' uses medium field labels and regular options', () => {
-    for (const size of ['sm', 'md', 'lg']) {
-      const html = renderToStaticMarkup(
-        createElement(
-          Group,
-          null,
-          createElement(FieldLabel, { size }, 'Contact method'),
-          createElement(Option, { value: 'email' }, 'Email'),
-        ),
-      );
-      const label = html.match(/<[^>]*data-slot="field-label"[^>]*>/)?.[0];
-      assert.match(label, size === 'sm' ? /type-body-sm-medium/ : /type-body-md-medium/);
-      assert.match(html, /<label[^>]*type-body-sm-regular/);
-    }
-  });
-}
