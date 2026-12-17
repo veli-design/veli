@@ -2,8 +2,10 @@
 
 import * as React from 'react';
 import {
+  CheckboxGroupStateContext,
   Label as AriaLabel,
   LabelContext,
+  RadioGroupStateContext,
   Text as AriaText,
   type LabelProps as AriaLabelProps,
 } from 'react-aria-components';
@@ -340,8 +342,10 @@ export function FieldLabel({
   const resolvedSize = size ?? field?.size ?? 'md';
   const isDisabled = disabledProp ?? field?.isDisabled ?? false;
   const isRequired = requiredProp ?? field?.isRequired ?? false;
-  // React Aria groups and Search retain their existing header typography.
-  const labelVariants = insideRac ? fieldHeaderLabelVariants : fieldLabelVariants;
+  const radioGroup = React.useContext(RadioGroupStateContext);
+  const checkboxGroup = React.useContext(CheckboxGroupStateContext);
+  const labelVariants =
+    !insideRac || radioGroup || checkboxGroup ? fieldLabelVariants : fieldHeaderLabelVariants;
   const showOptional = shouldShowFieldOptional(isOptional ?? field?.isOptional, isRequired);
 
   return (

@@ -232,7 +232,7 @@ FieldLabel, FieldDescription and FieldError take size sm, md or lg. In code, siz
   alt='Three groups labelled "How should we contact you?" with the description "Choose all that apply", at sizes sm, md and lg. The captions read: label in body sm, description and error in caption, with small controls in dense layouts; the default, with the same text styles as sm; label in body md, description and error in body sm, with lg controls.'
   width="2400"
   height="616"
-  caption="Sizes sm, md, the default, and lg."
+  caption="The illustration shows the earlier sizing. In the component, sm uses Body sm Medium. Both md (the default) and lg use Body md Medium."
 />
 
 ## States
@@ -297,7 +297,7 @@ FieldLabel, FieldDescription and FieldError take size sm, md or lg. In code, siz
 />
 
 - Use fieldDv in Dhivehi forms. Its parts mirror: text aligns right, and the label row reads label, info button, Optional and asterisk from the right.
-- At md, a Dhivehi group label uses MV Faseyha with a 28px line height. A standalone field label uses MV A Waheed Bold with a 32px line height. Descriptions and errors use a 24px line height.
+- Field and group labels use MV A Waheed Bold in Dhivehi. At md, their line height is 32px. Descriptions and errors use a 24px line height.
 - Labels and messages follow the reading direction set by VeliProvider.
 - Optional switches to އިޚްތިޔާރީ when the language is Dhivehi.
 - Keep Latin values left to right inside Dhivehi labels, descriptions and errors, and isolate them, such as WP-2026-04817, 7XX XXXX or name@example.mv.
@@ -335,30 +335,28 @@ Example configuration: FieldLabel with isOptional.
 | Size | RadioGroup and CheckboxGroup label row                                 | Description and error |
 | :--- | :--------------------------------------------------------------------- | :-------------------- |
 | sm   | Label 20 high, Optional and asterisk 16 high, info button 16 x 16      | 16 high               |
-| md   | Same as sm                                                             | 16 high               |
+| md   | Label 24 high, Optional and asterisk 16 high, info button 16 x 16      | 16 high               |
 | lg   | Label 24 high, Optional 20 high, asterisk 16 high, info button 16 x 16 | 20 high               |
 
-In Dhivehi, group labels have a 28px line height at sm and md and 32px at lg. Descriptions and errors use 24px at sm and md and 28px at lg. Let long labels and messages wrap.
+In Dhivehi, group labels have a 28px line height at sm and 32px at md and lg. Descriptions and errors use 24px at sm and md and 28px at lg. Let long labels and messages wrap.
 
 Input, Select, ComboBox, DatePicker and PasswordInput include 8px below the label. DateField and TextArea use a separate 6px gap. The row grows when the label wraps.
 
 ## Typography
 
-Standalone `FieldLabel` and the built-in labels on Input, Select, ComboBox, DateField, DatePicker, PasswordInput and TextArea use Medium. Inside RadioGroup and CheckboxGroup, `FieldLabel` uses Regular. Only the main label changes weight. Optional text, required indicators, helper text and input values keep their existing styles.
+Standalone `FieldLabel`, RadioGroup and CheckboxGroup questions, and the built-in labels on Input, Select, ComboBox, DateField, DatePicker, PasswordInput and TextArea use Medium. Individual radio and checkbox options stay Regular, as do Optional text, required indicators, helper text and input values.
 
-| Element                  | English                            | Dhivehi                                        | Colour token                                  |
-| :----------------------- | :--------------------------------- | :--------------------------------------------- | :-------------------------------------------- |
-| Field label, sm          | Body sm medium, Inter Medium 14/20 | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`                           |
-| Field label, md and lg   | Body md medium, Inter Medium 16/24 | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`                           |
-| Group label, sm and md   | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/DEFAULT`; disabled `text/disabled` |
-| Group label, lg          | Body md regular, Inter 16/24       | Dhivehi body md regular, MV Faseyha 17/32      | `text/base/DEFAULT`; disabled `text/disabled` |
-| Optional, sm and md      | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`; disabled `text/disabled`  |
-| Optional, lg             | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`; disabled `text/disabled`  |
-| Required indicator       | Caption regular, Inter 12/16       | Same Latin caption style                       | `text/danger/muted`; disabled `text/disabled` |
-| Description, sm and md   | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/muted`                             |
-| Description, lg          | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/muted`                             |
-| Error message, sm and md | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/danger/muted`                           |
-| Error message, lg        | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/danger/muted`                           |
+| Element                          | English                            | Dhivehi                                        | Colour token                                  |
+| :------------------------------- | :--------------------------------- | :--------------------------------------------- | :-------------------------------------------- |
+| Field and group label, sm        | Body sm medium, Inter Medium 14/20 | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`                           |
+| Field and group label, md and lg | Body md medium, Inter Medium 16/24 | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`                           |
+| Optional, sm and md              | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`; disabled `text/disabled`  |
+| Optional, lg                     | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`; disabled `text/disabled`  |
+| Required indicator               | Caption regular, Inter 12/16       | Same Latin caption style                       | `text/danger/muted`; disabled `text/disabled` |
+| Description, sm and md           | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/muted`                             |
+| Description, lg                  | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/muted`                             |
+| Error message, sm and md         | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/danger/muted`                           |
+| Error message, lg                | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/danger/muted`                           |
 
 The info button icon uses `icon/base/default`, and `icon/disabled` when disabled.
 
