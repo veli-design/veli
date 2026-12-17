@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.22.2
+
+_Released 2026-12-17._
+
+### Changed
+
+- Use medium text for standalone FieldLabel, Input, Select, Combobox, DatePicker, DateField, PasswordInput and TextArea labels, with MV A Waheed Bold in Dhivehi.
+- Accept both 0.11 and 0.12 releases of `@veli-design/tokens` as a peer dependency.
+
+### Fixed
+
+- Move the field header info icon down by 1 px in right-to-left layouts.
+- Improve the vertical alignment of field header actions in Dhivehi right-to-left layouts.
+- Prevent focus zoom in mobile Safari for small and medium Search, Input, TextArea, PasswordInput and ComboBox fields without changing desktop typography.
+- Extend the bottom Sheet background behind the floating toolbar in iOS Safari while keeping controls above it.
+
 ## 0.22.1
 
 _Released 2026-12-14._
