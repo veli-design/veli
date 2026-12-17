@@ -1,3 +1,9 @@
+## 0.7.0
+
+### Changed
+
+- Require Veli Tokens 0.12.x for this block version, aligned with the combined release candidate. Copied source and previous block archives are unchanged.
+
 ## 0.6.1
 
 ### Fixed

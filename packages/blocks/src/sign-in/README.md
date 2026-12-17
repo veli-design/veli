@@ -1,6 +1,6 @@
 ## Setup
 
-Version 0.1.0 targets Veli React 0.23.0 and Tokens 0.11.2. Follow the [Veli setup guide](/docs/) for package installation, Tailwind and fonts. Configure the compatible Blocks registry and wrap the application in VeliProvider with the application language and theme.
+Version 0.1.0 targets Veli React 0.23.0 and Tokens 0.12.0. Follow the [Veli setup guide](/docs/) for package installation, Tailwind and fonts. Configure the compatible Blocks registry and wrap the application in VeliProvider with the application language and theme.
 
 ```sh
 corepack pnpm dlx @veli-design/cli init
