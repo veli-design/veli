@@ -17209,7 +17209,7 @@
         "cautious": {
           "bg": {
             "$type": "color",
-            "$value": "{color.yellow.800}",
+            "$value": "{color.yellow.500}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.bg",
@@ -17222,7 +17222,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{color.yellow.100}",
+            "$value": "{color.yellow.1200}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.foreground",
@@ -17235,7 +17235,7 @@
           },
           "description": {
             "$type": "color",
-            "$value": "{color.yellow.200}",
+            "$value": "{color.yellow.1100}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.cautious.description",
@@ -17250,20 +17250,20 @@
         "warning": {
           "bg": {
             "$type": "color",
-            "$value": "{color.orange.800}",
+            "$value": "{color.orange.600}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.bg",
                 "authoredColors": {}
               },
               "mode": {
-                "Dark": "{color.orange.1000}"
+                "Dark": "{color.orange.900}"
               }
             }
           },
           "foreground": {
             "$type": "color",
-            "$value": "{color.orange.100}",
+            "$value": "{color.orange.1200}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.foreground",
@@ -17276,7 +17276,7 @@
           },
           "description": {
             "$type": "color",
-            "$value": "{color.orange.200}",
+            "$value": "{color.orange.1100}",
             "$extensions": {
               "org.veli": {
                 "source": "color.components.alert.highContrast.warning.description",

@@ -10359,33 +10359,33 @@
           "cautious": {
             "bg": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.800}",
+              "$value": "{color.primitives.yellow.500}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.800}",
+                  "Light": "{color.primitives.yellow.500}",
                   "Dark": "{color.primitives.yellow.1000}"
                 }
               }
             },
             "foreground": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.100}",
+              "$value": "{color.primitives.yellow.1200}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.100}",
+                  "Light": "{color.primitives.yellow.1200}",
                   "Dark": "{color.primitives.yellow.100}"
                 }
               }
             },
             "description": {
               "$type": "color",
-              "$value": "{color.primitives.yellow.200}",
+              "$value": "{color.primitives.yellow.1100}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.yellow.200}",
+                  "Light": "{color.primitives.yellow.1100}",
                   "Dark": "{color.primitives.yellow.200}"
                 }
               }
@@ -10394,33 +10394,33 @@
           "warning": {
             "bg": {
               "$type": "color",
-              "$value": "{color.primitives.orange.800}",
+              "$value": "{color.primitives.orange.600}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.800}",
-                  "Dark": "{color.primitives.orange.1000}"
+                  "Light": "{color.primitives.orange.600}",
+                  "Dark": "{color.primitives.orange.900}"
                 }
               }
             },
             "foreground": {
               "$type": "color",
-              "$value": "{color.primitives.orange.100}",
+              "$value": "{color.primitives.orange.1200}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.100}",
+                  "Light": "{color.primitives.orange.1200}",
                   "Dark": "{color.primitives.orange.100}"
                 }
               }
             },
             "description": {
               "$type": "color",
-              "$value": "{color.primitives.orange.200}",
+              "$value": "{color.primitives.orange.1100}",
               "$description": "",
               "$extensions": {
                 "mode": {
-                  "Light": "{color.primitives.orange.200}",
+                  "Light": "{color.primitives.orange.1100}",
                   "Dark": "{color.primitives.orange.200}"
                 }
               }

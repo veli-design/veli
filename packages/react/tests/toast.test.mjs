@@ -47,7 +47,12 @@ test('Toast renders subtle and emphasis with Alert surfaces', () => {
     assert.match(emphasis, new RegExp(`text-alert-high-contrast-${intent}-description`));
     assert.match(emphasis, /rounded-3xl/);
     assert.match(emphasis, /data-slot="toast-icon"/);
-    assert.match(emphasis, /button-onhighcontrast-secondary-transparent-foreground/);
+    const close = emphasis.match(/<button[^>]*aria-label="Close notification"[^>]*>/)?.[0];
+    const closeClasses = close?.match(/class="([^"]*)"/)?.[1];
+    const foreground = ['cautious', 'warning'].includes(intent)
+      ? `text-alert-high-contrast-${intent}-foreground`
+      : 'text-button-onhighcontrast-secondary-transparent-foreground';
+    assert.match(closeClasses, new RegExp(`(?:^| )${foreground}(?: |$)`));
     assert.doesNotMatch(
       emphasis,
       /border border-base-subtle|text-base-muted|border-status-|bg-status-|toast-interactive|data-\[hovered\]:text-base-strong/,

@@ -47,3 +47,10 @@ export const alertIntentClasses = {
   AlertIntent,
   Record<'light' | 'highContrast' | 'icon' | 'foreground' | 'description', string>
 >;
+
+/** Bright high-contrast surfaces use their own accessible ghost-control foreground. */
+export function alertHighContrastGhostForeground(intent: AlertIntent): string | undefined {
+  return intent === 'cautious' || intent === 'warning'
+    ? alertIntentClasses[intent].foreground
+    : undefined;
+}

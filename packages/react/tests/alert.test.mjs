@@ -44,6 +44,7 @@ test('Alert defaults to a persistent neutral light message and forwards native a
   ])
     assert.ok(html.includes(attribute), attribute);
   assert.match(slotClasses(html, 'alert'), /bg-alert-light-neutral-bg/);
+  assert.doesNotMatch(slotClasses(html, 'alert'), /\bborder\b/);
   assert.match(slotClasses(html, 'alert-title'), /text-base-emphasis/);
   assert.match(slotClasses(html, 'alert-description'), /text-base-strong/);
   assert.doesNotMatch(html, /data-slot="alert-icon"|<button|tabindex/);
@@ -155,4 +156,21 @@ test('compact renders every supplied child; consumers own content composition', 
   assert.match(html, /Permit review/);
   assert.match(html, /Application details/);
   assert.doesNotMatch(html, /hidden|truncate/);
+});
+
+test('cautious and warning high-contrast ghost controls use the intent foreground', () => {
+  for (const intent of ['cautious', 'warning']) {
+    const html = render({ intent, appearance: 'highContrast' }, [
+      h(
+        Alert.Actions,
+        { key: 'action' },
+        h(Button, { intent: 'secondary', appearance: 'ghost', 'data-test': 'ghost' }, 'Later'),
+      ),
+      h(Alert.CloseButton, { key: 'close' }),
+    ]);
+    const foreground = new RegExp(`(?:^| )text-alert-high-contrast-${intent}-foreground(?: |$)`);
+    const ghost = html.match(/<button[^>]*data-test="ghost"[^>]*>/)?.[0];
+    assert.match(ghost?.match(/class="([^"]*)"/)?.[1], foreground);
+    assert.match(slotClasses(html, 'alert-close'), foreground);
+  }
 });
