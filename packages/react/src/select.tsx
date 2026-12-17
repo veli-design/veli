@@ -19,6 +19,10 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { CaretDownIcon, InfoIcon } from '@phosphor-icons/react';
 import { twMerge } from 'tailwind-merge';
 import {
+  fieldAppearance,
+  outlineFieldBackground,
+  outlineFieldSurface,
+  outlineFieldStrokeError,
   defaultFieldUnderlineError,
   defaultFieldUnderlineErrorPressed,
   defaultFieldUnderlinePressed,
@@ -46,20 +50,11 @@ type Key = string | number;
 
 const selectRootVariants = cva('flex w-full flex-col font-sans antialiased');
 
-const outlineTriggerStrokeRest =
-  'shadow-[inset_0_0_0_1px_var(--color-text-input-stroke)] hover:shadow-[inset_0_0_0_1.5px_var(--color-text-input-stroke-hover)]';
-
-const outlineTriggerStrokeError =
-  'shadow-[inset_0_0_0_1px_var(--color-text-input-stroke-error)] hover:shadow-[inset_0_0_0_1.5px_var(--color-text-input-stroke-error)]';
-
 const fieldButtonVariants = cva(
-  'relative flex w-full items-center gap-2 rounded-field text-start outline-none transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none',
+  'relative flex w-full items-center gap-2 text-start outline-none transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none',
   {
     variants: {
-      appearance: {
-        default: '',
-        outline: '',
-      },
+      appearance: fieldAppearance,
       size: {
         sm: 'h-9 py-2 px-3',
         md: 'h-11 py-3 px-4',
@@ -133,7 +128,8 @@ const fieldButtonVariants = cva(
         isInvalid: false,
         isFocusVisible: false,
         isOpen: false,
-        className: `${outlineTriggerStrokeRest} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        // Selecting an option restores pointer focus to the closed trigger.
+        className: `${outlineFieldSurface} hover:bg-[var(--veli-color-text-input-outline-bg-hover,var(--veli-color-neutral-alpha-200))] hover:shadow-[inset_0_0_0_1px_var(--veli-color-text-input-outline-stroke-hover,var(--veli-color-neutral-alpha-500))]`,
       },
       {
         appearance: 'outline',
@@ -156,7 +152,7 @@ const fieldButtonVariants = cva(
         isInvalid: true,
         isFocusVisible: false,
         isOpen: false,
-        className: `${outlineTriggerStrokeError} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        className: `${outlineFieldStrokeError} ${outlineFieldBackground}`,
       },
       {
         appearance: 'outline',
@@ -164,14 +160,14 @@ const fieldButtonVariants = cva(
         isInvalid: true,
         isFocusVisible: false,
         isOpen: true,
-        className: `${outlineFieldStrokeErrorPressed} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        className: `${outlineFieldStrokeErrorPressed} ${outlineFieldBackground}`,
       },
       {
         appearance: 'outline',
         isDisabled: false,
         isInvalid: true,
         isFocusVisible: true,
-        className: `${outlineFieldStrokeErrorPressed} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        className: `${outlineFieldStrokeErrorPressed} ${outlineFieldBackground}`,
       },
       {
         isDisabled: true,
@@ -499,7 +495,9 @@ export function Select<T extends object, K extends Key = Key>({
                 <span className={inlineSlotVariants({ isDisabled })}>{endContent}</span>
               ) : null}
               <span className={indicatorVariants({ isDisabled, isOpen })}>
-                {indicator ?? <CaretDownIcon aria-hidden size={20} weight="regular" />}
+                {indicator ?? (
+                  <CaretDownIcon aria-hidden size={size === 'lg' ? 20 : 16} weight="bold" />
+                )}
               </span>
             </AriaButton>
 

@@ -12,6 +12,11 @@ import {
 import { cva, type VariantProps } from 'class-variance-authority';
 import { InfoIcon } from '@phosphor-icons/react';
 import {
+  fieldAppearance,
+  outlineFieldBackground,
+  outlineFieldStrokeRest,
+  outlineFieldStrokeFocusVisibleHide,
+  outlineFieldStrokeError,
   defaultFieldUnderlineError,
   defaultFieldUnderlineErrorFocusPressed,
   defaultFieldUnderlineFocusPressed,
@@ -69,28 +74,11 @@ const shellMinHeights = {
   lg: 173,
 } as const;
 
-/**
- * Outline stroke as an inset box-shadow (Figma strokeAlign INSIDE).
- * Rest 1px, hover 1.5px, active/focus-within 2px — outer box never changes.
- * Hide the inner stroke when the keyboard focus ring is shown.
- */
-const outlineFieldStrokeRest =
-  'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-default)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-hover)] [&:focus-within:not(:has(textarea[data-focus-visible]))]:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-pressed)]';
-
-const outlineFieldStrokeError =
-  'shadow-[inset_0_0_0_1px_var(--veli-color-text-input-stroke-error)] [&:hover:not(:focus-within)]:shadow-[inset_0_0_0_1.5px_var(--veli-color-text-input-stroke-error)] focus-within:shadow-[inset_0_0_0_2px_var(--veli-color-text-input-stroke-error)]';
-
-const outlineFieldStrokeFocusVisibleHide =
-  'has-[textarea[data-focus-visible]]:shadow-none has-[textarea[data-focus-visible]]:hover:shadow-none';
-
 const fieldShellVariants = cva(
-  'relative flex w-full items-start rounded-field overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[textarea[data-focus-visible]]:ring-2 has-[textarea[data-focus-visible]]:ring-border-focus has-[textarea[data-focus-visible]]:ring-offset-2 has-[textarea[data-focus-visible]]:ring-offset-bg-surface-raised',
+  'relative flex w-full items-stretch overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[textarea[data-focus-visible]]:ring-2 has-[textarea[data-focus-visible]]:ring-border-focus has-[textarea[data-focus-visible]]:ring-offset-2 has-[textarea[data-focus-visible]]:ring-offset-bg-surface-raised',
   {
     variants: {
-      appearance: {
-        default: '',
-        outline: '',
-      },
+      appearance: fieldAppearance,
       size: {
         sm: 'min-h-[120px] py-2 px-3',
         md: 'min-h-[146px] py-3 px-4',
@@ -152,7 +140,7 @@ const fieldShellVariants = cva(
         isDisabled: false,
         isInvalid: false,
         isReadOnly: false,
-        className: `${outlineFieldStrokeRest} ${outlineFieldStrokeFocusVisibleHide} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed`,
+        className: `${outlineFieldStrokeRest.textarea} ${outlineFieldStrokeFocusVisibleHide.textarea} focus-within:bg-text-input-bg-pressed`,
       },
       {
         appearance: 'outline',
@@ -170,7 +158,7 @@ const fieldShellVariants = cva(
         appearance: 'outline',
         isInvalid: true,
         isDisabled: false,
-        className: `${outlineFieldStrokeError} bg-text-input-bg [&:hover:not(:focus-within)]:bg-text-input-bg-hover focus-within:bg-text-input-bg`,
+        className: `${outlineFieldStrokeError} ${outlineFieldBackground}`,
       },
       {
         appearance: 'outline',
@@ -199,7 +187,7 @@ type TextAreaAppearance = VariantProps<typeof fieldShellVariants>['appearance'];
 type TextAreaSize = VariantProps<typeof fieldShellVariants>['size'];
 
 const textareaElementVariants = cva(
-  `relative z-0 h-full min-h-[inherit] min-w-0 flex-1 resize-none border-0 bg-transparent text-base-strong outline-none placeholder:text-base-inactive disabled:text-disabled ${fieldInputAutofill} [&:lang(dv)]:!font-[var(--veli-font-dhivehi-faseyha)] ${webkitDhivehiTextBaselineClassName}`,
+  `relative z-0 min-h-[inherit] min-w-0 flex-1 resize-none border-0 bg-transparent text-base-strong outline-none placeholder:text-base-inactive disabled:text-disabled ${fieldInputAutofill} [&:lang(dv)]:!font-[var(--veli-font-dhivehi-faseyha)] ${webkitDhivehiTextBaselineClassName}`,
   {
     variants: {
       size: {
@@ -365,8 +353,8 @@ function TextAreaResizeIndicator({ direction }: { direction: VeliDirection }) {
   return (
     <svg aria-hidden className="size-4" viewBox="0 0 16 16" fill="none">
       <g transform={direction === 'rtl' ? 'translate(16 0) scale(-1 1)' : undefined}>
-        <path d="M14 10L10 14" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-        <path d="M14 6L6 14" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+        <path d="M14 10L10 14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+        <path d="M14 6L6 14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
       </g>
     </svg>
   );
@@ -523,7 +511,7 @@ export function TextArea({
             labelIcon ||
             (showRequiredIndicator && isRequired) ||
             shouldShowCharacterCounter ? (
-              <div className="flex w-full items-center justify-between gap-2">
+              <div className="flex w-full items-start justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {label ? (
                     <Label className={fieldLabelVariants({ size, isDisabled })}>{label}</Label>
@@ -572,7 +560,12 @@ export function TextArea({
 
             <Group
               ref={shellRef}
-              style={{ minHeight: resolvedMinHeight, ...shellStyle }}
+              style={{
+                minHeight: resolvedMinHeight,
+                flexGrow: shellStyle ? 0 : 1,
+                flexShrink: 0,
+                ...shellStyle,
+              }}
               className={fieldShellVariants({
                 appearance,
                 size,
