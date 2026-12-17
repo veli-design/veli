@@ -238,6 +238,7 @@ export function documentHref(filePath) {
 }
 
 const markdownContentType = 'text/markdown; charset=utf-8';
+export const frameworksGuidePath = '/docs/frameworks/';
 
 /**
  * Workers static-assets `_headers`. `*` matches any characters, including slashes.
@@ -247,6 +248,7 @@ export function renderHeaders(source = docAreas) {
   const blocks = [
     // Get Started lives at /docs/ and is outside the per-section segment globs.
     `/docs/index.md\n  Content-Type: ${markdownContentType}`,
+    `${frameworksGuidePath}index.md\n  Content-Type: ${markdownContentType}`,
     `/docs/whats-new/index.md\n  Content-Type: ${markdownContentType}`,
   ];
 

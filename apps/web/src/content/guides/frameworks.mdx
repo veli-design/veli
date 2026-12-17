@@ -1,0 +1,221 @@
+---
+title: Framework setup guides
+description: Set up Veli with Next.js, React Router, TanStack Start, or Astro.
+---
+
+## Shared setup
+
+Use React 19, React DOM 19, and Tailwind CSS 4. After creating your app, install Veli and its React Aria peer dependency.
+
+```bash
+npm install @veli-design/react @veli-design/tokens react-aria-components
+```
+
+Add these imports in order to the global stylesheet. If the starter already imports `tailwindcss`, keep that import once.
+
+```css
+@import 'tailwindcss';
+@import '@veli-design/tokens/tailwind';
+@import '@veli-design/react/tailwind';
+```
+
+Your app loads its fonts. See [font setup](/docs/foundations/typography/#font-setup-for-developers) for Inter and the Dhivehi families. Use `language="dv"` on `VeliProvider` for Dhivehi and right-to-left layout. See [language and direction](/docs/foundations/language-direction/).
+
+## Next.js
+
+### Create the app and add styles
+
+Create an App Router project with TypeScript and Tailwind CSS. See [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+```bash
+npx create-next-app@latest my-veli-app
+cd my-veli-app
+```
+
+Follow the [shared setup](#shared-setup) and add the CSS imports to `app/globals.css`. If you chose a `src` directory, use `src/app` for these files. For `next/font`, apply the generated font variable to `<html>` as shown in the [Next.js font example](/docs/foundations/typography/#nextjs-with-nextfont).
+
+### Add the provider and connect routing
+
+Create `app/providers.tsx`. Use the App Router's `push` method to handle internal links from Veli components.
+
+```tsx
+'use client';
+
+import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import { VeliProvider } from '@veli-design/react/provider';
+
+export function AppProviders({ children }: { children: ReactNode }) {
+  const router = useRouter();
+
+  return (
+    <VeliProvider language="en" navigate={(href) => router.push(href)}>
+      {children}
+    </VeliProvider>
+  );
+}
+```
+
+Import `AppProviders` and `./globals.css` in `app/layout.tsx`. Render `<AppProviders>{children}</AppProviders>` inside `<body>` and add `suppressHydrationWarning` to `<html>` if the theme initializer changes its attributes before hydration. Keep interactive examples with event handlers in client components.
+
+## React Router
+
+### Create the app and add styles
+
+Start with a [React Router framework-mode app](https://reactrouter.com/start/framework/installation).
+
+```bash
+npx create-react-router@latest my-veli-app
+cd my-veli-app
+npm install
+```
+
+Follow the [shared setup](#shared-setup). Use the starter's Tailwind Vite plugin. If your template omitted it, install `tailwindcss@^4` and `@tailwindcss/vite@^4`, then add `tailwindcss()` from `@tailwindcss/vite` to the existing plugins in `vite.config.ts`. Keep `reactRouter()` in that list. Add the CSS imports to `app/app.css` and make sure `app/root.tsx` loads that file. See the [Tailwind setup for React Router](https://tailwindcss.com/docs/installation/framework-guides/react-router).
+
+### Add the provider and connect routing
+
+In `app/root.tsx`, update the root route component to wrap `<Outlet />`. Keep the template's document layout and other exports. Call `useHref` on every render with a router-safe path, then return the original URL for links with a scheme or a leading `//`.
+
+Use root-relative paths such as `/account/settings` for Veli links inside the app. React Router adds its configured basename when it renders the link and when it navigates. Use React Router's `Link` for destinations you want resolved relative to a nested route.
+
+```tsx
+import { Outlet, useHref, useNavigate } from 'react-router';
+import { VeliProvider } from '@veli-design/react/provider';
+
+function useVeliHref(href: string) {
+  const isAbsolute = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+  const routerHref = useHref(isAbsolute ? '/' : href);
+  return isAbsolute ? href : routerHref;
+}
+
+export default function App() {
+  const navigate = useNavigate();
+
+  return (
+    <VeliProvider language="en" navigate={navigate} useHref={useVeliHref}>
+      <Outlet />
+    </VeliProvider>
+  );
+}
+```
+
+## TanStack Start
+
+### Create the app and add styles
+
+Create a [TanStack Start app](https://tanstack.com/start/latest/docs/framework/react/getting-started). Choose React, Vite, and Tailwind CSS in the prompts, then move into the generated app directory.
+
+```bash
+npx @tanstack/cli@latest create
+```
+
+Follow the [shared setup](#shared-setup) and add the CSS imports to the global stylesheet loaded by `src/routes/__root.tsx`. If you chose a template without Tailwind, install `tailwindcss@^4` and `@tailwindcss/vite@^4`, then add `tailwindcss()` from `@tailwindcss/vite` to the existing Vite plugins alongside the TanStack Start and React plugins.
+
+### Add the provider and connect routing
+
+Add this wrapper in `src/routes/__root.tsx` and wrap the root route's content with it inside the document body. Keep the root route's `HeadContent` and `Scripts` wiring. Resolve app links against the current route and give TanStack the pathname, search, and hash separately. A fragment link such as `#details` then keeps the current path and query. Use `publicHref` for the rendered link so opening it in a new tab uses the URL after any output rewrite. See the [TanStack URL rewrite guide](https://tanstack.com/router/latest/docs/guide/url-rewrites#the-publichref-property).
+
+```tsx
+import type { ReactNode } from 'react';
+import { useRouter, useRouterState } from '@tanstack/react-router';
+import { VeliProvider } from '@veli-design/react/provider';
+
+const absoluteHref = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
+
+function AppProviders({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const currentHref = useRouterState({ select: (state) => state.location.href });
+
+  function routeOptions(href: string) {
+    const url = new URL(href, new URL(currentHref, router.origin));
+    return {
+      to: url.pathname,
+      search: router.options.parseSearch(url.search),
+      hash: url.hash.slice(1),
+    };
+  }
+
+  return (
+    <VeliProvider
+      language="en"
+      navigate={(href) =>
+        router.navigate(
+          absoluteHref.test(href) ? { href, reloadDocument: true } : routeOptions(href),
+        )
+      }
+      useHref={(href) =>
+        absoluteHref.test(href) ? href : router.buildLocation(routeOptions(href)).publicHref
+      }
+    >
+      {children}
+    </VeliProvider>
+  );
+}
+```
+
+## Astro
+
+### Create the app and add styles
+
+Add the [Astro React integration](https://docs.astro.build/en/guides/integrations-guide/react/) and [Tailwind CSS](https://docs.astro.build/en/guides/styling/#tailwind).
+
+```bash
+npm create astro@latest my-veli-app
+cd my-veli-app
+npx astro add react
+npx astro add tailwind
+```
+
+Follow the [shared setup](#shared-setup) and add the CSS imports to `src/styles/global.css`. Import that stylesheet in your shared Astro layout. If the layout renders before the first Veli island, initialize the theme in its `<head>`.
+
+```astro
+---
+import '../styles/global.css';
+import { getVeliThemeScript } from '@veli-design/react/theme-script';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline set:html={getVeliThemeScript()}></script>
+  </head>
+  <body class="bg-surface-base text-base">
+    <slot />
+  </body>
+</html>
+```
+
+### Hydrate a React island
+
+Put the provider and interactive Veli components inside the same React island. Astro handles page navigation with browser links, so you can omit the provider's `navigate` prop.
+
+```tsx
+// src/components/SaveButton.tsx
+import { useState } from 'react';
+import { Button } from '@veli-design/react/button';
+import { VeliProvider } from '@veli-design/react/provider';
+
+export default function SaveButton() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <VeliProvider language="en">
+      <Button onPress={() => setSaved(true)}>{saved ? 'Saved' : 'Save'}</Button>
+    </VeliProvider>
+  );
+}
+```
+
+Import the island in an Astro page that uses your layout and hydrate it when the page loads.
+
+```astro
+---
+import SaveButton from '../components/SaveButton';
+---
+
+<SaveButton client:load />
+```
+
+## Verify your app
+
+Run `npm run dev` and open the local URL. For the React frameworks, render a [Button](/docs/components/button/) inside the provider and check that it uses Veli styles. Activate an internal link in a Veli component such as [Breadcrumbs](/docs/components/breadcrumbs/) and check that navigation stays within the app. Check that an external link keeps its original destination. If your router has a base path or URL rewrites, open an internal link in a new tab and check the browser URL. In Astro, click **Save** and check that the island changes the label to **Saved**. Toggle your system colour preference and check that the document theme updates.
