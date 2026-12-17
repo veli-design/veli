@@ -1,3 +1,9 @@
+## 0.13.0
+
+### Added
+
+- Switch languages from the footer or with Alt/Option+T. The toggle names the target language in its own script and shows the shortcut on hover or keyboard focus.
+
 ## 0.12.2
 
 ### Changed

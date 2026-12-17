@@ -90,7 +90,7 @@ export function HeaderLanguageMenu({
     const targetDir = target.dir ?? 'ltr';
     return (
       <AriaButton
-        className="text-text-links focus-visible:ring-border-focus flex cursor-pointer items-center rounded-lg bg-transparent focus-visible:ring-2 focus-visible:outline-none"
+        className="text-text-links focus-visible:ring-border-focus flex h-11 min-w-6 cursor-pointer items-center justify-center rounded-lg bg-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
         aria-label={labels.languageChange}
         isDisabled={isDisabled}
         onPress={() => onLanguageChange(target.id)}

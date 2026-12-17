@@ -11,10 +11,19 @@ import {
   type SiteHeaderOverlayState,
   type SiteHeaderSwitcherItem,
 } from '@tradenetcorp/veli-blocks/site-header';
-import { SiteFooter } from '@tradenetcorp/veli-blocks/site-footer';
+import { SiteFooter, SiteFooterLanguageToggle } from '@tradenetcorp/veli-blocks/site-footer';
 import { PreviewBanner } from '@tradenetcorp/veli-blocks/preview-banner';
 import { SiteShell } from '@tradenetcorp/veli-blocks/site-shell';
 import { providerSwitcherUpdatedEvent } from '../../.storybook/custom-addons/provider/shared';
+
+const languages = [
+  { id: 'en', label: 'English', dir: 'ltr' },
+  { id: 'dv', label: 'ދިވެހި', dir: 'rtl' },
+] as const;
+
+function changeLanguage(id: string) {
+  addons.getChannel().emit(providerSwitcherUpdatedEvent, { language: id === 'dv' ? 'dv' : 'en' });
+}
 
 const labelsEn: SiteHeaderLabels = {
   openAppSwitcher: 'Open app switcher',
@@ -294,16 +303,9 @@ function ShellStory({
             apps={apps}
             sites={[]}
             labels={labels}
-            languages={[
-              { id: 'en', label: 'English', dir: 'ltr' },
-              { id: 'dv', label: 'ދިވެހި', dir: 'rtl' },
-            ]}
+            languages={[...languages]}
             language={lang}
-            onLanguageChange={(id) => {
-              addons.getChannel().emit(providerSwitcherUpdatedEvent, {
-                language: id === 'dv' ? 'dv' : 'en',
-              });
-            }}
+            onLanguageChange={changeLanguage}
             colorScheme={colorScheme}
             onColorSchemeChange={(scheme: SiteHeaderColorScheme) => {
               addons.getChannel().emit(providerSwitcherUpdatedEvent, { theme: scheme });
@@ -322,6 +324,12 @@ function ShellStory({
           <SiteFooter
             startLinks={[{ id: 'about', label: aboutLabel, href: '/about' }]}
             endLinks={[{ id: 'privacy', label: privacyLabel, href: '/privacy' }]}
+            endSlot={
+              <SiteFooterLanguageToggle
+                targetLanguage={isDv ? languages[0] : languages[1]}
+                onLanguageChange={changeLanguage}
+              />
+            }
           />
         }
       >

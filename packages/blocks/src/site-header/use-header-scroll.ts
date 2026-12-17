@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 export type HeaderScrollMode = 'top' | 'floating' | 'hidden' | 'hidden-top';
 
 export const HEADER_HEIGHT = 72;
-export const OFFICIAL_BANNER_COLLAPSED_HEIGHT = 36;
+export const OFFICIAL_BANNER_COLLAPSED_HEIGHT = 44;
 
 const HEADER_TOP_THRESHOLD_PX = 24;
 const HEADER_SCROLL_DELTA_PX = 6;

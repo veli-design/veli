@@ -345,6 +345,29 @@ test('banner language switch toggles to the target language', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Change language' })).toHaveText('ދިވެހި');
 });
 
+test('mobile banner separates the one-tap language switch from the official label', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+
+  const enSwitch = page.getByRole('button', { name: 'Change language' });
+  const divider = page.locator('aside [role="separator"][aria-orientation="vertical"]');
+  await expect(divider).toBeVisible();
+  await expect(divider).toHaveCSS('height', '12px');
+  await expect(enSwitch.locator('[lang="dv"]')).toHaveText('ދިވެހި');
+  await expect(enSwitch).toBeInViewport();
+  await enSwitch.click();
+  const dvSwitch = page.getByRole('button', { name: 'ބަސް ބަދަލުކުރޭ' });
+  await expect(dvSwitch.locator('[lang="en"]')).toHaveText('English');
+  await dvSwitch.click();
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Site menu' });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Change language' })).toHaveCount(0);
+});
+
 test('RTL layout does not overflow and passes axe', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
