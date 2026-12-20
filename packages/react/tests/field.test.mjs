@@ -4,6 +4,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { FieldLabel } from '@veli-design/react/field';
 import { getErrorMessages } from '../src/form-shared.ts';
 
 const packageDir = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,4 +83,15 @@ test('Field documents RadioGroup and CheckboxGroup composition via RAC slots', (
   // Composition contract: FieldLabel/Description remain usable as RAC slot children.
   assert.match(source, /htmlFor=\{htmlFor \?\? \(!insideRac \? field\?\.controlId : undefined\)\}/);
   assert.match(source, /id=\{id \?\? \(!insideRac \? field\?\.labelId : undefined\)\}/);
+});
+
+test('standalone FieldLabel uses medium text and retains regular indicators', () => {
+  for (const size of ['sm', 'md', 'lg']) {
+    const render = (props) =>
+      renderToStaticMarkup(createElement(FieldLabel, { size, ...props }, 'Name'));
+    const optional = render({ isOptional: true });
+    assert.match(optional, new RegExp('type-body-' + (size === 'sm' ? 'sm' : 'md') + '-medium'));
+    assert.match(optional, /type-(caption|body-sm)-regular[^>]*>Optional/);
+    assert.match(render({ isRequired: true }), /type-caption-regular[^>]*>\*/);
+  }
 });

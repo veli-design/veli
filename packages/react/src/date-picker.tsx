@@ -23,7 +23,7 @@ import {
   FieldMessage,
   fieldHeaderInfoTooltipTriggerVariants,
   fieldHelperTone,
-  fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
   getFieldOptionalLabel,
@@ -155,7 +155,7 @@ export function DatePicker<T extends DateValue>({
                   {label ? (
                     <Label
                       className={twMerge(
-                        fieldHeaderLabelVariants({ size, isDisabled }),
+                        fieldLabelVariants({ size, isDisabled }),
                         isDisabled && 'text-base-muted',
                       )}
                     >
