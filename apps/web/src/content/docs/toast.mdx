@@ -487,7 +487,7 @@ queue.add(
 
 ## Appearances
 
-`subtle` uses the same light surface as Alert, and `emphasis` uses Alert's high-contrast surface. The default is `subtle`. Choose an intent to match the message: `neutral`, `info`, `positive`, `cautious`, `warning`, or `danger`. On `emphasis`, secondary actions and the close control use Button `highContrast` (onHighContrast) styles. For cautious and warning, the close icon uses the toast intent foreground; the action styling is unchanged.
+`subtle` uses the same light surface as Alert, and `emphasis` uses Alert's high-contrast surface. The default is `subtle`. Choose an intent to match the message: `neutral`, `info`, `positive`, `cautious`, `warning`, or `danger`. On `emphasis`, secondary actions and the close control use Button `highContrast` (onHighContrast) styles. For Cautious and Warning, the close icon uses the intent foreground. On vivid Light surfaces, the optional secondary ghost action also uses that foreground for its label, and the secondary actions and close button use it for the keyboard focus outline. Legacy tokens, Dark mode, and forced colours keep their existing styles.
 
 Each toast shows a leading icon for its intent. Pass `leadingIcon` to replace that icon, or set `showLeadingIcon` to `false` to hide it.
 

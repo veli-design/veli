@@ -39,7 +39,7 @@
     "Keep action-bearing or important notifications open until dismissed.",
     "Use stable action ids when labels are not stable primitive values.",
     "Use appearance subtle or emphasis. Subtle uses Alert light colours and emphasis uses Alert high-contrast colours.",
-    "On emphasis, ToastActions and ToastCloseButton apply highContrast to secondary Buttons. The cautious and warning close icons use the Alert intent foreground. In Light mode, avoid optional ghost actions on those two intents because their text has insufficient contrast.",
+    "On emphasis, ToastActions and ToastCloseButton apply highContrast to secondary Buttons. Cautious and Warning close icons use the intent foreground. On vivid Light surfaces, the optional secondary ghost action label and the keyboard focus outlines for secondary actions and the close button also use that foreground. Legacy tokens, Dark mode, and forced colours keep their existing styles.",
     "Keep the per-intent leading icon, pass leadingIcon to replace it, or set showLeadingIcon to false to omit it."
   ],
   "limitations": [
