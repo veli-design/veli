@@ -562,6 +562,7 @@ export function TextArea({
               ref={shellRef}
               style={{
                 minHeight: resolvedMinHeight,
+                maxHeight,
                 flexGrow: shellStyle ? 0 : 1,
                 flexShrink: 0,
                 ...shellStyle,
