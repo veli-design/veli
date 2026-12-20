@@ -329,6 +329,42 @@ test('floating header hides on scroll down and returns on scroll up', async ({ p
   await expect(surface).not.toHaveAttribute('aria-hidden', 'true');
 });
 
+for (const language of ['en', 'dv'] as const) {
+  test(`standalone floating mobile header can switch from ${language} without opening the menu`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const shell = page.locator('.min-h-screen');
+    const surface = page.locator('[data-header-surface]');
+    const englishSwitchName = 'Change language';
+    const dhivehiSwitchName = 'ބަސް ބަދަލުކުރޭ';
+    if (language === 'dv') await page.getByRole('button', { name: englishSwitchName }).click();
+    await expect(shell).toHaveAttribute('lang', language);
+    const switchName = language === 'en' ? englishSwitchName : dhivehiSwitchName;
+    const targetLanguage = language === 'en' ? 'dv' : 'en';
+
+    await expect(page.getByRole('button', { name: switchName })).toHaveCount(1);
+    await expect(surface.getByRole('button', { name: switchName })).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(surface).toHaveAttribute('aria-hidden', 'true');
+    await page.evaluate(() => window.scrollTo(0, 300));
+
+    const floatingSwitch = surface.getByRole('button', { name: switchName });
+    await expect(floatingSwitch).toBeInViewport();
+    await expect(page.getByRole('button', { name: switchName })).toHaveCount(1);
+    await expect(floatingSwitch.locator(`[lang="${targetLanguage}"]`)).toHaveText(
+      language === 'en' ? 'ދިވެހި' : 'English',
+    );
+    await floatingSwitch.click();
+    await expect(shell).toHaveAttribute('lang', targetLanguage);
+    await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  });
+}
+
 test('banner language switch toggles to the target language', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
