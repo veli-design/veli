@@ -62,3 +62,23 @@ export function alertHighContrastGhostForeground(intent: AlertIntent): string | 
     ? alertIntentClasses[intent].foreground
     : undefined;
 }
+
+/** Override only controls on vivid Light surfaces; older Tokens and Dark keep their defaults. */
+const vividControlClasses = {
+  cautious: {
+    focus:
+      'not-dark:not-forced-colors:focus-visible:[outline-color:var(--veli-color-alert-high-contrast-vivid-cautious-foreground,var(--veli-color-button-onhighcontrast-focus))]!',
+    ghost:
+      'not-dark:not-forced-colors:text-[color:var(--veli-color-alert-high-contrast-vivid-cautious-foreground,var(--veli-color-button-onhighcontrast-secondary-transparent-foreground))]!',
+  },
+  warning: {
+    focus:
+      'not-dark:not-forced-colors:focus-visible:[outline-color:var(--veli-color-alert-high-contrast-vivid-warning-foreground,var(--veli-color-button-onhighcontrast-focus))]!',
+    ghost:
+      'not-dark:not-forced-colors:text-[color:var(--veli-color-alert-high-contrast-vivid-warning-foreground,var(--veli-color-button-onhighcontrast-secondary-transparent-foreground))]!',
+  },
+} as const;
+
+export function alertVividControlClasses(intent: AlertIntent) {
+  return intent === 'cautious' || intent === 'warning' ? vividControlClasses[intent] : undefined;
+}

@@ -403,31 +403,33 @@ Every toast uses 24 (`radius/3xl`), the same as Alert. The timeout progress bar 
 
 Semibold and Medium map to Dhivehi Medium (MV A Waheed); Regular maps to Dhivehi Regular (MV Faseyha).
 
-| Element       | English                                      | Dhivehi                                           | Colour token                                                                                                                                    |
-| :------------ | :------------------------------------------- | :------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title         | Type/Body/sm/Semibold, Inter Semi Bold 14/20 | Dhivehi/Body/sm/Medium, MV A Waheed Bold 17/28    | Subtle: `text/base/emphasis`. Emphasis: `highContrast/{intent}/foreground`                                                                      |
-| Description   | Type/Body/sm/Regular, Inter Regular 14/20    | Dhivehi/Body/sm/Regular, MV Faseyha Regular 16/28 | Subtle: `text/base/strong`. Emphasis: `highContrast/{intent}/description`                                                                       |
-| Action labels | Type/Caption/Medium (button xs)              | Dhivehi/Caption/Medium (buttonDv xs)              | From the button. Emphasis: the onHighContrast foreground tokens. On cautious and warning the close icon uses `highContrast/{intent}/foreground` |
+| Element       | English                                      | Dhivehi                                           | Colour token                                                                                                                                         |
+| :------------ | :------------------------------------------- | :------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title         | Type/Body/sm/Semibold, Inter Semi Bold 14/20 | Dhivehi/Body/sm/Medium, MV A Waheed Bold 17/28    | Subtle: `text/base/emphasis`. Emphasis: `highContrast/{intent}/foreground`                                                                           |
+| Description   | Type/Body/sm/Regular, Inter Regular 14/20    | Dhivehi/Body/sm/Regular, MV Faseyha Regular 16/28 | Subtle: `text/base/strong`. Emphasis: `highContrast/{intent}/description`                                                                            |
+| Action labels | Type/Caption/Medium (button xs)              | Dhivehi/Caption/Medium (buttonDv xs)              | From the button. Emphasis: the onHighContrast foreground tokens. On cautious and warning the close icon uses `highContrastVivid/{intent}/foreground` |
 
 ## Tokens
 
 Toast uses the Alert component tokens for each intent and appearance. Names omit the `components/alert/` prefix. Dark mode values only differ where shown.
 
-| Intent   | Subtle: background, icon and progress                                  | Emphasis: background                                                    | Emphasis: icon, title, close and progress; description            |
-| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------- |
-| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                                                |
-| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                                                |
-| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200                                          |
-| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark)   | yellow/1200, yellow/1100 in Light; yellow/100, yellow/200 in Dark |
-| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/600 in Light, orange/900 in Dark)     | orange/1200, orange/1100 in Light; orange/100, orange/200 in Dark |
-| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                                                  |
+| Intent   | Subtle: background, icon and progress                                  | Emphasis: background                                                       | Emphasis: icon, title, close and progress; description            |
+| :------- | :--------------------------------------------------------------------- | :------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)          | sage/100, sage/200                                                |
+| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)              | blue/100, blue/200                                                |
+| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark)    | emerald/100, emerald/200                                          |
+| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrastVivid/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark) | yellow/1200, yellow/1100 in Light; yellow/100, yellow/200 in Dark |
+| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrastVivid/warning/bg` (orange/600 in Light, orange/900 in Dark)   | orange/1200, orange/1100 in Light; orange/100, orange/200 in Dark |
+| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)              | red/100, red/200                                                  |
 
-| Part              | Tokens                                                                                                                                                                                                                             |
-| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Border, subtle    | None                                                                                                                                                                                                                               |
-| Text, subtle      | Title `text/base/emphasis`, description `text/base/strong`. Progress track `toast/progress/track/subtle`                                                                                                                           |
-| Actions, subtle   | Secondary fill and ghost buttons                                                                                                                                                                                                   |
-| Actions, emphasis | Secondary fill and ghost buttons with onHighContrast on (`button/onHighContrast/secondary` tokens). Progress track `toast/progress/track/emphasis`. On cautious and warning the close icon uses `highContrast/{intent}/foreground` |
+| Part              | Tokens                                                                                                                                                                                                                                  |
+| :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Border, subtle    | None                                                                                                                                                                                                                                    |
+| Text, subtle      | Title `text/base/emphasis`, description `text/base/strong`. Progress track `toast/progress/track/subtle`                                                                                                                                |
+| Actions, subtle   | Secondary fill and ghost buttons                                                                                                                                                                                                        |
+| Actions, emphasis | Secondary fill and ghost buttons with onHighContrast on (`button/onHighContrast/secondary` tokens). Progress track `toast/progress/track/emphasis`. On cautious and warning the close icon uses `highContrastVivid/{intent}/foreground` |
+
+For Cautious and Warning, Toast uses the `highContrastVivid/{intent}/{bg, foreground, description}` aliases. If the vivid aliases are unavailable, the component falls back to the unchanged legacy `highContrast/{intent}/{bg, foreground, description}` aliases. Existing React versions still use the legacy palette when only Tokens is upgraded. On vivid Light surfaces, the secondary ghost action uses the intent foreground, and secondary actions and the close button use it for keyboard focus.
 
 ## Colour modes
 
@@ -636,7 +638,7 @@ These parts render the queued content, actions, and countdown inside a `Toast`.
 | `aria-label` | `string` | Localized string | Accessible close-button name.    |
 | `className`  | `string` | -                | Additional close-button classes. |
 
-The close control is an icon-only ghost Button. On `emphasis` toasts it sets `highContrast` so the control uses onHighContrast secondary styles. The cautious and warning close icons use `highContrast/{intent}/foreground`. The parts expose only the props listed above. They do not inherit the underlying React Aria content/button props, native attributes, `children`, `style`, or refs as public props.
+The close control is an icon-only ghost Button. On `emphasis` toasts it sets `highContrast` so the control uses onHighContrast secondary styles. The cautious and warning close icons use `highContrastVivid/{intent}/foreground`. The parts expose only the props listed above. They do not inherit the underlying React Aria content/button props, native attributes, `children`, `style`, or refs as public props.
 
 ### createToastQueue
 
@@ -707,7 +709,7 @@ The title states the outcome, so the intent never depends on colour. Each status
 
 ## Contrast
 
-The measurements below cover the title, leading icon, close icon and description on emphasis cautious and warning toasts. They do not cover action text or keyboard focus indicators. In Light mode, avoid optional ghost actions on these two intents: their text measures 1.85:1 on cautious and 2.63:1 on warning, below the 4.5:1 WCAG AA threshold for normal text. Use the filled action instead.
+The measurements below cover the title, leading icon, close icon and description. Action text and focus indicators are not included in this table.
 
 | Toast                 | Mode  | Title, icon and close | Description        |
 | :-------------------- | :---- | :-------------------- | :----------------- |

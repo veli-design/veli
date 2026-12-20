@@ -9,6 +9,7 @@ import { useVeliLanguage } from './provider-shared.js';
 import {
   alertHighContrastGhostForeground,
   alertIntentClasses,
+  alertVividControlClasses,
   type AlertIntent,
 } from './alert-intent-classes.js';
 
@@ -179,14 +180,18 @@ function withHighContrastActions(children: React.ReactNode, intent: AlertIntent)
     }
     if (child.type !== Button) return child;
     const button = child as React.ReactElement<ButtonProps>;
+    const isSecondary = button.props.intent === 'secondary';
     const foreground =
-      (button.props.intent ?? 'primary') === 'secondary' && button.props.appearance === 'ghost'
+      isSecondary && button.props.appearance === 'ghost'
         ? alertHighContrastGhostForeground(intent)
         : undefined;
-    if (button.props.highContrast && !foreground) return child;
+    const focus = isSecondary ? alertVividControlClasses(intent)?.focus : undefined;
+    if (button.props.highContrast && !foreground && !focus) return child;
     return React.cloneElement(button, {
       highContrast: true,
-      ...(foreground && { className: twMerge(foreground, button.props.className) }),
+      ...((foreground || focus) && {
+        className: twMerge(foreground, focus, button.props.className),
+      }),
     });
   });
 }
@@ -220,6 +225,7 @@ export function AlertCloseButton({ 'aria-label': ariaLabel, className }: AlertCl
         'absolute end-2 shrink-0',
         layout === 'compact' ? 'top-1/2 -translate-y-1/2' : 'top-2 [&:lang(dv)]:top-3',
         appearance === 'highContrast' && alertHighContrastGhostForeground(intent),
+        appearance === 'highContrast' && alertVividControlClasses(intent)?.focus,
         appearance === 'light' && 'data-[hovered]:text-base-strong data-[pressed]:text-base-strong',
         className,
       )}

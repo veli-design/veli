@@ -361,31 +361,33 @@ Every layout uses 24 (`radius/3xl`). Compact alerts are short, so their corners 
 
 Semibold and Medium map to Dhivehi Medium (MV A Waheed); Regular maps to Dhivehi Regular (MV Faseyha).
 
-| Element       | English                                 | Dhivehi                                           | Colour token                                                                                                                                                          |
-| :------------ | :-------------------------------------- | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title         | Body sm semibold, Inter Semi Bold 14/20 | Dhivehi body sm medium, MV A Waheed Bold 17/28    | Light: `text/base/emphasis`. High contrast: `highContrast/{intent}/foreground`                                                                                        |
-| Description   | Body sm regular, Inter Regular 14/20    | Dhivehi body sm regular, MV Faseyha Regular 16/28 | Light: `text/base/strong`. High contrast: `highContrast/{intent}/description`                                                                                         |
-| Action labels | Body sm medium (button sm)              | Dhivehi body sm medium (buttonDv sm)              | From the button. High contrast: the onHighContrast foreground tokens; on cautious and warning, the ghost action and close icon use `highContrast/{intent}/foreground` |
+| Element       | English                                 | Dhivehi                                           | Colour token                                                                                                                                                               |
+| :------------ | :-------------------------------------- | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title         | Body sm semibold, Inter Semi Bold 14/20 | Dhivehi body sm medium, MV A Waheed Bold 17/28    | Light: `text/base/emphasis`. High contrast: `highContrast/{intent}/foreground`                                                                                             |
+| Description   | Body sm regular, Inter Regular 14/20    | Dhivehi body sm regular, MV Faseyha Regular 16/28 | Light: `text/base/strong`. High contrast: `highContrast/{intent}/description`                                                                                              |
+| Action labels | Body sm medium (button sm)              | Dhivehi body sm medium (buttonDv sm)              | From the button. High contrast: the onHighContrast foreground tokens; on cautious and warning, the ghost action and close icon use `highContrastVivid/{intent}/foreground` |
 
 ## Tokens
 
 Names omit the `components/alert/` prefix. Dark mode values only differ where shown.
 
-| Intent   | Light: background, icon                                                | High contrast: background                                               | High contrast: foreground, description                            |
-| :------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------- |
-| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)       | sage/100, sage/200                                                |
-| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)           | blue/100, blue/200                                                |
-| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark) | emerald/100, emerald/200                                          |
-| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrast/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark)   | yellow/1200, yellow/1100 in Light; yellow/100, yellow/200 in Dark |
-| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrast/warning/bg` (orange/600 in Light, orange/900 in Dark)     | orange/1200, orange/1100 in Light; orange/100, orange/200 in Dark |
-| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)           | red/100, red/200                                                  |
+| Intent   | Light: background, icon                                                | High contrast: background                                                  | High contrast: foreground, description                            |
+| :------- | :--------------------------------------------------------------------- | :------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| neutral  | `light/neutral/bg` (sage/300), `light/neutral/icon` (sage/800)         | `highContrast/neutral/bg` (sage/1100 in Light, sage/1200 in Dark)          | sage/100, sage/200                                                |
+| info     | `light/info/bg` (blue/300), `light/info/icon` (blue/800)               | `highContrast/info/bg` (blue/800 in Light, blue/1000 in Dark)              | blue/100, blue/200                                                |
+| positive | `light/positive/bg` (emerald/300), `light/positive/icon` (emerald/800) | `highContrast/positive/bg` (emerald/800 in Light, emerald/1000 in Dark)    | emerald/100, emerald/200                                          |
+| cautious | `light/cautious/bg` (yellow/300), `light/cautious/icon` (yellow/800)   | `highContrastVivid/cautious/bg` (yellow/500 in Light, yellow/1000 in Dark) | yellow/1200, yellow/1100 in Light; yellow/100, yellow/200 in Dark |
+| warning  | `light/warning/bg` (orange/300), `light/warning/icon` (orange/800)     | `highContrastVivid/warning/bg` (orange/600 in Light, orange/900 in Dark)   | orange/1200, orange/1100 in Light; orange/100, orange/200 in Dark |
+| danger   | `light/danger/bg` (red/300), `light/danger/icon` (red/800)             | `highContrast/danger/bg` (red/800 in Light, red/1000 in Dark)              | red/100, red/200                                                  |
 
-| Part                     | Tokens                                                                                                                                                                                           |
-| :----------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Border, light appearance | None                                                                                                                                                                                             |
-| Text, light appearance   | Title `text/base/emphasis`, description `text/base/strong`                                                                                                                                       |
-| Icon                     | Light: `light/{intent}/icon`. High contrast: `highContrast/{intent}/foreground`                                                                                                                  |
-| Actions                  | Light: secondary fill and ghost buttons. High contrast: `button/onHighContrast/secondary` tokens; on cautious and warning the ghost action and close icon use `highContrast/{intent}/foreground` |
+| Part                     | Tokens                                                                                                                                                                                                |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Border, light appearance | None                                                                                                                                                                                                  |
+| Text, light appearance   | Title `text/base/emphasis`, description `text/base/strong`                                                                                                                                            |
+| Icon                     | Light: `light/{intent}/icon`. High contrast: `highContrast/{intent}/foreground`                                                                                                                       |
+| Actions                  | Light: secondary fill and ghost buttons. High contrast: `button/onHighContrast/secondary` tokens; on cautious and warning the ghost action and close icon use `highContrastVivid/{intent}/foreground` |
+
+For Cautious and Warning, Alert uses the `highContrastVivid/{intent}/{bg, foreground, description}` aliases. If the vivid aliases are unavailable, the component falls back to the unchanged legacy `highContrast/{intent}/{bg, foreground, description}` aliases. Existing React versions still use the legacy palette when only Tokens is upgraded. On vivid Light surfaces, secondary actions and the close button use the intent foreground for keyboard focus.
 
 ## Colour modes
 

@@ -29,6 +29,7 @@ import { useVeliLanguage } from './provider.js';
 import {
   alertHighContrastGhostForeground,
   alertIntentClasses,
+  alertVividControlClasses,
   type AlertIntent,
 } from './alert-intent-classes.js';
 
@@ -436,6 +437,9 @@ export interface ToastActionsProps<T> {
 export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
   const content = toast.content as VeliToastContent;
   const toastAppearance = React.useContext(ToastAppearanceContext);
+  const toastIntent = React.useContext(ToastIntentContext);
+  const vividControls =
+    toastAppearance === 'emphasis' ? alertVividControlClasses(toastIntent) : undefined;
   const state = React.useContext(AriaToastStateContext);
 
   if (!content.actions?.length) {
@@ -454,6 +458,7 @@ export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
     <div className={twMerge(toastActionsVariants(), className)}>
       {content.actions.map((action, index) => {
         const actionAppearance = action.appearance ?? 'fill';
+        const actionIntent = action.intent ?? 'secondary';
 
         return (
           <Button
@@ -463,9 +468,14 @@ export function ToastActions<T>({ toast, className }: ToastActionsProps<T>) {
                 : `action:${index}`
             }
             size="xs"
-            intent={action.intent ?? 'secondary'}
+            intent={actionIntent}
             appearance={actionAppearance}
             highContrast={toastAppearance === 'emphasis'}
+            className={
+              actionIntent === 'secondary' && vividControls
+                ? twMerge(vividControls.focus, actionAppearance === 'ghost' && vividControls.ghost)
+                : undefined
+            }
             onPress={() => {
               action.onPress?.();
               if (action.dismissOnPress !== false) {
@@ -591,6 +601,7 @@ export function ToastCloseButton({ 'aria-label': ariaLabel, className }: ToastCl
         className={twMerge(
           'absolute -end-2 -top-2 max-w-none [&:lang(dv)]:-top-1',
           appearance === 'emphasis' && alertHighContrastGhostForeground(intent),
+          appearance === 'emphasis' && alertVividControlClasses(intent)?.focus,
           className,
         )}
       >
