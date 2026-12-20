@@ -202,7 +202,7 @@ const withArgCategory = <T extends Record<string, object>>(category: string, arg
     ]),
   ) as { [K in keyof T]: T[K] & { table: { category: string } } };
 
-const renderInputIcon = (icon: InputIconOption, size = 20): ReactNode => {
+const renderInputIcon = (icon: InputIconOption, size?: number): ReactNode => {
   switch (icon) {
     case 'link':
       return <LinkSimpleIcon size={size} />;

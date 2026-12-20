@@ -237,7 +237,7 @@ export function DatePicker<T extends DateValue>({
                 isDisabled={isDisabled || isReadOnly}
                 className={calendarButtonClassName}
               >
-                <CalendarBlankIcon aria-hidden size={20} weight="regular" />
+                <CalendarBlankIcon aria-hidden size={size === 'lg' ? 20 : 16} weight="bold" />
               </AriaButton>
             </Group>
 
