@@ -23,7 +23,7 @@ import {
   FieldMessage,
   fieldHeaderInfoTooltipTriggerVariants,
   fieldHelperTone,
-  fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
   getFieldOptionalLabel,
@@ -155,7 +155,7 @@ export function DatePicker<T extends DateValue>({
                   {label ? (
                     <Label
                       className={twMerge(
-                        fieldHeaderLabelVariants({ size, isDisabled }),
+                        fieldLabelVariants({ size, isDisabled }),
                         isDisabled && 'text-base-muted',
                       )}
                     >
@@ -237,7 +237,7 @@ export function DatePicker<T extends DateValue>({
                 isDisabled={isDisabled || isReadOnly}
                 className={calendarButtonClassName}
               >
-                <CalendarBlankIcon aria-hidden size={20} weight="regular" />
+                <CalendarBlankIcon aria-hidden size={size === 'lg' ? 20 : 16} weight="bold" />
               </AriaButton>
             </Group>
 

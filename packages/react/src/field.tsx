@@ -12,6 +12,7 @@ import { twMerge } from 'tailwind-merge';
 import { Divider } from './divider.js';
 import {
   fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
   fieldHelperTone,
@@ -339,6 +340,8 @@ export function FieldLabel({
   const resolvedSize = size ?? field?.size ?? 'md';
   const isDisabled = disabledProp ?? field?.isDisabled ?? false;
   const isRequired = requiredProp ?? field?.isRequired ?? false;
+  // React Aria groups and Search retain their existing header typography.
+  const labelVariants = insideRac ? fieldHeaderLabelVariants : fieldLabelVariants;
   const showOptional = shouldShowFieldOptional(isOptional ?? field?.isOptional, isRequired);
 
   return (
@@ -349,7 +352,7 @@ export function FieldLabel({
       data-slot="field-label"
       className={twMerge(
         'inline-flex min-w-0 items-center gap-2',
-        fieldHeaderLabelVariants({ size: resolvedSize, isDisabled }),
+        labelVariants({ size: resolvedSize, isDisabled }),
         className,
       )}
     >

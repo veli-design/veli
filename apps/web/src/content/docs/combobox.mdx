@@ -352,8 +352,8 @@ Combobox has no skeleton state in code. Compose Skeleton while the page loads.
 />
 
 - In Dhivehi everything mirrors: the label row starts on the right, the caret sits on the left, and the selected check moves to the left of each option.
-- Text uses the Dhivehi regular styles (MV Faseyha); section headers use the Dhivehi medium style (MV A Waheed).
-- The field stays 36, 44 or 52 high and the value is centred. The label row and helper grow with the taller Dhivehi line height: in Storybook the label row of the field family is 36 high at sm and md and 40 at lg, against 28, 28 and 32 in English (the label line is 28 or 32, plus 8 below). See Missing or unverified.
+- Labels and section headers use MV A Waheed Bold. Input text and regular options use MV Faseyha.
+- The field stays 36, 44 or 52px high and the value stays centred. Including 8px of bottom padding, a single-line label row measures 28px at sm and 32px at md and lg in English, or 36px at sm and 40px at md and lg in Dhivehi. The row grows when the label wraps.
 - People may type Latin text in a Dhivehi combobox, and filtering accepts both scripts. Set dir auto on the input, and wrap typed text echoed back in emptyState in bdi.
 - In code, wrap the app in VeliProvider with language set to dv, or set lang on a single field. In Figma, design Dhivehi screens with ComboboxDv.
 
@@ -424,19 +424,19 @@ Example configuration: size md, sections Popular and Regional.
 
 ## Typography
 
-| Element                          | English                              | Dhivehi                                   | Colour token                                               |
-| :------------------------------- | :----------------------------------- | :---------------------------------------- | :--------------------------------------------------------- |
-| Label, sm and md                 | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/DEFAULT`                                        |
-| Label, lg                        | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32 | `text/base/DEFAULT`                                        |
-| Value and placeholder, sm and md | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | Value `text/base/strong`, placeholder `text/base/inactive` |
-| Value and placeholder, lg        | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32 | As sm and md                                               |
-| Optional, sm and md              | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/subtle`                                         |
-| Optional, lg                     | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/subtle`                                         |
-| Required asterisk                | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/danger/muted`                                        |
-| Helper and error, sm and md      | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | Helper `text/base/muted`, error `text/danger/muted`        |
-| Helper and error, lg             | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | Helper `text/base/muted`, error `text/danger/muted`        |
-| Section header                   | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed 17/28 | `text/base/emphasis`                                       |
-| Option                           | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/strong`                                         |
+| Element                          | English                              | Dhivehi                                        | Colour token                                               |
+| :------------------------------- | :----------------------------------- | :--------------------------------------------- | :--------------------------------------------------------- |
+| Label, sm                        | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`                                        |
+| Label, md and lg                 | Body md medium, Inter Medium 16/24   | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`                                        |
+| Value and placeholder, sm and md | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | Value `text/base/strong`, placeholder `text/base/inactive` |
+| Value and placeholder, lg        | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32      | As sm and md                                               |
+| Optional, sm and md              | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`                                         |
+| Optional, lg                     | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`                                         |
+| Required asterisk                | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/danger/muted`                                        |
+| Helper and error, sm and md      | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | Helper `text/base/muted`, error `text/danger/muted`        |
+| Helper and error, lg             | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | Helper `text/base/muted`, error `text/danger/muted`        |
+| Section header                   | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed 17/28      | `text/base/emphasis`                                       |
+| Option                           | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/strong`                                         |
 
 When disabled, the label uses `text/base/muted` and the value and helper use `text/disabled`.
 

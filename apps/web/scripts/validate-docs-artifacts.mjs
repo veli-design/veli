@@ -3,7 +3,7 @@ import {
   blockSourceMarkdown,
   getBlocks,
 } from '../../../packages/blocks/scripts/catalog.mjs';
-import { assertHeadersCover, renderHeaders } from '../src/lib/doc-areas.mjs';
+import { assertHeadersCover, frameworksGuidePath, renderHeaders } from '../src/lib/doc-areas.mjs';
 import console from 'node:console';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -232,6 +232,19 @@ for (const [from, to] of Object.entries(legacyRedirects)) {
 if (legacyRedirects['/docs/'] || legacyRedirects['/blocks/govmv-logo.svg'])
   fail('redirects shadow a current page or static asset');
 const search = JSON.parse(readFileSync(resolve(distRoot, 'search-index.json'), 'utf8'));
+const getStartedHtml = readFileSync(resolve(distRoot, 'docs/index.html'), 'utf8');
+const frameworksHtml = readFileSync(resolve(distRoot, 'docs/frameworks/index.html'), 'utf8');
+for (const anchor of ['nextjs', 'react-router', 'tanstack-start', 'astro']) {
+  const href = `${frameworksGuidePath}#${anchor}`;
+  if (
+    !getStartedHtml.includes(`href="${href}"`) ||
+    !getStartedMarkdown.includes(`](${href})`) ||
+    !frameworksHtml.includes(`id="${anchor}"`) ||
+    !search.some((item) => item.href === href)
+  ) {
+    fail(`framework setup link ${href} is missing from the guide, Get Started, or search`);
+  }
+}
 const newsPath = '/docs/whats-new/';
 const newsMarkdown = readFileSync(resolve(distRoot, 'docs/whats-new/index.md'), 'utf8');
 if (

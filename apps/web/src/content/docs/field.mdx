@@ -297,7 +297,7 @@ FieldLabel, FieldDescription and FieldError take size sm, md or lg. In code, siz
 />
 
 - Use fieldDv in Dhivehi forms. Its parts mirror: text aligns right, and the label row reads label, info button, Optional and asterisk from the right.
-- Dhivehi parts use the Dhivehi regular text styles and are taller than the English ones: at md the label is 28 high, the description and error 24. In the shared fields the label row, with its 8 below, is 36 high at sm and md and 40 at lg, against 28, 28 and 32 in English (Storybook). See Missing or unverified.
+- At md, a Dhivehi group label uses MV Faseyha with a 28px line height. A standalone field label uses MV A Waheed Bold with a 32px line height. Descriptions and errors use a 24px line height.
 - Labels and messages follow the reading direction set by VeliProvider.
 - Optional switches to އިޚްތިޔާރީ when the language is Dhivehi.
 - Keep Latin values left to right inside Dhivehi labels, descriptions and errors, and isolate them, such as WP-2026-04817, 7XX XXXX or name@example.mv.
@@ -332,31 +332,33 @@ Example configuration: FieldLabel with isOptional.
 | Between parts inside a RadioGroup or CheckboxGroup | 12 (`spacing/3`) |
 | Label to info button, Optional and asterisk        | 8 (`spacing/2`)  |
 
-| Size | Label row                                                              | Description and error |
+| Size | RadioGroup and CheckboxGroup label row                                 | Description and error |
 | :--- | :--------------------------------------------------------------------- | :-------------------- |
 | sm   | Label 20 high, Optional and asterisk 16 high, info button 16 x 16      | 16 high               |
 | md   | Same as sm                                                             | 16 high               |
 | lg   | Label 24 high, Optional 20 high, asterisk 16 high, info button 16 x 16 | 20 high               |
 
-In Dhivehi each part is as tall as its Dhivehi line: the label 28 (lg 32), the description and error 24 (lg 28). Long labels and messages wrap onto more lines; never truncate them.
+In Dhivehi, group labels have a 28px line height at sm and md and 32px at lg. Descriptions and errors use 24px at sm and md and 28px at lg. Let long labels and messages wrap.
 
-In the shared fields, Storybook and Figma both put 8 below the label row and 4 above the message.
+Input, Select, ComboBox, DatePicker and PasswordInput include 8px below the label. DateField and TextArea use a separate 6px gap. The row grows when the label wraps.
 
 ## Typography
 
-sm and md use the same styles; lg steps up one size.
+Standalone `FieldLabel` and the built-in labels on Input, Select, ComboBox, DateField, DatePicker, PasswordInput and TextArea use Medium. Inside RadioGroup and CheckboxGroup, `FieldLabel` uses Regular. Only the main label changes weight. Optional text, required indicators, helper text and input values keep their existing styles.
 
-| Element                  | English                      | Dhivehi                                   | Colour token                                  |
-| :----------------------- | :--------------------------- | :---------------------------------------- | :-------------------------------------------- |
-| Label, sm and md         | Body sm regular, Inter 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/DEFAULT`; disabled `text/disabled` |
-| Label, lg                | Body md regular, Inter 16/24 | Dhivehi body md regular, MV Faseyha 17/32 | `text/base/DEFAULT`; disabled `text/disabled` |
-| Optional, sm and md      | Caption regular, Inter 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/subtle`; disabled `text/disabled`  |
-| Optional, lg             | Body sm regular, Inter 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/subtle`; disabled `text/disabled`  |
-| Required indicator       | Caption regular, Inter 12/16 | Same Latin caption style                  | `text/danger/muted`; disabled `text/disabled` |
-| Description, sm and md   | Caption regular, Inter 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/muted`                             |
-| Description, lg          | Body sm regular, Inter 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/muted`                             |
-| Error message, sm and md | Caption regular, Inter 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/danger/muted`                           |
-| Error message, lg        | Body sm regular, Inter 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/danger/muted`                           |
+| Element                  | English                            | Dhivehi                                        | Colour token                                  |
+| :----------------------- | :--------------------------------- | :--------------------------------------------- | :-------------------------------------------- |
+| Field label, sm          | Body sm medium, Inter Medium 14/20 | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`                           |
+| Field label, md and lg   | Body md medium, Inter Medium 16/24 | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`                           |
+| Group label, sm and md   | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/DEFAULT`; disabled `text/disabled` |
+| Group label, lg          | Body md regular, Inter 16/24       | Dhivehi body md regular, MV Faseyha 17/32      | `text/base/DEFAULT`; disabled `text/disabled` |
+| Optional, sm and md      | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`; disabled `text/disabled`  |
+| Optional, lg             | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`; disabled `text/disabled`  |
+| Required indicator       | Caption regular, Inter 12/16       | Same Latin caption style                       | `text/danger/muted`; disabled `text/disabled` |
+| Description, sm and md   | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/muted`                             |
+| Description, lg          | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/muted`                             |
+| Error message, sm and md | Caption regular, Inter 12/16       | Dhivehi caption regular, MV Faseyha 14/24      | `text/danger/muted`                           |
+| Error message, lg        | Body sm regular, Inter 14/20       | Dhivehi body sm regular, MV Faseyha 16/28      | `text/danger/muted`                           |
 
 The info button icon uses `icon/base/default`, and `icon/disabled` when disabled.
 
