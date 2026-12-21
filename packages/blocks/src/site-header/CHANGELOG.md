@@ -1,3 +1,11 @@
+## 0.23.1
+
+### Fixed
+
+- Switch between two languages in one tap from the official banner on mobile. A divider and a disclosure caret distinguish the language button from the official website label.
+- Switch languages from the floating mobile header when the official banner has scrolled out of view.
+- Find language choices in the official banner on desktop and mobile when the site offers three or more languages.
+
 ## 0.23.0
 
 ### Changed

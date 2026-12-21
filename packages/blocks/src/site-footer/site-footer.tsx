@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Link, type LinkProps } from '@veli-design/react/link';
 
+export { SiteFooterLanguageToggle, type SiteFooterLanguageToggleProps } from './language-toggle';
 export {
   SiteFooterThemeToggle,
   type SiteFooterColorScheme,
@@ -27,7 +28,7 @@ export type SiteFooterProps = {
   endGroupClassName?: string;
   /** Forward every supplied prop to your router link, including its ref. */
   renderLink?: LinkProps['render'];
-  /** Optional trailing content after the end links, such as `SiteFooterThemeToggle`. */
+  /** Optional trailing content after the end links, such as `SiteFooterLanguageToggle`. */
   endSlot?: ReactNode;
   className?: string;
 };

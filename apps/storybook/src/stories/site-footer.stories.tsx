@@ -1,13 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { DocsPreviewFrame, GhostAppBar, GhostPage, docsPreviewParameters } from './docs-preview';
 import { useState } from 'react';
+import { addons } from 'storybook/internal/preview-api';
 import {
   SiteFooter,
+  SiteFooterLanguageToggle,
   SiteFooterThemeToggle,
   type SiteFooterColorScheme,
   type SiteFooterProps,
 } from '@tradenetcorp/veli-blocks/site-footer';
 import { useVeliLanguage } from '@veli-design/react/provider';
+import { providerSwitcherUpdatedEvent } from '../../.storybook/custom-addons/provider/shared';
 
 function useContent() {
   const dv = useVeliLanguage().language === 'dv';
@@ -68,6 +71,22 @@ function ThemeToggleSlot() {
   );
 }
 
+function LanguageToggleSlot() {
+  const dv = useVeliLanguage().language === 'dv';
+  return (
+    <SiteFooterLanguageToggle
+      targetLanguage={
+        dv ? { id: 'en', label: 'English' } : { id: 'dv', label: 'ދިވެހި', dir: 'rtl' }
+      }
+      onLanguageChange={(id) => {
+        addons.getChannel().emit(providerSwitcherUpdatedEvent, {
+          language: id === 'dv' ? 'dv' : 'en',
+        });
+      }}
+    />
+  );
+}
+
 const meta = {
   title: 'Blocks/Site footer',
   component: SiteFooter,
@@ -83,6 +102,7 @@ export const WithEndSlot: Story = {
   args: { endSlot: <span className="type-caption-regular">Version 2.4.0</span> },
 };
 export const WithThemeToggle: Story = { args: { endSlot: <ThemeToggleSlot /> } };
+export const WithLanguageToggle: Story = { args: { endSlot: <LanguageToggleSlot /> } };
 
 export const DocsPreview: Story = {
   tags: ['!dev', '!autodocs'],
@@ -91,7 +111,7 @@ export const DocsPreview: Story = {
     <DocsPreviewFrame>
       <GhostAppBar />
       <GhostPage className="min-h-0 flex-1 overflow-hidden px-5 pt-6 sm:px-10" />
-      <LocalizedFooter {...args} />
+      <LocalizedFooter endSlot={<LanguageToggleSlot />} {...args} />
     </DocsPreviewFrame>
   ),
 };

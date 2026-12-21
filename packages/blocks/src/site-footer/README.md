@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.13.0 targets Veli React 0.23.x (tested with 0.23.0) and tokens 0.12.x (tested with 0.12.0). Install the applicable new core versions
+Version 0.14.0 targets Veli React 0.23.x (tested with 0.23.0) and tokens 0.12.x (tested with 0.12.0). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -32,7 +32,7 @@ corepack pnpm dlx @veli-design/cli init
 corepack pnpm dlx @veli-design/cli add site-footer
 ```
 
-The CLI copies `site-footer.tsx`, `theme-toggle.tsx` and `theme-toggle-icon.tsx` into the configured Blocks directory and retains its exact original source and receipt under `.veli/blocks/site-footer/`. Import the editable working copy directly from your application and commit both it and `.veli`. Files outside Tailwind's normal source tree require an explicit `@source` path relative to your stylesheet.
+The CLI copies `site-footer.tsx`, `language-toggle.tsx`, `theme-toggle.tsx` and `theme-toggle-icon.tsx` into the configured Blocks directory and retains its exact original source and receipt under `.veli/blocks/site-footer/`. Import the editable working copy directly from your application and commit both it and `.veli`. Files outside Tailwind's normal source tree require an explicit `@source` path relative to your stylesheet.
 
 Wrap the application in `VeliProvider` with `language="en"` or `language="dv"`, and `colorScheme="light"`, `"dark"`, or `"system"`. Follow the [provider guide](/docs/provider/) for document direction, theme initialization, and font setup. The footer inherits its language and direction; it does not write document attributes or persist preferences, including the theme toggle's.
 
@@ -43,6 +43,25 @@ Wrap the application in `VeliProvider` with `language="en"` or `language="dv"`, 
 `startLabel` and `endLabel` optionally name the link groups. Translate these labels too. `className` customizes the root footer; `startGroupClassName` and `endGroupClassName` adjust one group when the application needs a different gap or alignment. `renderLink` has the same type as Veli Link's `render` prop; forward all supplied props, including the ref, to your router link. Ordinary anchors work without an adapter.
 
 `endSlot` renders optional content after the end links. The application owns that content and its styles: the footer's link color, display and focus-ring rules apply only to `startLinks` and `endLinks`, not to links inside `endSlot`.
+
+Mount `SiteFooterLanguageToggle` once in the shared footer's `endSlot` on every layout, including Support, sign-in, signed-in home and service detail pages. It provides the Alt/Option+T shortcut even on pages without a site header, displays the shortcut on hover and keyboard focus, and leaves the key available when someone is typing in a field. Pass the other language with its language tag, native label and text direction. Use the same `onLanguageChange` handler for the header and footer to apply the new language on the current page and persist the preference.
+
+```tsx
+<SiteFooter
+  startLinks={startLinks}
+  endLinks={endLinks}
+  endSlot={
+    <SiteFooterLanguageToggle
+      targetLanguage={
+        language === 'dv'
+          ? { id: 'en', label: 'English' }
+          : { id: 'dv', label: 'ދިވެހި', dir: 'rtl' }
+      }
+      onLanguageChange={(id) => setLanguage(id === 'dv' ? 'dv' : 'en')}
+    />
+  }
+/>
+```
 
 `SiteFooterThemeToggle` is an optional theme control for `endSlot`, for example when signed-out visitors have no account panel to change the theme. Each press cycles system → light → dark. Pass the current `colorScheme` (`'system'`, `'light'` or `'dark'`), an `onColorSchemeChange` handler that applies and stores the choice, and translated `labels` (`change`, `label`, `light`, `dark`, `auto`). The toggle writes nothing itself. `className` goes on an outer wrapper with no display class of its own, so visibility utilities work. For example, `className="max-lg:hidden"` hides the toggle below `lg` when a mobile menu already changes the theme. The label that briefly appears above the button is anchored to the button's inline end, so it grows toward the footer instead of past the viewport edge.
 

@@ -419,6 +419,7 @@ function HeaderActions({
   actions,
   actionsInBar,
   barActions,
+  languageControl,
   labels,
 }: {
   isOpen: boolean;
@@ -432,6 +433,7 @@ function HeaderActions({
   actions?: ReactNode;
   actionsInBar: boolean;
   barActions?: ReactNode;
+  languageControl?: ReactNode;
   labels: Pick<SiteHeaderLabels, 'menuOpen' | 'menuClose'>;
 }) {
   const iconTransition = prefersReducedMotion
@@ -481,6 +483,7 @@ function HeaderActions({
           </ActionsInBarProvider>
         ) : null}
         {barActions}
+        {languageControl}
         <span className="min-[1121px]:hidden">
           <Button
             intent="secondary"
@@ -1502,6 +1505,17 @@ export function SiteHeader({
             }
             actions={actions}
             actionsInBar={actionsInBar}
+            languageControl={
+              !desktopNav && floatingLayout && !overlaysOpen && languages.length >= 2 ? (
+                <HeaderLanguageMenu
+                  variant={languages.length === 2 ? 'banner' : 'icon'}
+                  languages={languages}
+                  language={language}
+                  onLanguageChange={onLanguageChange}
+                  labels={labels}
+                />
+              ) : null
+            }
             barActions={
               barActions ? (
                 <ActionsInBarProvider value={actionsInBar}>
@@ -1605,9 +1619,6 @@ export function SiteHeader({
           open={isMobileMenuOpen}
           headerHeight={barHeight}
           selectedTheme={selectedTheme}
-          languages={languages}
-          language={language}
-          onLanguageChange={onLanguageChange}
           prefersReducedMotion={prefersReducedMotion}
           onClose={closeMobileMenu}
           onExitComplete={() => setIsMobileMenuVisible(false)}
