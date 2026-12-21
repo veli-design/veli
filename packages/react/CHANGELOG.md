@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## 0.23.0
+
+_Released 2026-12-21._
+
+### Added
+
+- Add an opt-in prominent close icon for custom Modal layouts. The existing header close button is unchanged.
+
+### Changed
+
+- Use medium text for standalone FieldLabel, Input, Select, Combobox, DatePicker, DateField, PasswordInput and TextArea labels, with MV A Waheed Bold in Dhivehi.
+- Update Input, Select, Combobox, DatePicker, DateField, PasswordInput and TextArea with distinct outline corners, fills and one-pixel hover borders. Field icons now use bold strokes and scale with the field size.
+- Accept both 0.11 and 0.12 releases of `@veli-design/tokens` as a peer dependency.
+- Give outlined Search fields a consistent 1 px stroke when empty, filled, or hovered, and match the clear icon to the bold search icon.
+
+### Fixed
+
+- Remove the border from subtle Toasts.
+- Remove the border from light Alerts.
+- Add vivid cautious and warning aliases for updated Alert and Toast styles while preserving the existing aliases for consumers who upgrade Tokens before React.
+- Improve keyboard focus and Toast action contrast on vivid light Cautious and Warning backgrounds.
+- Move the field header info icon down by 1 px in right-to-left layouts.
+- Improve the vertical alignment of field header actions in Dhivehi right-to-left layouts.
+- Keep TextArea labels and counters aligned at the top and let the editable area fill taller layouts in both reading directions.
+- Prevent focus zoom in mobile Safari for small and medium Search, Input, TextArea, PasswordInput and ComboBox fields without changing desktop typography.
+- Extend the bottom Sheet background behind the floating toolbar in iOS Safari while keeping controls above it.
+
 ## 0.22.1
 
 _Released 2026-12-14._
