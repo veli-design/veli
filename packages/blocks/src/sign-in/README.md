@@ -1,11 +1,13 @@
 ## Setup
 
-Version 0.2.0 targets Veli React 0.23.0 and Tokens 0.12.0. Follow the [Veli setup guide](/docs/) for package installation, Tailwind and fonts. Configure the compatible Blocks registry and wrap the application in VeliProvider with the application language and theme.
+Version 0.2.1 targets Veli React 0.23.0 and Tokens 0.12.0. Follow the [Veli setup guide](/docs/) for package installation, Tailwind and fonts. Configure the compatible Blocks registry and wrap the application in VeliProvider with the application language and theme.
 
 ```sh
 corepack pnpm dlx @veli-design/cli init
-corepack pnpm dlx @veli-design/cli add sign-in@0.1.0
+corepack pnpm dlx @veli-design/cli add sign-in
 ```
+
+The CLI installs the latest sign-in archive in the configured registry.
 
 The same portable content is used by `SignInPage` and `SignInDialog`. The overlay is a desktop dialog and a mobile bottom sheet, composed from Veli Modal so focus, Escape, and dismissal stay with the primitive. The application chooses the presentation and handles the sign-in flow. No authentication, routes, application branding, or effects are bundled. The exported `SignInSurface` is also available when the host needs to show an alternate state, such as access being unavailable, without rendering a sign-in action.
 
@@ -66,7 +68,9 @@ Keep a normal sign-in route for direct links and reloads. Reuse the same content
 
 ### Next.js App Router
 
-Combine [Parallel Routes](https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes) with [Intercepting Routes](https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes). Render `SignInPage` at `app/signin/page.tsx`, and `SignInDialog` at `app/@auth/(.)signin/page.tsx`. Render the `auth` slot alongside `children` in the shared layout, with `app/@auth/default.tsx` returning null for unmatched hard navigation and `app/@auth/[...catchAll]/page.tsx` returning null to clear the slot on other client navigations. A client-side link to `/signin` intercepts the route as an overlay; direct entry or refresh renders the full page. The intercepted client component can call `router.back()` when `onOpenChange(false)` fires and the app knows the overlay was opened by a history push.
+Combine [Parallel Routes](https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes) with [Intercepting Routes](https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes). Render `SignInPage` at `app/signin/page.tsx` and `SignInDialog` at `app/@auth/(.)signin/page.tsx`. Render the `auth` slot alongside `children` in the shared layout. Return `null` from `app/@auth/default.tsx` for unmatched hard navigation, from `app/@auth/page.tsx` for client navigation to `/`, and from `app/@auth/[...catchAll]/page.tsx` for other client navigations that should clear the slot.
+
+A client-side link to `/signin` intercepts the route as an overlay. Direct entry or refresh renders the full page. The intercepted client component can call `router.back()` when `onOpenChange(false)` fires and the app knows the overlay was opened by a history push.
 
 ### React Router
 

@@ -30,13 +30,33 @@ export default function SignInExample({
   const [presses, setPresses] = useState(0);
   const language = initial.lang === 'dv' ? 'dv' : 'en';
   const text = copy[language];
+  const emptyCollection =
+    initial.slots === 'array' ? (
+      []
+    ) : initial.slots === 'fragment' ? (
+      <>
+        {[null, false, ' ']}
+        <></>
+      </>
+    ) : undefined;
   const optional = {
-    footer: initial.slots === 'empty' ? '' : initial.slots === 'zero' ? 0 : 'Example account help',
-    back: initial.slots === 'empty' ? false : <a href="/about">Return to example</a>,
+    footer:
+      emptyCollection ??
+      (initial.slots === 'empty' ? (
+        ''
+      ) : initial.slots === 'zero' ? (
+        <>{0}</>
+      ) : (
+        'Example account help'
+      )),
+    back:
+      emptyCollection ??
+      (initial.slots === 'empty' ? false : <a href="/about">Return to example</a>),
     background:
-      initial.slots === 'empty' ? null : (
+      emptyCollection ??
+      (initial.slots === 'empty' ? null : (
         <span className="absolute inset-0 pointer-events-auto">Decorative fixture artwork</span>
-      ),
+      )),
   };
   // The fixture deliberately supplies an otherwise hit-testable decoration;
   // the block must keep the entire slot non-interactive.

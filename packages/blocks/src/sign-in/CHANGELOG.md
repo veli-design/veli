@@ -1,3 +1,10 @@
+## 0.2.1
+
+### Fixed
+
+- Omit the footer, Back control, and background wrappers when their slots contain only empty fragments, arrays, or whitespace.
+- Document how to install the latest sign-in block and clear the Next.js overlay when navigating home.
+
 ## 0.2.0
 
 ### Changed

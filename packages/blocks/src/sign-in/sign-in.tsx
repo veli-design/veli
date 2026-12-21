@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, isValidElement, type ReactNode } from 'react';
 
 export interface SignInContentProps {
   /** Application-owned identity with its own accessible name. */
@@ -15,8 +15,14 @@ export interface SignInDecorationProps {
   background?: ReactNode;
 }
 
-function hasSlotContent(value: ReactNode) {
-  return value != null && typeof value !== 'boolean' && value !== '';
+function hasSlotContent(value: ReactNode): boolean {
+  if (value == null || typeof value === 'boolean') return false;
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasSlotContent);
+  if (isValidElement<{ children?: ReactNode }>(value) && value.type === Fragment) {
+    return hasSlotContent(value.props.children);
+  }
+  return true;
 }
 
 export function SignInContent({

@@ -694,6 +694,25 @@ test('Modal.CloseButton allows logical placement but not visual or physical over
   }
 });
 
+test('checks variants in statically known Modal.CloseButton class expressions', () => {
+  const preamble = "import { Modal } from '@veli-design/react/modal';";
+  const source = [
+    'const custom = `[&>svg]:absolute`;',
+    'const alias = custom;',
+    '<>',
+    '<Modal.CloseButton className={`[&>svg]:absolute`} />',
+    '<Modal.CloseButton className={open ? "absolute" : "before:absolute"} />',
+    '<Modal.CloseButton className={open && "hover:end-4"} />',
+    '<Modal.CloseButton className={alias} />',
+    '<Modal.CloseButton className={open ? `md:absolute md:end-4` : "max-sm:top-2"} />',
+    '</>;',
+  ].join('\n');
+  assert.deepEqual(
+    messages(source, preamble).map(({ ruleId, messageId }) => [ruleId, messageId]),
+    Array.from({ length: 4 }, () => ['veli/review-styling-boundaries', 'closePlacement']),
+  );
+});
+
 test('Sign-in overlay recipe is local and still warns on different overrides', async () => {
   const eslint = new ESLint({
     cwd: root,

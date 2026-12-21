@@ -10,22 +10,23 @@ const background = '[data-veli-sign-in-background]';
 test('renders the page heading and omits empty slots without dropping numeric content', async ({
   page,
 }) => {
-  const response = await page.goto('/sign-in?slots=empty');
-  expect(await response?.text()).toContain(title);
   const main = page.getByRole('main');
-  const heading = main.getByRole('heading', { level: 1, name: title });
-  await expect(heading).toBeVisible();
-  await expect(main.locator(background)).toHaveCount(0);
-  // With no Back the content is a direct child; with no footer the action has no sibling.
-  await expect(main.locator(`${surface} > div`)).toHaveCount(1);
-  await expect(main.locator(`${surface} > div > div > div > h1`)).toHaveText(title);
-  await expect(
-    main
-      .getByRole('button', { name: 'Continue with your account' })
-      .locator('xpath=../..')
-      .locator(':scope > div'),
-  ).toHaveCount(1);
-  await expect(main.getByRole('link', { name: 'Return to example' })).toHaveCount(0);
+  for (const slots of ['empty', 'array', 'fragment']) {
+    const response = await page.goto(`/sign-in?slots=${slots}`);
+    expect(await response?.text()).toContain(title);
+    await expect(main.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    await expect(main.locator(background)).toHaveCount(0);
+    // With no Back the content is a direct child; with no footer the action has no sibling.
+    await expect(main.locator(`${surface} > div`)).toHaveCount(1);
+    await expect(main.locator(`${surface} > div > div > div > h1`)).toHaveText(title);
+    await expect(
+      main
+        .getByRole('button', { name: 'Continue with your account' })
+        .locator('xpath=../..')
+        .locator(':scope > div'),
+    ).toHaveCount(1);
+    await expect(main.getByRole('link', { name: 'Return to example' })).toHaveCount(0);
+  }
 
   await page.goto('/sign-in?slots=zero');
   await expect(main.getByText('0', { exact: true })).toBeVisible();

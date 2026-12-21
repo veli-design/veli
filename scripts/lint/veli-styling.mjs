@@ -30,6 +30,44 @@ function unwrapType(node) {
   return node;
 }
 
+function* staticClassNames(context, expression, visiting = new Set()) {
+  const value = unwrapType(expression);
+  switch (value?.type) {
+    case 'Literal':
+      if (typeof value.value === 'string') yield value.value;
+      break;
+    case 'TemplateLiteral':
+      if (value.expressions.length === 0) yield value.quasis[0].value.cooked ?? '';
+      break;
+    case 'ConditionalExpression':
+      yield* staticClassNames(context, value.consequent, visiting);
+      yield* staticClassNames(context, value.alternate, visiting);
+      break;
+    case 'LogicalExpression':
+      if (value.operator !== '&&') yield* staticClassNames(context, value.left, visiting);
+      yield* staticClassNames(context, value.right, visiting);
+      break;
+    case 'Identifier': {
+      const definition = bindingOf(context, value, value.name)?.defs[0];
+      if (definition?.type !== 'Variable' || definition.parent.kind !== 'const') break;
+      if (definition.node.id.type !== 'Identifier' || visiting.has(definition)) break;
+      visiting.add(definition);
+      yield* staticClassNames(context, definition.node.init, visiting);
+      visiting.delete(definition);
+      break;
+    }
+  }
+}
+
+function hasNonBreakpointVariant(classes) {
+  return classes.split(/\s+/).some((token) =>
+    token
+      .split(':')
+      .slice(0, -1)
+      .some((variant) => !/^(?:max-)?(?:sm|md|lg|xl|2xl)$/.test(variant)),
+  );
+}
+
 // @shadcn/lint 0.2.3 tracks import names without lexical JSX bindings. Keep its
 // class analysis intact, but skip attribute sites whose Veli import is shadowed.
 // Its Program-only configuration diagnostics must still fail a warning-only run.
@@ -165,14 +203,7 @@ const reviewBoundaries = {
           if (
             component === 'ModalCloseButton' &&
             prop === 'className' &&
-            value?.type === 'Literal' &&
-            typeof value.value === 'string' &&
-            value.value.split(/\s+/).some((token) =>
-              token
-                .split(':')
-                .slice(0, -1)
-                .some((variant) => !/^(?:max-)?(?:sm|md|lg|xl|2xl)$/.test(variant)),
-            )
+            Array.from(staticClassNames(context, value)).some(hasNonBreakpointVariant)
           ) {
             context.report({ node: attr, messageId: 'closePlacement' });
           }

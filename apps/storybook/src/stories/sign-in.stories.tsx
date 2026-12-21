@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
+import { expect, userEvent, within } from '@storybook/test';
+import { useEffect, useState } from 'react';
 import { SignInPage } from '@tradenetcorp/veli-blocks/sign-in';
 import { SignInDialog } from '@tradenetcorp/veli-blocks/sign-in/dialog';
 import { docsPreviewParameters } from './docs-preview';
@@ -13,6 +14,34 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+function AlternateAccountAction() {
+  const [status, setStatus] = useState<'idle' | 'pending' | 'complete'>('idle');
+
+  useEffect(() => {
+    if (status !== 'pending') return;
+    const timeout = window.setTimeout(() => setStatus('complete'), 1200);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
+
+  return (
+    <>
+      <Button
+        className="w-full"
+        intent="secondary"
+        appearance="fill"
+        size="lg"
+        isPending={status === 'pending'}
+        onPress={() => setStatus('pending')}
+      >
+        Continue to Example account
+      </Button>
+      <div role="status" className="type-caption-regular text-text-base-subtle not-empty:mt-2">
+        {status === 'complete' ? 'Demo sign-in complete.' : null}
+      </div>
+    </>
+  );
+}
 
 function Example({
   overlay = false,
@@ -41,13 +70,15 @@ function Example({
         {alternate ? 'Example account' : 'Example services'}
       </span>
     ),
-    title: rtl ? 'ސައިން އިން' : 'Sign in',
+    title: rtl ? 'ސައިން އިން' : alternate ? 'Access your account' : 'Sign in',
     description: rtl
       ? 'ތިޔަ އެކައުންޓްގެ ތަފުސީލު ބައްލަވާ.'
       : alternate
         ? 'Sign in to manage your account details.'
         : 'Sign in to find and manage your applications.',
-    action: (
+    action: alternate ? (
+      <AlternateAccountAction />
+    ) : (
       <Button className="w-full" intent="secondary" appearance="fill" size="lg">
         {rtl ? 'ކުރިއަށް' : 'Continue with your account'}
       </Button>
@@ -96,7 +127,18 @@ export const OnSurface: Story = { render: () => <Example /> };
 export const ResponsiveOverlay: Story = { render: () => <Example overlay /> };
 export const LinkedHelp: Story = { render: () => <Example footerKind="link" /> };
 export const NoFooter: Story = { render: () => <Example footerKind="none" /> };
-export const AlternateIdentity: Story = { render: () => <Example alternate /> };
+export const AlternateIdentity: Story = {
+  render: () => <Example alternate />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const action = canvas.getByRole('button', { name: 'Continue to Example account' });
+    await userEvent.click(action);
+    await expect(action).toHaveAttribute('aria-busy', 'true');
+    await expect(action).toHaveAttribute('aria-disabled', 'true');
+    await expect(await canvas.findByText('Demo sign-in complete.')).toBeVisible();
+    await expect(action).not.toHaveAttribute('aria-busy');
+  },
+};
 export const RtlOnSurface: Story = {
   render: () => (
     <VeliProvider language="dv">
