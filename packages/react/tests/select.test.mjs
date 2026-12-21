@@ -21,13 +21,16 @@ test('Select exposes the public composition API', () => {
 });
 
 test('Select trigger matches the Figma states', () => {
-  assert.match(source, /relative flex w-full items-center gap-2 rounded-field text-start/);
+  assert.match(source, /relative flex w-full items-center gap-2 text-start/);
   assert.match(source, /\{\s*isDisabled: true,\s*className: 'bg-text-input-bg-hover',\s*\}/);
   assert.doesNotMatch(source, /bg-ash-alpha-200|text-input-stroke-disabled|border-\[1\.5px\]/);
-  assert.match(source, /shadow-\[inset_0_0_0_1px_var\(--color-text-input-stroke\)\]/);
+  assert.match(source, /appearance: fieldAppearance[\s\S]*outlineFieldSurface/);
   assert.match(source, /ring-offset-bg-surface-raised/);
   assert.match(source, /true: 'text-icon-disabled',\s*false: 'text-icon-base',/);
-  assert.match(source, /<CaretDownIcon aria-hidden size=\{20\} weight="regular" \/>/);
+  assert.match(
+    source,
+    /<CaretDownIcon aria-hidden size=\{size === 'lg' \? 20 : 16\} weight="bold" \/>/,
+  );
   assert.match(source, /isPlaceholder \? defaultChildren : selectedText/);
   assert.match(source, /flex w-full items-center gap-2 pb-2/);
   assert.match(source, /empty:hidden \[&:not\(:empty\)\]:pt-1/);
