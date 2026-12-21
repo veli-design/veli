@@ -1,0 +1,27 @@
+{
+  "id": "sign-in",
+  "title": "Sign in",
+  "version": "0.2.1",
+  "status": "experimental",
+  "description": "Application-owned sign-in content for a page or responsive overlay, with an optional decorative background.",
+  "files": ["sign-in.tsx", "sign-in-dialog.tsx"],
+  "dependencies": {
+    "@veli-design/react": "^0.23.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-aria-components": "^1.22.0"
+  },
+  "setupDependencies": {
+    "@veli-design/tokens": "^0.12.0",
+    "tailwindcss": "^4.3.2"
+  },
+  "testedDependencies": {
+    "@veli-design/react": "0.23.0",
+    "@veli-design/tokens": "0.12.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "react-aria-components": "1.22.0",
+    "tailwindcss": "4.3.2",
+    "next": "16.4.5"
+  }
+}

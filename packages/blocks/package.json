@@ -7,6 +7,8 @@
     "./filter-bar": "./src/filter-bar/filter-bar.tsx",
     "./examples/filter-bar-content": "./examples/filter-bar-content.ts",
     "./notification-tray": "./src/notification-tray/notification-tray.tsx",
+    "./sign-in": "./src/sign-in/sign-in.tsx",
+    "./sign-in/dialog": "./src/sign-in/sign-in-dialog.tsx",
     "./site-footer": "./src/site-footer/site-footer.tsx",
     "./site-header": "./src/site-header/site-header.tsx",
     "./site-shell": "./src/site-shell/site-shell.tsx",

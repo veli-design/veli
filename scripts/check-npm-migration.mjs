@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { getBlocks, sourceArchive } from '../packages/blocks/scripts/catalog.mjs';
+import {
+  blocksCatalog,
+  getBlocks,
+  getBlockVersions,
+  sourceArchive,
+} from '../packages/blocks/scripts/catalog.mjs';
 import { corepackSpawnTarget } from './corepack.mjs';
 import { checkPackageLicensingArtifacts } from './check-package-licensing.mjs';
 import {
@@ -84,58 +88,45 @@ await run(
   ],
   { cwd: target },
 );
-const executable = resolve(target, 'node_modules/.bin/veli');
-assert.match((await run(executable, ['--help'], { cwd: target })).stdout, /Veli|veli/);
-const provenance = { sourceCommit: 'a'.repeat(40), dirty: false };
+const cliRoot = resolve(target, 'node_modules/@veli-design/cli');
+const cliManifest = JSON.parse(await readFile(resolve(cliRoot, 'package.json'), 'utf8'));
+const executable = resolve(cliRoot, cliManifest.bin.veli);
+const runCli = (args) => run(process.execPath, [executable, ...args], { cwd: target });
+assert.match((await runCli(['--help'])).stdout, /Veli|veli/);
+const catalog = blocksCatalog();
 const archives = new Map(
-  blocks.map((block) => [block.manifest.id, sourceArchive(block, provenance)]),
+  blocks.flatMap((block) =>
+    getBlockVersions(block).map((version) => [
+      `/api/blocks/v1/${block.manifest.id}/${version.block.manifest.version}.tar.gz`,
+      version,
+    ]),
+  ),
 );
 const server = createServer((request, response) => {
   if (request.url === '/api/blocks/v1/catalog.json') {
     response.setHeader('content-type', 'application/json');
-    response.end(
-      JSON.stringify({
-        schemaVersion: 1,
-        blocks: blocks.map(({ manifest }) => ({
-          manifest,
-          documentationUrl: `/blocks/${manifest.id}/`,
-          versions: [
-            {
-              version: manifest.version,
-              sourceCommit: provenance.sourceCommit,
-              archiveUrl: `/archives/${manifest.id}`,
-              archiveSha256: createHash('sha256').update(archives.get(manifest.id)).digest('hex'),
-            },
-          ],
-        })),
-      }),
-    );
+    response.end(JSON.stringify(catalog));
   } else {
-    const bytes = archives.get(request.url?.split('/').pop());
-    response.statusCode = bytes ? 200 : 404;
-    response.end(bytes);
+    const version = archives.get(request.url);
+    response.statusCode = version ? 200 : 404;
+    response.end(version ? sourceArchive(version.block, version.provenance) : undefined);
   }
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 try {
-  await run(executable, [
-    '--cwd',
-    target,
-    '--web-url',
-    `http://127.0.0.1:${server.address().port}`,
-    'init',
-  ]);
+  await runCli(['--web-url', `http://127.0.0.1:${server.address().port}`, 'init']);
   for (const { manifest, files } of blocks) {
-    const { stdout } = await run(executable, [
-      '--cwd',
-      target,
-      '--json',
-      'add',
-      manifest.id,
-      '--yes',
-      '--no-install',
-    ]);
+    const { stdout } = await runCli(['--json', 'add', manifest.id, '--yes', '--no-install']);
     assertCliDependencyReport(JSON.parse(stdout), manifest.id);
+    const receipt = JSON.parse(
+      await readFile(resolve(target, '.veli/blocks', manifest.id, 'receipt.json'), 'utf8'),
+    );
+    assert.equal(
+      receipt.version,
+      manifest.version,
+      `add ${manifest.id} must install the latest archive`,
+    );
+    console.log(`add ${manifest.id} installed archive ${receipt.version}`);
     for (const file of files) {
       const source = await readFile(resolve(target, 'components/blocks', manifest.id, file.path));
       const baseline = await readFile(resolve(target, '.veli/blocks', manifest.id, file.path));

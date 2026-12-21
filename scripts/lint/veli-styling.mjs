@@ -30,6 +30,44 @@ function unwrapType(node) {
   return node;
 }
 
+function* staticClassNames(context, expression, visiting = new Set()) {
+  const value = unwrapType(expression);
+  switch (value?.type) {
+    case 'Literal':
+      if (typeof value.value === 'string') yield value.value;
+      break;
+    case 'TemplateLiteral':
+      if (value.expressions.length === 0) yield value.quasis[0].value.cooked ?? '';
+      break;
+    case 'ConditionalExpression':
+      yield* staticClassNames(context, value.consequent, visiting);
+      yield* staticClassNames(context, value.alternate, visiting);
+      break;
+    case 'LogicalExpression':
+      if (value.operator !== '&&') yield* staticClassNames(context, value.left, visiting);
+      yield* staticClassNames(context, value.right, visiting);
+      break;
+    case 'Identifier': {
+      const definition = bindingOf(context, value, value.name)?.defs[0];
+      if (definition?.type !== 'Variable' || definition.parent.kind !== 'const') break;
+      if (definition.node.id.type !== 'Identifier' || visiting.has(definition)) break;
+      visiting.add(definition);
+      yield* staticClassNames(context, definition.node.init, visiting);
+      visiting.delete(definition);
+      break;
+    }
+  }
+}
+
+function hasNonBreakpointVariant(classes) {
+  return classes.split(/\s+/).some((token) =>
+    token
+      .split(':')
+      .slice(0, -1)
+      .some((variant) => !/^(?:max-)?(?:sm|md|lg|xl|2xl)$/.test(variant)),
+  );
+}
+
 // @shadcn/lint 0.2.3 tracks import names without lexical JSX bindings. Keep its
 // class analysis intact, but skip attribute sites whose Veli import is shadowed.
 // Its Program-only configuration diagnostics must still fail a warning-only run.
@@ -107,7 +145,15 @@ function contractComponent(context, opening) {
 const reviewBoundaries = {
   meta: {
     type: 'problem',
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          modalOverlayClassName: { type: 'string' },
+        },
+        additionalProperties: false,
+      },
+    ],
     docs: { description: 'Request review for styling paths not covered by class contracts.' },
     messages: {
       internal:
@@ -115,6 +161,8 @@ const reviewBoundaries = {
       style:
         'Review inline style and CSS variables against the {{component}} contract; prefer supported Veli APIs.',
       icon: 'Review className on an icon-only Button: preserve its defined dimensions. Only outer margins and placement may change.',
+      closePlacement:
+        'Use only breakpoint variants for Modal.CloseButton placement. Do not target internal elements or pseudo-elements.',
     },
   },
   create(context) {
@@ -145,6 +193,20 @@ const reviewBoundaries = {
               !bindingOf(context, value, 'undefined')?.defs.length)
           )
             continue;
+          if (
+            component === 'Modal' &&
+            prop === 'overlayClassName' &&
+            value?.type === 'Literal' &&
+            value.value === context.options[0]?.modalOverlayClassName
+          )
+            continue;
+          if (
+            component === 'ModalCloseButton' &&
+            prop === 'className' &&
+            Array.from(staticClassNames(context, value)).some(hasNonBreakpointVariant)
+          ) {
+            context.report({ node: attr, messageId: 'closePlacement' });
+          }
           const messageId =
             prop === 'style'
               ? 'style'

@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.16.2 targets Veli React 0.22.x (tested with 0.22.1) and tokens 0.11.x (tested with 0.11.2). Install the applicable new core versions
+Version 0.17.0 targets Veli React 0.23.x (tested with 0.23.0) and tokens 0.12.x (tested with 0.12.0). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -87,7 +87,7 @@ Keep `profileOnly` omitted for gov.mv. Its existing selected-account mapping, ac
 
 This option adds no external switching flow. The existing default `accountManagement` callback is unchanged; this update adds no external action.
 
-The compact reference is [GOV.MV Figma node 7913:138788](https://www.figma.com/design/UJmgh6ihn8EsMuOnwEJrOn/gov.mv?node-id=7913-138788). For profile-only updates, adopt block 0.15.0 with the React 0.22.x baseline. Existing default-mode consumers require no changes.
+The compact reference is [GOV.MV Figma node 7913:138788](https://www.figma.com/design/UJmgh6ihn8EsMuOnwEJrOn/gov.mv?node-id=7913-138788). For profile-only updates, adopt block 0.15.0 with the React 0.23.x baseline. Existing default-mode consumers require no changes.
 
 ## Accessibility and responsive behavior
 

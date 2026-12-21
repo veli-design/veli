@@ -1,3 +1,9 @@
+## 0.10.0
+
+### Changed
+
+- Require Veli React 0.23.x and Tokens 0.12.x for this block version, aligned with the combined release candidate. Copied source and previous block archives are unchanged.
+
 ## 0.9.2
 
 ### Changed
