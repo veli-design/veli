@@ -72,6 +72,8 @@ test('archive is deterministic and its entries contain the exact advertised byte
   }
 });
 
+let catalog;
+let unrelatedDeployCatalog;
 for (const block of getBlocks())
   test(`${block.manifest.id}: CLI source archive and catalog are deterministic and content-addressed`, () => {
     const zipped = sourceArchive(block, provenance);
@@ -84,14 +86,14 @@ for (const block of getBlocks())
 
     const releases = getBlockVersions(block, provenance);
     const canonical = sourceArchive(releases[0].block, releases[0].provenance);
-    const catalog = blocksCatalog(provenance);
+    catalog ??= blocksCatalog(provenance);
     const entry = catalog.blocks.find(({ manifest }) => manifest.id === block.manifest.id);
     assert.equal(catalog.schemaVersion, 1);
     assert.equal(entry.versions[0].version, block.manifest.version);
     assert.equal(entry.versions[0].archiveSha256, sha256(canonical));
     assert.equal(entry.versions[0].sourceCommit, releases[0].provenance.sourceCommit);
-    const unrelatedDeploy = blocksCatalog({ sourceCommit: 'b'.repeat(40), dirty: false });
-    const unrelatedEntry = unrelatedDeploy.blocks.find(
+    unrelatedDeployCatalog ??= blocksCatalog({ sourceCommit: 'b'.repeat(40), dirty: false });
+    const unrelatedEntry = unrelatedDeployCatalog.blocks.find(
       ({ manifest }) => manifest.id === block.manifest.id,
     );
     for (const release of releases) {
