@@ -1,5 +1,5 @@
 import { homeMotionSettings } from './home-motion-settings.js';
-// Motion adapted from Basim's veli-home-v2.html (PD-1326 / PD-1391).
+// Opening and reveal sequence from the PD-1630 homepage handoff.
 // Hero/scroll reveal easing and timings stay aligned with the design references.
 // Settings are source constants; the prototype's tuning UI and storage are omitted.
 import { initHomeStipple } from './home-stipple.js';
@@ -35,7 +35,6 @@ export function initHomeExperience() {
     intro.done = true;
     html.classList.remove('home-intro');
     document.querySelectorAll('[data-reveal]').forEach((group) => group.classList.add('revealed'));
-    document.querySelectorAll('[data-cta]').forEach((cta) => cta.classList.add('played'));
     hero?.wake();
   }
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -202,91 +201,21 @@ export function initHomeExperience() {
         }),
       { threshold: 0.12 },
     );
-    document.querySelectorAll('[data-reveal]').forEach((g) => io.observe(g));
-  }
-  const CTA_PLAY = {
-    line(c, items) {
-      c.querySelectorAll('.cta-lines path').forEach((p) =>
-        anim(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-          duration: 2600,
-          easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
-        }),
+    document.querySelectorAll('[data-reveal]').forEach((group) => {
+      io.observe(group);
+      group.addEventListener(
+        'focusin',
+        () => {
+          group.classList.add('revealed');
+          io.unobserve(group);
+          group
+            .querySelectorAll('[data-reveal-item]')
+            .forEach((item) => item.getAnimations().forEach((animation) => animation.finish()));
+        },
+        { once: true },
       );
-      items.forEach((el, i) =>
-        anim(
-          el,
-          [
-            { opacity: 0, transform: 'translateY(18px)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 900, delay: 1100 + i * 120, easing: EASE_OUT },
-        ),
-      );
-    },
-    light(c, items) {
-      const source = c.querySelector('.cta-light-src');
-      if (source)
-        anim(
-          source,
-          [
-            { opacity: 0, transform: 'translateY(26%) scale(0.86)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 2600, easing: EASE_OUT },
-        );
-      items.forEach((el) => {
-        anim(
-          el,
-          [
-            { opacity: 0, transform: 'translateY(12px)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 800, delay: 1500, easing: EASE_OUT },
-        );
-      });
-    },
-  };
-  function playCta(c) {
-    c.classList.add('played');
-    if (LOW) return;
-    const items = [...c.querySelectorAll('[data-cta-item]')];
-    (
-      CTA_PLAY[c.dataset.cta] ||
-      ((_cta, it) =>
-        it.forEach((el, i) =>
-          anim(
-            el,
-            [
-              { opacity: 0, transform: 'translateY(18px)' },
-              { opacity: 1, transform: 'none' },
-            ],
-            { duration: 900, delay: i * 120, easing: EASE_OUT },
-          ),
-        ))
-    )(c, items);
-  }
-  function initCtas() {
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (!e.isIntersecting || e.target.classList.contains('played')) return;
-          const threshold = Math.min(0.55, (innerHeight / e.boundingClientRect.height) * 0.7);
-          if (e.intersectionRatio < threshold) return;
-          playCta(e.target);
-          io.unobserve(e.target);
-        }),
-      { threshold: Array.from({ length: 56 }, (_, index) => index / 100) },
-    );
-    document.querySelectorAll('[data-cta]').forEach((c) => {
-      io.observe(c);
-      c.addEventListener('focusin', () => {
-        c.classList.add('played');
-        io.unobserve(c);
-        for (const animation of c.getAnimations({ subtree: true })) animation.finish();
-      });
     });
   }
-
   defineDefaults(homeMotionSettings);
 
   ONBOOT.push(() => {
@@ -324,7 +253,10 @@ export function initHomeExperience() {
   html.classList.add('home-motion');
   for (const boot of ONBOOT) boot();
   initReveals();
-  initCtas();
+  const cue = home.querySelector('[data-scroll-cue]');
+  const updateCue = () => cue.classList.toggle('away', window.scrollY > 40);
+  window.addEventListener('scroll', updateCue, { passive: true });
+  updateCue();
   wake();
   playIntro();
   html.dataset.homeReady = 'true';

@@ -12,7 +12,7 @@ const { title, description, variant = 'home' } = Astro.props;
 ---
 
 <Layout {title} {description} pageClass={`marketing-page marketing-page--${variant}`}>
-  <MarketingHeader {variant} />
+  <MarketingHeader />
   <main id="main">
     <slot />
   </main>

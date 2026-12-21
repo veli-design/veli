@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { homeMotionSettings } from '../scripts/home-motion-settings.js';
 
-test('hero preserves dark diameter and field values with slightly larger light dots', () => {
+test('hero uses the PD-1630 light and dark dot diameters without changing field density', () => {
   const expected = {
     dotSize: 2.3,
-    dotSizeLight: 2.7,
+    dotSizeLight: 3.5,
+    dotSizeDark: 3.2,
     flowScale: 493,
     colorA: '#50cf00',
     colorB: '#50cf00',
@@ -39,6 +40,7 @@ test('v4 resting, hover and farewell particle settings match the designer handof
     heroAwayStart: 0.45,
     heroAwayDist: 0.85,
     heroAwayLift: 140,
+    logoDustStart: 0.2,
     logoDustEnd: 1,
     logoDustPitch: 4.2,
     logoDustSpread: 60,

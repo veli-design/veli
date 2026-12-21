@@ -1,5 +1,5 @@
-// Hero field values from Reesha’s PD-1481 veli-home-v4.html handoff.
-// Keep the calibrated dark diameter and density; light mode uses slightly larger rendered dots.
+// Hero field values from Reesha’s PD-1630 veli-home-v4.html handoff.
+// The simulation keeps one particle density and uses theme-specific diameters for drawing.
 // Future designer tuning belongs here,
 // rather than in a production control panel or persisted browser settings.
 export const homeMotionSettings = {
@@ -7,7 +7,8 @@ export const homeMotionSettings = {
   bgSpeed: 0.76,
   scrollLag: 0.031,
   dotSize: 2.3,
-  dotSizeLight: 2.7,
+  dotSizeLight: 3.5,
+  dotSizeDark: 3.2,
   flowScale: 493,
   colorA: '#50cf00',
   colorB: '#50cf00',
@@ -26,6 +27,7 @@ export const homeMotionSettings = {
   heroAwayStart: 0.45,
   heroAwayDist: 0.85,
   heroAwayLift: 140,
+  logoDustStart: 0.2,
   logoDustEnd: 1,
   logoDustPitch: 4.2,
   logoDustSpread: 60,

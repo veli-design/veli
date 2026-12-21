@@ -50,6 +50,23 @@
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 36px #0000000d;
 }
+.marketing-header[data-floating] {
+  position: fixed;
+  top: 32px;
+  max-width: 1448px;
+  margin-inline: auto;
+  background: rgba(255, 255, 255, 0.72);
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease-out,
+    visibility 0s;
+}
+:root[data-theme='dark'] .marketing-header[data-floating] {
+  background: rgba(22, 22, 20, 0.72);
+  box-shadow:
+    0 2px 36px #00000059,
+    inset 0 0 0 1px #ffffff0f;
+}
 .marketing-logo {
   display: block;
   object-fit: contain;
@@ -237,11 +254,12 @@
   z-index: -1;
 }
 .marketing-home-hero {
-  height: 804px;
+  position: relative;
+  min-height: max(420px, 100svh);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 32px 64px;
+  padding: 0 16px 6vh;
 }
 .marketing-home-hero h1 {
   width: min(961px, 100%);
@@ -250,136 +268,12 @@
   width: 100%;
   height: auto;
 }
-.marketing-statement {
-  padding-inline: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+/* The home contribution band meets the footer directly. */
+main:has(.home-contribution) + .marketing-footer {
+  margin-top: 0;
 }
-.marketing-statement h2 {
-  max-width: 747px;
-  font-size: 48px;
-  line-height: 64px;
-  letter-spacing: -0.96px;
-  font-weight: 600;
-}
-.marketing-statement p {
-  max-width: 776px;
-  font-size: 20px;
-  line-height: 28px;
-  color: var(--marketing-muted);
-}
-
-.marketing-adoption {
-  margin-top: 160px;
-  text-align: center;
-  color: var(--marketing-muted);
-  font-size: 16px;
-  line-height: 24px;
-  overflow: hidden;
-}
-.marketing-logo-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 56px;
-  margin-top: 64px;
-  min-width: 1160px;
-}
-.marketing-logo-strip > div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  line-height: 18px;
-  text-align: left;
-  color: var(--marketing-ink);
-}
-.marketing-explore {
-  margin-top: 192px;
-}
-.marketing-explore-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  padding-inline: 32px;
-  margin-top: 64px;
-  text-align: center;
-}
-.marketing-explore-icon {
-  height: 144px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 52px;
-}
-.marketing-explore-icon img {
-  max-width: 100%;
-  object-fit: contain;
-  transition: transform 220ms;
-}
-.marketing-explore-grid a:hover .marketing-explore-icon img {
-  transform: translateY(-6px);
-}
-.marketing-explore h3 {
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 600;
-}
-.marketing-explore p {
-  font-size: 16px;
-  line-height: 24px;
-  margin-top: 4px;
-}
-.marketing-contribute {
-  margin-top: 120px;
-  position: relative;
-  border-radius: 72px;
-  min-height: 684px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  isolation: isolate;
-  background: radial-gradient(
-    ellipse at 50% 100%,
-    #fffce0 0%,
-    #9cfff0 38%,
-    #21c5e6 70%,
-    #123b58 100%
-  );
-  color: #0f2528;
-  padding: 96px 40px;
-}
-.marketing-contribute > img {
-  position: absolute;
-  width: 152.22%;
-  height: 240.28%;
-  max-width: none;
-  left: -26.11%;
-  top: -68.29%;
-  z-index: -1;
-}
-.marketing-contribute > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-}
-.marketing-contribute h2 {
-  font-size: 90px;
-  line-height: 1.08;
-  letter-spacing: -4px;
-  font-weight: 500;
-}
-.marketing-contribute p {
-  max-width: 720px;
-  font-size: 24px;
-  line-height: 32px;
-}
-.marketing-contribute a {
-  margin-top: 34px;
+main:has(.home-contribution) + .marketing-footer .marketing-footer-top {
+  border-top: 0;
 }
 @media (max-width: 1100px) {
   .marketing-container {
@@ -409,82 +303,6 @@
   }
   .marketing-mobile-menu {
     display: block;
-  }
-  .marketing-home-hero {
-    height: 552px;
-    padding: 0 16px 210px;
-  }
-  .marketing-home-hero h1 {
-    width: 100%;
-  }
-
-  .marketing-statement {
-    padding-inline: 0;
-  }
-  .marketing-statement h2 {
-    font-size: 36px;
-    line-height: 48px;
-    letter-spacing: -0.36px;
-  }
-  .marketing-statement p {
-    font-size: 18px;
-    line-height: 28px;
-  }
-
-  .marketing-adoption {
-    margin-top: 112px;
-    font-size: 16px;
-  }
-  .marketing-logo-strip {
-    justify-content: start;
-    margin-top: 64px;
-  }
-  .marketing-explore {
-    margin-top: 112px;
-  }
-  .marketing-explore-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 64px 16px;
-    padding: 0;
-    margin-top: 64px;
-  }
-  .marketing-explore-icon {
-    height: 120px;
-    margin-bottom: 28px;
-  }
-  .marketing-explore-icon img {
-    max-width: 120px;
-    max-height: 120px;
-  }
-  .marketing-explore p {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .marketing-contribute {
-    border-radius: 40px;
-    margin-top: 120px;
-    min-height: 632px;
-    padding: 64px 24px;
-  }
-  .marketing-contribute h2 {
-    font-size: 56px;
-    letter-spacing: -2px;
-  }
-  .marketing-contribute p {
-    font-size: 18px;
-    line-height: 28px;
-  }
-  .marketing-contribute > img {
-    width: 310%;
-    left: -90%;
-    height: 200%;
-    top: -50%;
-  }
-  .marketing-contribute a {
-    margin-top: 24px;
-  }
-  .marketing-desktop-break {
-    display: none;
   }
   .marketing-footer {
     margin-top: 112px;
@@ -658,6 +476,26 @@
   }
 }
 
+@media (max-width: 960px) {
+  .marketing-header[data-floating] {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    --marketing-bar-height: 64px;
+    height: var(--marketing-bar-height);
+    padding: 0 10px 0 24px;
+    transition:
+      height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 320ms ease-out,
+      visibility 0s;
+  }
+  .marketing-header[data-floating] .marketing-logo {
+    width: 140px;
+    height: auto;
+  }
+}
 .marketing-menu-icon {
   grid-area: 1 / 1;
   transition:
