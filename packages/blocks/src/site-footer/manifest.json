@@ -1,24 +1,24 @@
 {
   "id": "site-footer",
   "title": "Site footer",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "experimental",
   "description": "Responsive, bilingual footer link groups composed from Veli Link, with optional language and theme toggles.",
   "files": ["site-footer.tsx", "language-toggle.tsx", "theme-toggle.tsx", "theme-toggle-icon.tsx"],
   "dependencies": {
-    "@veli-design/react": "^0.22.0",
+    "@veli-design/react": "^0.23.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-aria-components": "^1.22.0",
     "motion": "^12.42.2"
   },
   "setupDependencies": {
-    "@veli-design/tokens": "^0.11.0",
+    "@veli-design/tokens": "^0.12.0",
     "tailwindcss": "^4.3.2"
   },
   "testedDependencies": {
-    "@veli-design/react": "0.22.1",
-    "@veli-design/tokens": "0.11.2",
+    "@veli-design/react": "0.23.0",
+    "@veli-design/tokens": "0.12.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-aria-components": "1.22.0",

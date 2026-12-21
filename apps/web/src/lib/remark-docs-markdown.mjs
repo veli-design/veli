@@ -1,4 +1,4 @@
-import { documentHref } from './doc-areas.mjs';
+import { documentHref, frameworksGuidePath } from './doc-areas.mjs';
 import { gfmTableToMarkdown } from 'mdast-util-gfm-table';
 import { toMarkdown } from 'mdast-util-to-markdown';
 
@@ -104,6 +104,7 @@ function isInteractivePreview(node, importedNames, file) {
 function getDocumentPath(file) {
   const path = documentName(file).replaceAll('\\', '/');
   if (path.endsWith('/src/content/guides/get-started.mdx')) return '/docs/';
+  if (path.endsWith('/src/content/guides/frameworks.mdx')) return frameworksGuidePath;
   const href = documentHref(path);
   if (!href) {
     throw markdownError(file, 'could not derive the rendered documentation URL');

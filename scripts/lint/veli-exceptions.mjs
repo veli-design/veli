@@ -54,7 +54,7 @@ export const compositionExceptions = [
   },
 ];
 
-export const compositionConfigs = compositionExceptions.map((exception) => ({
+const buttonCompositionConfigs = compositionExceptions.map((exception) => ({
   name: `veli/exception/${exception.name}`,
   files: [exception.file],
   rules: {
@@ -74,3 +74,49 @@ export const compositionConfigs = compositionExceptions.map((exception) => ({
     ],
   },
 }));
+
+// PD-1451: sign-in follows the approved inset desktop / flush mobile overlay.
+// Keep the exception out of the consumer preset and re-review resized surfaces or backdrops.
+export const signInOverlayException = {
+  file: 'packages/blocks/src/sign-in/sign-in-dialog.tsx',
+  overlayClassName: 'items-end bg-black/50 p-0 md:items-center md:p-10',
+  panelClasses: [
+    'items-end',
+    'bg-black/50',
+    'p-0',
+    'items-center',
+    'p-10',
+    'bg-surface-raised',
+    'max-h-[calc(100dvh-24px)]',
+    'max-w-none',
+    'rounded-t-[32px]',
+    'rounded-b-none',
+    'h-full',
+    'max-h-full',
+    'rounded-[40px]',
+  ],
+};
+
+export const compositionConfigs = [
+  ...buttonCompositionConfigs,
+  {
+    name: 'veli/exception/PD-1451 sign-in overlay recipe',
+    files: [signInOverlayException.file],
+    rules: {
+      'shadcn/no-restyle': [
+        'warn',
+        {
+          ...veliStyling.rules['shadcn/no-restyle'][1],
+          contracts: [
+            ...veliStyling.rules['shadcn/no-restyle'][1].contracts,
+            { pattern: '^Modal$', allow: signInOverlayException.panelClasses },
+          ],
+        },
+      ],
+      'veli/review-styling-boundaries': [
+        'warn',
+        { modalOverlayClassName: signInOverlayException.overlayClassName },
+      ],
+    },
+  },
+];

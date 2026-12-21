@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { XIcon } from '@phosphor-icons/react';
 import {
   Dialog,
   DialogTrigger as AriaDialogTrigger,
@@ -423,6 +424,8 @@ export type ModalCloseButtonProps = Omit<
   'aria-label' | 'children' | 'iconOnly' | 'onPress'
 > & {
   'aria-label'?: string;
+  /** Prominent dismissal for custom modal surfaces. Standard headers keep the default. */
+  iconVariant?: 'default' | 'prominent';
 };
 
 export function ModalCloseButton({
@@ -430,6 +433,7 @@ export function ModalCloseButton({
   intent = 'secondary',
   appearance = 'ghost',
   size = 'sm',
+  iconVariant = 'default',
   ...props
 }: ModalCloseButtonProps) {
   const close = useModalClose();
@@ -447,20 +451,24 @@ export function ModalCloseButton({
       iconOnly
       aria-label={resolvedAriaLabel}
     >
-      <svg
-        aria-hidden="true"
-        className="size-4"
-        viewBox="0 0 20 20"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M5 5L15 15M15 5L5 15"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-      </svg>
+      {iconVariant === 'prominent' ? (
+        <XIcon aria-hidden="true" size={size === 'lg' || size === 'xl' ? 20 : 17} weight="bold" />
+      ) : (
+        <svg
+          aria-hidden="true"
+          className="size-4"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M5 5L15 15M15 5L5 15"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
     </Button>
   );
 }

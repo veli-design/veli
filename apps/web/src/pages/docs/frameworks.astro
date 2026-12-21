@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from 'astro:content';
+import DocsPageActions from '../../components/DocsPageActions.astro';
+import DocsLayout from '../../layouts/docs-layout.astro';
+import { frameworksGuidePath } from '../../lib/doc-areas.mjs';
+
+const guide = await getEntry('guides', 'frameworks');
+if (!guide) throw new Error('Frameworks guide is missing');
+const { Content, headings } = await render(guide);
+const markdownPath = frameworksGuidePath + 'index.md';
+---
+
+<DocsLayout
+  title={`${guide.data.title} | Veli Design System`}
+  description={guide.data.description}
+  activePath={frameworksGuidePath}
+  {markdownPath}
+  headings={headings.filter((heading) => heading.depth === 2)}
+  contentLayout="article"
+>
+  <header class="docs-page-header docs-page-header--article">
+    <h1>{guide.data.title}</h1>
+    <p class="docs-page-description">{guide.data.description}</p>
+    <DocsPageActions {markdownPath} placement="inline" />
+  </header>
+
+  <article class="docs-prose">
+    <Content />
+  </article>
+</DocsLayout>

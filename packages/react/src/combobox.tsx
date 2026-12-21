@@ -24,6 +24,8 @@ import { CaretDownIcon, CheckIcon, InfoIcon } from '@phosphor-icons/react';
 import { twMerge } from 'tailwind-merge';
 import { type RefProp } from './ref.js';
 import {
+  fieldAppearance,
+  outlineFieldBackground,
   defaultFieldUnderlineError,
   defaultFieldUnderlineErrorFocusPressed,
   defaultFieldUnderlineErrorPressed,
@@ -43,7 +45,7 @@ import {
   outlineFieldStrokeErrorPressed,
   outlineFieldStrokeFocusVisibleHide,
   fieldHeaderInfoTooltipTriggerVariants,
-  fieldHeaderLabelVariants,
+  fieldLabelVariants,
   fieldHeaderRequiredIndicatorVariants,
   fieldHeaderSupplementaryVariants,
   compactFieldText,
@@ -60,10 +62,10 @@ const comboboxRootVariants = cva('flex w-full flex-col font-sans antialiased');
 const comboboxOutlineFocusVisibleHide = `${outlineFieldStrokeFocusVisibleHide.input} has-[button[data-focus-visible]]:shadow-none has-[button[data-focus-visible]]:hover:shadow-none`;
 
 const fieldShellVariants = cva(
-  'relative flex w-full items-center gap-2 rounded-field overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[input[data-focus-visible]]:ring-2 has-[input[data-focus-visible]]:ring-border-focus has-[input[data-focus-visible]]:ring-offset-2 has-[input[data-focus-visible]]:ring-offset-bg-surface-raised has-[button[data-focus-visible]]:ring-2 has-[button[data-focus-visible]]:ring-border-focus has-[button[data-focus-visible]]:ring-offset-2 has-[button[data-focus-visible]]:ring-offset-bg-surface-raised forced-colors:outline forced-colors:outline-[CanvasText]',
+  'relative flex w-full items-center gap-2 overflow-hidden transition-[background-color,box-shadow] duration-normal ease-out motion-reduce:transition-none has-[input[data-focus-visible]]:ring-2 has-[input[data-focus-visible]]:ring-border-focus has-[input[data-focus-visible]]:ring-offset-2 has-[input[data-focus-visible]]:ring-offset-bg-surface-raised has-[button[data-focus-visible]]:ring-2 has-[button[data-focus-visible]]:ring-border-focus has-[button[data-focus-visible]]:ring-offset-2 has-[button[data-focus-visible]]:ring-offset-bg-surface-raised forced-colors:outline forced-colors:outline-[CanvasText]',
   {
     variants: {
-      appearance: { default: '', outline: '' },
+      appearance: fieldAppearance,
       size: { sm: 'h-9 py-2 px-3', md: 'h-11 py-3 px-4', lg: 'h-13 py-3.5 px-4' },
       isDisabled: { true: 'cursor-not-allowed', false: 'cursor-text' },
       isInvalid: { true: '', false: '' },
@@ -90,14 +92,14 @@ const fieldShellVariants = cva(
         isDisabled: false,
         isReadOnly: false,
         isInvalid: false,
-        className: `${outlineFieldStrokeRest.input} ${comboboxOutlineFocusVisibleHide} bg-text-input-bg hover:bg-text-input-bg-hover focus-within:bg-text-input-bg-pressed has-[input[data-focus-visible]]:bg-text-input-bg has-[button[data-focus-visible]]:bg-text-input-bg`,
+        className: `${outlineFieldStrokeRest.input} ${comboboxOutlineFocusVisibleHide} focus-within:bg-text-input-bg-pressed has-[input[data-focus-visible]]:bg-text-input-bg has-[button[data-focus-visible]]:bg-text-input-bg`,
       },
       {
         appearance: 'outline',
         isDisabled: false,
         isReadOnly: false,
         isInvalid: true,
-        className: `${outlineFieldStrokeError} ${comboboxOutlineFocusVisibleHide} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        className: `${outlineFieldStrokeError} ${comboboxOutlineFocusVisibleHide} ${outlineFieldBackground}`,
       },
       {
         appearance: 'default',
@@ -129,7 +131,7 @@ const fieldShellVariants = cva(
         isDisabled: false,
         isReadOnly: false,
         isInvalid: true,
-        className: `${outlineFieldStrokeErrorPressed} ${comboboxOutlineFocusVisibleHide} bg-text-input-bg hover:bg-text-input-bg-hover`,
+        className: `${outlineFieldStrokeErrorPressed} ${comboboxOutlineFocusVisibleHide} ${outlineFieldBackground}`,
       },
       { isReadOnly: true, className: 'bg-text-input-bg-hover' },
       { isDisabled: true, className: 'bg-text-input-bg-hover' },
@@ -473,7 +475,7 @@ export function ComboBox<T extends object, K extends Key = Key>({
                     {hasLabel ? (
                       <Label
                         className={twMerge(
-                          fieldHeaderLabelVariants({ size, isDisabled }),
+                          fieldLabelVariants({ size, isDisabled }),
                           'min-w-0 wrap-anywhere',
                         )}
                       >
@@ -575,8 +577,8 @@ export function ComboBox<T extends object, K extends Key = Key>({
                   {menuTriggerIcon ?? (
                     <CaretDownIcon
                       aria-hidden
-                      size={20}
-                      weight="regular"
+                      size={size === 'lg' ? 20 : 16}
+                      weight="bold"
                       className={twMerge(
                         'transition-transform duration-normal ease-in-out motion-reduce:transition-none text-icon-base',
                         isOpen && 'rotate-180',

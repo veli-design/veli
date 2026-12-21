@@ -373,7 +373,7 @@ Input has no skeleton mode. While form data loads, compose Skeleton pieces in it
 />
 
 - In Dhivehi the layout mirrors. The label, Optional and asterisk read from the right, and the end icon moves to the left.
-- The field keeps its height (36, 44 or 52). The taller Dhivehi line overflows, centred. The label row, with its 8 below, grows to 36 at sm and md and 40 at lg, against 28, 28 and 32 in English (Storybook). See Missing or unverified.
+- The field stays 36, 44 or 52px high. The taller Dhivehi value stays centred. Including 8px of bottom padding, a single-line label row measures 28px at sm and 32px at md and lg in English, or 36px at sm and 40px at md and lg in Dhivehi. The row grows when the label wraps.
 - Email, password, phone and URL values stay left to right. Set dir to ltr on other fixed formats, such as an ID card number or a reference like WP-2026-04817, and to auto on free text. Labels stay in the page direction.
 - Optional and the info button name switch to Dhivehi.
 - In code, wrap the form in VeliProvider with language set to dv.
@@ -426,18 +426,18 @@ The underline in the default appearance is 1.5 at rest and 2 when active or focu
 
 ## Typography
 
-| Element                | English                              | Dhivehi                                   | Colour token                                                                         |
-| :--------------------- | :----------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------- |
-| Label, sm and md       | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
-| Label, lg              | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
-| Optional, sm and md    | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/subtle`                                                                   |
-| Optional, lg           | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/subtle`                                                                   |
-| Required asterisk      | Caption regular, Inter Regular 12/16 | As English                                | `text/danger/muted`                                                                  |
-| Text, sm and md        | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | Value `text/base/strong`; placeholder `text/base/inactive`; disabled `text/disabled` |
-| Text, lg               | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32 | As sm and md                                                                         |
-| Helper text, sm and md | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24 | `text/base/muted`; disabled `text/disabled`                                          |
-| Helper text, lg        | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28 | `text/base/muted`; disabled `text/disabled`                                          |
-| Error message          | As helper text at each size          | As helper text at each size               | `text/danger/muted`                                                                  |
+| Element                | English                              | Dhivehi                                        | Colour token                                                                         |
+| :--------------------- | :----------------------------------- | :--------------------------------------------- | :----------------------------------------------------------------------------------- |
+| Label, sm              | Body sm medium, Inter Medium 14/20   | Dhivehi body sm medium, MV A Waheed Bold 17/28 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
+| Label, md and lg       | Body md medium, Inter Medium 16/24   | Dhivehi body md medium, MV A Waheed Bold 19/32 | `text/base/DEFAULT`; disabled `text/base/muted`                                      |
+| Optional, sm and md    | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/subtle`                                                                   |
+| Optional, lg           | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/subtle`                                                                   |
+| Required asterisk      | Caption regular, Inter Regular 12/16 | As English                                     | `text/danger/muted`                                                                  |
+| Text, sm and md        | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | Value `text/base/strong`; placeholder `text/base/inactive`; disabled `text/disabled` |
+| Text, lg               | Body md regular, Inter Regular 16/24 | Dhivehi body md regular, MV Faseyha 17/32      | As sm and md                                                                         |
+| Helper text, sm and md | Caption regular, Inter Regular 12/16 | Dhivehi caption regular, MV Faseyha 14/24      | `text/base/muted`; disabled `text/disabled`                                          |
+| Helper text, lg        | Body sm regular, Inter Regular 14/20 | Dhivehi body sm regular, MV Faseyha 16/28      | `text/base/muted`; disabled `text/disabled`                                          |
+| Error message          | As helper text at each size          | As helper text at each size                    | `text/danger/muted`                                                                  |
 
 Email, password, phone and URL values stay left to right in the Latin font.
 

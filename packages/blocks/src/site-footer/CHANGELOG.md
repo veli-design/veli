@@ -1,8 +1,14 @@
-## 0.13.0
+## 0.14.0
 
 ### Added
 
 - Switch languages from the footer or with Alt/Option+T. The toggle names the target language in its own script and shows the shortcut on hover or keyboard focus.
+
+## 0.13.0
+
+### Changed
+
+- Require Veli React 0.23.x and Tokens 0.12.x for this block version, aligned with the combined release candidate. Copied source and previous block archives are unchanged.
 
 ## 0.12.2
 
