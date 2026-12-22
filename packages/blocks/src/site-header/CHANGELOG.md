@@ -1,3 +1,9 @@
+## 0.24.0
+
+### Removed
+
+- Remove the language switcher from the floating mobile header. Use the official banner at the top of the page to change languages.
+
 ## 0.23.1
 
 ### Fixed

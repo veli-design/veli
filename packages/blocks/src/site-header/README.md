@@ -1,6 +1,6 @@
 ## Core package baseline
 
-Version 0.23.1 targets Veli React 0.23.x (tested with 0.23.0) and tokens 0.12.x (tested with 0.12.0). Install the applicable new core versions
+Version 0.24.0 targets Veli React 0.23.x (tested with 0.23.0) and tokens 0.12.x (tested with 0.12.0). Install the applicable new core versions
 before adding or updating this application-owned source. The approved typography
 metrics and subtle-button colors can change wrapping and element height. Previous
 block archives retain their existing requirements.
@@ -101,7 +101,7 @@ For signed-in controls, add [account-panel](/blocks/account-panel/) 0.16.1 and [
 
 ## Accessibility and responsive behavior
 
-The official banner offers a direct switch between two languages or a picker when more languages are configured. When the mobile header floats and the banner has scrolled away, the same control is available beside the mobile menu button.
+The official banner offers a direct switch between two languages or a picker when more languages are configured. On mobile, scroll back to the top to reach the language control after the banner scrolls out of view.
 
 The initial HTML includes the bar actions. CSS hides them below 640px while the page loads. On short viewports, scroll the mobile menu to reach its links, action card and theme controls. Widening an open mobile menu to 1121px closes it, restores scrolling and returns focus to the app switcher if focus was in the menu.
 

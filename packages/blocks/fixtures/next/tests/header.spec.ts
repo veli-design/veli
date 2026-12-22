@@ -330,7 +330,7 @@ test('floating header hides on scroll down and returns on scroll up', async ({ p
 });
 
 for (const language of ['en', 'dv'] as const) {
-  test(`standalone floating mobile header can switch from ${language} without opening the menu`, async ({
+  test(`floating mobile header keeps the ${language} language switcher in the official banner`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 720 });
@@ -344,24 +344,23 @@ for (const language of ['en', 'dv'] as const) {
     if (language === 'dv') await page.getByRole('button', { name: englishSwitchName }).click();
     await expect(shell).toHaveAttribute('lang', language);
     const switchName = language === 'en' ? englishSwitchName : dhivehiSwitchName;
-    const targetLanguage = language === 'en' ? 'dv' : 'en';
+    const bannerSwitch = page.getByRole('complementary').getByRole('button', { name: switchName });
+    const menuButton = surface.locator('button[aria-controls="mobile-nav-menu"]');
 
-    await expect(page.getByRole('button', { name: switchName })).toHaveCount(1);
-    await expect(surface.getByRole('button', { name: switchName })).toHaveCount(0);
+    await expect(bannerSwitch).toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, 400));
     await expect(surface).toHaveAttribute('aria-hidden', 'true');
     await page.evaluate(() => window.scrollTo(0, 300));
 
-    const floatingSwitch = surface.getByRole('button', { name: switchName });
-    await expect(floatingSwitch).toBeInViewport();
-    await expect(page.getByRole('button', { name: switchName })).toHaveCount(1);
-    await expect(floatingSwitch.locator(`[lang="${targetLanguage}"]`)).toHaveText(
-      language === 'en' ? 'ދިވެހި' : 'English',
-    );
-    await floatingSwitch.click();
-    await expect(shell).toHaveAttribute('lang', targetLanguage);
-    await expect(page.locator('#mobile-nav-menu')).toHaveCount(0);
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await expect(menuButton).toBeInViewport();
+    await expect(surface).not.toHaveAttribute('aria-hidden', 'true');
+    await expect(
+      surface.getByRole('button', { name: switchName, includeHidden: true }),
+    ).toHaveCount(0);
+    await expect(bannerSwitch).toHaveCount(0);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(bannerSwitch).toBeInViewport();
   });
 }
 
