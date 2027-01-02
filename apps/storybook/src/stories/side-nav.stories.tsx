@@ -16,7 +16,7 @@ import {
 import type { Selection } from 'react-aria-components';
 import { Avatar, type AvatarAppearance } from '@veli-design/react/avatar';
 import { Menu, MenuItem, MenuPopover, MenuTrigger } from '@veli-design/react/menu';
-import { useVeliLanguage } from '@veli-design/react/provider';
+import { VeliProvider, useVeliColorScheme, useVeliLanguage } from '@veli-design/react/provider';
 import {
   SideNav,
   SideNavBackButton,
@@ -43,31 +43,37 @@ import {
 type Organization = {
   id: string;
   name: string;
+  nameDv: string;
   secondaryText: string;
   secondaryTextDv: string;
   avatar: { initials: string; appearance: AvatarAppearance };
 };
 
+type LocalizedOrganization = Omit<Organization, 'nameDv' | 'secondaryTextDv'>;
+
 const organizations: Organization[] = [
   {
     id: 'island-holidays',
     name: 'Island Holidays',
+    nameDv: 'އައިލެންޑް ހޮލިޑޭސް',
     secondaryText: 'Owner · Travel agency',
-    secondaryTextDv: 'އޯނަރ · ޓްރެވެލް އެޖަންސީ',
+    secondaryTextDv: 'އޯނަރ · ޓްރެވެލް އެޖެންސީ',
     avatar: { initials: 'IH', appearance: 'teal' },
   },
   {
     id: 'coral-tours',
     name: 'Coral Tours',
+    nameDv: 'ކޮރަލް ޓުއަރސް',
     secondaryText: 'Admin · Tour operator',
-    secondaryTextDv: 'އެޑްމިން · ޓޫއަރ އޮޕަރޭޓަރ',
+    secondaryTextDv: 'އެޑްމިން · ޓުއަރ އޮޕެރޭޓަރ',
     avatar: { initials: 'CT', appearance: 'blue' },
   },
   {
     id: 'reef-logistics',
     name: 'Reef Logistics',
+    nameDv: 'ރީފް ލޮޖިސްޓިކްސް',
     secondaryText: 'Member · Logistics',
-    secondaryTextDv: 'މެމްބަރ · ލޮޖިސްޓިކްސް',
+    secondaryTextDv: 'މެމްބަރު · ލޮޖިސްޓިކްސް',
     avatar: { initials: 'RL', appearance: 'emerald' },
   },
 ];
@@ -98,20 +104,27 @@ function SideNavStory({
   const [selectedItemId, setSelectedItemId] = useState(startNested ? 'restricted' : 'people');
   const [organizationId, setOrganizationId] = useState(organizations[0]!.id);
 
+  const localizedOrganizations = organizations.map((entry) => ({
+    id: entry.id,
+    name: isDv ? entry.nameDv : entry.name,
+    secondaryText: isDv ? entry.secondaryTextDv : entry.secondaryText,
+    avatar: entry.avatar,
+  }));
   const organization =
-    organizations.find((entry) => entry.id === organizationId) ?? organizations[0]!;
+    localizedOrganizations.find((entry) => entry.id === organizationId) ??
+    localizedOrganizations[0]!;
 
   const labels = {
     section: isDv ? 'އޮގަނައިޒޭޝަން' : 'Organisation',
-    collapse: isDv ? 'ސައިޑްބާރ ބަންދުކުރޭ' : 'Collapse sidebar',
-    expand: isDv ? 'ސައިޑްބާރ ހުޅުވާ' : 'Expand sidebar',
-    organizationSwitcher: isDv ? 'އޮގަނައިޒޭޝަން ބަދަލުކުރޭ' : 'Switch organization',
+    collapse: isDv ? 'ސައިޑްބާރ ބަންދުކުރައްވާ' : 'Collapse sidebar',
+    expand: isDv ? 'ސައިޑްބާރ ހުޅުއްވާ' : 'Expand sidebar',
+    organizationSwitcher: isDv ? 'އޮގަނައިޒޭޝަން ބަދަލުކުރައްވާ' : 'Switch organization',
   };
 
   const organizationItems: NavItem[] = [
     {
       id: 'overview',
-      label: isDv ? 'އޮވަވިއު' : 'Overview',
+      label: isDv ? 'އޯވަވިއު' : 'Overview',
       icon: <SquaresFourIcon weight="bold" />,
       href: '#overview',
     },
@@ -158,13 +171,13 @@ function SideNavStory({
     },
     {
       id: 'services',
-      label: isDv ? 'ސަރވިސްސް' : 'Services',
+      label: isDv ? 'ޚިދުމަތްތައް' : 'Services',
       icon: <BuildingsIcon weight="bold" />,
       href: '#services',
     },
     {
       id: 'apps',
-      label: isDv ? 'އެޕްސް' : 'Apps',
+      label: isDv ? 'އެޕްތައް' : 'Apps',
       icon: <SquaresFourIcon weight="bold" />,
       href: '#apps',
     },
@@ -176,7 +189,7 @@ function SideNavStory({
     },
     {
       id: 'restricted',
-      label: isDv ? 'ހާމަކުރުން ހިފެހެއްޓިފައިވާ ޚިދުމަތް' : 'Restricted services',
+      label: isDv ? 'މަނާކޮށްފައިވާ ޚިދުމަތްތައް' : 'Restricted services',
       icon: <LockIcon weight="bold" />,
       href: '#restricted',
     },
@@ -184,7 +197,6 @@ function SideNavStory({
 
   const items = level === 'access' ? accessItems : organizationItems;
   const accessTitle = isDv ? 'އެކްސެސް' : 'Access';
-  const secondaryText = isDv ? organization.secondaryTextDv : organization.secondaryText;
   const ariaLabel = level === 'access' ? accessTitle : labels.section;
 
   function goToAccess() {
@@ -223,10 +235,10 @@ function SideNavStory({
         levelDirection={levelDirection}
         labels={labels}
         organization={organization}
+        organizations={localizedOrganizations}
         items={items}
         selectedItemId={selectedItemId}
         accessTitle={accessTitle}
-        secondaryText={secondaryText}
         onItemPress={handleItemPress}
         onOrganizationSelection={handleOrganizationSelection}
         onBack={() => goToOrganization('access')}
@@ -248,16 +260,48 @@ function SideNavStory({
   );
 }
 
+function OrganizationAvatar({
+  organization,
+  size,
+}: {
+  organization: LocalizedOrganization;
+  size: '28' | '36' | '44';
+}) {
+  const { language } = useVeliLanguage();
+  const { colorScheme } = useVeliColorScheme();
+  const avatar =
+    size === '28' ? (
+      <Avatar
+        size={size}
+        {...organization.avatar}
+        type="initials"
+        alt={organization.name}
+        lang={language}
+      />
+    ) : (
+      <SideNavOrgAvatar size={size} {...organization.avatar} alt={organization.name} />
+    );
+
+  // Use English for the initials, but keep the menu avatar's alt text in the story language.
+  return language === 'dv' ? (
+    <VeliProvider language="en" colorScheme={colorScheme}>
+      {avatar}
+    </VeliProvider>
+  ) : (
+    avatar
+  );
+}
+
 function OrganizationMenu({
   organization,
+  organizations,
   labels,
-  secondaryTextFor,
   onSelectionChange,
   children,
 }: {
-  organization: Organization;
+  organization: LocalizedOrganization;
+  organizations: LocalizedOrganization[];
   labels: { organizationSwitcher: string };
-  secondaryTextFor: (entry: Organization) => string;
   onSelectionChange: (keys: Selection) => void;
   children: ReactNode;
 }) {
@@ -277,17 +321,10 @@ function OrganizationMenu({
             <MenuItem
               key={entry.id}
               id={entry.id}
+              aria-label={`${entry.name} ${entry.secondaryText}`}
               textValue={entry.name}
-              description={secondaryTextFor(entry)}
-              startIcon={
-                <Avatar
-                  size="28"
-                  appearance={entry.avatar.appearance}
-                  initials={entry.avatar.initials}
-                  type="initials"
-                  alt={entry.name}
-                />
-              }
+              description={entry.secondaryText}
+              startIcon={<OrganizationAvatar organization={entry} size="28" />}
             >
               {entry.name}
             </MenuItem>
@@ -303,10 +340,10 @@ function StoryLevels({
   levelDirection,
   labels,
   organization,
+  organizations,
   items,
   selectedItemId,
   accessTitle,
-  secondaryText,
   onItemPress,
   onOrganizationSelection,
   onBack,
@@ -319,18 +356,17 @@ function StoryLevels({
     expand: string;
     organizationSwitcher: string;
   };
-  organization: Organization;
+  organization: LocalizedOrganization;
+  organizations: LocalizedOrganization[];
   items: NavItem[];
   selectedItemId: string;
   accessTitle: string;
-  secondaryText: string;
   onItemPress: (id: string) => void;
   onOrganizationSelection: (keys: Selection) => void;
   onBack: () => void;
 }) {
   const { collapsed } = useSideNav();
-  const { language, direction: writingDirection } = useVeliLanguage();
-  const isDv = language === 'dv';
+  const { direction: writingDirection } = useVeliLanguage();
 
   const menu = (
     <SideNavMenu>
@@ -360,17 +396,12 @@ function StoryLevels({
         <>
           <OrganizationMenu
             organization={organization}
+            organizations={organizations}
             labels={labels}
-            secondaryTextFor={(entry) => (isDv ? entry.secondaryTextDv : entry.secondaryText)}
             onSelectionChange={onOrganizationSelection}
           >
             <SideNavCollapsedOrgButton aria-label={labels.organizationSwitcher}>
-              <SideNavOrgAvatar
-                alt={organization.name}
-                size="36"
-                initials={organization.avatar.initials}
-                appearance={organization.avatar.appearance}
-              />
+              <OrganizationAvatar organization={organization} size="36" />
             </SideNavCollapsedOrgButton>
           </OrganizationMenu>
           <div aria-hidden="true" className="h-1 w-2.5 shrink-0" />
@@ -398,20 +429,15 @@ function StoryLevels({
               </SideNavHeaderRow>
               <OrganizationMenu
                 organization={organization}
+                organizations={organizations}
                 labels={labels}
-                secondaryTextFor={(entry) => (isDv ? entry.secondaryTextDv : entry.secondaryText)}
                 onSelectionChange={onOrganizationSelection}
               >
                 <SideNavOrgSwitcher aria-label={labels.organizationSwitcher}>
-                  <SideNavOrgAvatar
-                    alt={organization.name}
-                    size="44"
-                    initials={organization.avatar.initials}
-                    appearance={organization.avatar.appearance}
-                  />
+                  <OrganizationAvatar organization={organization} size="44" />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5 overflow-hidden">
                     <SideNavOrgName>{organization.name}</SideNavOrgName>
-                    <SideNavOrgSecondary>{secondaryText}</SideNavOrgSecondary>
+                    <SideNavOrgSecondary>{organization.secondaryText}</SideNavOrgSecondary>
                   </span>
                   <SideNavOrgCaret />
                 </SideNavOrgSwitcher>
