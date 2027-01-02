@@ -271,12 +271,18 @@ function OrganizationAvatar({
   const { colorScheme } = useVeliColorScheme();
   const avatar =
     size === '28' ? (
-      <Avatar size={size} {...organization.avatar} type="initials" alt={organization.name} />
+      <Avatar
+        size={size}
+        {...organization.avatar}
+        type="initials"
+        alt={organization.name}
+        lang={language}
+      />
     ) : (
       <SideNavOrgAvatar size={size} {...organization.avatar} alt={organization.name} />
     );
 
-  // Avatar transliterates initials in Dhivehi. Keep the Latin monogram and localized alt text.
+  // Use English for the initials, but keep the menu avatar's alt text in the story language.
   return language === 'dv' ? (
     <VeliProvider language="en" colorScheme={colorScheme}>
       {avatar}
@@ -315,6 +321,7 @@ function OrganizationMenu({
             <MenuItem
               key={entry.id}
               id={entry.id}
+              aria-label={`${entry.name} ${entry.secondaryText}`}
               textValue={entry.name}
               description={entry.secondaryText}
               startIcon={<OrganizationAvatar organization={entry} size="28" />}
