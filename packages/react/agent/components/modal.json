@@ -29,7 +29,7 @@
     "Open and close with controlled, uncontrolled, or trigger-managed state.",
     "Dismiss by outside interaction or Escape when enabled.",
     "Restore focus to a composed trigger.",
-    "Scroll overflowing dialog content."
+    "Scroll the whole dialog by default or use scrollMode=\"content\" to keep the header and footer visible while space permits."
   ],
   "approvedPatterns": [
     "Compose trigger, header, title, description, close button, content, and footer.",
@@ -40,7 +40,7 @@
   "limitations": [
     "Subcomponents and the close button must be used within Modal.",
     "When using Modal Trigger, pass open-state controls to the trigger rather than Modal.",
-    "Dialog height is capped and overflow scrolls."
+    "For content scrolling, place one Modal.Content directly alongside Modal.Header and Modal.Footer. Put the form inside Modal.Content and connect the footer submit button by form ID."
   ],
   "accessibility": [
     "Every dialog needs Modal Title, aria-label, or aria-labelledby.",
@@ -49,7 +49,7 @@
   ],
   "responsive": [
     "The surface is full-width within viewport padding and capped by its selected maximum width.",
-    "Dialog height is capped at ninety percent of the dynamic viewport."
+    "Dialog height is capped at ninety percent of the dynamic viewport. Content mode also respects the visible viewport and falls back to scrolling the whole dialog when space is limited."
   ],
   "rtl": [
     "Provider direction is set on the overlay, surface, and dialog.",

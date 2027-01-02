@@ -6,6 +6,7 @@ description: 'A dialog above the page that blocks it until people finish a confi
 import {
   ModalDismissDemo,
   ModalFooterDemo,
+  ModalScrollingDemo,
   ModalSizesDemo,
   ModalUsageDemo,
 } from '../../components/ModalExamples';
@@ -341,7 +342,7 @@ Modal has six widths. The header, content and footer are the same at every size;
 - **Actions**: buttons with slot="close" close the modal when pressed. Run the action first if it can fail, then close, so an error has somewhere to show.
 - **Action order**: put the main action and its alternative in the end group of the footer, with the main action last, at the end edge, as the filled button. Use the start group only for a secondary route, such as Back, and leave it off at xs and sm.
 - **Focus return**: when the modal closes, focus goes back to the control that opened it.
-- **Scrolling**: the panel grows with its content up to 90% of the viewport height, then scrolls inside. The page behind does not scroll.
+- **Scrolling**: by default, the entire panel scrolls once it reaches 90% of the viewport height. For longer forms, keep the title and actions visible with `scrollMode="content"`. The page behind stays in place.
 - **No stacking**: don't open a modal from inside another, or stack modals. Show the next step in the same modal, close the first before opening the second, or use a full page.
 - **Narrow screens**: the modal reflows at 320 wide. It fills the width inside the 16 viewport padding and scrolls inside its 90% height cap. Let a table inside it scroll in its own frame.
 
@@ -457,6 +458,7 @@ With reduced motion turned on, the overlay and panel appear and disappear withou
 ```tsx
 import { Modal } from '@veli-design/react/modal';
 import { Button } from '@veli-design/react/button';
+import { Input } from '@veli-design/react/input';
 ```
 
 ## Usage
@@ -487,6 +489,48 @@ import { Button } from '@veli-design/react/button';
 ```
 
 `Modal.Trigger` owns open state and restores focus to the opener. Use controlled `isOpen` / `onOpenChange` when routing or async guards manage visibility.
+
+## Scrolling
+
+Compare the same long form in both modes. Short forms keep their natural height in either mode.
+
+<div className="preview mb-4 rounded-lg border p-4">
+  <ModalScrollingDemo client:visible />
+</div>
+
+By default, `scrollMode="modal"` scrolls the header, content and footer together.
+Use `scrollMode="content"` to keep the header and footer visible as people move through a long form.
+If a short screen, an on-screen keyboard or wrapped actions leave too little room for the fields,
+the whole dialog scrolls until there is enough space again.
+
+Keep one `Modal.Content` alongside the header and footer as direct children of `Modal`.
+Put the form inside it and connect the footer button with the form's ID. This lets the button
+submit the form without an extra scroll container.
+
+```tsx
+<Modal scrollMode="content" isDismissable={false}>
+  <Modal.Header>
+    <Modal.Title>Edit contact details</Modal.Title>
+    <Modal.CloseButton />
+  </Modal.Header>
+  <Modal.Content>
+    <form id="contact-details" onSubmit={handleSubmit}>
+      <Input label="Full name" name="name" />
+      <Input label="Email address" name="email" type="email" />
+      <Input label="Phone number" name="phone" type="tel" />
+      {/* Remaining contact and address fields */}
+    </form>
+  </Modal.Content>
+  <Modal.Footer>
+    <Button slot="close" intent="secondary">
+      Cancel
+    </Button>
+    <Button form="contact-details" type="submit">
+      Save changes
+    </Button>
+  </Modal.Footer>
+</Modal>
+```
 
 ## Sizes
 
@@ -564,13 +608,14 @@ Modal is a Veli compound dialog on React Aria [`Modal`](https://react-spectrum.a
 
 Veli-specific props for the dialog surface.
 
-| Prop               | Type                                             | Default | Description                                    |
-| :----------------- | :----------------------------------------------- | :------ | :--------------------------------------------- |
-| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`  | Max width of the panel.                        |
-| `aria-label`       | `string`                                         | -       | Accessible name when `Modal.Title` is omitted. |
-| `aria-labelledby`  | `string`                                         | -       | ID of an external accessible name.             |
-| `overlayClassName` | `string`                                         | -       | Class on the backdrop overlay.                 |
-| `className`        | `string`                                         | -       | Layout class on the modal panel.               |
+| Prop               | Type                                             | Default   | Description                                                          |
+| :----------------- | :----------------------------------------------- | :-------- | :------------------------------------------------------------------- |
+| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`    | Max width of the panel.                                              |
+| `scrollMode`       | `'modal' \| 'content'`                           | `'modal'` | Scroll the entire panel or only `Modal.Content` while space permits. |
+| `aria-label`       | `string`                                         | -         | Accessible name when `Modal.Title` is omitted.                       |
+| `aria-labelledby`  | `string`                                         | -         | ID of an external accessible name.                                   |
+| `overlayClassName` | `string`                                         | -         | Class on the backdrop overlay.                                       |
+| `className`        | `string`                                         | -         | Layout class on the modal panel.                                     |
 
 ### ModalOverlay
 
