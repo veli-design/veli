@@ -7,6 +7,8 @@ import {
   DialogTrigger as AriaDialogTrigger,
   type DialogProps as AriaDialogProps,
   Heading,
+  HeadingContext,
+  useSlottedContext,
   type HeadingProps,
   Text,
   type TextProps,
@@ -33,7 +35,7 @@ const overlayVariants = cva([
 
 const modalVariants = cva(
   [
-    'relative w-full max-h-[90dvh] overflow-auto rounded-4xl bg-modal-bg-solid text-base-default outline-none shadow-sm',
+    'relative w-full rounded-4xl bg-modal-bg-solid text-base-default outline-none shadow-sm',
     'motion-safe:transition motion-safe:duration-normal motion-safe:ease-spring',
     'motion-safe:data-[entering]:scale-[0.98] motion-safe:data-[entering]:opacity-0',
     'motion-safe:data-[exiting]:scale-[0.98] motion-safe:data-[exiting]:opacity-0',
@@ -42,6 +44,11 @@ const modalVariants = cva(
   ],
   {
     variants: {
+      scrollMode: {
+        modal: 'max-h-[90dvh] overflow-auto',
+        content:
+          'max-h-[min(90dvh,calc(var(--visual-viewport-height,100dvh)-var(--veli-spacing-8)))] overflow-clip',
+      },
       size: {
         xs: 'max-w-[440px]',
         sm: 'max-w-[440px]',
@@ -66,6 +73,9 @@ interface ModalLayoutState {
 }
 
 interface ModalLayoutContextValue extends ModalLayoutState {
+  scrollMode: NonNullable<ModalProps['scrollMode']>;
+  ariaLabel?: string;
+  ariaLabelledby?: string;
   register: (part: ModalLayoutPart) => () => void;
 }
 
@@ -130,7 +140,9 @@ function ModalSectionDivider() {
 export interface ModalProps
   extends
     Omit<AriaModalOverlayProps, 'children' | 'className'>,
-    VariantProps<typeof modalVariants> {
+    Pick<VariantProps<typeof modalVariants>, 'size'> {
+  /** Scroll the entire modal (default) or just Modal.Content while space permits. */
+  scrollMode?: 'modal' | 'content';
   children: React.ReactNode;
   'aria-label'?: AriaDialogProps['aria-label'];
   'aria-labelledby'?: AriaDialogProps['aria-labelledby'];
@@ -141,6 +153,7 @@ export interface ModalProps
 export function Modal({
   children,
   size = 'md',
+  scrollMode = 'modal',
   className,
   overlayClassName,
   isDismissable = true,
@@ -242,9 +255,12 @@ export function Modal({
   const layoutContext = React.useMemo<ModalLayoutContextValue>(
     () => ({
       ...layoutState,
+      scrollMode,
+      ariaLabel: normalizedAriaLabel,
+      ariaLabelledby: normalizedAriaLabelledby,
       register,
     }),
-    [layoutState, register],
+    [layoutState, scrollMode, normalizedAriaLabel, normalizedAriaLabelledby, register],
   );
 
   const resolvedSize = size ?? 'md';
@@ -302,19 +318,26 @@ export function Modal({
       isDismissable={isDismissable}
       lang={languageConfig.lang}
       dir={languageConfig.direction}
-      className={twMerge(overlayVariants(), overlayClassName)}
+      className={twMerge(
+        overlayVariants(),
+        scrollMode === 'content' && 'min-h-0 h-[var(--visual-viewport-height,100dvh)]',
+        overlayClassName,
+      )}
     >
       <AriaModal
         lang={languageConfig.lang}
         dir={languageConfig.direction}
-        className={twMerge(modalVariants({ size: resolvedSize }), className)}
+        className={twMerge(modalVariants({ size: resolvedSize, scrollMode }), className)}
       >
         <Dialog
           aria-label={normalizedAriaLabel}
           aria-labelledby={normalizedAriaLabelledby}
           lang={languageConfig.lang}
           dir={languageConfig.direction}
-          className="flex flex-col px-6 pt-4 pb-6 outline-none"
+          className={twMerge(
+            'flex flex-col px-6 pt-4 pb-6 outline-none',
+            scrollMode === 'content' && 'max-h-[inherit] overflow-auto',
+          )}
         >
           {({ close }) => (
             <ModalCloseContext.Provider value={close}>
@@ -478,9 +501,86 @@ export interface ModalContentProps {
   className?: string;
 }
 
+// Match Sheet.Body's minimum usable height for a field and its label.
+const MIN_SCROLLABLE_HEIGHT = 96;
+
+function useContentScrolling(ref: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
+  const [scrollable, setScrollable] = React.useState(false);
+
+  React.useLayoutEffect(() => {
+    const content = ref.current;
+    const dialog = content?.parentElement;
+    if (!enabled || !content || dialog?.getAttribute('role') !== 'dialog') return;
+
+    const measure = () => {
+      // Measure the fixed sections in both layouts. Subtracting rounded scroll
+      // heights makes the result depend on whether the body is already pinned.
+      const style = getComputedStyle(dialog);
+      let available =
+        parseFloat(style.height) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      for (const part of dialog.children) {
+        const section = getComputedStyle(part);
+        if (
+          section.display === 'none' ||
+          section.position === 'absolute' ||
+          section.position === 'fixed'
+        )
+          continue;
+        available -= parseFloat(section.marginTop) + parseFloat(section.marginBottom);
+        if (part !== content) available -= parseFloat(section.height);
+      }
+      // Only round for comparison with the integer scrollHeight.
+      setScrollable(
+        available >= MIN_SCROLLABLE_HEIGHT && content.scrollHeight > Math.round(available),
+      );
+      const focused = dialog.ownerDocument.activeElement;
+      if (focused && focused !== dialog && dialog.contains(focused)) {
+        focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    };
+    const resize = new ResizeObserver(measure);
+    const observe = () => {
+      resize.disconnect();
+      resize.observe(dialog);
+      for (const part of dialog.children) resize.observe(part);
+      measure();
+    };
+    observe();
+    const parts = new MutationObserver(observe);
+    parts.observe(dialog, { childList: true });
+    return () => {
+      parts.disconnect();
+      resize.disconnect();
+    };
+  }, [enabled, ref]);
+
+  return enabled && scrollable;
+}
+
 export function ModalContent({ children, className }: ModalContentProps) {
+  const layout = React.useContext(ModalLayoutContext);
+  const title = useSlottedContext(HeadingContext, 'title');
+  const contentMode = layout?.scrollMode === 'content';
+  const ref = React.useRef<HTMLDivElement>(null);
+  const scrollable = useContentScrolling(ref, contentMode);
+
   return (
-    <div className={twMerge('type-body-md-regular py-4 text-base-default', className)}>
+    <div
+      ref={ref}
+      role={scrollable ? 'region' : undefined}
+      aria-label={scrollable ? layout?.ariaLabel : undefined}
+      aria-labelledby={scrollable ? (layout?.ariaLabelledby ?? title?.id) : undefined}
+      tabIndex={scrollable ? 0 : undefined}
+      className={twMerge(
+        'type-body-md-regular py-4 text-base-default',
+        contentMode && '-mx-6 px-6',
+        contentMode &&
+          (scrollable
+            ? 'min-h-0 overflow-auto scroll-py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus'
+            : 'shrink-0'),
+        className,
+      )}
+    >
       {children}
     </div>
   );
@@ -492,10 +592,18 @@ export interface ModalFooterProps {
 }
 
 export function ModalFooter({ children, className }: ModalFooterProps) {
+  const layout = React.useContext(ModalLayoutContext);
   return (
     <div className={twMerge('flex shrink-0 flex-col gap-2', className)}>
       <ModalSectionDivider />
-      <div className="flex w-full items-center justify-between gap-2 pt-2">{children}</div>
+      <div
+        className={twMerge(
+          'flex w-full items-center justify-between gap-2 pt-2',
+          layout?.scrollMode === 'content' && 'flex-wrap',
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

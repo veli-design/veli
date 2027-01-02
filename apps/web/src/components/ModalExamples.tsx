@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@veli-design/react/button';
+import { Input } from '@veli-design/react/input';
 import { Modal } from '@veli-design/react/modal';
 
 export function ModalUsageDemo() {
@@ -23,6 +24,70 @@ export function ModalUsageDemo() {
           </Modal.Footer>
         </Modal>
       </Modal.Trigger>
+    </div>
+  );
+}
+
+const profileFields = [
+  'Full name',
+  'Preferred name',
+  'Email address',
+  'Phone number',
+  'Alternate phone number',
+  'House name',
+  'Street',
+  'Ward',
+  'Island',
+  'Atoll',
+  'Postcode',
+];
+
+function ContactFormModal({ scrollMode }: { scrollMode?: 'content' }) {
+  const formId = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <Modal.Trigger isOpen={open} onOpenChange={setOpen}>
+      <Button intent={scrollMode ? 'primary' : 'secondary'}>
+        {scrollMode ? 'Scroll content only' : 'Scroll entire modal'}
+      </Button>
+      <Modal scrollMode={scrollMode} isDismissable={false}>
+        <Modal.Header>
+          <Modal.Title>Edit contact details</Modal.Title>
+          <Modal.Description>Update your contact details and mailing address.</Modal.Description>
+          <Modal.CloseButton />
+        </Modal.Header>
+        <Modal.Content>
+          <form
+            id={formId}
+            className="grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setOpen(false);
+            }}
+          >
+            {profileFields.map((label) => (
+              <Input key={label} label={label} name={label} />
+            ))}
+          </form>
+        </Modal.Content>
+        <Modal.Footer>
+          <Button slot="close" intent="secondary" appearance="transparent">
+            Cancel
+          </Button>
+          <Button form={formId} type="submit">
+            Save changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </Modal.Trigger>
+  );
+}
+
+export function ModalScrollingDemo() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <ContactFormModal />
+      <ContactFormModal scrollMode="content" />
     </div>
   );
 }

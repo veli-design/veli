@@ -1,10 +1,26 @@
-import { type ComponentProps, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@veli-design/react/button';
+import { Input } from '@veli-design/react/input';
 import { Modal } from '@veli-design/react/modal';
 import { useVeliLanguage } from '@veli-design/react/provider';
 
 const enModalText = {
+  scrollModal: 'Scroll entire modal',
+  scrollContent: 'Scroll content only',
+  fields: [
+    'Full name',
+    'Preferred name',
+    'Email address',
+    'Phone number',
+    'Alternate phone number',
+    'House name',
+    'Street',
+    'Ward',
+    'Island',
+    'Atoll',
+    'Postcode',
+  ],
   openModal: 'Open modal',
   editProfile: 'Edit profile',
   updateProfileDesc: 'Update your profile details and save when you are done.',
@@ -30,6 +46,21 @@ const enModalText = {
 } as const;
 
 const dvModalText = {
+  scrollModal: 'މުޅި މޯޑަލް ސްކްރޯލްކުރޭ',
+  scrollContent: 'ކޮންޓެންޓް އެކަނި ސްކްރޯލްކުރޭ',
+  fields: [
+    'ފުރިހަމަ ނަން',
+    'ކިޔާ ނަން',
+    'އީމެއިލް އެޑްރެސް',
+    'ފޯނު ނަންބަރު',
+    'އިތުރު ފޯނު ނަންބަރު',
+    'ގޭގެ ނަން',
+    'މަގު',
+    'އަވަށް',
+    'ރަށް',
+    'އަތޮޅު',
+    'ޕޯސްޓް ކޯޑު',
+  ],
   openModal: 'މޯޑަލް ހުޅުވާ',
   editProfile: 'ޕްރޮފައިލް އެޑިޓްކުރޭ',
   updateProfileDesc: 'ޕްރޮފައިލްގެ މައުލޫމާތު އަޕްޑޭޓްކުރުމަށްފަހު ސޭވްކޮރޭ',
@@ -104,6 +135,7 @@ const meta = {
     layout: 'fullscreen',
   },
   argTypes: {
+    scrollMode: { control: 'radio', options: ['modal', 'content'] },
     size: {
       control: 'select',
       options: modalSizes,
@@ -125,6 +157,7 @@ const meta = {
   },
   args: {
     children: null,
+    scrollMode: 'modal',
     size: 'md',
     isDismissable: true,
     isKeyboardDismissDisabled: false,
@@ -149,6 +182,7 @@ export const Default: Story = {
           <Button>{text.openModal}</Button>
           <Modal
             size={size}
+            scrollMode={args.scrollMode}
             isDismissable={isDismissable}
             isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           >
@@ -173,6 +207,56 @@ export const Default: Story = {
       </div>
     );
   },
+};
+
+function LongForm({ size, scrollMode }: Pick<ModalStoryArgs, 'size' | 'scrollMode'>) {
+  const text = useModalText();
+  const formId = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <Modal.Trigger isOpen={open} onOpenChange={setOpen}>
+      <Button>{scrollMode === 'content' ? text.scrollContent : text.scrollModal}</Button>
+      <Modal size={size} scrollMode={scrollMode} isDismissable={false}>
+        <Modal.Header>
+          <Modal.Title>{text.editProfile}</Modal.Title>
+          <Modal.Description>{text.updateProfileDesc}</Modal.Description>
+          <Modal.CloseButton />
+        </Modal.Header>
+        <Modal.Content>
+          <form
+            id={formId}
+            className="grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setOpen(false);
+            }}
+          >
+            {text.fields.map((label) => (
+              <Input key={label} label={label} name={label} />
+            ))}
+          </form>
+        </Modal.Content>
+        <Modal.Footer>
+          <Button slot="close" intent="secondary" appearance="transparent">
+            {text.cancel}
+          </Button>
+          <Button type="submit" form={formId}>
+            {text.saveChanges}
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </Modal.Trigger>
+  );
+}
+
+export const Scrolling: Story = {
+  parameters: { controls: { include: ['size'] } },
+  render: ({ size }) => (
+    <div className="flex min-h-[420px] flex-wrap items-center justify-center gap-3 bg-surface-base p-8">
+      <LongForm size={size} />
+      <LongForm size={size} scrollMode="content" />
+    </div>
+  ),
 };
 
 export const Sizes: Story = {
@@ -298,6 +382,7 @@ export const Confirmation: Story = {
           <Button intent="danger">{text.deleteProject}</Button>
           <Modal
             size={size}
+            scrollMode={args.scrollMode}
             isDismissable={isDismissable}
             isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           >
